@@ -60,15 +60,15 @@ button.active { color:#101a2a; background:var(--cyan); }
 .result-line { display:flex; justify-content:space-between; gap:12px; align-items:center; color:var(--muted); font-size:.82rem; padding:5px 2px 11px; }
 .result-line strong { color:#eaf2ff; }
 .table-wrap { overflow:auto; border:1px solid var(--line); border-radius:16px; background:#0e1727; box-shadow:0 18px 52px #0004; }
-table { border-collapse:separate; border-spacing:0; width:100%; min-width:1580px; }
+table { border-collapse:separate; border-spacing:0; width:100%; min-width:1440px; }
 caption { padding:14px 16px; text-align:left; color:var(--muted); font-size:.8rem; }
-thead th { position:sticky; top:0; z-index:3; padding:12px 10px; color:#aebbd0; background:#18243a; border-bottom:1px solid #344562; text-align:left; white-space:nowrap; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; }
+thead th { position:sticky; top:0; z-index:3; padding:9px 7px; color:#aebbd0; background:#18243a; border-bottom:1px solid #344562; text-align:left; white-space:nowrap; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; }
 thead th:first-child { left:0; z-index:5; }
-.sortable-heading { display:flex; align-items:center; gap:7px; }
-.sort-buttons { display:inline-flex; gap:3px; }
-button.sort-button { min-height:23px; min-width:23px; padding:0 4px; color:#dce8f8; background:#263955; border:1px solid #405674; border-radius:6px; font-size:.72rem; line-height:1; }
+.sortable-heading { display:flex; align-items:center; gap:5px; }
+.sort-buttons { display:inline-flex; flex-direction:column; gap:1px; flex:none; }
+button.sort-button { min-height:16px; min-width:18px; padding:0 2px; color:#dce8f8; background:#263955; border:1px solid #405674; border-radius:4px; font-size:.58rem; line-height:1; }
 button.sort-button:hover, button.sort-button.selected { color:#101a2a; background:var(--cyan); border-color:var(--cyan); }
-tbody td { padding:10px; vertical-align:middle; border-bottom:1px solid #1e2a40; }
+tbody td { padding:8px 7px; vertical-align:middle; border-bottom:1px solid #1e2a40; }
 tbody tr:hover { background:#151f32; }
 tbody tr:last-child td { border-bottom:0; }
 td.id-cell { position:sticky; left:0; z-index:2; min-width:78px; background:#0e1727; }
@@ -83,10 +83,12 @@ tr:hover td.id-cell { background:#151f32; }
 .form-tag.lvl2 { color:#ffd58a; background:#49341d; }
 .num { font-variant-numeric:tabular-nums; white-space:nowrap; }
 .primary-value { font-weight:800; color:#eaf2ff; }
+.column-heading-stack { display:flex; flex-direction:column; gap:1px; line-height:1.05; }
+.column-heading-stack .sub-value { margin-top:1px; font-size:.68rem; letter-spacing:0; text-transform:none; font-weight:400; }
 
 
 .sub-value { display:block; color:#8393ab; font-size:.68rem; margin-top:2px; }
-.effect-list { min-width:300px; max-width:430px; }
+.effect-list { min-width:270px; max-width:390px; }
 .effect-list summary { display:flex; align-items:center; justify-content:space-between; gap:12px; color:#d4c3ff; cursor:pointer; font-weight:800; list-style:none; }
 .effect-list summary::-webkit-details-marker { display:none; }
 .effect-list summary::after { content:"＋"; color:var(--violet); }
@@ -224,12 +226,12 @@ footer { margin-top:18px; color:#738198; font-size:.72rem; text-align:center; }
   <th scope="col">Personagem / código</th>
   <th scope="col"><div class="sortable-heading"><span>HP</span><span class="sort-buttons"><button type="button" class="sort-button" data-sort-key="hp" data-sort-direction="asc" aria-label="Ordenar HP do menor para o maior" title="Menor primeiro">↑</button><button type="button" class="sort-button" data-sort-key="hp" data-sort-direction="desc" aria-label="Ordenar HP do maior para o menor" title="Maior primeiro">↓</button></span></div></th>
   <th scope="col"><div class="sortable-heading"><span>Defesa</span><span class="sort-buttons"><button type="button" class="sort-button" data-sort-key="defensePct" data-sort-direction="asc" aria-label="Ordenar Defesa da menor para a maior" title="Menor primeiro">↑</button><button type="button" class="sort-button" data-sort-key="defensePct" data-sort-direction="desc" aria-label="Ordenar Defesa da maior para a menor" title="Maior primeiro">↓</button></span></div></th>
-  <th scope="col"><div class="sortable-heading"><span>Chakra total</span><span class="sort-buttons"><button type="button" class="sort-button" data-sort-key="chakraTotal" data-sort-direction="asc" aria-label="Ordenar Chakra total do menor para o maior" title="Menor primeiro">↑</button><button type="button" class="sort-button" data-sort-key="chakraTotal" data-sort-direction="desc" aria-label="Ordenar Chakra total do maior para o menor" title="Maior primeiro">↓</button></span></div></th>
+  <th scope="col"><div class="sortable-heading"><span class="column-heading-stack"><span>Chakra</span><span class="sub-value">Total</span></span><span class="sort-buttons"><button type="button" class="sort-button" data-sort-key="chakraTotal" data-sort-direction="asc" aria-label="Ordenar Chakra total do menor para o maior" title="Menor primeiro">↑</button><button type="button" class="sort-button" data-sort-key="chakraTotal" data-sort-direction="desc" aria-label="Ordenar Chakra total do maior para o menor" title="Maior primeiro">↓</button></span></div></th>
   <th scope="col"><div class="sortable-heading"><span title="Regeneração de Chakra">REG/Chkra</span><span class="sort-buttons"><button type="button" class="sort-button" data-sort-key="regenPct" data-sort-direction="asc" aria-label="Ordenar regeneração da menor para a maior" title="Menor primeiro">↑</button><button type="button" class="sort-button" data-sort-key="regenPct" data-sort-direction="desc" aria-label="Ordenar regeneração da maior para a menor" title="Maior primeiro">↓</button></span></div></th>
   <th scope="col"><div class="sortable-heading"><span>Speed</span><span class="sort-buttons"><button type="button" class="sort-button" data-sort-key="speed" data-sort-direction="asc" aria-label="Ordenar Velocidade da menor para a maior" title="Menor primeiro">↑</button><button type="button" class="sort-button" data-sort-key="speed" data-sort-direction="desc" aria-label="Ordenar Velocidade da maior para a menor" title="Maior primeiro">↓</button></span></div></th>
   <th scope="col"><div class="sortable-heading"><span>Item</span><span class="sort-buttons"><button type="button" class="sort-button" data-sort-key="itemPct" data-sort-direction="asc" aria-label="Ordenar Item do menor para o maior" title="Menor primeiro">↑</button><button type="button" class="sort-button" data-sort-key="itemPct" data-sort-direction="desc" aria-label="Ordenar Item do maior para o menor" title="Maior primeiro">↓</button></span></div></th>
   <th scope="col"><div class="sortable-heading"><span>Ofensivo</span><span class="sort-buttons"><button type="button" class="sort-button" data-sort-key="offensePct" data-sort-direction="asc" aria-label="Ordenar Ofensivo do menor para o maior" title="Menor primeiro">↑</button><button type="button" class="sort-button" data-sort-key="offensePct" data-sort-direction="desc" aria-label="Ordenar Ofensivo do maior para o menor" title="Maior primeiro">↓</button></span></div></th>
-  <th scope="col">Awakening / buffs catalogados</th>
+  <th scope="col"><span class="column-heading-stack"><span>Awakening</span><span class="sub-value">Buffs catalogados</span></span></th>
 </tr></thead>
 <tbody id="rows"></tbody>
 </table>
@@ -400,5 +402,7 @@ footer { margin-top:18px; color:#738198; font-size:.72rem; text-align:center; }
 })();</script>
 </body>
 </html>
+
+
 
 
