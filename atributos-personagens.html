@@ -1,0 +1,5171 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atributos dos personagens</title>
+<style>
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.45;
+}
+body { margin: 1rem; color: CanvasText; background: Canvas; }
+h1 { margin: 0 0 .35rem; font-size: 1.45rem; }
+p { margin: 0 0 1rem; color: GrayText; }
+.table-wrap { max-width: 100%; overflow: auto; }
+table { border-collapse: collapse; min-width: 2450px; width: 100%; }
+caption { text-align: left; padding: .6rem 0; color: GrayText; }
+th, td { padding: .5rem .65rem; border-bottom: 1px solid color-mix(in srgb, CanvasText 18%, transparent); text-align: left; vertical-align: top; }
+th { position: sticky; top: 0; z-index: 1; background: Canvas; white-space: nowrap; }
+tbody tr:hover { background: color-mix(in srgb, Highlight 8%, Canvas); }
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.code { white-space: nowrap; font-family: ui-monospace, Consolas, monospace; }
+td pre { max-width: 42rem; max-height: 24rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+summary { cursor: pointer; white-space: nowrap; }
+@media (max-width: 480px) {
+  body { margin: .6rem; }
+  h1 { font-size: 1.2rem; }
+}
+nav.site-nav { display: flex; flex-wrap: wrap; gap: .9rem; margin-bottom: .75rem; }
+</style>
+</head>
+<body>
+<main>
+<nav class="site-nav" aria-label="Páginas">
+  <a href="index.html">Patch Notes</a>
+  <a href="atributos-personagens.html" aria-current="page">Atributos dos personagens</a>
+</nav>
+<h1>Atributos dos personagens</h1>
+<p>Elenco de 74 perfis. Valores catalogados e fatores brutos aparecem em colunas separadas; o registro completo mostra fórmulas e proveniência.</p>
+<div class="table-wrap">
+<table>
+<caption>Dados de <code>colecoes.atributos_extraidos</code> nos JSONs de personagens.</caption>
+<thead><tr>
+<th scope="col" class="code">C&#243;digo</th>
+<th scope="col">Personagem</th>
+<th scope="col">Forma</th>
+<th scope="col" class="num">HP</th>
+<th scope="col" class="num">Defesa</th>
+<th scope="col" class="num">Defesa bruta</th>
+<th scope="col" class="num">Chakra (&#237;ndice legado)</th>
+<th scope="col" class="num">Regenera&#231;&#227;o</th>
+<th scope="col" class="num">Regenera&#231;&#227;o bruta</th>
+<th scope="col" class="num">Velocidade</th>
+<th scope="col" class="num">Velocidade bruta</th>
+<th scope="col" class="num">Item</th>
+<th scope="col" class="num">Item bruto</th>
+<th scope="col" class="num">Fator ofensivo</th>
+<th scope="col" class="code">C&#243;digo base</th>
+<th scope="col">Nome japon&#234;s</th>
+<th scope="col" class="num">ID interno</th>
+<th scope="col" class="code">Offset do registro</th>
+<th scope="col" class="code">Chamada de inicializa&#231;&#227;o</th>
+<th scope="col">Registro completo</th></tr></thead><tbody>
+<tr>
+<td class="code">ANK</td>
+<td>Anko</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">950</td>
+<td class="num">0.95</td>
+<td class="num">1045</td>
+<td class="num">0.95</td>
+<td class="num">0.95</td>
+<td class="num">418</td>
+<td class="num">22</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1</td>
+<td class="code">ANK</td>
+<td>アンコ</td>
+<td class="num">46</td>
+<td class="code">0x003A1180</td>
+<td class="code">0x0027DBA0</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;ANK&quot;,
+  &quot;personagem_padrao&quot;: &quot;Anko&quot;,
+  &quot;id_interno&quot;: 46,
+  &quot;nome_japones&quot;: &quot;アンコ&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;ANK&quot;,
+  &quot;def_bruto&quot;: 0.95,
+  &quot;vel_bruta&quot;: 22,
+  &quot;item_bruto&quot;: 1,
+  &quot;regen_bruta&quot;: 0.95,
+  &quot;fator_ofensivo&quot;: 1,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G30*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 950
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H30*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 418
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I30*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J30&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 0.95
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J30&lt;1,J30*1100,J30*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1045
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x003A1180&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x0027DBA0&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/ANK.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;663a7aff1721ba536f34282ddbed399fc120bda7e16f217ab6209c38391439ab&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">ASW</td>
+<td>Asuma</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">950</td>
+<td class="num">0.95</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1</td>
+<td class="num">456</td>
+<td class="num">24</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1.05</td>
+<td class="code">ASW</td>
+<td>２部アスマ</td>
+<td class="num">86</td>
+<td class="code">0x0047AAA0</td>
+<td class="code">0x002F0FDC</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;ASW&quot;,
+  &quot;personagem_padrao&quot;: &quot;Asuma&quot;,
+  &quot;id_interno&quot;: 86,
+  &quot;nome_japones&quot;: &quot;２部アスマ&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;ASW&quot;,
+  &quot;def_bruto&quot;: 0.95,
+  &quot;vel_bruta&quot;: 24,
+  &quot;item_bruto&quot;: 1,
+  &quot;regen_bruta&quot;: 1,
+  &quot;fator_ofensivo&quot;: 1.05,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G69*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 950
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H69*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 456
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I69*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J69&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J69&lt;1,J69*1100,J69*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x0047AAA0&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x002F0FDC&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/ASW.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;7a78a786a03ff13bf81eb218bb974b3589741d2d7de4619fe9a8a7ddf69ac030&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">CHY</td>
+<td>Puppet Chiyo</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">900</td>
+<td class="num">0.9</td>
+<td class="num">1100</td>
+<td class="num">1.1</td>
+<td class="num">1.1</td>
+<td class="num">285</td>
+<td class="num">15</td>
+<td class="num">1200</td>
+<td class="num">1.2</td>
+<td class="num">1</td>
+<td class="code">CHY</td>
+<td>チヨバア</td>
+<td class="num">62</td>
+<td class="code">0x003F6CB0</td>
+<td class="code">0x002A8ED4</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;CHY&quot;,
+  &quot;personagem_padrao&quot;: &quot;Puppet Chiyo&quot;,
+  &quot;id_interno&quot;: 62,
+  &quot;nome_japones&quot;: &quot;チヨバア&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;CHY&quot;,
+  &quot;def_bruto&quot;: 0.9,
+  &quot;vel_bruta&quot;: 15,
+  &quot;item_bruto&quot;: 1.2,
+  &quot;regen_bruta&quot;: 1.1,
+  &quot;fator_ofensivo&quot;: 1,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G46*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 900
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H46*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 285
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I46*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1200
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J46&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1.1
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J46&lt;1,J46*1100,J46*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1100
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x003F6CB0&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x002A8ED4&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/CHY.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;871fa845e1a8eb3dc7dccdda4f0d191ce2bdba51c372df543190aaf4c8c75272&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">CYB</td>
+<td>Chiyo</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">900</td>
+<td class="num">0.9</td>
+<td class="num">1150</td>
+<td class="num">1.15</td>
+<td class="num">1.15</td>
+<td class="num">285</td>
+<td class="num">15</td>
+<td class="num">1500</td>
+<td class="num">1.5</td>
+<td class="num">1</td>
+<td class="code">CYB</td>
+<td>チヨバア体術</td>
+<td class="num">77</td>
+<td class="code">0x00447670</td>
+<td class="code">0x002D7DE0</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;CYB&quot;,
+  &quot;personagem_padrao&quot;: &quot;Chiyo&quot;,
+  &quot;id_interno&quot;: 77,
+  &quot;nome_japones&quot;: &quot;チヨバア体術&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;CYB&quot;,
+  &quot;def_bruto&quot;: 0.9,
+  &quot;vel_bruta&quot;: 15,
+  &quot;item_bruto&quot;: 1.5,
+  &quot;regen_bruta&quot;: 1.15,
+  &quot;fator_ofensivo&quot;: 1,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G60*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 900
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H60*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 285
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I60*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1500
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J60&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1.15
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J60&lt;1,J60*1100,J60*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1150
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x00447670&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x002D7DE0&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/CYB.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;d206eb8da3ca8cab78155078e4c743b4951e77c31d48dae4a41dd88e9978b4cc&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">DDR</td>
+<td>Deidara</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">900</td>
+<td class="num">0.9</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1</td>
+<td class="num">380</td>
+<td class="num">20</td>
+<td class="num">1100</td>
+<td class="num">1.1</td>
+<td class="num">1</td>
+<td class="code">DDR</td>
+<td>デイダラ</td>
+<td class="num">64</td>
+<td class="code">0x00401B70</td>
+<td class="code">0x002B3934</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;DDR&quot;,
+  &quot;personagem_padrao&quot;: &quot;Deidara&quot;,
+  &quot;id_interno&quot;: 64,
+  &quot;nome_japones&quot;: &quot;デイダラ&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;DDR&quot;,
+  &quot;def_bruto&quot;: 0.9,
+  &quot;vel_bruta&quot;: 20,
+  &quot;item_bruto&quot;: 1.1,
+  &quot;regen_bruta&quot;: 1,
+  &quot;fator_ofensivo&quot;: 1,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G48*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 900
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H48*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 380
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I48*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1100
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J48&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J48&lt;1,J48*1100,J48*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x00401B70&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x002B3934&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/DDR.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;c78806f31cbb58ed9e1910a2aad1184406324fb5f207cc783b292628f1f0a2f6&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">FIR</td>
+<td>Shodaime</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1</td>
+<td class="num">456</td>
+<td class="num">24</td>
+<td class="num">1200</td>
+<td class="num">1.2</td>
+<td class="num">1.25</td>
+<td class="code">FIR</td>
+<td>初代</td>
+<td class="num">42</td>
+<td class="code">0x003966B0</td>
+<td class="code">0x0027B590</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;FIR&quot;,
+  &quot;personagem_padrao&quot;: &quot;Shodaime&quot;,
+  &quot;id_interno&quot;: 42,
+  &quot;nome_japones&quot;: &quot;初代&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;FIR&quot;,
+  &quot;def_bruto&quot;: 1,
+  &quot;vel_bruta&quot;: 24,
+  &quot;item_bruto&quot;: 1.2,
+  &quot;regen_bruta&quot;: 1,
+  &quot;fator_ofensivo&quot;: 1.25,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G28*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H28*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 456
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I28*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1200
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J28&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J28&lt;1,J28*1100,J28*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x003966B0&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x0027B590&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/FIR.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;1e7850bb64e9d978df9c45caf0c71547a59c53294db5ceb3d15e6d90719bba07&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">FOU</td>
+<td>Yondaime</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">900</td>
+<td class="num">0.9</td>
+<td class="num">1500</td>
+<td class="num">1.5</td>
+<td class="num">1.5</td>
+<td class="num">475</td>
+<td class="num">25</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1.1</td>
+<td class="code">FOU</td>
+<td>黄色い閃光</td>
+<td class="num">39</td>
+<td class="code">0x003878D0</td>
+<td class="code">0x00276BA4</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;FOU&quot;,
+  &quot;personagem_padrao&quot;: &quot;Yondaime&quot;,
+  &quot;id_interno&quot;: 39,
+  &quot;nome_japones&quot;: &quot;黄色い閃光&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;FOU&quot;,
+  &quot;def_bruto&quot;: 0.9,
+  &quot;vel_bruta&quot;: 25,
+  &quot;item_bruto&quot;: 1,
+  &quot;regen_bruta&quot;: 1.5,
+  &quot;fator_ofensivo&quot;: 1.1,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G25*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 900
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H25*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 475
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I25*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J25&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1.5
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J25&lt;1,J25*1100,J25*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1500
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x003878D0&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x00276BA4&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/FOU.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;727973e6bb1c00f4bc7c52138c3d2f309e2044f3a7dc01d1540249cc4001f094&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">GAR</td>
+<td>PTS Gaara</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">1100</td>
+<td class="num">1.1</td>
+<td class="num">990</td>
+<td class="num">0.9</td>
+<td class="num">0.9</td>
+<td class="num">237.5</td>
+<td class="num">12.5</td>
+<td class="num">900</td>
+<td class="num">0.9</td>
+<td class="num">0.9</td>
+<td class="code">GAR</td>
+<td>我愛羅</td>
+<td class="num">4</td>
+<td class="code">0x0031DAE0</td>
+<td class="code">0x002558D0</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;GAR&quot;,
+  &quot;personagem_padrao&quot;: &quot;PTS Gaara&quot;,
+  &quot;id_interno&quot;: 4,
+  &quot;nome_japones&quot;: &quot;我愛羅&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;GAR&quot;,
+  &quot;def_bruto&quot;: 1.1,
+  &quot;vel_bruta&quot;: 12.5,
+  &quot;item_bruto&quot;: 0.9,
+  &quot;regen_bruta&quot;: 0.9,
+  &quot;fator_ofensivo&quot;: 0.9,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G5*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1100
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H5*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 237.5
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I5*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 900
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J5&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 0.9
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J5&lt;1,J5*1100,J5*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 990
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x0031DAE0&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x002558D0&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/GAR.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;4caf575025d244fd577ca87632b34d601c263335b722897c76e029a068605e87&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">GAV</td>
+<td>Gaara PTS (Transformado)</td>
+<td>LVL 2</td>
+<td class="num">1000</td>
+<td class="num">1200</td>
+<td class="num">1.2</td>
+<td class="num">990</td>
+<td class="num">0.9</td>
+<td class="num">0.9</td>
+<td class="num">142.5</td>
+<td class="num">7.5</td>
+<td class="num">900</td>
+<td class="num">0.9</td>
+<td class="num">1.3</td>
+<td class="code">GAR</td>
+<td>我愛羅状態２</td>
+<td class="num">50</td>
+<td class="code">0x003B7250</td>
+<td class="code">0x002855D0</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;GAV&quot;,
+  &quot;personagem_padrao&quot;: &quot;Gaara PTS (Transformado)&quot;,
+  &quot;id_interno&quot;: 50,
+  &quot;nome_japones&quot;: &quot;我愛羅状態２&quot;,
+  &quot;forma&quot;: &quot;LVL 2&quot;,
+  &quot;base&quot;: &quot;GAR&quot;,
+  &quot;def_bruto&quot;: 1.2,
+  &quot;vel_bruta&quot;: 7.5,
+  &quot;item_bruto&quot;: 0.9,
+  &quot;regen_bruta&quot;: 0.9,
+  &quot;fator_ofensivo&quot;: 1.3,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G34*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1200
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H34*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 142.5
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I34*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 900
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J34&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 0.9
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J34&lt;1,J34*1100,J34*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 990
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x003B7250&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x002855D0&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/GAV.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;8e98ef45effd3a3354545e815dfd48c1684dc96fcbd58ce082823de11e05d61b&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">GAW</td>
+<td>TS Gaara</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">1100</td>
+<td class="num">1.1</td>
+<td class="num">990</td>
+<td class="num">0.9</td>
+<td class="num">0.9</td>
+<td class="num">304</td>
+<td class="num">16</td>
+<td class="num">900</td>
+<td class="num">0.9</td>
+<td class="num">0.95</td>
+<td class="code">GAW</td>
+<td>我愛羅</td>
+<td class="num">59</td>
+<td class="code">0x003E5D30</td>
+<td class="code">0x0029BCE0</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;GAW&quot;,
+  &quot;personagem_padrao&quot;: &quot;TS Gaara&quot;,
+  &quot;id_interno&quot;: 59,
+  &quot;nome_japones&quot;: &quot;我愛羅&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;GAW&quot;,
+  &quot;def_bruto&quot;: 1.1,
+  &quot;vel_bruta&quot;: 16,
+  &quot;item_bruto&quot;: 0.9,
+  &quot;regen_bruta&quot;: 0.9,
+  &quot;fator_ofensivo&quot;: 0.95,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G43*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1100
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H43*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 304
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I43*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 900
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J43&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 0.9
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J43&lt;1,J43*1100,J43*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 990
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x003E5D30&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x0029BCE0&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/GAW.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;525e23697325b1fbbb14695d646c92ab3544437ab688fae3870ec5df7c3a8f4c&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">GUW</td>
+<td>Gai</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">900</td>
+<td class="num">0.9</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1</td>
+<td class="num">570</td>
+<td class="num">30</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1.1</td>
+<td class="code">GUW</td>
+<td>ガイ</td>
+<td class="num">69</td>
+<td class="code">0x00420570</td>
+<td class="code">0x002C1C60</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;GUW&quot;,
+  &quot;personagem_padrao&quot;: &quot;Gai&quot;,
+  &quot;id_interno&quot;: 69,
+  &quot;nome_japones&quot;: &quot;ガイ&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;GUW&quot;,
+  &quot;def_bruto&quot;: 0.9,
+  &quot;vel_bruta&quot;: 30,
+  &quot;item_bruto&quot;: 1,
+  &quot;regen_bruta&quot;: 1,
+  &quot;fator_ofensivo&quot;: 1.1,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G53*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 900
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H53*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 570
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I53*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J53&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J53&lt;1,J53*1100,J53*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x00420570&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x002C1C60&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/GUW.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;d3a5e99eec9737e8cdc5c0c179ab8fbd6df79f3f6c52cd7e86993590e44f967f&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">HAK</td>
+<td>Haku</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">1100</td>
+<td class="num">1.1</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1</td>
+<td class="num">456</td>
+<td class="num">24</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">0.9</td>
+<td class="code">HAK</td>
+<td>白</td>
+<td class="num">10</td>
+<td class="code">0x00332B10</td>
+<td class="code">0x0025ABC4</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;HAK&quot;,
+  &quot;personagem_padrao&quot;: &quot;Haku&quot;,
+  &quot;id_interno&quot;: 10,
+  &quot;nome_japones&quot;: &quot;白&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;HAK&quot;,
+  &quot;def_bruto&quot;: 1.1,
+  &quot;vel_bruta&quot;: 24,
+  &quot;item_bruto&quot;: 1,
+  &quot;regen_bruta&quot;: 1,
+  &quot;fator_ofensivo&quot;: 0.9,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G9*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1100
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H9*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 456
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I9*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J9&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J9&lt;1,J9*1100,J9*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x00332B10&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x0025ABC4&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/HAK.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;5ab6be8b74c940e6adff8b8362ce57ff21710e1b69554d223bb08bacd357a982&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">HKG</td>
+<td>Sandaime</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">950</td>
+<td class="num">0.95</td>
+<td class="num">990</td>
+<td class="num">0.9</td>
+<td class="num">0.9</td>
+<td class="num">475</td>
+<td class="num">25</td>
+<td class="num">900</td>
+<td class="num">0.9</td>
+<td class="num">1.25</td>
+<td class="code">HKG</td>
+<td>三代目</td>
+<td class="num">22</td>
+<td class="code">0x00368230</td>
+<td class="code">0x0026E5C0</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;HKG&quot;,
+  &quot;personagem_padrao&quot;: &quot;Sandaime&quot;,
+  &quot;id_interno&quot;: 22,
+  &quot;nome_japones&quot;: &quot;三代目&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;HKG&quot;,
+  &quot;def_bruto&quot;: 0.95,
+  &quot;vel_bruta&quot;: 25,
+  &quot;item_bruto&quot;: 0.9,
+  &quot;regen_bruta&quot;: 0.9,
+  &quot;fator_ofensivo&quot;: 1.25,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G19*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 950
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H19*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 475
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I19*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 900
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J19&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 0.9
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J19&lt;1,J19*1100,J19*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 990
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x00368230&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x0026E5C0&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/HKG.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;e73244d2a1ac4eff8019b013b618ebde1ba7d45086c560c6a5c06c9e5f4c9a8f&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">HNB</td>
+<td>PTS Hanabi</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">850</td>
+<td class="num">0.85</td>
+<td class="num">1100</td>
+<td class="num">1.1</td>
+<td class="num">1.1</td>
+<td class="num">446.5</td>
+<td class="num">23.5</td>
+<td class="num">1300</td>
+<td class="num">1.3</td>
+<td class="num">0.95</td>
+<td class="code">HNB</td>
+<td>ハナビ</td>
+<td class="num">41</td>
+<td class="code">0x00391710</td>
+<td class="code">0x0027AD10</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;HNB&quot;,
+  &quot;personagem_padrao&quot;: &quot;PTS Hanabi&quot;,
+  &quot;id_interno&quot;: 41,
+  &quot;nome_japones&quot;: &quot;ハナビ&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;HNB&quot;,
+  &quot;def_bruto&quot;: 0.85,
+  &quot;vel_bruta&quot;: 23.5,
+  &quot;item_bruto&quot;: 1.3,
+  &quot;regen_bruta&quot;: 1.1,
+  &quot;fator_ofensivo&quot;: 0.95,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G27*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 850
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H27*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 446.5
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I27*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1300
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J27&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1.1
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J27&lt;1,J27*1100,J27*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1100
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x00391710&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x0027AD10&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/HNB.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;443fc00d30bbd5878e3be370f4da31da7382793bb48a3e6d6e0108852c144004&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">HNT</td>
+<td>PTS Hinata</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">850</td>
+<td class="num">0.85</td>
+<td class="num">1100</td>
+<td class="num">1.1</td>
+<td class="num">1.1</td>
+<td class="num">361</td>
+<td class="num">19</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">0.9</td>
+<td class="code">HNT</td>
+<td>ヒナタ</td>
+<td class="num">12</td>
+<td class="code">0x0033D100</td>
+<td class="code">0x0025CD20</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;HNT&quot;,
+  &quot;personagem_padrao&quot;: &quot;PTS Hinata&quot;,
+  &quot;id_interno&quot;: 12,
+  &quot;nome_japones&quot;: &quot;ヒナタ&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;HNT&quot;,
+  &quot;def_bruto&quot;: 0.85,
+  &quot;vel_bruta&quot;: 19,
+  &quot;item_bruto&quot;: 1,
+  &quot;regen_bruta&quot;: 1.1,
+  &quot;fator_ofensivo&quot;: 0.9,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G11*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 850
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H11*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 361
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I11*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J11&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1.1
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J11&lt;1,J11*1100,J11*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1100
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x0033D100&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x0025CD20&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/HNT.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;fda9cc50f97b6c0f78f79ba25cddc122957f2a2260bda12cb68caa1c36a01d55&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">HNW</td>
+<td>TS Hinata</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">850</td>
+<td class="num">0.85</td>
+<td class="num">1100</td>
+<td class="num">1.1</td>
+<td class="num">1.1</td>
+<td class="num">361</td>
+<td class="num">19</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">0.9</td>
+<td class="code">HNW</td>
+<td>２部ヒナタ</td>
+<td class="num">80</td>
+<td class="code">0x00458D70</td>
+<td class="code">0x002E6550</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;HNW&quot;,
+  &quot;personagem_padrao&quot;: &quot;TS Hinata&quot;,
+  &quot;id_interno&quot;: 80,
+  &quot;nome_japones&quot;: &quot;２部ヒナタ&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;HNW&quot;,
+  &quot;def_bruto&quot;: 0.85,
+  &quot;vel_bruta&quot;: 19,
+  &quot;item_bruto&quot;: 1,
+  &quot;regen_bruta&quot;: 1.1,
+  &quot;fator_ofensivo&quot;: 0.9,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G63*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 850
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H63*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 361
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I63*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J63&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1.1
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J63&lt;1,J63*1100,J63*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1100
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x00458D70&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x002E6550&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/HNW.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;851ea71f7f28775b70e66dbd54c503a70ad68466fd5a04242f56b4f4236e96ea&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">INO</td>
+<td>PTS Ino</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1</td>
+<td class="num">370.5</td>
+<td class="num">19.5</td>
+<td class="num">1400</td>
+<td class="num">1.4</td>
+<td class="num">0.9</td>
+<td class="code">INO</td>
+<td>いの</td>
+<td class="num">15</td>
+<td class="code">0x0034CB90</td>
+<td class="code">0x002606B0</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;INO&quot;,
+  &quot;personagem_padrao&quot;: &quot;PTS Ino&quot;,
+  &quot;id_interno&quot;: 15,
+  &quot;nome_japones&quot;: &quot;いの&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;INO&quot;,
+  &quot;def_bruto&quot;: 1,
+  &quot;vel_bruta&quot;: 19.5,
+  &quot;item_bruto&quot;: 1.4,
+  &quot;regen_bruta&quot;: 1,
+  &quot;fator_ofensivo&quot;: 0.9,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G14*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H14*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 370.5
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I14*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1400
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J14&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J14&lt;1,J14*1100,J14*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x0034CB90&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x002606B0&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/INO.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;cddc436ca9afc8e5c0cf0af7f8d0ff40ebea73673ab134569de0692ef1ca5b26&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">INW</td>
+<td>TS Ino</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1</td>
+<td class="num">418</td>
+<td class="num">22</td>
+<td class="num">1400</td>
+<td class="num">1.4</td>
+<td class="num">0.9</td>
+<td class="code">INW</td>
+<td>２部いの</td>
+<td class="num">82</td>
+<td class="code">0x00464E60</td>
+<td class="code">0x002EB480</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;INW&quot;,
+  &quot;personagem_padrao&quot;: &quot;TS Ino&quot;,
+  &quot;id_interno&quot;: 82,
+  &quot;nome_japones&quot;: &quot;２部いの&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;INW&quot;,
+  &quot;def_bruto&quot;: 1,
+  &quot;vel_bruta&quot;: 22,
+  &quot;item_bruto&quot;: 1.4,
+  &quot;regen_bruta&quot;: 1,
+  &quot;fator_ofensivo&quot;: 0.9,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G65*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H65*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 418
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I65*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1400
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J65&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J65&lt;1,J65*1100,J65*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x00464E60&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x002EB480&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/INW.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;0873e76e47702839565ee1e0bdaef99565627069831decca33ae44a81c1a95b1&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">ITW</td>
+<td>Itachi</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1</td>
+<td class="num">522.5</td>
+<td class="num">27.5</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1.1</td>
+<td class="code">ITW</td>
+<td>イタチ</td>
+<td class="num">71</td>
+<td class="code">0x0042B220</td>
+<td class="code">0x002C8F30</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;ITW&quot;,
+  &quot;personagem_padrao&quot;: &quot;Itachi&quot;,
+  &quot;id_interno&quot;: 71,
+  &quot;nome_japones&quot;: &quot;イタチ&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;ITW&quot;,
+  &quot;def_bruto&quot;: 1,
+  &quot;vel_bruta&quot;: 27.5,
+  &quot;item_bruto&quot;: 1,
+  &quot;regen_bruta&quot;: 1,
+  &quot;fator_ofensivo&quot;: 1.1,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G55*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H55*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 522.5
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I55*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J55&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J55&lt;1,J55*1100,J55*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x0042B220&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x002C8F30&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/ITW.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;e69ea9af3938552fba41a684f40528667db59be6728cd72a953e9e12c2b8a25e&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">JRB</td>
+<td>Jiroubou</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">1050</td>
+<td class="num">1.05</td>
+<td class="num">935</td>
+<td class="num">0.85</td>
+<td class="num">0.85</td>
+<td class="num">361</td>
+<td class="num">19</td>
+<td class="num">1200</td>
+<td class="num">1.2</td>
+<td class="num">1.05</td>
+<td class="code">JRB</td>
+<td>次郎坊</td>
+<td class="num">34</td>
+<td class="code">0x0036D240</td>
+<td class="code">0x0026F860</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;JRB&quot;,
+  &quot;personagem_padrao&quot;: &quot;Jiroubou&quot;,
+  &quot;id_interno&quot;: 34,
+  &quot;nome_japones&quot;: &quot;次郎坊&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;JRB&quot;,
+  &quot;def_bruto&quot;: 1.05,
+  &quot;vel_bruta&quot;: 19,
+  &quot;item_bruto&quot;: 1.2,
+  &quot;regen_bruta&quot;: 0.85,
+  &quot;fator_ofensivo&quot;: 1.05,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G20*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1050
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H20*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 361
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I20*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1200
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J20&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 0.85
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J20&lt;1,J20*1100,J20*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 935
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x0036D240&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x0026F860&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/JRB.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;639ef65fca6b6226ef4da61582290c988f187ba06b2f1436b17b1fea8847814d&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">JRV</td>
+<td>Jirobo (Transformado)</td>
+<td>LVL 2</td>
+<td class="num">1000</td>
+<td class="num">1200</td>
+<td class="num">1.2</td>
+<td class="num">1200</td>
+<td class="num">1.2</td>
+<td class="num">1.2</td>
+<td class="num">361</td>
+<td class="num">19</td>
+<td class="num">900</td>
+<td class="num">0.9</td>
+<td class="num">1.25</td>
+<td class="code">JRB</td>
+<td>次郎坊状態２</td>
+<td class="num">52</td>
+<td class="code">0x003C1600</td>
+<td class="code">0x00287D10</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;JRV&quot;,
+  &quot;personagem_padrao&quot;: &quot;Jirobo (Transformado)&quot;,
+  &quot;id_interno&quot;: 52,
+  &quot;nome_japones&quot;: &quot;次郎坊状態２&quot;,
+  &quot;forma&quot;: &quot;LVL 2&quot;,
+  &quot;base&quot;: &quot;JRB&quot;,
+  &quot;def_bruto&quot;: 1.2,
+  &quot;vel_bruta&quot;: 19,
+  &quot;item_bruto&quot;: 0.9,
+  &quot;regen_bruta&quot;: 1.2,
+  &quot;fator_ofensivo&quot;: 1.25,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G36*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1200
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H36*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 361
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I36*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 900
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J36&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1.2
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J36&lt;1,J36*1100,J36*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1200
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x003C1600&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x00287D10&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/JRV.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;90dd9f8c76ef8deab9428689d0ddcf37efd2746e5a1c9cce1d283050beb2f2a1&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">JRW</td>
+<td>Jiraya</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">1200</td>
+<td class="num">1.2</td>
+<td class="num">1150</td>
+<td class="num">1.15</td>
+<td class="num">1.15</td>
+<td class="num">399</td>
+<td class="num">21</td>
+<td class="num">900</td>
+<td class="num">0.9</td>
+<td class="num">1.2</td>
+<td class="code">JRW</td>
+<td>自来也</td>
+<td class="num">83</td>
+<td class="code">0x0046A090</td>
+<td class="code">0x002EBFB0</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;JRW&quot;,
+  &quot;personagem_padrao&quot;: &quot;Jiraya&quot;,
+  &quot;id_interno&quot;: 83,
+  &quot;nome_japones&quot;: &quot;自来也&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;JRW&quot;,
+  &quot;def_bruto&quot;: 1.2,
+  &quot;vel_bruta&quot;: 21,
+  &quot;item_bruto&quot;: 0.9,
+  &quot;regen_bruta&quot;: 1.15,
+  &quot;fator_ofensivo&quot;: 1.2,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G66*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1200
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H66*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 399
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I66*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 900
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J66&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1.15
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J66&lt;1,J66*1100,J66*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1150
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x0046A090&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x002EBFB0&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/JRW.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;5b33235bb6897fe503590b5b72b7257948af7a7f8f27a1579b4209e59ba6545c&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">KBW</td>
+<td>Kabuto</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">950</td>
+<td class="num">0.95</td>
+<td class="num">1150</td>
+<td class="num">1.15</td>
+<td class="num">1.15</td>
+<td class="num">475</td>
+<td class="num">25</td>
+<td class="num">1500</td>
+<td class="num">1.5</td>
+<td class="num">1.05</td>
+<td class="code">KBW</td>
+<td>カブト</td>
+<td class="num">90</td>
+<td class="code">0x0048AC50</td>
+<td class="code">0x002F8470</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;KBW&quot;,
+  &quot;personagem_padrao&quot;: &quot;Kabuto&quot;,
+  &quot;id_interno&quot;: 90,
+  &quot;nome_japones&quot;: &quot;カブト&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;KBW&quot;,
+  &quot;def_bruto&quot;: 0.95,
+  &quot;vel_bruta&quot;: 25,
+  &quot;item_bruto&quot;: 1.5,
+  &quot;regen_bruta&quot;: 1.15,
+  &quot;fator_ofensivo&quot;: 1.05,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G72*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 950
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H72*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 475
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I72*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1500
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J72&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1.15
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J72&lt;1,J72*1100,J72*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1150
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x0048AC50&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x002F8470&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/KBW.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;7dcbdab983dd6e903de0801686aef9f742e0f8fcb4f9e8b69aca4320950d9c2e&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">KDM</td>
+<td>Kidoumaru</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1</td>
+<td class="num">370.5</td>
+<td class="num">19.5</td>
+<td class="num">800</td>
+<td class="num">0.8</td>
+<td class="num">1</td>
+<td class="code">KDM</td>
+<td>鬼童丸</td>
+<td class="num">35</td>
+<td class="code">0x00372240</td>
+<td class="code">0x002707F0</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;KDM&quot;,
+  &quot;personagem_padrao&quot;: &quot;Kidoumaru&quot;,
+  &quot;id_interno&quot;: 35,
+  &quot;nome_japones&quot;: &quot;鬼童丸&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;KDM&quot;,
+  &quot;def_bruto&quot;: 1,
+  &quot;vel_bruta&quot;: 19.5,
+  &quot;item_bruto&quot;: 0.8,
+  &quot;regen_bruta&quot;: 1,
+  &quot;fator_ofensivo&quot;: 1,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G21*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H21*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 370.5
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I21*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 800
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J21&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J21&lt;1,J21*1100,J21*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x00372240&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x002707F0&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/KDM.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;e808da9c1738d7824cd319ef4df29a308816bef7c648797bbec8e48f8b902c19&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">KDV</td>
+<td>Kidomaru (Transformado)</td>
+<td>LVL 2</td>
+<td class="num">1000</td>
+<td class="num">1100</td>
+<td class="num">1.1</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1</td>
+<td class="num">370.5</td>
+<td class="num">19.5</td>
+<td class="num">800</td>
+<td class="num">0.8</td>
+<td class="num">1.2</td>
+<td class="code">KDM</td>
+<td>鬼童丸状態２</td>
+<td class="num">53</td>
+<td class="code">0x003C5E70</td>
+<td class="code">0x00288DD0</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;KDV&quot;,
+  &quot;personagem_padrao&quot;: &quot;Kidomaru (Transformado)&quot;,
+  &quot;id_interno&quot;: 53,
+  &quot;nome_japones&quot;: &quot;鬼童丸状態２&quot;,
+  &quot;forma&quot;: &quot;LVL 2&quot;,
+  &quot;base&quot;: &quot;KDM&quot;,
+  &quot;def_bruto&quot;: 1.1,
+  &quot;vel_bruta&quot;: 19.5,
+  &quot;item_bruto&quot;: 0.8,
+  &quot;regen_bruta&quot;: 1,
+  &quot;fator_ofensivo&quot;: 1.2,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G37*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1100
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H37*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 370.5
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I37*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 800
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J37&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J37&lt;1,J37*1100,J37*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x003C5E70&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x00288DD0&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/KDV.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;7dc7b373c9ee39d878cf71ea3bd437ffe236c25dd4de5e1dc039b5a5c2968284&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">KHM</td>
+<td>Konohamaru</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">850</td>
+<td class="num">0.85</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1</td>
+<td class="num">522.5</td>
+<td class="num">27.5</td>
+<td class="num">1300</td>
+<td class="num">1.3</td>
+<td class="num">1</td>
+<td class="code">KHM</td>
+<td>木ノ葉丸軍団</td>
+<td class="num">40</td>
+<td class="code">0x0038C530</td>
+<td class="code">0x002789A0</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;KHM&quot;,
+  &quot;personagem_padrao&quot;: &quot;Konohamaru&quot;,
+  &quot;id_interno&quot;: 40,
+  &quot;nome_japones&quot;: &quot;木ノ葉丸軍団&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;KHM&quot;,
+  &quot;def_bruto&quot;: 0.85,
+  &quot;vel_bruta&quot;: 27.5,
+  &quot;item_bruto&quot;: 1.3,
+  &quot;regen_bruta&quot;: 1,
+  &quot;fator_ofensivo&quot;: 1,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G26*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 850
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H26*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 522.5
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I26*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1300
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J26&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J26&lt;1,J26*1100,J26*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x0038C530&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x002789A0&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/KHM.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;6e6fb149477566446d4789b10bd69db9f6a9c237b30f93ca97318bc643d0bf0c&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">KIB</td>
+<td>PTS Kiba</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">950</td>
+<td class="num">0.95</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1</td>
+<td class="num">437</td>
+<td class="num">23</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1.1</td>
+<td class="code">KIB</td>
+<td>キバ</td>
+<td class="num">16</td>
+<td class="code">0x00352280</td>
+<td class="code">0x00261000</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;KIB&quot;,
+  &quot;personagem_padrao&quot;: &quot;PTS Kiba&quot;,
+  &quot;id_interno&quot;: 16,
+  &quot;nome_japones&quot;: &quot;キバ&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;KIB&quot;,
+  &quot;def_bruto&quot;: 0.95,
+  &quot;vel_bruta&quot;: 23,
+  &quot;item_bruto&quot;: 1,
+  &quot;regen_bruta&quot;: 1,
+  &quot;fator_ofensivo&quot;: 1.1,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G15*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 950
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H15*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 437
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I15*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J15&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J15&lt;1,J15*1100,J15*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x00352280&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x00261000&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/KIB.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;561480b0b9d78576f672b93a70b7c394491bbba46e7a6119111efca98a712437&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">KIW</td>
+<td>TS Kiba</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">950</td>
+<td class="num">0.95</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1</td>
+<td class="num">437</td>
+<td class="num">23</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1.1</td>
+<td class="code">KIW</td>
+<td>２部キバ</td>
+<td class="num">78</td>
+<td class="code">0x0044D390</td>
+<td class="code">0x002DAF78</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;KIW&quot;,
+  &quot;personagem_padrao&quot;: &quot;TS Kiba&quot;,
+  &quot;id_interno&quot;: 78,
+  &quot;nome_japones&quot;: &quot;２部キバ&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;KIW&quot;,
+  &quot;def_bruto&quot;: 0.95,
+  &quot;vel_bruta&quot;: 23,
+  &quot;item_bruto&quot;: 1,
+  &quot;regen_bruta&quot;: 1,
+  &quot;fator_ofensivo&quot;: 1.1,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G61*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 950
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H61*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 437
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I61*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J61&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J61&lt;1,J61*1100,J61*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x0044D390&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x002DAF78&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/KIW.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;99b64feb969a0eb56735f52fc988de2673948b91f1586d456d29f405977ba87c&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">KKW</td>
+<td>Kakashi</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1</td>
+<td class="num">475</td>
+<td class="num">25</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1.15</td>
+<td class="code">KKW</td>
+<td>カカシ</td>
+<td class="num">70</td>
+<td class="code">0x00425CC0</td>
+<td class="code">0x002C65E4</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;KKW&quot;,
+  &quot;personagem_padrao&quot;: &quot;Kakashi&quot;,
+  &quot;id_interno&quot;: 70,
+  &quot;nome_japones&quot;: &quot;カカシ&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;KKW&quot;,
+  &quot;def_bruto&quot;: 1,
+  &quot;vel_bruta&quot;: 25,
+  &quot;item_bruto&quot;: 1,
+  &quot;regen_bruta&quot;: 1,
+  &quot;fator_ofensivo&quot;: 1.15,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G54*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H54*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 475
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I54*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J54&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J54&lt;1,J54*1100,J54*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x00425CC0&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x002C65E4&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/KKW.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;f398d1e0b913718d4eb95a2d67f86896486a69cbacc0a81d6a9ce3eba54e5fc9&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">KMM</td>
+<td>Kimimaro</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">950</td>
+<td class="num">0.95</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1</td>
+<td class="num">437</td>
+<td class="num">23</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1.1</td>
+<td class="code">KMM</td>
+<td>君麻呂</td>
+<td class="num">38</td>
+<td class="code">0x00381CE0</td>
+<td class="code">0x002753E0</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;KMM&quot;,
+  &quot;personagem_padrao&quot;: &quot;Kimimaro&quot;,
+  &quot;id_interno&quot;: 38,
+  &quot;nome_japones&quot;: &quot;君麻呂&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;KMM&quot;,
+  &quot;def_bruto&quot;: 0.95,
+  &quot;vel_bruta&quot;: 23,
+  &quot;item_bruto&quot;: 1,
+  &quot;regen_bruta&quot;: 1,
+  &quot;fator_ofensivo&quot;: 1.1,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G24*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 950
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H24*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 437
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I24*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J24&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J24&lt;1,J24*1100,J24*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x00381CE0&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x002753E0&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/KMM.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;ddcc3210a3a16fd87e808b7540d67303e9fb1af5564c97fb094cf61f162fe6cb&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">KMV</td>
+<td>Kimimaro (Transformado)</td>
+<td>LVL 2</td>
+<td class="num">1000</td>
+<td class="num">1100</td>
+<td class="num">1.1</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1</td>
+<td class="num">437</td>
+<td class="num">23</td>
+<td class="num">900</td>
+<td class="num">0.9</td>
+<td class="num">1.2</td>
+<td class="code">KMM</td>
+<td>君麻呂状態２</td>
+<td class="num">56</td>
+<td class="code">0x003D5480</td>
+<td class="code">0x00294610</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;KMV&quot;,
+  &quot;personagem_padrao&quot;: &quot;Kimimaro (Transformado)&quot;,
+  &quot;id_interno&quot;: 56,
+  &quot;nome_japones&quot;: &quot;君麻呂状態２&quot;,
+  &quot;forma&quot;: &quot;LVL 2&quot;,
+  &quot;base&quot;: &quot;KMM&quot;,
+  &quot;def_bruto&quot;: 1.1,
+  &quot;vel_bruta&quot;: 23,
+  &quot;item_bruto&quot;: 0.9,
+  &quot;regen_bruta&quot;: 1,
+  &quot;fator_ofensivo&quot;: 1.2,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G40*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1100
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H40*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 437
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I40*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 900
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J40&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J40&lt;1,J40*1100,J40*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x003D5480&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x00294610&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/KMV.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;b8d48c408d27f9a42e48b48e28f07b22e5c99017ed93720453ae48a79b69fb1a&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">KNK</td>
+<td>PTS Kankurou</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">1050</td>
+<td class="num">1.05</td>
+<td class="num">990</td>
+<td class="num">0.9</td>
+<td class="num">0.9</td>
+<td class="num">332.5</td>
+<td class="num">17.5</td>
+<td class="num">850</td>
+<td class="num">0.85</td>
+<td class="num">1</td>
+<td class="code">KNK</td>
+<td>カンクロウ</td>
+<td class="num">18</td>
+<td class="code">0x0035D010</td>
+<td class="code">0x00265B8C</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;KNK&quot;,
+  &quot;personagem_padrao&quot;: &quot;PTS Kankurou&quot;,
+  &quot;id_interno&quot;: 18,
+  &quot;nome_japones&quot;: &quot;カンクロウ&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;KNK&quot;,
+  &quot;def_bruto&quot;: 1.05,
+  &quot;vel_bruta&quot;: 17.5,
+  &quot;item_bruto&quot;: 0.85,
+  &quot;regen_bruta&quot;: 0.9,
+  &quot;fator_ofensivo&quot;: 1,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G17*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1050
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H17*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 332.5
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I17*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 850
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J17&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 0.9
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J17&lt;1,J17*1100,J17*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 990
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x0035D010&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x00265B8C&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/KNK.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;48373f15997b890c3bd8da6358db6e7340934148532f4f8b29ae6d337d300339&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">KNW</td>
+<td>TS Kankurou</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">1050</td>
+<td class="num">1.05</td>
+<td class="num">990</td>
+<td class="num">0.9</td>
+<td class="num">0.9</td>
+<td class="num">332.5</td>
+<td class="num">17.5</td>
+<td class="num">850</td>
+<td class="num">0.85</td>
+<td class="num">1</td>
+<td class="code">KNW</td>
+<td>カンクロウ</td>
+<td class="num">60</td>
+<td class="code">0x003EB3D0</td>
+<td class="code">0x0029EA74</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;KNW&quot;,
+  &quot;personagem_padrao&quot;: &quot;TS Kankurou&quot;,
+  &quot;id_interno&quot;: 60,
+  &quot;nome_japones&quot;: &quot;カンクロウ&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;KNW&quot;,
+  &quot;def_bruto&quot;: 1.05,
+  &quot;vel_bruta&quot;: 17.5,
+  &quot;item_bruto&quot;: 0.85,
+  &quot;regen_bruta&quot;: 0.9,
+  &quot;fator_ofensivo&quot;: 1,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G44*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1050
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H44*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 332.5
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I44*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 850
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J44&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 0.9
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J44&lt;1,J44*1100,J44*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 990
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x003EB3D0&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x0029EA74&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/KNW.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;2d2c91bc25555ac6c0dd36d2d88f43542218630d003fd1c1ecdb7104db1b8ab2&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">KRW</td>
+<td>Kurenai</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">950</td>
+<td class="num">0.95</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1</td>
+<td class="num">437</td>
+<td class="num">23</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">0.95</td>
+<td class="code">KRW</td>
+<td>２部紅</td>
+<td class="num">87</td>
+<td class="code">0x0047FE20</td>
+<td class="code">0x002F19A0</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;KRW&quot;,
+  &quot;personagem_padrao&quot;: &quot;Kurenai&quot;,
+  &quot;id_interno&quot;: 87,
+  &quot;nome_japones&quot;: &quot;２部紅&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;KRW&quot;,
+  &quot;def_bruto&quot;: 0.95,
+  &quot;vel_bruta&quot;: 23,
+  &quot;item_bruto&quot;: 1,
+  &quot;regen_bruta&quot;: 1,
+  &quot;fator_ofensivo&quot;: 0.95,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G70*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 950
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H70*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 437
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I70*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J70&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J70&lt;1,J70*1100,J70*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x0047FE20&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x002F19A0&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/KRW.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;8aba0f7440683ee298891631eee3ca58ff6561761128482538bf22b70cb03571&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">KSW</td>
+<td>Kisame</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">900</td>
+<td class="num">0.9</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1</td>
+<td class="num">342</td>
+<td class="num">18</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1.3</td>
+<td class="code">KSW</td>
+<td>鬼鮫</td>
+<td class="num">72</td>
+<td class="code">0x004305F0</td>
+<td class="code">0x002CBCD0</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;KSW&quot;,
+  &quot;personagem_padrao&quot;: &quot;Kisame&quot;,
+  &quot;id_interno&quot;: 72,
+  &quot;nome_japones&quot;: &quot;鬼鮫&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;KSW&quot;,
+  &quot;def_bruto&quot;: 0.9,
+  &quot;vel_bruta&quot;: 18,
+  &quot;item_bruto&quot;: 1,
+  &quot;regen_bruta&quot;: 1,
+  &quot;fator_ofensivo&quot;: 1.3,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G56*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 900
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H56*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 342
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I56*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J56&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J56&lt;1,J56*1100,J56*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x004305F0&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x002CBCD0&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/KSW.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;416dea17467d811b46a8831684cf84a92d254c3586d2aff8611a94002b028e05&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">NEJ</td>
+<td>PTS Neji</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">900</td>
+<td class="num">0.9</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1</td>
+<td class="num">446.5</td>
+<td class="num">23.5</td>
+<td class="num">950</td>
+<td class="num">0.95</td>
+<td class="num">1.1</td>
+<td class="code">NEJ</td>
+<td>ネジ</td>
+<td class="num">6</td>
+<td class="code">0x00328650</td>
+<td class="code">0x00258F10</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;NEJ&quot;,
+  &quot;personagem_padrao&quot;: &quot;PTS Neji&quot;,
+  &quot;id_interno&quot;: 6,
+  &quot;nome_japones&quot;: &quot;ネジ&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;NEJ&quot;,
+  &quot;def_bruto&quot;: 0.9,
+  &quot;vel_bruta&quot;: 23.5,
+  &quot;item_bruto&quot;: 0.95,
+  &quot;regen_bruta&quot;: 1,
+  &quot;fator_ofensivo&quot;: 1.1,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G7*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 900
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H7*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 446.5
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I7*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 950
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J7&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J7&lt;1,J7*1100,J7*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x00328650&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x00258F10&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/NEJ.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;99cc0d3ef5c04fdf3bf835a3e982844b504f60a2e1ce5236bd7c5813429c3df2&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">NEW</td>
+<td>TS Neji</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">900</td>
+<td class="num">0.9</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1</td>
+<td class="num">446.5</td>
+<td class="num">23.5</td>
+<td class="num">950</td>
+<td class="num">0.95</td>
+<td class="num">1.1</td>
+<td class="code">NEW</td>
+<td>ネジ</td>
+<td class="num">65</td>
+<td class="code">0x00407DC0</td>
+<td class="code">0x002B7300</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;NEW&quot;,
+  &quot;personagem_padrao&quot;: &quot;TS Neji&quot;,
+  &quot;id_interno&quot;: 65,
+  &quot;nome_japones&quot;: &quot;ネジ&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;NEW&quot;,
+  &quot;def_bruto&quot;: 0.9,
+  &quot;vel_bruta&quot;: 23.5,
+  &quot;item_bruto&quot;: 0.95,
+  &quot;regen_bruta&quot;: 1,
+  &quot;fator_ofensivo&quot;: 1.1,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G49*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 900
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H49*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 446.5
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I49*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 950
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J49&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J49&lt;1,J49*1100,J49*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x00407DC0&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x002B7300&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/NEW.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;ed4b3fd0988e565617842a1a9011ea30ead95f41e3447e43361932a83983c603&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">NRT</td>
+<td>PTS Naruto</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">900</td>
+<td class="num">0.9</td>
+<td class="num">1200</td>
+<td class="num">1.2</td>
+<td class="num">1.2</td>
+<td class="num">380</td>
+<td class="num">20</td>
+<td class="num">1200</td>
+<td class="num">1.2</td>
+<td class="num">1.1</td>
+<td class="code">NRT</td>
+<td>ナルト</td>
+<td class="num">1</td>
+<td class="code">0x0030DC70</td>
+<td class="code">0x00250CC0</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;NRT&quot;,
+  &quot;personagem_padrao&quot;: &quot;PTS Naruto&quot;,
+  &quot;id_interno&quot;: 1,
+  &quot;nome_japones&quot;: &quot;ナルト&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;NRT&quot;,
+  &quot;def_bruto&quot;: 0.9,
+  &quot;vel_bruta&quot;: 20,
+  &quot;item_bruto&quot;: 1.2,
+  &quot;regen_bruta&quot;: 1.2,
+  &quot;fator_ofensivo&quot;: 1.1,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G2*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 900
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H2*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 380
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I2*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1200
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J2&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1.2
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J2&lt;1,J2*1100,J2*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1200
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x0030DC70&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x00250CC0&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/NRT.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;61b9132cfef185d4e7332095ba8213aa375644ca98229cd600d2ac3f68aac47b&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">NRV</td>
+<td>Naruto PTS (Transformado)</td>
+<td>LVL 2</td>
+<td class="num">1000</td>
+<td class="num">1200</td>
+<td class="num">1.2</td>
+<td class="num">1500</td>
+<td class="num">1.5</td>
+<td class="num">1.5</td>
+<td class="num">475</td>
+<td class="num">25</td>
+<td class="num">1100</td>
+<td class="num">1.1</td>
+<td class="num">1.25</td>
+<td class="code">NRT</td>
+<td>ナルト状態２</td>
+<td class="num">47</td>
+<td class="code">0x003A69A0</td>
+<td class="code">0x0027E880</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;NRV&quot;,
+  &quot;personagem_padrao&quot;: &quot;Naruto PTS (Transformado)&quot;,
+  &quot;id_interno&quot;: 47,
+  &quot;nome_japones&quot;: &quot;ナルト状態２&quot;,
+  &quot;forma&quot;: &quot;LVL 2&quot;,
+  &quot;base&quot;: &quot;NRT&quot;,
+  &quot;def_bruto&quot;: 1.2,
+  &quot;vel_bruta&quot;: 25,
+  &quot;item_bruto&quot;: 1.1,
+  &quot;regen_bruta&quot;: 1.5,
+  &quot;fator_ofensivo&quot;: 1.25,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G31*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1200
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H31*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 475
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I31*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1100
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J31&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1.5
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J31&lt;1,J31*1100,J31*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1500
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x003A69A0&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x0027E880&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/NRV.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;1543a1b65dbeb5aa6ce18be50c72d0c53edb39a10a756c752772ac9e3a270fa9&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">NRW</td>
+<td>TS Naruto</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">900</td>
+<td class="num">0.9</td>
+<td class="num">1200</td>
+<td class="num">1.2</td>
+<td class="num">1.2</td>
+<td class="num">399</td>
+<td class="num">21</td>
+<td class="num">1200</td>
+<td class="num">1.2</td>
+<td class="num">1.1</td>
+<td class="code">NRW</td>
+<td>ナルト</td>
+<td class="num">57</td>
+<td class="code">0x003DAE80</td>
+<td class="code">0x00295E20</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;NRW&quot;,
+  &quot;personagem_padrao&quot;: &quot;TS Naruto&quot;,
+  &quot;id_interno&quot;: 57,
+  &quot;nome_japones&quot;: &quot;ナルト&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;NRW&quot;,
+  &quot;def_bruto&quot;: 0.9,
+  &quot;vel_bruta&quot;: 21,
+  &quot;item_bruto&quot;: 1.2,
+  &quot;regen_bruta&quot;: 1.2,
+  &quot;fator_ofensivo&quot;: 1.1,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G41*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 900
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H41*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 399
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I41*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1200
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J41&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1.2
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J41&lt;1,J41*1100,J41*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1200
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x003DAE80&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x00295E20&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/NRW.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;2cee143071b89b5ec7f3c364e974a20e87f52a40623fd721aec75a397dbc7e90&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">NWV</td>
+<td>Naruto TS (Transformado)</td>
+<td>LVL 2</td>
+<td class="num">1000</td>
+<td class="num">1200</td>
+<td class="num">1.2</td>
+<td class="num">1500</td>
+<td class="num">1.5</td>
+<td class="num">1.5</td>
+<td class="num">494</td>
+<td class="num">26</td>
+<td class="num">1100</td>
+<td class="num">1.1</td>
+<td class="num">1.25</td>
+<td class="code">NRW</td>
+<td>ナルト状態２</td>
+<td class="num">73</td>
+<td class="code">0x00435E50</td>
+<td class="code">0x002CE638</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;NWV&quot;,
+  &quot;personagem_padrao&quot;: &quot;Naruto TS (Transformado)&quot;,
+  &quot;id_interno&quot;: 73,
+  &quot;nome_japones&quot;: &quot;ナルト状態２&quot;,
+  &quot;forma&quot;: &quot;LVL 2&quot;,
+  &quot;base&quot;: &quot;NRW&quot;,
+  &quot;def_bruto&quot;: 1.2,
+  &quot;vel_bruta&quot;: 26,
+  &quot;item_bruto&quot;: 1.1,
+  &quot;regen_bruta&quot;: 1.5,
+  &quot;fator_ofensivo&quot;: 1.25,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G57*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1200
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H57*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 494
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I57*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1100
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J57&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1.5
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J57&lt;1,J57*1100,J57*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1500
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x00435E50&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x002CE638&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/NWV.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;c6ed7ae0e3db69cf93d4037ef427f8ee0d185f49f655da747500b4a72042d972&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">ORW</td>
+<td>Orochimaru</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">1050</td>
+<td class="num">1.05</td>
+<td class="num">880</td>
+<td class="num">0.8</td>
+<td class="num">0.8</td>
+<td class="num">475</td>
+<td class="num">25</td>
+<td class="num">1350</td>
+<td class="num">1.35</td>
+<td class="num">1.15</td>
+<td class="code">ORW</td>
+<td>大蛇丸</td>
+<td class="num">89</td>
+<td class="code">0x004858A0</td>
+<td class="code">0x002F3C00</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;ORW&quot;,
+  &quot;personagem_padrao&quot;: &quot;Orochimaru&quot;,
+  &quot;id_interno&quot;: 89,
+  &quot;nome_japones&quot;: &quot;大蛇丸&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;ORW&quot;,
+  &quot;def_bruto&quot;: 1.05,
+  &quot;vel_bruta&quot;: 25,
+  &quot;item_bruto&quot;: 1.35,
+  &quot;regen_bruta&quot;: 0.8,
+  &quot;fator_ofensivo&quot;: 1.15,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G71*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1050
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H71*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 475
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I71*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1350
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J71&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 0.8
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J71&lt;1,J71*1100,J71*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 880
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x004858A0&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x002F3C00&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/ORW.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;56f4f762c89485434b460d15effa220023dc82f3f78ff0d8c19547d0d31be231&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">ROC</td>
+<td>PTS Rock Lee</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">1100</td>
+<td class="num">1.1</td>
+<td class="num">880</td>
+<td class="num">0.8</td>
+<td class="num">0.8</td>
+<td class="num">494</td>
+<td class="num">26</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1.05</td>
+<td class="code">ROC</td>
+<td>リー</td>
+<td class="num">3</td>
+<td class="code">0x00318A90</td>
+<td class="code">0x00254780</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;ROC&quot;,
+  &quot;personagem_padrao&quot;: &quot;PTS Rock Lee&quot;,
+  &quot;id_interno&quot;: 3,
+  &quot;nome_japones&quot;: &quot;リー&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;ROC&quot;,
+  &quot;def_bruto&quot;: 1.1,
+  &quot;vel_bruta&quot;: 26,
+  &quot;item_bruto&quot;: 1,
+  &quot;regen_bruta&quot;: 0.8,
+  &quot;fator_ofensivo&quot;: 1.05,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G4*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1100
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H4*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 494
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I4*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J4&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 0.8
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J4&lt;1,J4*1100,J4*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 880
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x00318A90&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x00254780&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/ROC.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;cd334c2ea7032e1e4e78bdff0f2a4ae6689cbb09985c6630c5955f55caef859a&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">ROV</td>
+<td>PTS Rock Lee (LVL 2)</td>
+<td>LVL 2</td>
+<td class="num">1000</td>
+<td class="num">1150</td>
+<td class="num">1.15</td>
+<td class="num">1100</td>
+<td class="num">1.1</td>
+<td class="num">1.1</td>
+<td class="num">513</td>
+<td class="num">27</td>
+<td class="num">1300</td>
+<td class="num">1.3</td>
+<td class="num">1.2</td>
+<td class="code">ROC</td>
+<td>リー状態２</td>
+<td class="num">49</td>
+<td class="code">0x003B2210</td>
+<td class="code">0x002832F0</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;ROV&quot;,
+  &quot;personagem_padrao&quot;: &quot;PTS Rock Lee (LVL 2)&quot;,
+  &quot;id_interno&quot;: 49,
+  &quot;nome_japones&quot;: &quot;リー状態２&quot;,
+  &quot;forma&quot;: &quot;LVL 2&quot;,
+  &quot;base&quot;: &quot;ROC&quot;,
+  &quot;def_bruto&quot;: 1.15,
+  &quot;vel_bruta&quot;: 27,
+  &quot;item_bruto&quot;: 1.3,
+  &quot;regen_bruta&quot;: 1.1,
+  &quot;fator_ofensivo&quot;: 1.2,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G33*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1150
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H33*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 513
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I33*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1300
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J33&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1.1
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J33&lt;1,J33*1100,J33*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1100
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x003B2210&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x002832F0&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/ROV.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;04897e11954e245d0b7f960247c2a708a3671d2ef218b87156906ca4c3f32578&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">ROW</td>
+<td>TS Rock Lee</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">1100</td>
+<td class="num">1.1</td>
+<td class="num">880</td>
+<td class="num">0.8</td>
+<td class="num">0.8</td>
+<td class="num">494</td>
+<td class="num">26</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1.05</td>
+<td class="code">ROW</td>
+<td>リー</td>
+<td class="num">67</td>
+<td class="code">0x00414190</td>
+<td class="code">0x002BCD20</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;ROW&quot;,
+  &quot;personagem_padrao&quot;: &quot;TS Rock Lee&quot;,
+  &quot;id_interno&quot;: 67,
+  &quot;nome_japones&quot;: &quot;リー&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;ROW&quot;,
+  &quot;def_bruto&quot;: 1.1,
+  &quot;vel_bruta&quot;: 26,
+  &quot;item_bruto&quot;: 1,
+  &quot;regen_bruta&quot;: 0.8,
+  &quot;fator_ofensivo&quot;: 1.05,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G51*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1100
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H51*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 494
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I51*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J51&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 0.8
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J51&lt;1,J51*1100,J51*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 880
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x00414190&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x002BCD20&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/ROW.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;6ff7bce91a2e6dc0dd96c4f287cfcb5de40377f4c9697f4d1225593e69d008b9&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">SAI</td>
+<td>Sai</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1</td>
+<td class="num">475</td>
+<td class="num">25</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1.15</td>
+<td class="code">SAI</td>
+<td>サイ</td>
+<td class="num">92</td>
+<td class="code">0x00495C60</td>
+<td class="code">0x002FD690</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;SAI&quot;,
+  &quot;personagem_padrao&quot;: &quot;Sai&quot;,
+  &quot;id_interno&quot;: 92,
+  &quot;nome_japones&quot;: &quot;サイ&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;SAI&quot;,
+  &quot;def_bruto&quot;: 1,
+  &quot;vel_bruta&quot;: 25,
+  &quot;item_bruto&quot;: 1,
+  &quot;regen_bruta&quot;: 1,
+  &quot;fator_ofensivo&quot;: 1.15,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G74*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H74*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 475
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I74*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J74&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J74&lt;1,J74*1100,J74*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x00495C60&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x002FD690&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/SAI.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;7b9eee732588474c6be4a54b68aa24a4c53f08c3bf7ab34002befab0e9c88897&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">SCH</td>
+<td>Hiruko</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">880</td>
+<td class="num">0.8</td>
+<td class="num">0.8</td>
+<td class="num">133</td>
+<td class="num">7</td>
+<td class="num">2000</td>
+<td class="num">2</td>
+<td class="num">1.1</td>
+<td class="code">SCH</td>
+<td>ヒルコ</td>
+<td class="num">76</td>
+<td class="code">0x004404A0</td>
+<td class="code">0x002D4364</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;SCH&quot;,
+  &quot;personagem_padrao&quot;: &quot;Hiruko&quot;,
+  &quot;id_interno&quot;: 76,
+  &quot;nome_japones&quot;: &quot;ヒルコ&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;SCH&quot;,
+  &quot;def_bruto&quot;: 1,
+  &quot;vel_bruta&quot;: 7,
+  &quot;item_bruto&quot;: 2,
+  &quot;regen_bruta&quot;: 0.8,
+  &quot;fator_ofensivo&quot;: 1.1,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G59*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H59*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 133
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I59*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 2000
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J59&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 0.8
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J59&lt;1,J59*1100,J59*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 880
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x004404A0&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x002D4364&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/SCH.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;17750b898500d566c5d4e42df8ca9a1c79381f9224b6b42aa8d8a7c9f7b816de&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">SCO</td>
+<td>Sasori</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">900</td>
+<td class="num">0.9</td>
+<td class="num">1200</td>
+<td class="num">1.2</td>
+<td class="num">1.2</td>
+<td class="num">380</td>
+<td class="num">20</td>
+<td class="num">1200</td>
+<td class="num">1.2</td>
+<td class="num">1.1</td>
+<td class="code">SCO</td>
+<td>サソリ</td>
+<td class="num">63</td>
+<td class="code">0x003FC330</td>
+<td class="code">0x002AEA7C</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;SCO&quot;,
+  &quot;personagem_padrao&quot;: &quot;Sasori&quot;,
+  &quot;id_interno&quot;: 63,
+  &quot;nome_japones&quot;: &quot;サソリ&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;SCO&quot;,
+  &quot;def_bruto&quot;: 0.9,
+  &quot;vel_bruta&quot;: 20,
+  &quot;item_bruto&quot;: 1.2,
+  &quot;regen_bruta&quot;: 1.2,
+  &quot;fator_ofensivo&quot;: 1.1,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G47*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 900
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H47*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 380
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I47*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1200
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J47&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1.2
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J47&lt;1,J47*1100,J47*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1200
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x003FC330&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x002AEA7C&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/SCO.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;342f264dddd97c05338c74b715db1712b25e4c4c334ca4f6dbb4ef6a7d215b22&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">SCV</td>
+<td>Sasori Mestre de Marionetes (Transformado)</td>
+<td>LVL 2</td>
+<td class="num">1000</td>
+<td class="num">900</td>
+<td class="num">0.9</td>
+<td class="num">1200</td>
+<td class="num">1.2</td>
+<td class="num">1.2</td>
+<td class="num">475</td>
+<td class="num">25</td>
+<td class="num">1200</td>
+<td class="num">1.2</td>
+<td class="num">1.1</td>
+<td class="code">SCO</td>
+<td>サソリ状態２</td>
+<td class="num">75</td>
+<td class="code">0x0043B730</td>
+<td class="code">0x002D2AD0</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;SCV&quot;,
+  &quot;personagem_padrao&quot;: &quot;Sasori Mestre de Marionetes (Transformado)&quot;,
+  &quot;id_interno&quot;: 75,
+  &quot;nome_japones&quot;: &quot;サソリ状態２&quot;,
+  &quot;forma&quot;: &quot;LVL 2&quot;,
+  &quot;base&quot;: &quot;SCO&quot;,
+  &quot;def_bruto&quot;: 0.9,
+  &quot;vel_bruta&quot;: 25,
+  &quot;item_bruto&quot;: 1.2,
+  &quot;regen_bruta&quot;: 1.2,
+  &quot;fator_ofensivo&quot;: 1.1,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G58*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 900
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H58*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 475
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I58*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1200
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J58&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1.2
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J58&lt;1,J58*1100,J58*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1200
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x0043B730&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x002D2AD0&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/SCV.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;e8c5fbb1122823d6f00eabb93012dde0df5cc8498db4561e1e35a9dd1d859b44&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">SEC</td>
+<td>Nidaime</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">1100</td>
+<td class="num">1.1</td>
+<td class="num">1100</td>
+<td class="num">1.1</td>
+<td class="num">1.1</td>
+<td class="num">475</td>
+<td class="num">25</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1</td>
+<td class="code">SEC</td>
+<td>二代目</td>
+<td class="num">43</td>
+<td class="code">0x0039BA00</td>
+<td class="code">0x0027CF90</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;SEC&quot;,
+  &quot;personagem_padrao&quot;: &quot;Nidaime&quot;,
+  &quot;id_interno&quot;: 43,
+  &quot;nome_japones&quot;: &quot;二代目&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;SEC&quot;,
+  &quot;def_bruto&quot;: 1.1,
+  &quot;vel_bruta&quot;: 25,
+  &quot;item_bruto&quot;: 1,
+  &quot;regen_bruta&quot;: 1.1,
+  &quot;fator_ofensivo&quot;: 1,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G29*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1100
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H29*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 475
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I29*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J29&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1.1
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J29&lt;1,J29*1100,J29*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1100
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x0039BA00&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x0027CF90&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/SEC.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;3ab396a08bb4fc3752b92db2ba1166a73c2c34438a74db8f7d49ad89b82e890a&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">SIK</td>
+<td>PTS Shikamaru</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1</td>
+<td class="num">361</td>
+<td class="num">19</td>
+<td class="num">900</td>
+<td class="num">0.9</td>
+<td class="num">0.9</td>
+<td class="code">SIK</td>
+<td>シカマル</td>
+<td class="num">5</td>
+<td class="code">0x003230E0</td>
+<td class="code">0x002581E0</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;SIK&quot;,
+  &quot;personagem_padrao&quot;: &quot;PTS Shikamaru&quot;,
+  &quot;id_interno&quot;: 5,
+  &quot;nome_japones&quot;: &quot;シカマル&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;SIK&quot;,
+  &quot;def_bruto&quot;: 1,
+  &quot;vel_bruta&quot;: 19,
+  &quot;item_bruto&quot;: 0.9,
+  &quot;regen_bruta&quot;: 1,
+  &quot;fator_ofensivo&quot;: 0.9,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G6*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H6*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 361
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I6*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 900
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J6&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J6&lt;1,J6*1100,J6*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x003230E0&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x002581E0&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/SIK.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;9ac3877dd09b1e71b78bd989a9e38a777102757f7df3021d0add2d4c35f37fcd&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">SIN</td>
+<td>PTS Shino</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1</td>
+<td class="num">370.5</td>
+<td class="num">19.5</td>
+<td class="num">800</td>
+<td class="num">0.8</td>
+<td class="num">1</td>
+<td class="code">SIN</td>
+<td>シノ</td>
+<td class="num">17</td>
+<td class="code">0x00357760</td>
+<td class="code">0x002636C0</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;SIN&quot;,
+  &quot;personagem_padrao&quot;: &quot;PTS Shino&quot;,
+  &quot;id_interno&quot;: 17,
+  &quot;nome_japones&quot;: &quot;シノ&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;SIN&quot;,
+  &quot;def_bruto&quot;: 1,
+  &quot;vel_bruta&quot;: 19.5,
+  &quot;item_bruto&quot;: 0.8,
+  &quot;regen_bruta&quot;: 1,
+  &quot;fator_ofensivo&quot;: 1,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G16*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H16*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 370.5
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I16*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 800
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J16&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J16&lt;1,J16*1100,J16*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x00357760&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x002636C0&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/SIN.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;f744d914e40420402a17b30c6d8bc71fd53544cf8e3dd9408ea6ef359673d454&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">SIW</td>
+<td>TS Shikamaru</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1</td>
+<td class="num">361</td>
+<td class="num">19</td>
+<td class="num">900</td>
+<td class="num">0.9</td>
+<td class="num">1</td>
+<td class="code">SIW</td>
+<td>シカマル</td>
+<td class="num">68</td>
+<td class="code">0x00419BD0</td>
+<td class="code">0x002C0460</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;SIW&quot;,
+  &quot;personagem_padrao&quot;: &quot;TS Shikamaru&quot;,
+  &quot;id_interno&quot;: 68,
+  &quot;nome_japones&quot;: &quot;シカマル&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;SIW&quot;,
+  &quot;def_bruto&quot;: 1,
+  &quot;vel_bruta&quot;: 19,
+  &quot;item_bruto&quot;: 0.9,
+  &quot;regen_bruta&quot;: 1,
+  &quot;fator_ofensivo&quot;: 1,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G52*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H52*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 361
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I52*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 900
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J52&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J52&lt;1,J52*1100,J52*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x00419BD0&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x002C0460&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/SIW.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;f0e960080b5cc652f2e877bf060768483e10062d9a1d9540522d375ff9e1c697&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">SKN</td>
+<td>Sakon/Ukon</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">900</td>
+<td class="num">0.9</td>
+<td class="num">1045</td>
+<td class="num">0.95</td>
+<td class="num">0.95</td>
+<td class="num">437</td>
+<td class="num">23</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1.05</td>
+<td class="code">SKN</td>
+<td>左近</td>
+<td class="num">37</td>
+<td class="code">0x0037C5E0</td>
+<td class="code">0x00273590</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;SKN&quot;,
+  &quot;personagem_padrao&quot;: &quot;Sakon/Ukon&quot;,
+  &quot;id_interno&quot;: 37,
+  &quot;nome_japones&quot;: &quot;左近&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;SKN&quot;,
+  &quot;def_bruto&quot;: 0.9,
+  &quot;vel_bruta&quot;: 23,
+  &quot;item_bruto&quot;: 1,
+  &quot;regen_bruta&quot;: 0.95,
+  &quot;fator_ofensivo&quot;: 1.05,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G23*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 900
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H23*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 437
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I23*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J23&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 0.95
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J23&lt;1,J23*1100,J23*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1045
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x0037C5E0&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x00273590&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/SKN.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;6545e7dfb47b8f031b9ce71f84433f3c38e88b25041f86fdb57dec54a077bc33&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">SKR</td>
+<td>PTS Sakura</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">900</td>
+<td class="num">0.9</td>
+<td class="num">1100</td>
+<td class="num">1.1</td>
+<td class="num">1.1</td>
+<td class="num">370.5</td>
+<td class="num">19.5</td>
+<td class="num">1400</td>
+<td class="num">1.4</td>
+<td class="num">0.8</td>
+<td class="code">SKR</td>
+<td>サクラ</td>
+<td class="num">7</td>
+<td class="code">0x0032DAE0</td>
+<td class="code">0x0025A4E0</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;SKR&quot;,
+  &quot;personagem_padrao&quot;: &quot;PTS Sakura&quot;,
+  &quot;id_interno&quot;: 7,
+  &quot;nome_japones&quot;: &quot;サクラ&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;SKR&quot;,
+  &quot;def_bruto&quot;: 0.9,
+  &quot;vel_bruta&quot;: 19.5,
+  &quot;item_bruto&quot;: 1.4,
+  &quot;regen_bruta&quot;: 1.1,
+  &quot;fator_ofensivo&quot;: 0.8,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G8*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 900
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H8*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 370.5
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I8*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1400
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J8&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1.1
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J8&lt;1,J8*1100,J8*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1100
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x0032DAE0&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x0025A4E0&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/SKR.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;9dc4044f89cce50e6ec2844ef94d6f2866d069869162b71961037f1708285297&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">SKV</td>
+<td>Sakon/Ukon (LVL 2)</td>
+<td>LVL 2</td>
+<td class="num">1000</td>
+<td class="num">1100</td>
+<td class="num">1.1</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1</td>
+<td class="num">437</td>
+<td class="num">23</td>
+<td class="num">900</td>
+<td class="num">0.9</td>
+<td class="num">1.2</td>
+<td class="code">SKN</td>
+<td>左近状態２</td>
+<td class="num">55</td>
+<td class="code">0x003CFD70</td>
+<td class="code">0x00291640</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;SKV&quot;,
+  &quot;personagem_padrao&quot;: &quot;Sakon/Ukon (LVL 2)&quot;,
+  &quot;id_interno&quot;: 55,
+  &quot;nome_japones&quot;: &quot;左近状態２&quot;,
+  &quot;forma&quot;: &quot;LVL 2&quot;,
+  &quot;base&quot;: &quot;SKN&quot;,
+  &quot;def_bruto&quot;: 1.1,
+  &quot;vel_bruta&quot;: 23,
+  &quot;item_bruto&quot;: 0.9,
+  &quot;regen_bruta&quot;: 1,
+  &quot;fator_ofensivo&quot;: 1.2,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G39*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1100
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H39*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 437
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I39*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 900
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J39&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J39&lt;1,J39*1100,J39*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x003CFD70&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x00291640&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/SKV.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;cf999cac03b06e311eef32e2e2be2ad93830f1191777676c6586337066f5d58d&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">SKW</td>
+<td>TS Sakura</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">800</td>
+<td class="num">0.8</td>
+<td class="num">1100</td>
+<td class="num">1.1</td>
+<td class="num">1.1</td>
+<td class="num">456</td>
+<td class="num">24</td>
+<td class="num">1500</td>
+<td class="num">1.5</td>
+<td class="num">1.2</td>
+<td class="code">SKW</td>
+<td>サクラ</td>
+<td class="num">58</td>
+<td class="code">0x003E02B0</td>
+<td class="code">0x0029B11C</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;SKW&quot;,
+  &quot;personagem_padrao&quot;: &quot;TS Sakura&quot;,
+  &quot;id_interno&quot;: 58,
+  &quot;nome_japones&quot;: &quot;サクラ&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;SKW&quot;,
+  &quot;def_bruto&quot;: 0.8,
+  &quot;vel_bruta&quot;: 24,
+  &quot;item_bruto&quot;: 1.5,
+  &quot;regen_bruta&quot;: 1.1,
+  &quot;fator_ofensivo&quot;: 1.2,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G42*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 800
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H42*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 456
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I42*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1500
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J42&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1.1
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J42&lt;1,J42*1100,J42*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1100
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x003E02B0&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x0029B11C&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/SKW.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;400928d1a89648995eeefad88e7ed42785b5799c0e99e6caaa2fce8dcc656b6e&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">SNW</td>
+<td>TS Shino</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1</td>
+<td class="num">370.5</td>
+<td class="num">19.5</td>
+<td class="num">800</td>
+<td class="num">0.8</td>
+<td class="num">1</td>
+<td class="code">SNW</td>
+<td>シノ</td>
+<td class="num">79</td>
+<td class="code">0x00452AE0</td>
+<td class="code">0x002E2B30</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;SNW&quot;,
+  &quot;personagem_padrao&quot;: &quot;TS Shino&quot;,
+  &quot;id_interno&quot;: 79,
+  &quot;nome_japones&quot;: &quot;シノ&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;SNW&quot;,
+  &quot;def_bruto&quot;: 1,
+  &quot;vel_bruta&quot;: 19.5,
+  &quot;item_bruto&quot;: 0.8,
+  &quot;regen_bruta&quot;: 1,
+  &quot;fator_ofensivo&quot;: 1,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G62*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H62*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 370.5
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I62*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 800
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J62&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J62&lt;1,J62*1100,J62*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x00452AE0&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x002E2B30&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/SNW.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;d71b50a88d7575c971cd0dd6763b71c1cf9b530b657af7a80feeb150871e0bad&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">SSK</td>
+<td>PTS Sasuke</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1</td>
+<td class="num">456</td>
+<td class="num">24</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1.1</td>
+<td class="code">SSK</td>
+<td>サスケ</td>
+<td class="num">2</td>
+<td class="code">0x00313340</td>
+<td class="code">0x00253C90</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;SSK&quot;,
+  &quot;personagem_padrao&quot;: &quot;PTS Sasuke&quot;,
+  &quot;id_interno&quot;: 2,
+  &quot;nome_japones&quot;: &quot;サスケ&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;SSK&quot;,
+  &quot;def_bruto&quot;: 1,
+  &quot;vel_bruta&quot;: 24,
+  &quot;item_bruto&quot;: 1,
+  &quot;regen_bruta&quot;: 1,
+  &quot;fator_ofensivo&quot;: 1.1,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G3*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H3*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 456
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I3*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J3&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J3&lt;1,J3*1100,J3*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x00313340&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x00253C90&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/SSK.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;9d97a177d02d06960ada79b8b25e0f8740450fe66ab7d7f40276447975dfd5d7&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">SSV</td>
+<td>Sasuke PTS (Transformado)</td>
+<td>LVL 2</td>
+<td class="num">1000</td>
+<td class="num">1100</td>
+<td class="num">1.1</td>
+<td class="num">990</td>
+<td class="num">0.9</td>
+<td class="num">0.9</td>
+<td class="num">456</td>
+<td class="num">24</td>
+<td class="num">900</td>
+<td class="num">0.9</td>
+<td class="num">1.2</td>
+<td class="code">SSK</td>
+<td>サスケ状態２</td>
+<td class="num">48</td>
+<td class="code">0x003AC4E0</td>
+<td class="code">0x00280E50</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;SSV&quot;,
+  &quot;personagem_padrao&quot;: &quot;Sasuke PTS (Transformado)&quot;,
+  &quot;id_interno&quot;: 48,
+  &quot;nome_japones&quot;: &quot;サスケ状態２&quot;,
+  &quot;forma&quot;: &quot;LVL 2&quot;,
+  &quot;base&quot;: &quot;SSK&quot;,
+  &quot;def_bruto&quot;: 1.1,
+  &quot;vel_bruta&quot;: 24,
+  &quot;item_bruto&quot;: 0.9,
+  &quot;regen_bruta&quot;: 0.9,
+  &quot;fator_ofensivo&quot;: 1.2,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G32*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1100
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H32*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 456
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I32*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 900
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J32&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 0.9
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J32&lt;1,J32*1100,J32*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 990
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x003AC4E0&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x00280E50&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/SSV.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;9aaa706d32669c2bd31df245c6303ab8f5584cb4a1994d9afde74f1da5ae5370&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">SSW</td>
+<td>TS Sasuke</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1</td>
+<td class="num">456</td>
+<td class="num">24</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1.1</td>
+<td class="code">SSW</td>
+<td>２部サスケ</td>
+<td class="num">93</td>
+<td class="code">0x0049BEB0</td>
+<td class="code">0x00300174</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;SSW&quot;,
+  &quot;personagem_padrao&quot;: &quot;TS Sasuke&quot;,
+  &quot;id_interno&quot;: 93,
+  &quot;nome_japones&quot;: &quot;２部サスケ&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;SSW&quot;,
+  &quot;def_bruto&quot;: 1,
+  &quot;vel_bruta&quot;: 24,
+  &quot;item_bruto&quot;: 1,
+  &quot;regen_bruta&quot;: 1,
+  &quot;fator_ofensivo&quot;: 1.1,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G75*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H75*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 456
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I75*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J75&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J75&lt;1,J75*1100,J75*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x0049BEB0&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x00300174&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/SSW.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;e68a83476e526a39a262c4eca73f31a8dd51ad3ce82d1c6bc62b51debd3ffbff&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">SZW</td>
+<td>Shizune</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">950</td>
+<td class="num">0.95</td>
+<td class="num">1150</td>
+<td class="num">1.15</td>
+<td class="num">1.15</td>
+<td class="num">437</td>
+<td class="num">23</td>
+<td class="num">1500</td>
+<td class="num">1.5</td>
+<td class="num">0.95</td>
+<td class="code">SZW</td>
+<td>シズネ</td>
+<td class="num">85</td>
+<td class="code">0x00475390</td>
+<td class="code">0x002F0040</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;SZW&quot;,
+  &quot;personagem_padrao&quot;: &quot;Shizune&quot;,
+  &quot;id_interno&quot;: 85,
+  &quot;nome_japones&quot;: &quot;シズネ&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;SZW&quot;,
+  &quot;def_bruto&quot;: 0.95,
+  &quot;vel_bruta&quot;: 23,
+  &quot;item_bruto&quot;: 1.5,
+  &quot;regen_bruta&quot;: 1.15,
+  &quot;fator_ofensivo&quot;: 0.95,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G68*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 950
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H68*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 437
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I68*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1500
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J68&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1.15
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J68&lt;1,J68*1100,J68*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1150
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x00475390&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x002F0040&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/SZW.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;eeaa5775da5f24080a5f688f9451c4ca2753e94a8bf967b7bd140d1add8a0e96&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">TEN</td>
+<td>PTS Tenten</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">950</td>
+<td class="num">0.95</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1</td>
+<td class="num">370.5</td>
+<td class="num">19.5</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">0.95</td>
+<td class="code">TEN</td>
+<td>テンテン</td>
+<td class="num">13</td>
+<td class="code">0x00342570</td>
+<td class="code">0x0025D9E0</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;TEN&quot;,
+  &quot;personagem_padrao&quot;: &quot;PTS Tenten&quot;,
+  &quot;id_interno&quot;: 13,
+  &quot;nome_japones&quot;: &quot;テンテン&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;TEN&quot;,
+  &quot;def_bruto&quot;: 0.95,
+  &quot;vel_bruta&quot;: 19.5,
+  &quot;item_bruto&quot;: 1,
+  &quot;regen_bruta&quot;: 1,
+  &quot;fator_ofensivo&quot;: 0.95,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G12*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 950
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H12*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 370.5
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I12*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J12&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J12&lt;1,J12*1100,J12*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x00342570&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x0025D9E0&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/TEN.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;f502e86cfddba5ecd97f376c11450fce77374f1e7fd933b6045625a63dffb325&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">TEW</td>
+<td>TS Tenten</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">950</td>
+<td class="num">0.95</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1</td>
+<td class="num">380</td>
+<td class="num">20</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">0.95</td>
+<td class="code">TEW</td>
+<td>テンテン</td>
+<td class="num">66</td>
+<td class="code">0x0040D930</td>
+<td class="code">0x002B8BC4</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;TEW&quot;,
+  &quot;personagem_padrao&quot;: &quot;TS Tenten&quot;,
+  &quot;id_interno&quot;: 66,
+  &quot;nome_japones&quot;: &quot;テンテン&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;TEW&quot;,
+  &quot;def_bruto&quot;: 0.95,
+  &quot;vel_bruta&quot;: 20,
+  &quot;item_bruto&quot;: 1,
+  &quot;regen_bruta&quot;: 1,
+  &quot;fator_ofensivo&quot;: 0.95,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G50*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 950
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H50*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 380
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I50*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J50&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J50&lt;1,J50*1100,J50*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x0040D930&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x002B8BC4&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/TEW.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;8aa0d6580c1d3244f2cc50277a7da0c6b5783326f3a09b09f146c717d7bd7039&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">TMR</td>
+<td>PTS Temari</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">900</td>
+<td class="num">0.9</td>
+<td class="num">990</td>
+<td class="num">0.9</td>
+<td class="num">0.9</td>
+<td class="num">370.5</td>
+<td class="num">19.5</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1.05</td>
+<td class="code">TMR</td>
+<td>テマリ</td>
+<td class="num">19</td>
+<td class="code">0x003629B0</td>
+<td class="code">0x0026BC10</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;TMR&quot;,
+  &quot;personagem_padrao&quot;: &quot;PTS Temari&quot;,
+  &quot;id_interno&quot;: 19,
+  &quot;nome_japones&quot;: &quot;テマリ&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;TMR&quot;,
+  &quot;def_bruto&quot;: 0.9,
+  &quot;vel_bruta&quot;: 19.5,
+  &quot;item_bruto&quot;: 1,
+  &quot;regen_bruta&quot;: 0.9,
+  &quot;fator_ofensivo&quot;: 1.05,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G18*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 900
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H18*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 370.5
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I18*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J18&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 0.9
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J18&lt;1,J18*1100,J18*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 990
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x003629B0&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x0026BC10&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/TMR.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;62075a81d757a88438fe0337d3eda25201638ad14ae2bae7d2ccb4adbbaf9f1f&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">TMW</td>
+<td>TS Temari</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">900</td>
+<td class="num">0.9</td>
+<td class="num">990</td>
+<td class="num">0.9</td>
+<td class="num">0.9</td>
+<td class="num">418</td>
+<td class="num">22</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1.1</td>
+<td class="code">TMW</td>
+<td>テマリ</td>
+<td class="num">61</td>
+<td class="code">0x003F0AA0</td>
+<td class="code">0x002A4AD4</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;TMW&quot;,
+  &quot;personagem_padrao&quot;: &quot;TS Temari&quot;,
+  &quot;id_interno&quot;: 61,
+  &quot;nome_japones&quot;: &quot;テマリ&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;TMW&quot;,
+  &quot;def_bruto&quot;: 0.9,
+  &quot;vel_bruta&quot;: 22,
+  &quot;item_bruto&quot;: 1,
+  &quot;regen_bruta&quot;: 0.9,
+  &quot;fator_ofensivo&quot;: 1.1,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G45*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 900
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H45*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 418
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I45*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J45&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 0.9
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J45&lt;1,J45*1100,J45*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 990
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x003F0AA0&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x002A4AD4&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/TMW.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;57a50d322061bc6903e7b858a470f6515c30f40a8c931c93af065ddfd9f290e4&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">TNW</td>
+<td>Tsunade</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1150</td>
+<td class="num">1.15</td>
+<td class="num">1.15</td>
+<td class="num">456</td>
+<td class="num">24</td>
+<td class="num">1500</td>
+<td class="num">1.5</td>
+<td class="num">1.2</td>
+<td class="code">TNW</td>
+<td>綱手</td>
+<td class="num">84</td>
+<td class="code">0x0046F8E0</td>
+<td class="code">0x002EE210</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;TNW&quot;,
+  &quot;personagem_padrao&quot;: &quot;Tsunade&quot;,
+  &quot;id_interno&quot;: 84,
+  &quot;nome_japones&quot;: &quot;綱手&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;TNW&quot;,
+  &quot;def_bruto&quot;: 1,
+  &quot;vel_bruta&quot;: 24,
+  &quot;item_bruto&quot;: 1.5,
+  &quot;regen_bruta&quot;: 1.15,
+  &quot;fator_ofensivo&quot;: 1.2,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G67*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H67*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 456
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I67*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1500
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J67&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1.15
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J67&lt;1,J67*1100,J67*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1150
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x0046F8E0&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x002EE210&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/TNW.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;ee3b55deb269e971e6d3516ebb96f67a802cbdfc4d7693054781962676749d1d&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">TOV</td>
+<td>PTS Chouji (LVL 2)</td>
+<td>LVL 2</td>
+<td class="num">1000</td>
+<td class="num">1100</td>
+<td class="num">1.1</td>
+<td class="num">990</td>
+<td class="num">0.9</td>
+<td class="num">0.9</td>
+<td class="num">446.5</td>
+<td class="num">23.5</td>
+<td class="num">900</td>
+<td class="num">0.9</td>
+<td class="num">1.25</td>
+<td class="code">TYO</td>
+<td>チョウジ状態２</td>
+<td class="num">51</td>
+<td class="code">0x003BC630</td>
+<td class="code">0x00286910</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;TOV&quot;,
+  &quot;personagem_padrao&quot;: &quot;PTS Chouji (LVL 2)&quot;,
+  &quot;id_interno&quot;: 51,
+  &quot;nome_japones&quot;: &quot;チョウジ状態２&quot;,
+  &quot;forma&quot;: &quot;LVL 2&quot;,
+  &quot;base&quot;: &quot;TYO&quot;,
+  &quot;def_bruto&quot;: 1.1,
+  &quot;vel_bruta&quot;: 23.5,
+  &quot;item_bruto&quot;: 0.9,
+  &quot;regen_bruta&quot;: 0.9,
+  &quot;fator_ofensivo&quot;: 1.25,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G35*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1100
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H35*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 446.5
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I35*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 900
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J35&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 0.9
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J35&lt;1,J35*1100,J35*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 990
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x003BC630&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x00286910&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/TOV.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;db6c7ff77ecf7422a5d241e96fc774018eb2d571a9868ed5257d3c7729dec6f4&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">TYO</td>
+<td>PTS Chouji</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">1050</td>
+<td class="num">1.05</td>
+<td class="num">935</td>
+<td class="num">0.85</td>
+<td class="num">0.85</td>
+<td class="num">237.5</td>
+<td class="num">12.5</td>
+<td class="num">1200</td>
+<td class="num">1.2</td>
+<td class="num">1.05</td>
+<td class="code">TYO</td>
+<td>チョウジ</td>
+<td class="num">14</td>
+<td class="code">0x003475A0</td>
+<td class="code">0x0025F030</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;TYO&quot;,
+  &quot;personagem_padrao&quot;: &quot;PTS Chouji&quot;,
+  &quot;id_interno&quot;: 14,
+  &quot;nome_japones&quot;: &quot;チョウジ&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;TYO&quot;,
+  &quot;def_bruto&quot;: 1.05,
+  &quot;vel_bruta&quot;: 12.5,
+  &quot;item_bruto&quot;: 1.2,
+  &quot;regen_bruta&quot;: 0.85,
+  &quot;fator_ofensivo&quot;: 1.05,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G13*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1050
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H13*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 237.5
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I13*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1200
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J13&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 0.85
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J13&lt;1,J13*1100,J13*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 935
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x003475A0&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x0025F030&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/TYO.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;4ae189a98e6118a8689648285d5945e123c7cea624eb56782790a21b6fdbb934&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">TYV</td>
+<td>Tayuya (LVL 2)</td>
+<td>LVL 2</td>
+<td class="num">1000</td>
+<td class="num">850</td>
+<td class="num">0.85</td>
+<td class="num">990</td>
+<td class="num">0.9</td>
+<td class="num">0.9</td>
+<td class="num">370.5</td>
+<td class="num">19.5</td>
+<td class="num">900</td>
+<td class="num">0.9</td>
+<td class="num">1.3</td>
+<td class="code">TYY</td>
+<td>多由也状態２</td>
+<td class="num">54</td>
+<td class="code">0x003CA970</td>
+<td class="code">0x0028C010</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;TYV&quot;,
+  &quot;personagem_padrao&quot;: &quot;Tayuya (LVL 2)&quot;,
+  &quot;id_interno&quot;: 54,
+  &quot;nome_japones&quot;: &quot;多由也状態２&quot;,
+  &quot;forma&quot;: &quot;LVL 2&quot;,
+  &quot;base&quot;: &quot;TYY&quot;,
+  &quot;def_bruto&quot;: 0.85,
+  &quot;vel_bruta&quot;: 19.5,
+  &quot;item_bruto&quot;: 0.9,
+  &quot;regen_bruta&quot;: 0.9,
+  &quot;fator_ofensivo&quot;: 1.3,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G38*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 850
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H38*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 370.5
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I38*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 900
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J38&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 0.9
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J38&lt;1,J38*1100,J38*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 990
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x003CA970&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x0028C010&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/TYV.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;c586f96add745227453c4e2d3dc4e8150a96de547054988d4cade4eaf21b9daf&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">TYW</td>
+<td>TS Chouji</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">1050</td>
+<td class="num">1.05</td>
+<td class="num">935</td>
+<td class="num">0.85</td>
+<td class="num">0.85</td>
+<td class="num">256.5</td>
+<td class="num">13.5</td>
+<td class="num">1200</td>
+<td class="num">1.2</td>
+<td class="num">1.1</td>
+<td class="code">TYW</td>
+<td>チョウジ</td>
+<td class="num">81</td>
+<td class="code">0x0045F120</td>
+<td class="code">0x002E8C80</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;TYW&quot;,
+  &quot;personagem_padrao&quot;: &quot;TS Chouji&quot;,
+  &quot;id_interno&quot;: 81,
+  &quot;nome_japones&quot;: &quot;チョウジ&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;TYW&quot;,
+  &quot;def_bruto&quot;: 1.05,
+  &quot;vel_bruta&quot;: 13.5,
+  &quot;item_bruto&quot;: 1.2,
+  &quot;regen_bruta&quot;: 0.85,
+  &quot;fator_ofensivo&quot;: 1.1,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G64*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1050
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H64*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 256.5
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I64*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1200
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J64&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 0.85
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J64&lt;1,J64*1100,J64*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 935
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x0045F120&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x002E8C80&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/TYW.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;d1f6f224f2865faab08dc2b0005ec2e5c75130b87436cf67b8bc28eeda18b5df&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">TYY</td>
+<td>Tayuya</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">950</td>
+<td class="num">0.95</td>
+<td class="num">1100</td>
+<td class="num">1.1</td>
+<td class="num">1.1</td>
+<td class="num">370.5</td>
+<td class="num">19.5</td>
+<td class="num">1400</td>
+<td class="num">1.4</td>
+<td class="num">0.95</td>
+<td class="code">TYY</td>
+<td>多由也</td>
+<td class="num">36</td>
+<td class="code">0x00376C70</td>
+<td class="code">0x00271E80</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;TYY&quot;,
+  &quot;personagem_padrao&quot;: &quot;Tayuya&quot;,
+  &quot;id_interno&quot;: 36,
+  &quot;nome_japones&quot;: &quot;多由也&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;TYY&quot;,
+  &quot;def_bruto&quot;: 0.95,
+  &quot;vel_bruta&quot;: 19.5,
+  &quot;item_bruto&quot;: 1.4,
+  &quot;regen_bruta&quot;: 1.1,
+  &quot;fator_ofensivo&quot;: 0.95,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G22*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 950
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H22*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 370.5
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I22*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1400
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J22&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1.1
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J22&lt;1,J22*1100,J22*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1100
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x00376C70&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x00271E80&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/TYY.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;e5e77c6cf1aae2eea4977e83a963d1bba29b523929734103939d75ca743f197b&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">YMT</td>
+<td>Yamato</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1</td>
+<td class="num">475</td>
+<td class="num">25</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1.15</td>
+<td class="code">YMT</td>
+<td>ヤマト</td>
+<td class="num">91</td>
+<td class="code">0x004904A0</td>
+<td class="code">0x002FB290</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;YMT&quot;,
+  &quot;personagem_padrao&quot;: &quot;Yamato&quot;,
+  &quot;id_interno&quot;: 91,
+  &quot;nome_japones&quot;: &quot;ヤマト&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;YMT&quot;,
+  &quot;def_bruto&quot;: 1,
+  &quot;vel_bruta&quot;: 25,
+  &quot;item_bruto&quot;: 1,
+  &quot;regen_bruta&quot;: 1,
+  &quot;fator_ofensivo&quot;: 1.15,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G73*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H73*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 475
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I73*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J73&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J73&lt;1,J73*1100,J73*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x004904A0&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x002FB290&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/YMT.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;b884fb87f18c24230ad8cae29da846712848290c27b21caa5b8e15d97d07ef7b&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+<tr>
+<td class="code">ZBZ</td>
+<td>Zabuza</td>
+<td>Base</td>
+<td class="num">1000</td>
+<td class="num">900</td>
+<td class="num">0.9</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1</td>
+<td class="num">408.5</td>
+<td class="num">21.5</td>
+<td class="num">1000</td>
+<td class="num">1</td>
+<td class="num">1.3</td>
+<td class="code">ZBZ</td>
+<td>再不斬</td>
+<td class="num">11</td>
+<td class="code">0x00338180</td>
+<td class="code">0x0025B900</td>
+<td><details><summary>Ver JSON</summary><pre>{
+  &quot;codigo&quot;: &quot;ZBZ&quot;,
+  &quot;personagem_padrao&quot;: &quot;Zabuza&quot;,
+  &quot;id_interno&quot;: 11,
+  &quot;nome_japones&quot;: &quot;再不斬&quot;,
+  &quot;forma&quot;: &quot;Base&quot;,
+  &quot;base&quot;: &quot;ZBZ&quot;,
+  &quot;def_bruto&quot;: 0.9,
+  &quot;vel_bruta&quot;: 21.5,
+  &quot;item_bruto&quot;: 1,
+  &quot;regen_bruta&quot;: 1,
+  &quot;fator_ofensivo&quot;: 1.3,
+  &quot;def&quot;: {
+    &quot;formula&quot;: &quot;ROUND(G10*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 900
+  },
+  &quot;velocidade&quot;: {
+    &quot;formula&quot;: &quot;ROUND(H10*19,2)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 408.5
+  },
+  &quot;item&quot;: {
+    &quot;formula&quot;: &quot;ROUND(I10*1000,0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;regeneracao&quot;: {
+    &quot;formula&quot;: &quot;J10&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1
+  },
+  &quot;chakra_indice_legado&quot;: {
+    &quot;formula&quot;: &quot;ROUND(IF(J10&lt;1,J10*1100,J10*1000),0)&quot;,
+    &quot;atributos&quot;: {},
+    &quot;valor&quot;: 1000
+  },
+  &quot;hp_site&quot;: 1000,
+  &quot;registro_elf_offset&quot;: &quot;0x00338180&quot;,
+  &quot;chamada_inicializacao&quot;: &quot;0x0025B900&quot;,
+  &quot;_proveniencia&quot;: [
+    {
+      &quot;arquivo&quot;: &quot;data/catalogs/structured/personagens/ZBZ.json&quot;,
+      &quot;colecao_original&quot;: &quot;status_74&quot;,
+      &quot;sha256_arquivo&quot;: &quot;8f07302e9d62b91d4f1d9a2b08433c9bd103a48adb3a14a481e7aa39ff5269ac&quot;
+    }
+  ]
+}</pre></details></td>
+</tr>
+</tbody></table></div></main></body></html>

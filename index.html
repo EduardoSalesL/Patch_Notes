@@ -101,6 +101,8 @@
     a:hover {
       text-decoration: underline;
     }
+    .site-nav { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: .75rem; font-size: .92rem; }
+    .site-nav a[aria-current="page"] { font-weight: 600; }
     .table-wrap {
       overflow-x: auto;
     }
@@ -196,6 +198,10 @@
   <div class="container">
     <header>
       <h1>Patch Notes de Mecânicas de Combate — Rascunho</h1>
+      <nav class="site-nav" aria-label="Páginas">
+        <a href="index.html" aria-current="page">Patch Notes</a>
+        <a href="atributos-personagens.html">Atributos dos personagens</a>
+      </nav>
       <div class="meta-grid">
         <div><strong>Estado:</strong> Rascunho para conferência com Marcus.</div>
         <div><strong>Fonte:</strong> <code>main</code> em 04/12/2026, commit <code>bf2e461fdaaf09d1bdfa977702ab231852ab8603</code>.</div>
