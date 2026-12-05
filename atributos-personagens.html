@@ -60,7 +60,7 @@ button.active { color:#101a2a; background:var(--cyan); }
 .result-line { display:flex; justify-content:space-between; gap:12px; align-items:center; color:var(--muted); font-size:.82rem; padding:5px 2px 11px; }
 .result-line strong { color:#eaf2ff; }
 .table-wrap { overflow:auto; border:1px solid var(--line); border-radius:16px; background:#0e1727; box-shadow:0 18px 52px #0004; }
-table { border-collapse:separate; border-spacing:0; width:100%; min-width:1440px; }
+table { border-collapse:separate; border-spacing:0; width:100%; min-width:1360px; }
 caption { padding:14px 16px; text-align:left; color:var(--muted); font-size:.8rem; }
 thead th { position:sticky; top:0; z-index:3; padding:9px 7px; color:#aebbd0; background:#18243a; border-bottom:1px solid #344562; text-align:left; white-space:nowrap; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; }
 thead th:first-child { left:0; z-index:5; }
@@ -81,6 +81,7 @@ tr:hover td.id-cell { background:#151f32; }
 .code-tag { display:inline-block; margin-top:5px; padding:2px 6px; border:1px solid #354965; border-radius:5px; color:#8fdadd; background:#172638; font:700 .67rem ui-monospace,Consolas,monospace; letter-spacing:.04em; }
 .form-tag { display:inline-flex; padding:5px 8px; border-radius:999px; color:#cfdded; background:#27374f; font-size:.74rem; font-weight:800; }
 .form-tag.lvl2 { color:#ffd58a; background:#49341d; }
+.hp-tag { display:inline-flex; align-items:center; margin-left:2px; color:#8393ab; font-size:.68rem; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap; }
 .num { font-variant-numeric:tabular-nums; white-space:nowrap; }
 .primary-value { font-weight:800; color:#eaf2ff; }
 .column-heading-stack { display:flex; flex-direction:column; gap:1px; line-height:1.05; }
@@ -206,7 +207,7 @@ footer { margin-top:18px; color:#738198; font-size:.72rem; text-align:center; }
   <label for="mobile-sort-key">Ordenar por
     <select id="mobile-sort-key">
       <option value="defensePct" selected>Defesa</option>
-      <option value="hp">HP</option>
+
       <option value="chakraTotal">Chakra total</option>
       <option value="regenPct">REG/Chkra</option>
       <option value="speed">Speed</option>
@@ -224,7 +225,7 @@ footer { margin-top:18px; color:#738198; font-size:.72rem; text-align:center; }
 <thead><tr>
   <th scope="col" title="ID interno">ID</th>
   <th scope="col">Personagem / código</th>
-  <th scope="col"><div class="sortable-heading"><span>HP</span><span class="sort-buttons"><button type="button" class="sort-button" data-sort-key="hp" data-sort-direction="asc" aria-label="Ordenar HP do menor para o maior" title="Menor primeiro">↑</button><button type="button" class="sort-button" data-sort-key="hp" data-sort-direction="desc" aria-label="Ordenar HP do maior para o menor" title="Maior primeiro">↓</button></span></div></th>
+
   <th scope="col"><div class="sortable-heading"><span>Defesa</span><span class="sort-buttons"><button type="button" class="sort-button" data-sort-key="defensePct" data-sort-direction="asc" aria-label="Ordenar Defesa da menor para a maior" title="Menor primeiro">↑</button><button type="button" class="sort-button" data-sort-key="defensePct" data-sort-direction="desc" aria-label="Ordenar Defesa da maior para a menor" title="Maior primeiro">↓</button></span></div></th>
   <th scope="col"><div class="sortable-heading"><span class="column-heading-stack"><span>Chakra</span><span class="sub-value">Total</span></span><span class="sort-buttons"><button type="button" class="sort-button" data-sort-key="chakraTotal" data-sort-direction="asc" aria-label="Ordenar Chakra total do menor para o maior" title="Menor primeiro">↑</button><button type="button" class="sort-button" data-sort-key="chakraTotal" data-sort-direction="desc" aria-label="Ordenar Chakra total do maior para o menor" title="Maior primeiro">↓</button></span></div></th>
   <th scope="col"><div class="sortable-heading"><span title="Regeneração de Chakra">REG/Chkra</span><span class="sort-buttons"><button type="button" class="sort-button" data-sort-key="regenPct" data-sort-direction="asc" aria-label="Ordenar regeneração da menor para a maior" title="Menor primeiro">↑</button><button type="button" class="sort-button" data-sort-key="regenPct" data-sort-direction="desc" aria-label="Ordenar regeneração da maior para a menor" title="Maior primeiro">↓</button></span></div></th>
@@ -343,14 +344,14 @@ footer { margin-top:18px; color:#738198; font-size:.72rem; text-align:center; }
     }
     document.getElementById("result-count").textContent=filtered.length;
 
-    const sortLabels={hp:"HP",defensePct:"Defesa",chakraTotal:"Chakra total",regenPct:"REG/Chkra",speed:"Speed",itemPct:"Item",offensePct:"Ofensivo"};
+    const sortLabels={defensePct:"Defesa",chakraTotal:"Chakra total",regenPct:"REG/Chkra",speed:"Speed",itemPct:"Item",offensePct:"Ofensivo"};
     const sortLabel=sortLabels[sortState.key] || "";
     document.getElementById("mode-hint").textContent=sortState.key
       ? "Ordenado por "+sortLabel+": "+(sortState.direction===1?"menor primeiro":"maior primeiro; máximo no topo")+"."
       : compareCodes.size
         ? "Comparação ativa: "+compareCodes.size+" perfil(is). Remova um selo para ajustar a seleção."
         : "Use ↑ para ver o menor primeiro e ↓ para colocar o máximo no topo. No celular, escolha o atributo no seletor.";    if (!filtered.length) {
-      body.innerHTML='<tr><td colspan="10" class="empty">Nenhum perfil corresponde a essa combinação de filtros.</td></tr>';
+      body.innerHTML='<tr><td colspan="9" class="empty">Nenhum perfil corresponde a essa combinação de filtros.</td></tr>';
       return;
     }
     body.innerHTML=filtered.map(p=>{
@@ -359,8 +360,8 @@ footer { margin-top:18px; color:#738198; font-size:.72rem; text-align:center; }
       const formClass=p.form==="LVL2"?"form-tag lvl2":"form-tag";
       return '<tr>'+
         '<td class="id-cell" data-label="ID"><span class="id-pill">'+esc(p.id ?? "—")+'</span></td>'+
-        '<td data-label="Personagem"><div class="character"><div class="portrait">'+image+'</div><div><div class="name">'+esc(p.name)+'</div><div class="identity-meta"><span class="code-tag">'+esc(p.code)+'</span><span class="'+formClass+'" aria-label="Forma '+esc(p.form)+'">'+esc(p.form)+'</span></div></div></div></td>'+
-        '<td class="num" data-label="HP"><span class="primary-value">'+numText(p.hp)+'</span></td>'+
+        '<td data-label="Personagem"><div class="character"><div class="portrait">'+image+'</div><div><div class="name">'+esc(p.name)+'</div><div class="identity-meta"><span class="code-tag">'+esc(p.code)+'</span><span class="'+formClass+'" aria-label="Forma '+esc(p.form)+'">'+esc(p.form)+'</span><span class="hp-tag">HP: '+numText(p.hp)+'</span></div></div></div></td>'+
+
         '<td class="num" data-label="Defesa"><span class="primary-value">'+pct(p.defensePct)+'</span><span class="sub-value">fator</span></td>'+
         '<td class="num chakra-total" data-label="Chakra total"><span class="primary-value">'+numText(p.chakraTotal)+'</span><span class="sub-value" title="'+numText(p.kawarimiCharges)+' cargas de Kawarimi">'+numText(p.kawarimiCharges)+'</span></td>'+
         '<td class="num" data-label="REG/Chkra"><span class="primary-value">'+pct(p.regenPct)+'</span></td>'+
@@ -402,6 +403,7 @@ footer { margin-top:18px; color:#738198; font-size:.72rem; text-align:center; }
 })();</script>
 </body>
 </html>
+
 
 
 
