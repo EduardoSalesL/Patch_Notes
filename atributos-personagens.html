@@ -83,8 +83,8 @@ tr:hover td.id-cell { background:#151f32; }
 .form-tag.lvl2 { color:#ffd58a; background:#49341d; }
 .num { font-variant-numeric:tabular-nums; white-space:nowrap; }
 .primary-value { font-weight:800; color:#eaf2ff; }
-.chakra-info-button { display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; margin-left:6px; padding:0; color:#8fdadd; background:#172638; border:1px solid #405674; border-radius:50%; font-size:.68rem; font-weight:800; line-height:1; cursor:help; vertical-align:middle; }
-.chakra-info-button:hover, .chakra-info-button:focus-visible { color:#101a2a; background:var(--cyan); border-color:var(--cyan); outline:2px solid #8fdadd55; }
+
+
 .sub-value { display:block; color:#8393ab; font-size:.68rem; margin-top:2px; }
 .effect-list { min-width:300px; max-width:430px; }
 .effect-list summary { display:flex; align-items:center; justify-content:space-between; gap:12px; color:#d4c3ff; cursor:pointer; font-weight:800; list-style:none; }
@@ -360,7 +360,7 @@ footer { margin-top:18px; color:#738198; font-size:.72rem; text-align:center; }
         '<td data-label="Personagem"><div class="character"><div class="portrait">'+image+'</div><div><div class="name">'+esc(p.name)+'</div><div class="identity-meta"><span class="code-tag">'+esc(p.code)+'</span><span class="'+formClass+'" aria-label="Forma '+esc(p.form)+'">'+esc(p.form)+'</span></div></div></div></td>'+
         '<td class="num" data-label="HP"><span class="primary-value">'+numText(p.hp)+'</span></td>'+
         '<td class="num" data-label="Defesa"><span class="primary-value">'+pct(p.defensePct)+'</span><span class="sub-value">fator</span></td>'+
-        '<td class="num chakra-total" data-label="Chakra total"><span class="primary-value">'+numText(p.chakraTotal)+'</span><button class="chakra-info-button" type="button" aria-label="'+numText(p.kawarimiCharges)+' cargas de Kawarimi" title="'+numText(p.kawarimiCharges)+' cargas de Kawarimi">i</button></td>'+
+        '<td class="num chakra-total" data-label="Chakra total"><span class="primary-value">'+numText(p.chakraTotal)+'</span><span class="sub-value" title="'+numText(p.kawarimiCharges)+' cargas de Kawarimi">'+numText(p.kawarimiCharges)+'</span></td>'+
         '<td class="num" data-label="REG/Chkra"><span class="primary-value">'+pct(p.regenPct)+'</span></td>'+
         '<td class="num" data-label="Speed"><span class="primary-value">'+numText(p.speed)+'</span><span class="sub-value">base</span></td>'+
         '<td class="num" data-label="Item"><span class="primary-value">'+pct(p.itemPct)+'</span></td>'+
@@ -400,4 +400,5 @@ footer { margin-top:18px; color:#738198; font-size:.72rem; text-align:center; }
 })();</script>
 </body>
 </html>
+
 
