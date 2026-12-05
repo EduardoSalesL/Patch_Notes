@@ -36,7 +36,6 @@ h1 { font-size:clamp(1.8rem,3.4vw,3rem); letter-spacing:-.04em; line-height:1.05
 .hero-badges { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; }
 .badge { border:1px solid var(--line); border-radius:999px; padding:8px 12px; background:rgba(18,27,45,.78); color:#d8e2f0; font-size:.82rem; white-space:nowrap; }
 .badge strong { color:var(--gold); }
-.summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:22px 0; }
 .summary-card { padding:15px 17px; border:1px solid var(--line); border-radius:14px; background:linear-gradient(145deg,rgba(24,36,58,.92),rgba(18,27,45,.92)); }
 .summary-card small { display:block; color:var(--muted); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; }
 .summary-card strong { display:block; margin-top:3px; font-size:1.35rem; font-variant-numeric:tabular-nums; }
@@ -110,16 +109,54 @@ footer { margin-top:18px; color:#738198; font-size:.72rem; text-align:center; }
   .hero { display:block; }
   .hero-badges { justify-content:flex-start; margin-top:15px; }
   .controls { grid-template-columns:1fr 1fr; }
-  .summary { grid-template-columns:1fr 1fr 1fr; }
 }
 @media (max-width:640px) {
   main { width:min(100% - 20px,1680px); padding-top:22px; }
-  .summary { grid-template-columns:1fr; }
   .controls { grid-template-columns:1fr; }
   .notes { grid-template-columns:1fr; }
   .result-line { align-items:flex-start; flex-direction:column; }
 }
-</style>
+.identity-meta { display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin-top:5px; }
+.identity-meta .code-tag { margin-top:0; }
+.mobile-sort { display:none; }
+@media (max-width:640px) {
+  .hero { padding:22px 18px; }
+  .hero-badges { gap:6px; }
+  .hero-badges .badge { font-size:.7rem; }
+  .mobile-sort { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:10px; margin:10px 0 12px; padding:11px; border:1px solid var(--line); border-radius:12px; background:#121b2d; }
+  .mobile-sort label { display:grid; gap:5px; color:var(--muted); font-size:.72rem; font-weight:700; }
+  .mobile-sort select { width:100%; min-width:0; }
+  .mobile-sort-buttons { display:flex; gap:6px; }
+  button.mobile-sort-button { min-width:42px; min-height:42px; padding:6px 10px; color:#e7eff8; background:#253650; border:1px solid #3a4d6a; border-radius:9px; font-size:1.1rem; }
+  button.mobile-sort-button.selected { color:#101a2a; background:var(--cyan); border-color:var(--cyan); }
+  .table-wrap { overflow:visible; border:0; background:transparent; box-shadow:none; }
+  table { display:block; width:100%; min-width:0; }
+  caption { display:block; padding:5px 2px 10px; font-size:.74rem; }
+  thead { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+  tbody { display:grid; width:100%; gap:10px; }
+  tbody tr { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; padding:10px; border:1px solid var(--line); border-radius:14px; background:#0e1727; box-shadow:0 9px 24px #0003; }
+  tbody tr:hover { background:#0e1727; }
+  tbody td, td.id-cell { position:static; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; min-width:0; width:auto; padding:9px; overflow-wrap:anywhere; border:0; border-radius:9px; background:#142035; }
+  tbody td::before { content:attr(data-label); display:block; margin-bottom:4px; color:#93a5be; font-size:.62rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; }
+  tbody td[data-label="ID"] { grid-column:1 / -1; flex-direction:row; align-items:center; justify-content:flex-start; gap:8px; padding:0 2px 4px; background:transparent; }
+  tbody td[data-label="ID"]::before { margin:0; }
+  tbody td[data-label="Personagem"] { grid-column:1 / -1; padding:2px 2px 7px; background:transparent; }
+  tbody td[data-label="Personagem"]::before { display:none; }
+  tbody td[data-label="Awakening / buffs"] { grid-column:1 / -1; }
+  tbody td.empty { grid-column:1 / -1; text-align:center; }
+  tbody td.empty::before { display:none; }
+  td.id-cell { z-index:auto; }
+  tr:hover td.id-cell { background:transparent; }
+  .character { min-width:0; width:100%; gap:10px; }
+  .portrait { width:46px; height:62px; }
+  .name { font-size:.94rem; }
+  .num { white-space:normal; text-align:left; }
+  .effect-list { min-width:0; max-width:none; width:100%; }
+  .effect-list summary { white-space:normal; }
+  .buff-metrics { display:grid; grid-template-columns:1fr; }
+  .notes { margin-top:12px; }
+  .note { padding:11px 12px; }
+}</style>
 </head>
 <body>
 <main>
@@ -135,11 +172,6 @@ footer { margin-top:18px; color:#738198; font-size:.72rem; text-align:center; }
     <span class="badge"><strong>12</strong> formas LVL2</span>
   </div>
 </header>
-<section class="summary" aria-label="Resumo do catálogo">
-  <div class="summary-card"><small>Perfis exibidos</small><strong id="profile-count">74</strong></div>
-  <div class="summary-card"><small>Defesa em percentual</small><strong>80% – 120%</strong></div>
-  <div class="summary-card"><small>Chakra nominal</small><strong>0 – 15</strong></div>
-</section>
 <section class="toolbar" aria-label="Filtros e comparação">
   <div class="controls">
     <label class="control">Buscar perfil
@@ -166,18 +198,33 @@ footer { margin-top:18px; color:#738198; font-size:.72rem; text-align:center; }
   <span>Resultados: <strong id="result-count">74</strong></span>
   <span id="mode-hint">Os percentuais mostram fatores catalogados; buffs ainda são vínculos estáticos.</span>
 </div>
-<div class="table-wrap">
+<div class="mobile-sort" aria-label="Ordenação no celular">
+  <label for="mobile-sort-key">Ordenar por
+    <select id="mobile-sort-key">
+      <option value="defensePct" selected>Defesa</option>
+      <option value="hp">HP</option>
+      <option value="chakraTotal">Chakra total</option>
+      <option value="regenPct">REG/Chkra</option>
+      <option value="speed">Speed</option>
+      <option value="itemPct">Item</option>
+      <option value="offensePct">Ofensivo</option>
+    </select>
+  </label>
+  <div class="mobile-sort-buttons" role="group" aria-label="Ordem dos valores">
+    <button type="button" class="mobile-sort-button" data-sort-direction="asc" aria-label="Menor primeiro" title="Menor primeiro">↑</button>
+    <button type="button" class="mobile-sort-button" data-sort-direction="desc" aria-label="Maior primeiro" title="Maior primeiro">↓</button>
+  </div>
+</div><div class="table-wrap">
 <table>
-<caption>O ID interno aparece primeiro. O código do perfil aparece uma vez, junto ao nome.</caption>
+<caption>O ID aparece primeiro. O código do perfil aparece uma vez, junto ao nome.</caption>
 <thead><tr>
-  <th scope="col"><div class="sortable-heading"><span>ID interno</span><span class="sort-buttons"><button type="button" class="sort-button" data-sort-key="id" data-sort-direction="asc" aria-label="Ordenar ID do menor para o maior" title="Menor primeiro">↑</button><button type="button" class="sort-button" data-sort-key="id" data-sort-direction="desc" aria-label="Ordenar ID do maior para o menor" title="Maior primeiro">↓</button></span></div></th>
+  <th scope="col" title="ID interno">ID</th>
   <th scope="col">Personagem / código</th>
-  <th scope="col">Forma</th>
   <th scope="col"><div class="sortable-heading"><span>HP</span><span class="sort-buttons"><button type="button" class="sort-button" data-sort-key="hp" data-sort-direction="asc" aria-label="Ordenar HP do menor para o maior" title="Menor primeiro">↑</button><button type="button" class="sort-button" data-sort-key="hp" data-sort-direction="desc" aria-label="Ordenar HP do maior para o menor" title="Maior primeiro">↓</button></span></div></th>
   <th scope="col"><div class="sortable-heading"><span>Defesa</span><span class="sort-buttons"><button type="button" class="sort-button" data-sort-key="defensePct" data-sort-direction="asc" aria-label="Ordenar Defesa da menor para a maior" title="Menor primeiro">↑</button><button type="button" class="sort-button" data-sort-key="defensePct" data-sort-direction="desc" aria-label="Ordenar Defesa da maior para a menor" title="Maior primeiro">↓</button></span></div></th>
   <th scope="col"><div class="sortable-heading"><span>Chakra total</span><span class="sort-buttons"><button type="button" class="sort-button" data-sort-key="chakraTotal" data-sort-direction="asc" aria-label="Ordenar Chakra total do menor para o maior" title="Menor primeiro">↑</button><button type="button" class="sort-button" data-sort-key="chakraTotal" data-sort-direction="desc" aria-label="Ordenar Chakra total do maior para o menor" title="Maior primeiro">↓</button></span></div></th>
-  <th scope="col"><div class="sortable-heading"><span>Regeneração de Chakra</span><span class="sort-buttons"><button type="button" class="sort-button" data-sort-key="regenPct" data-sort-direction="asc" aria-label="Ordenar regeneração da menor para a maior" title="Menor primeiro">↑</button><button type="button" class="sort-button" data-sort-key="regenPct" data-sort-direction="desc" aria-label="Ordenar regeneração da maior para a menor" title="Maior primeiro">↓</button></span></div></th>
-  <th scope="col"><div class="sortable-heading"><span>Velocidade</span><span class="sort-buttons"><button type="button" class="sort-button" data-sort-key="speed" data-sort-direction="asc" aria-label="Ordenar Velocidade da menor para a maior" title="Menor primeiro">↑</button><button type="button" class="sort-button" data-sort-key="speed" data-sort-direction="desc" aria-label="Ordenar Velocidade da maior para a menor" title="Maior primeiro">↓</button></span></div></th>
+  <th scope="col"><div class="sortable-heading"><span title="Regeneração de Chakra">REG/Chkra</span><span class="sort-buttons"><button type="button" class="sort-button" data-sort-key="regenPct" data-sort-direction="asc" aria-label="Ordenar regeneração da menor para a maior" title="Menor primeiro">↑</button><button type="button" class="sort-button" data-sort-key="regenPct" data-sort-direction="desc" aria-label="Ordenar regeneração da maior para a menor" title="Maior primeiro">↓</button></span></div></th>
+  <th scope="col"><div class="sortable-heading"><span>Speed</span><span class="sort-buttons"><button type="button" class="sort-button" data-sort-key="speed" data-sort-direction="asc" aria-label="Ordenar Velocidade da menor para a maior" title="Menor primeiro">↑</button><button type="button" class="sort-button" data-sort-key="speed" data-sort-direction="desc" aria-label="Ordenar Velocidade da maior para a menor" title="Maior primeiro">↓</button></span></div></th>
   <th scope="col"><div class="sortable-heading"><span>Item</span><span class="sort-buttons"><button type="button" class="sort-button" data-sort-key="itemPct" data-sort-direction="asc" aria-label="Ordenar Item do menor para o maior" title="Menor primeiro">↑</button><button type="button" class="sort-button" data-sort-key="itemPct" data-sort-direction="desc" aria-label="Ordenar Item do maior para o menor" title="Maior primeiro">↓</button></span></div></th>
   <th scope="col"><div class="sortable-heading"><span>Ofensivo</span><span class="sort-buttons"><button type="button" class="sort-button" data-sort-key="offensePct" data-sort-direction="asc" aria-label="Ordenar Ofensivo do menor para o maior" title="Menor primeiro">↑</button><button type="button" class="sort-button" data-sort-key="offensePct" data-sort-direction="desc" aria-label="Ordenar Ofensivo do maior para o menor" title="Maior primeiro">↓</button></span></div></th>
   <th scope="col">Awakening / buffs catalogados</th>
@@ -205,6 +252,8 @@ footer { margin-top:18px; color:#738198; font-size:.72rem; text-align:center; }
   const chips = document.getElementById("compare-chips");
   const compareCodes = new Set();
   const sortButtons = [...document.querySelectorAll(".sort-button")];
+  const mobileSortSelect = document.getElementById("mobile-sort-key");
+  const mobileSortButtons = [...document.querySelectorAll(".mobile-sort-button")];
   let sortState = {key:null,direction:1};
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const hasNumber = value => value !== null && value !== undefined && value !== "" && Number.isFinite(Number(value));
@@ -261,6 +310,11 @@ footer { margin-top:18px; color:#738198; font-size:.72rem; text-align:center; }
       button.classList.toggle("selected",button.dataset.sortKey===sortState.key && (button.dataset.sortDirection==="asc"?1:-1)===sortState.direction);
       button.setAttribute("aria-pressed",String(button.classList.contains("selected")));
     }
+    for (const button of mobileSortButtons) {
+      button.classList.toggle("selected",(button.dataset.sortDirection==="asc"?1:-1)===sortState.direction && sortState.key===mobileSortSelect.value);
+      button.setAttribute("aria-pressed",String(button.classList.contains("selected")));
+    }
+    mobileSortSelect.value=sortState.key || "defensePct";
   };
   const render = () => {
     const q=search.value.trim().toLowerCase(), form=formFilter.value;
@@ -284,16 +338,15 @@ footer { margin-top:18px; color:#738198; font-size:.72rem; text-align:center; }
       }).map(item=>item.profile);
     }
     document.getElementById("result-count").textContent=filtered.length;
-    document.getElementById("profile-count").textContent=filtered.length;
-    const sortButton=sortButtons.find(button=>button.dataset.sortKey===sortState.key && (button.dataset.sortDirection==="asc"?1:-1)===sortState.direction);
-    const sortLabel=sortButton ? sortButton.getAttribute("aria-label").replace("Ordenar ","").replace(" da menor para a maior","").replace(" da maior para a menor","").replace(" do menor para o maior","").replace(" do maior para o menor","") : "";
-    document.getElementById("mode-hint").textContent=sortButton
+
+    const sortLabels={hp:"HP",defensePct:"Defesa",chakraTotal:"Chakra total",regenPct:"REG/Chkra",speed:"Speed",itemPct:"Item",offensePct:"Ofensivo"};
+    const sortLabel=sortLabels[sortState.key] || "";
+    document.getElementById("mode-hint").textContent=sortState.key
       ? "Ordenado por "+sortLabel+": "+(sortState.direction===1?"menor primeiro":"maior primeiro; máximo no topo")+"."
       : compareCodes.size
         ? "Comparação ativa: "+compareCodes.size+" perfil(is). Remova um selo para ajustar a seleção."
-        : "Use ↑ para ver o menor primeiro e ↓ para colocar o máximo no topo. Os controles ficam nos cabeçalhos numéricos.";
-    if (!filtered.length) {
-      body.innerHTML='<tr><td colspan="11" class="empty">Nenhum perfil corresponde a essa combinação de filtros.</td></tr>';
+        : "Use ↑ para ver o menor primeiro e ↓ para colocar o máximo no topo. No celular, escolha o atributo no seletor.";    if (!filtered.length) {
+      body.innerHTML='<tr><td colspan="10" class="empty">Nenhum perfil corresponde a essa combinação de filtros.</td></tr>';
       return;
     }
     body.innerHTML=filtered.map(p=>{
@@ -301,17 +354,16 @@ footer { margin-top:18px; color:#738198; font-size:.72rem; text-align:center; }
       const image=portrait ? '<img loading="lazy" alt="Retrato de '+esc(p.name)+'" src="'+portrait+'">' : "";
       const formClass=p.form==="LVL2"?"form-tag lvl2":"form-tag";
       return '<tr>'+
-        '<td class="id-cell"><span class="id-pill">'+esc(p.id ?? "—")+'</span></td>'+
-        '<td><div class="character"><div class="portrait">'+image+'</div><div><div class="name">'+esc(p.name)+'</div><span class="code-tag">'+esc(p.code)+'</span></div></div></td>'+
-        '<td><span class="'+formClass+'">'+esc(p.form)+'</span></td>'+
-        '<td class="num"><span class="primary-value">'+numText(p.hp)+'</span></td>'+
-        '<td class="num"><span class="primary-value">'+pct(p.defensePct)+'</span><span class="sub-value">fator</span></td>'+
-        '<td class="num"><span class="primary-value">'+numText(p.chakraTotal)+'</span><span class="sub-value">escala 0–15</span></td>'+
-        '<td class="num"><span class="primary-value">'+pct(p.regenPct)+'</span></td>'+
-        '<td class="num"><span class="primary-value">'+numText(p.speed)+'</span><span class="sub-value">base</span></td>'+
-        '<td class="num"><span class="primary-value">'+pct(p.itemPct)+'</span></td>'+
-        '<td class="num"><span class="primary-value">'+pct(p.offensePct)+'</span></td>'+
-        '<td>'+effectMarkup(p.effects)+'</td></tr>';
+        '<td class="id-cell" data-label="ID"><span class="id-pill">'+esc(p.id ?? "—")+'</span></td>'+
+        '<td data-label="Personagem"><div class="character"><div class="portrait">'+image+'</div><div><div class="name">'+esc(p.name)+'</div><div class="identity-meta"><span class="code-tag">'+esc(p.code)+'</span><span class="'+formClass+'" aria-label="Forma '+esc(p.form)+'">'+esc(p.form)+'</span></div></div></div></td>'+
+        '<td class="num" data-label="HP"><span class="primary-value">'+numText(p.hp)+'</span></td>'+
+        '<td class="num" data-label="Defesa"><span class="primary-value">'+pct(p.defensePct)+'</span><span class="sub-value">fator</span></td>'+
+        '<td class="num" data-label="Chakra total"><span class="primary-value">'+numText(p.chakraTotal)+'</span><span class="sub-value">escala 0–15</span></td>'+
+        '<td class="num" data-label="REG/Chkra"><span class="primary-value">'+pct(p.regenPct)+'</span></td>'+
+        '<td class="num" data-label="Speed"><span class="primary-value">'+numText(p.speed)+'</span><span class="sub-value">base</span></td>'+
+        '<td class="num" data-label="Item"><span class="primary-value">'+pct(p.itemPct)+'</span></td>'+
+        '<td class="num" data-label="Ofensivo"><span class="primary-value">'+pct(p.offensePct)+'</span></td>'+
+        '<td data-label="Awakening / buffs">'+effectMarkup(p.effects)+'</td></tr>';
     }).join("");
   };
   profiles.forEach(p=>{
@@ -323,13 +375,23 @@ footer { margin-top:18px; color:#738198; font-size:.72rem; text-align:center; }
   formFilter.addEventListener("change",render);
   sortButtons.forEach(button=>button.addEventListener("click",()=>{
     sortState={key:button.dataset.sortKey,direction:button.dataset.sortDirection==="asc"?1:-1};
+    mobileSortSelect.value=sortState.key;
     updateSortButtons();
     render();
   }));
-  document.getElementById("add-character").addEventListener("click",addCharacter);
+  mobileSortSelect.addEventListener("change",()=>{
+    sortState={key:mobileSortSelect.value,direction:-1};
+    updateSortButtons();
+    render();
+  });
+  mobileSortButtons.forEach(button=>button.addEventListener("click",()=>{
+    sortState={key:mobileSortSelect.value,direction:button.dataset.sortDirection==="asc"?1:-1};
+    updateSortButtons();
+    render();
+  }));  document.getElementById("add-character").addEventListener("click",addCharacter);
   picker.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();addCharacter();}});
   document.getElementById("clear-filters").addEventListener("click",()=>{
-    search.value=""; formFilter.value=""; compareCodes.clear(); sortState={key:null,direction:1};
+    search.value=""; formFilter.value=""; compareCodes.clear(); sortState={key:null,direction:1}; mobileSortSelect.value="defensePct";
     renderChips(); updateSortButtons(); render();
   });
   render();
