@@ -62,6 +62,7 @@
     .item-row .hero-portrait { width:60px; height:78px; }
     .site-footer { margin-top:35px; }
     .empty-state { display:none; padding:20px 8px; color:var(--patch-muted); }
+    .empty-items { margin:0; padding:15px 0; color:var(--patch-muted); font-size:14px; }
     @media (max-width:720px) {
       .site-page { width:calc(100% - 22px); padding-top:14px; }
       .patch-head { grid-template-columns:1fr; gap:9px; }
@@ -134,6 +135,11 @@
     document.querySelector('#general-list').innerHTML = entries.map((entry,index) => `<article class="patch-row">${icon(systemSymbols[index % systemSymbols.length])}<div><h3>${escapeHtml(entry.title)}</h3><ul><li>${valueLine(entry.before,entry.after)}</li></ul><p class="status-line" data-kind="${statusKind(entry.status)}">${escapeHtml(entry.status)}</p></div></article>`).join('');
   }
   function renderItems(items) {
+    if (!items.length) {
+      document.querySelector('#item-count').textContent = '0 alterações';
+      document.querySelector('#item-list').innerHTML = '<p class="empty-items">Nenhuma alteração de item neste patch.</p>';
+      return;
+    }
     document.querySelector('#item-count').textContent = `${items.length} alteração`;
     document.querySelector('#item-list').innerHTML = items.map(item => `<article class="patch-row item-row"><img class="hero-portrait" src="${item.portrait}" alt="Retrato de ${escapeHtml(item.name)}"><div class="hero-title"><h3>${escapeHtml(item.name)}</h3><p>${escapeHtml(item.code)} · ID ${escapeHtml(item.id)} <span class="form">· ${escapeHtml(item.form)}</span></p></div><div><ul><li><span class="change-label">${escapeHtml(item.attribute)}</span>: ${valueLine(item.before,item.after)}</li><li>${escapeHtml(item.effect)}</li></ul><p class="status-line" data-kind="${statusKind(item.status)}">${escapeHtml(item.status)}</p></div></article>`).join('');
   }
