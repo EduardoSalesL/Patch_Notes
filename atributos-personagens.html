@@ -368,20 +368,128 @@ button.sort-button.matrix-sort-button {
   font-size:.62rem; padding:0; border-radius:3px;
 }
 button.mobile-sort-button { min-width:36px; width:36px; padding:6px; }
+/* Layout compacto de consulta e ordenação discreta. */
+:root {
+  --page:#101418; --panel:#171e25; --panel-soft:#202a31; --line:#303b43;
+  --muted:#aab6bb; --gold:#c7d954; --cyan:#a9d341; --violet:#d0c4e8;
+  color-scheme:dark; background:var(--page); color:#edf1ee;
+}
+body { background:var(--page); color:#edf1ee; }
+main { width:min(100% - 28px,1740px); padding:14px 0 34px; }
+.hero { display:block; margin:0 0 12px; }
+.kicker,.hero-badges { display:none !important; }
+h1 { margin:0 0 5px; font-size:clamp(1.35rem,2.1vw,1.85rem); letter-spacing:-.025em; line-height:1.15; }
+.subtitle { max-width:760px; color:#b2bec1; font-size:.83rem; line-height:1.4; }
+.toolbar { margin:12px 0 8px; padding:10px 12px; border:1px solid #303b43; border-radius:7px; background:#171e25; box-shadow:none; }
+.controls { gap:8px; }
+label.control { gap:4px; color:#aeb9bd; font-size:.7rem; }
+input[type=search],input[list],select { min-height:36px; padding:7px 9px; border-color:#3a474d; border-radius:5px; background:#10161b; }
+button { min-height:36px; padding:7px 11px; border-radius:5px; background:#a9d341; color:#17200b; }
+button.secondary { background:#253139; border-color:#46545b; color:#e4eae8; }
+.compare-row { margin-top:9px; gap:7px; }
+.compare-label { color:#c4cecf; font-size:.72rem; }
+.compare-row input,.compare-row button { min-height:34px; border-radius:5px; }
+.compare-chip { background:#263238; border-color:#44534f; color:#e2e9e2; }
+.result-line { margin:7px 1px; color:#aab6bb; font-size:.72rem; }
+.mobile-sort { margin:6px 0 8px; padding:7px 9px; border:1px solid #303b43; border-radius:6px; background:#171e25; }
+.mobile-sort label { gap:4px; color:#aeb9bd; font-size:.68rem; }
+.mobile-sort select { min-height:34px; }
+button.mobile-sort-button { min-width:30px; min-height:30px; padding:3px; border:1px solid transparent; border-radius:4px; background:transparent; color:#87948f; font-size:.82rem; box-shadow:none; }
+button.mobile-sort-button:hover,button.mobile-sort-button.selected { border-color:transparent; background:transparent; color:#c2d876; }
+.matrix-intro { gap:3px; margin:0 0 6px; padding:7px 10px; border:0; border-left:2px solid #a9d341; border-radius:0; background:#171e25; color:#aeb9bd; font-size:.7rem; line-height:1.35; }
+.matrix-intro strong { color:#edf1ee; font-size:.78rem; }
+.matrix-wrap { max-height:calc(100vh - 220px); overflow:auto; border:1px solid #354149; border-radius:6px; background:#141a1f; box-shadow:none; scrollbar-color:#52615e #1a2228; scrollbar-width:thin; }
+table.editor-matrix { width:max-content; min-width:100%; table-layout:fixed; }
+.editor-matrix th,.editor-matrix td { padding:5px 5px; border-right:1px solid #2c373d; border-bottom:1px solid #2c373d; }
+.editor-matrix thead th { color:#e3e9e6; background:#202a31; font-size:.64rem; }
+.editor-matrix thead .group-head { height:27px; background:#29353b; color:#b9d76a; font-size:.68rem; letter-spacing:.04em; }
+.editor-matrix thead .param-head { top:27px; width:52px !important; min-width:52px !important; height:60px; }
+.editor-matrix th.identity-head { background:#202a31; }
+.editor-matrix .id-head,.editor-matrix td.id-col { left:0; width:48px; min-width:48px; }
+.editor-matrix .photo-head,.editor-matrix td.photo-col { left:48px; width:56px; min-width:56px; }
+.editor-matrix .character-head,.editor-matrix td.character-col { left:104px; width:176px; min-width:176px; }
+.editor-matrix td.id-col,.editor-matrix td.photo-col,.editor-matrix td.character-col { background:#171e25; }
+.editor-matrix tbody tr:nth-child(even) td { background:#192127; }
+.editor-matrix tbody tr:nth-child(even) td.id-col,.editor-matrix tbody tr:nth-child(even) td.photo-col,.editor-matrix tbody tr:nth-child(even) td.character-col { background:#192127; }
+.editor-matrix tbody tr:hover td,.editor-matrix tbody tr:hover td.id-col,.editor-matrix tbody tr:hover td.photo-col,.editor-matrix tbody tr:hover td.character-col { background:#263139; }
+.editor-matrix tbody td { color:#e4eae7; font-size:.72rem; }
+.editor-matrix .matrix-name { color:#f2f5f2; font-size:.78rem; }
+.editor-matrix .portrait { width:40px; height:54px; border-radius:4px; box-shadow:none; }
+.editor-matrix .matrix-code { border-color:#46564f; background:#202d2b; color:#bfdb78; }
+.editor-matrix .matrix-status,.editor-matrix .form-tag { border-radius:4px; background:#263238; color:#d5ddd9; }
+.editor-matrix .form-tag.lvl2 { background:#493c24; color:#f2ce83; }
+.editor-matrix .param-head-content { display:grid; grid-template-columns:minmax(0,1fr) 17px; align-items:center; gap:1px; min-height:48px; }
+.editor-matrix .param-short-label { grid-column:1; display:block; max-width:100%; overflow-wrap:anywhere; line-height:1.1; }
+.editor-matrix .matrix-sort-buttons { grid-column:2; grid-row:1; display:flex; align-items:center; justify-content:center; }
+button.sort-button,button.sort-button.matrix-sort-button { display:inline-grid; place-items:center; width:20px; min-width:20px; height:22px; min-height:22px; padding:0; border:1px solid transparent; border-radius:4px; background:transparent; color:#87948f; font:600 .64rem/1 system-ui,sans-serif; box-shadow:none; opacity:.84; }
+button.sort-button:hover,button.sort-button.matrix-sort-button:hover { border-color:transparent; background:#263238; color:#e5eee1; opacity:1; transform:none; }
+button.sort-button.selected,button.sort-button.matrix-sort-button.selected { border-color:transparent; background:transparent; color:#c2d876; opacity:1; }
+button.sort-button:focus-visible { outline:2px solid #a9d341; outline-offset:1px; }
+.sortable-heading { gap:3px; }
+.sort-buttons { display:inline-flex; align-items:center; justify-content:center; }
+.summary-table thead th { background:#202a31; }
+.summary-table tbody tr:nth-child(even) td { background:#192127; }
+.summary-table tbody tr:hover td { background:#263139; }
+.notes { gap:8px; margin-top:10px; }
+.note { padding:10px 12px; border-radius:6px; background:#171e25; font-size:.72rem; }
+footer { margin-top:12px; }
+@media (max-width:900px) {
+  main { width:min(100% - 20px,1740px); padding-top:10px; }
+  .controls { grid-template-columns:minmax(0,1fr) auto; }
+  .controls .control:first-child { grid-column:1 / -1; }
+  table.editor-matrix { width:max-content; min-width:1550px; }
+  .editor-matrix .id-head,.editor-matrix td.id-col { left:0; width:36px !important; min-width:36px !important; }
+  .editor-matrix .photo-head,.editor-matrix td.photo-col { left:36px; width:46px !important; min-width:46px !important; }
+  .editor-matrix .character-head,.editor-matrix td.character-col { left:82px; width:142px !important; min-width:142px !important; }
+  .editor-matrix .archetype-head,.editor-matrix .archetype-col { width:118px !important; min-width:118px !important; }
+  .editor-matrix thead .param-head { width:42px !important; min-width:42px !important; }
+  .matrix-wrap { max-height:calc(100vh - 205px); border-radius:5px; }
+}
+@media (max-width:640px) {
+  main { width:calc(100% - 16px); padding:8px 0 24px; }
+  .hero { margin-bottom:8px; }
+  h1 { font-size:1.38rem; }
+  .subtitle { font-size:.75rem; }
+  .toolbar { padding:8px; margin:8px 0 6px; }
+  .controls { grid-template-columns:minmax(0,1fr) auto; gap:6px; }
+  .controls .control:first-child { grid-column:1 / -1; }
+  .compare-row { display:grid; grid-template-columns:minmax(0,1fr) auto; }
+  .compare-label { grid-column:1 / -1; }
+  .compare-row input { min-width:0; }
+  .result-line { flex-direction:row; align-items:center; gap:8px; }
+  #mode-hint { display:none; }
+  .mobile-sort { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; }
+  .matrix-intro { padding:6px 8px; }
+  .matrix-intro span { display:none; }
+  .matrix-wrap { max-height:calc(100vh - 160px); }
+  table.editor-matrix { min-width:1450px; }
+  .editor-matrix .id-head,.editor-matrix td.id-col { width:32px !important; min-width:32px !important; }
+  .editor-matrix .photo-head,.editor-matrix td.photo-col { left:32px; width:40px !important; min-width:40px !important; }
+  .editor-matrix .character-head,.editor-matrix td.character-col { left:72px; width:126px !important; min-width:126px !important; }
+  .editor-matrix .archetype-head,.editor-matrix .archetype-col { width:104px !important; min-width:104px !important; }
+  .editor-matrix thead .param-head { width:40px !important; min-width:40px !important; }
+  .editor-matrix td.character-col { padding:4px; }
+  .editor-matrix .portrait { width:32px; height:43px; }
+  .editor-matrix .matrix-name { font-size:.68rem; }
+  .editor-matrix .matrix-meta { gap:3px; }
+  .editor-matrix .matrix-hp { font-size:.58rem; }
+  .editor-matrix .param-head-content { grid-template-columns:minmax(0,1fr) 16px; gap:0; }
+  .editor-matrix .param-short-label { font-size:.55rem; }
+  button.sort-button,button.sort-button.matrix-sort-button { width:18px; min-width:18px; height:20px; min-height:20px; font-size:.61rem; }
+  button.mobile-sort-button { min-width:28px; min-height:28px; }
+  .notes { grid-template-columns:1fr; }
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { scroll-behavior:auto !important; transition-duration:.01ms !important; animation-duration:.01ms !important; }
+}
 </style>
 </head>
 <body>
 <main>
 <header class="hero">
   <div>
-    <div class="kicker">Naruto Lab · Accel 2 · SLPS-25837</div>
     <h1>Atributos dos personagens</h1>
-    <p class="subtitle">Comparação dos 74 perfis do catálogo. A tabela usa valores compactos e retratos do seletor para facilitar a leitura dos atributos e dos buffs registrados.</p>
-  </div>
-  <div class="hero-badges">
-    <span class="badge"><strong>74</strong> perfis</span>
-    <span class="badge"><strong>62</strong> retratos base</span>
-    <span class="badge"><strong>12</strong> formas LVL2</span>
+    <p class="subtitle">Consulte e compare os 74 perfis. Os valores do editor aparecem em uma tabela compacta, com os retratos e os arquétipos de cada personagem.</p>
   </div>
 </header>
 <section class="toolbar" aria-label="Filtros e comparação">
@@ -427,7 +535,7 @@ button.mobile-sort-button { min-width:36px; width:36px; padding:6px; }
 </div><section class="matrix-section" aria-label="Atributos do editor">
   <div class="matrix-intro"><strong>Parâmetros do editor</strong><span>Os fatores são exibidos em base 100 (1,00 = 100). Running Speed é MS e mantém o valor original, de 7 a 30. Frames, medidas e limites permanecem nas unidades do programa.</span></div>
   <div class="matrix-wrap"><table class="editor-matrix">
-    <caption>31 parâmetros em uma tabela compacta. Clique no ícone ao lado do nome da coluna para ordenar pelo máximo; clique novamente para inverter. Passe o cursor sobre o cabeçalho para ver o nome completo.</caption>
+    <caption>31 parâmetros em uma tabela compacta. Use ↕ para ordenar; o ícone muda para ↓ (maior primeiro) ou ↑ (menor primeiro). Passe o cursor sobre o cabeçalho para ver o nome completo.</caption>
     <thead>
       <tr class="group-row">
         <th rowspan="2" scope="col" class="identity-head id-head">ID</th>
