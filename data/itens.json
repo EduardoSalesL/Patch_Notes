@@ -1,0 +1,54 @@
+{
+  "title": "Itens",
+  "schema": "naruto-lab.items-catalog",
+  "schema_version": 1,
+  "status": "estrutura_pronta_dados_pendentes",
+  "empty_message": "O catálogo geral de itens será preenchido com registros extraídos e confirmados. Esta tabela define os campos de consulta.",
+  "columns": [
+    {
+      "key": "item_id",
+      "label": "ID item"
+    },
+    {
+      "key": "name",
+      "label": "Nome"
+    },
+    {
+      "key": "category",
+      "label": "Categoria"
+    },
+    {
+      "key": "damage",
+      "label": "Dano"
+    },
+    {
+      "key": "effect",
+      "label": "Efeito"
+    },
+    {
+      "key": "duration",
+      "label": "Duração"
+    },
+    {
+      "key": "activation",
+      "label": "Ativação"
+    },
+    {
+      "key": "mechanics",
+      "label": "Mecânica"
+    },
+    {
+      "key": "availability",
+      "label": "Disponibilidade"
+    },
+    {
+      "key": "status",
+      "label": "Confirmação"
+    },
+    {
+      "key": "source",
+      "label": "Fonte"
+    }
+  ],
+  "records": []
+}

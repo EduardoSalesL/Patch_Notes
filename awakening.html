@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#11171b">
+<title>Awakening e atributos · Naruto Lab</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1418;--surface:#151e23;--surface2:#19242a;--line:#2c3a40;--text:#edf1ed;--muted:#a4b0ad;--accent:#d9ae59;--accent-soft:#332b1e;--teal:#8bd0c2;--good:#9fceb7;--warn:#e3bd71;--bad:#e58c80;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-size:15px;line-height:1.45}
+main{width:min(1480px,100% - 40px);margin:0 auto;padding:26px 0 54px}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:30px;line-height:1.15;letter-spacing:-.035em;margin-bottom:7px}
+h2{font-size:21px;letter-spacing:-.02em;margin-bottom:4px}
+h3{font-size:16px;margin-bottom:7px}
+p{color:var(--muted);margin-bottom:0}
+header.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;margin-bottom:22px}
+.intro{max-width:760px}
+.intro p{max-width:68ch}
+.roster{display:grid;grid-template-columns:minmax(190px,.75fr) minmax(260px,1.25fr);gap:14px;padding:15px 0 17px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+label{display:block;color:var(--muted);font-size:13px;margin-bottom:6px}
+input,select{width:100%;height:43px;border:1px solid var(--line);border-radius:5px;background:#10181d;color:var(--text);padding:8px 11px;font:inherit}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.record-count{color:var(--muted);font-size:13px;text-align:right;white-space:nowrap}
+.tabs{display:flex;gap:24px;border-bottom:1px solid var(--line);margin:17px 0 21px}
+.tab{position:relative;border:0;background:none;color:var(--muted);padding:8px 0 12px;font:inherit;cursor:pointer}
+.tab[aria-selected=true]{color:var(--text);font-weight:650}
+.tab[aria-selected=true]:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent)}
+.profile-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:4px 0 15px;border-bottom:1px solid var(--line)}
+.profile-meta{color:var(--muted);font-variant-numeric:tabular-nums}
+.profile-meta strong{color:var(--teal);font-weight:650}
+.profile-address{text-align:right;color:var(--muted);font-size:13px}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;overflow-wrap:anywhere;color:#cad6d2}
+.effect-select{min-width:min(360px,100%)}
+.effect-bar{display:flex;align-items:end;justify-content:space-between;gap:18px;padding:15px 0 12px}
+.effect-context{max-width:700px;font-size:13px;color:var(--muted)}
+.effect-context strong{color:var(--text);font-weight:600}
+.notice{margin:12px 0 18px;padding:11px 13px;border-left:2px solid var(--accent);background:#171d20;color:#c6d0cc;font-size:14px}
+.equation{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:13px 0 15px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.equation .label{color:var(--accent);font-weight:700}
+.equation .number{font-size:20px;font-weight:650}
+.equation .operator{color:var(--muted)}
+.equation .total{color:var(--good)}
+.equation small{color:var(--muted);font-size:13px}
+.calc-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+.calc-table{table-layout:fixed}
+.calc-table col:nth-child(1){width:39%}
+.calc-table col:nth-child(2),.calc-table col:nth-child(3),.calc-table col:nth-child(4){width:20.33%}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+thead th{position:sticky;top:0;background:#131b20;color:var(--muted);font-size:13px;font-weight:600;text-align:right}
+thead th:first-child{text-align:left}
+.calc-table tbody th{text-align:left;font-weight:560}
+.calc-table td{text-align:right;font-variant-numeric:tabular-nums}
+.calc-table td strong{font-size:16px;font-weight:650}
+.calc-table tbody tr:not(.group-row):nth-child(even){background:rgba(255,255,255,.018)}
+.calc-table tbody tr:hover{background:#1a272c}
+.group-row th{padding:17px 12px 7px;border-bottom:1px solid #405056;background:transparent;color:var(--accent);font-size:13px;font-weight:700;text-align:left}
+.sub-label{display:block;color:var(--muted);font-size:12px;font-weight:400;margin-top:2px}
+.factor.up{color:var(--good)}.factor.down{color:var(--bad)}.factor.neutral{color:var(--muted)}
+.unmapped{color:#8d9b97;font-size:13px}
+.result strong{color:var(--text)}
+.result.attack strong{color:#f1d18e}
+.empty{padding:18px 0;color:var(--muted)}
+.hidden{display:none!important}
+.tech-section{padding:17px 0 21px;border-bottom:1px solid var(--line)}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:9px}
+.section-head p{font-size:13px}
+.tech-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.tech-group{min-width:0}
+.tech-table{font-size:13px}
+.tech-table th{text-align:left;font-weight:500}
+.tech-table td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tech-table small{display:block;color:var(--muted);font-size:12px;white-space:normal;overflow-wrap:anywhere}
+.address{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.activation-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 22px}
+.activation-item{padding:7px 0;border-bottom:1px solid var(--line)}
+.activation-item span{display:block;color:var(--muted);font-size:13px}
+.activation-item strong{font-weight:600;overflow-wrap:anywhere}
+.effects-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 30px}
+.effect-block{min-width:0}
+.effect-block h3{padding-bottom:8px;border-bottom:1px solid var(--line)}
+.effect-block>p{font-size:13px;margin-bottom:7px}
+.effect-fields{font-size:13px}
+.effect-fields th{text-align:left;font-weight:500}
+.effect-fields td{text-align:right;font-variant-numeric:tabular-nums}
+.effect-fields small{display:block;color:var(--muted);font-size:12px;white-space:normal;overflow-wrap:anywhere}
+.relations{margin-top:9px;color:var(--muted);font-size:13px}
+.relations ul{margin:5px 0 0;padding-left:18px}
+.relations li{margin:3px 0}
+.related-base{padding:12px 0;border-top:1px dashed var(--line);color:var(--muted)}
+details{margin-top:11px;color:var(--muted);font-size:13px}
+summary{cursor:pointer;color:var(--teal)}
+.footer{padding-top:18px;color:var(--muted);font-size:13px}
+@media(max-width:850px){main{width:min(100% - 28px,720px)}.tech-groups{grid-template-columns:repeat(2,minmax(0,1fr))}.activation-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.effects-list{grid-template-columns:1fr}}
+@media(max-width:600px){main{width:calc(100% - 28px);padding:20px 0 38px}header.page-head{display:block;margin-bottom:16px}.record-count{text-align:left;margin-top:8px}h1{font-size:26px}.roster{grid-template-columns:1fr;gap:11px}.tabs{gap:19px;margin:15px 0 17px}.tab{font-size:14px}.profile-head{display:block}.profile-address{text-align:left;margin-top:8px}.effect-bar{display:block}.effect-select{min-width:0}.effect-context{margin-top:8px}.calc-wrap{overflow:visible}.calc-table,.calc-table tbody,.calc-table tr,.calc-table th,.calc-table td{display:block;width:100%}.calc-table colgroup,.calc-table thead{display:none}.calc-table tbody tr:not(.group-row){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:10px 9px;border-bottom:1px solid var(--line)}.calc-table tbody tr:not(.group-row) th{grid-column:1/-1;padding:0 0 3px;border:0}.calc-table td{padding:0;border:0;text-align:left}.calc-table td:before{content:attr(data-label);display:block;color:var(--muted);font-size:12px;margin-bottom:2px}.calc-table td strong{font-size:15px}.group-row th{padding:17px 8px 7px}.tech-groups{grid-template-columns:1fr;gap:18px}.activation-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px}.tech-table{font-size:13px}.tech-table th,.tech-table td{padding:8px 5px}.section-head{display:block}.section-head p{margin-top:3px}.notice{font-size:13px;padding:9px 10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-brand" href="index.html"><span class="site-mark">NL</span><span><strong>Naruto Lab</strong><small>Accel 2 · SLPS-25837</small></span></a>
+    <nav class="site-nav" aria-label="Navegação principal">
+      <details class="site-dropdown active">
+        <summary>Personagens <span aria-hidden="true">⌄</span></summary>
+        <div class="site-submenu">
+        <a href="personagens.html">Visão geral</a>
+        <a href="atributos-personagens.html">Atributos</a>
+        <a href="awakening.html" aria-current="page">Awakening</a>
+        <a href="ougi.html">Ougi</a>
+        <a href="moveset.html">Moveset</a>
+        <a href="item-especial.html">Item Especial</a>
+        </div>
+      </details>
+      <a class="site-nav-link" href="itens.html">Itens</a>
+      <a class="site-nav-link" href="relatorios.html">Relatórios</a>
+    </nav>
+  </div>
+</header>
+<main>
+<header class="page-head">
+  <div class="intro">
+    <h1>Como o Awakening altera os atributos</h1>
+    <p>Escolha um dos 74 perfis e um efeito catalogado. Compare os valores base com uma prévia dos multiplicadores.</p>
+  </div>
+  <div class="record-count" id="recordCount"></div>
+</header>
+<section class="roster" aria-label="Selecionar personagem">
+  <div><label for="profileSearch">Filtrar por nome, código ou ID</label><input id="profileSearch" type="search" placeholder="Ex.: FIR, Zabuza, 42" autocomplete="off"></div>
+  <div><label for="profileSelect">Personagem</label><select id="profileSelect"></select></div>
+</section>
+<nav class="tabs" role="tablist" aria-label="Visualização">
+  <button class="tab" role="tab" id="tab-calc" aria-selected="true" aria-controls="calcView">Comparar atributos</button>
+  <button class="tab" role="tab" id="tab-tech" aria-selected="false" aria-controls="techView">Dados técnicos</button>
+</nav>
+<p id="loadStatus" class="site-loading">Carregando catálogo de atributos e Awakening...</p>
+<section id="calcView" role="tabpanel" aria-labelledby="tab-calc">
+  <header class="profile-head">
+    <div><h2 id="profileName"></h2><div class="profile-meta" id="profileMeta"></div></div>
+    <div class="profile-address" id="recordAddress"></div>
+  </header>
+  <div class="effect-bar">
+    <div class="effect-select"><label for="effectSelect">Awakening / efeito ligado</label><select id="effectSelect"></select></div>
+    <div class="effect-context" id="effectContext"></div>
+  </div>
+  <div id="attackEquation" class="equation hidden" aria-live="polite"></div>
+  <div class="calc-wrap"><table class="calc-table" id="calcTable"></table></div>
+  <div id="relatedBase"></div>
+</section>
+<section id="techView" class="hidden" role="tabpanel" aria-labelledby="tab-tech"></section>
+<footer class="footer">Fonte: <code>SLPS_258.37</code> · dados estáticos do ELF japonês. A prévia não confirma execução em luta. Leia o método e as origens dos vínculos na aba de dados técnicos.</footer>
+</main>
+<script>
+'use strict';
+const loadStatus=document.getElementById('loadStatus');
+fetch('data/awakening_74_31_atributos_efeitos_elf_jp.json')
+  .then(function(response){if(!response.ok)throw new Error('HTTP '+response.status);return response.json();})
+  .then(function(DATA){
+loadStatus.classList.add('hidden');
+const profileSelect = document.getElementById('profileSelect');
+const searchInput = document.getElementById('profileSearch');
+const effectSelect = document.getElementById('effectSelect');
+const defs = DATA.dictionaries.character_parameters_31;
+const effectDefs = DATA.dictionaries.awakening_effect_record_fields;
+const displayLabels = DATA.presentation.display_labels;
+const rules = DATA.presentation.calculation_rules;
+const effects = new Map(DATA.effects.map(function(x){return [x.effect_id,x]}));
+function esc(value){return String(value===null||value===undefined?'':value).replace(/[&<>"']/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]})}
+function fmt(value){if(value===null||value===undefined||!Number.isFinite(Number(value)))return '—';return new Intl.NumberFormat('pt-BR',{minimumFractionDigits:0,maximumFractionDigits:2}).format(Number(value))}
+const base100Fields=new Set(['Strength','Defense','Item Status Multiplier','Healing Multiplier','Chakra Recovery Speed','Damage Knockback','Attack Knockback','Weight']);
+function fmtBase(def,value){return fmt(Number(value)*(base100Fields.has(def.editor_label)?100:1))}
+function fmtTotal(def,value){return fmt(Number(value)*(base100Fields.has(def.editor_label)?100:1))}
+function labelFor(def){return displayLabels.character_parameters_31[def.editor_label]||def.display_label||def.editor_label}
+function profileLabel(x){return String(x.profile.internal_id).padStart(2,'0')+' · '+x.profile.code+' · '+x.profile.name+' · '+x.profile.form}
+function dedupeLinks(profile){const seen=new Set();return profile.awakening_and_ougi_effect_links.filter(function(link){if(seen.has(link.effect_id))return false;seen.add(link.effect_id);return true})}
+function ougiContext(link){const src=(link.relationship_sources||[]).filter(function(x){return x.source_collection==='colecoes.ougis'});if(!src.length)return 'Vínculo estático; gatilho e aplicação em luta ainda não confirmados.';return Array.from(new Set(src.map(function(x){return [x.ougi_type?'Ougi '+x.ougi_type:null,x.ougi_id!==undefined?'#'+x.ougi_id:null,x.level!==undefined?'nível '+x.level:null,x.chakra_cost!==undefined?'custo '+fmt(x.chakra_cost):null].filter(Boolean).join(' · ')}))).join(' / ')}
+function sourceLine(src){const parts=[];if(src.ougi_type)parts.push(src.ougi_type);if(src.ougi_id!==undefined)parts.push('Ougi #'+src.ougi_id);if(src.level!==undefined)parts.push('nível '+src.level);if(src.chakra_cost!==undefined)parts.push('custo '+fmt(src.chakra_cost));if(src.availability_condition)parts.push(src.availability_condition);if(src.direct_list)parts.push('lista direta: '+src.direct_list);if(src.relationship_kind)parts.push(src.relationship_kind);return parts.join(' · ')||src.source_collection||'Vínculo catalogado'}
+function setEffectOptions(profile){const links=dedupeLinks(profile);const profileCode=profile.profile.code;const previous=effectSelect.dataset.profileCode===profileCode?effectSelect.value:"";effectSelect.dataset.profileCode=profileCode;if(!links.length){effectSelect.innerHTML='<option value="">Sem efeito ligado diretamente</option>';effectSelect.disabled=true;return []}effectSelect.disabled=false;effectSelect.innerHTML=links.map(function(x){return '<option value="'+x.effect_id+'">E'+x.effect_id+' · '+esc(ougiContext(x))+'</option>'}).join("");if(links.some(function(x){return String(x.effect_id)===previous}))effectSelect.value=previous;else effectSelect.value=String(links[0].effect_id);return links}
+function populateProfiles(){const q=searchInput.value.trim().toLocaleLowerCase('pt-BR');const list=DATA.profiles.filter(function(x){return profileLabel(x).toLocaleLowerCase('pt-BR').includes(q)});const prev=profileSelect.value;profileSelect.innerHTML=list.map(function(x){return '<option value="'+esc(x.profile.code)+'">'+esc(profileLabel(x))+'</option>'}).join('');if(!list.length){profileSelect.innerHTML='<option value="">Nenhum perfil encontrado</option>';document.getElementById('profileName').textContent='Nenhum perfil encontrado';document.getElementById('profileMeta').textContent='Ajuste o filtro para continuar.';document.getElementById('recordAddress').textContent='';document.getElementById('calcTable').innerHTML='<tbody><tr><td class="empty">Nenhum perfil corresponde ao filtro.</td></tr></tbody>';document.getElementById('techView').innerHTML='';return}if(list.some(function(x){return x.profile.code===prev}))profileSelect.value=prev;else if(list.some(function(x){return x.profile.code==='FIR'}))profileSelect.value='FIR';else profileSelect.value=list[0].profile.code;render()}
+function renderCalculation(profile,link,effect){const formula=document.getElementById('attackEquation');const ruleAttack=rules.find(function(x){return x.display_label==='Attack (ATQ)'});const baseAttack=profile.character_record.attributes[ruleAttack.base_parameter_key];const attackFactor=effect&&effect.fields[ruleAttack.awakening_multiplier_key];if(baseAttack&&attackFactor){formula.classList.remove('hidden');formula.innerHTML='<span class="label">ATQ</span><span class="number">'+fmt(Number(baseAttack.value)*100)+'</span><span class="operator">×</span><span class="number">'+fmt(attackFactor.value)+'</span><span class="operator">=</span><span class="number total">'+fmt(Number(baseAttack.value)*Number(attackFactor.value)*100)+'</span>'}else{formula.classList.add('hidden');formula.textContent=''}
+if(!effect){document.getElementById('calcTable').innerHTML='<tbody><tr><td class="empty">Não há efeito direto para calcular neste perfil.</td></tr></tbody>';document.getElementById('effectContext').textContent='';const related=profile.related_base_profile_ougi_effects||[];document.getElementById('relatedBase').innerHTML=related.length?'<div class="related-base"><strong>Referência do perfil base '+esc(profile.profile.base_code)+'</strong><p>Estes efeitos estão ligados ao Ougi do perfil base. Não são aplicados automaticamente a esta forma.</p><ul>'+related.map(function(x){return '<li>E'+x.effect_id+' · '+esc(x.ougi_type)+' #'+x.ougi_id+' · nível '+x.level+' · custo '+fmt(x.chakra_cost)+'</li>'}).join('')+'</ul></div>':'';return}
+document.getElementById('effectContext').innerHTML='<strong>Origem:</strong> '+esc(ougiContext(link))+'<br><span>'+esc(link.runtime_application_status||'Vínculo estático')+'</span>';const attr=profile.character_record.attributes;let rows='';['Atributos base','Mobilidade no solo','Mobilidade no ar'].forEach(function(group){rows+='<tbody><tr class="group-row"><th colspan="4">'+esc(group)+'</th></tr>';defs.filter(function(d){return d.group===group}).forEach(function(def){const base=attr[def.editor_label];if(!base)return;const rule=rules.find(function(x){return x.base_parameter_key===def.editor_label});const mult=rule&&effect.fields[rule.awakening_multiplier_key];const canCalc=Boolean(rule&&mult&&Number.isFinite(Number(base.value))&&Number.isFinite(Number(mult.value)));const cls=canCalc?(Number(mult.value)>1?'up':Number(mult.value)<1?'down':'neutral'):'';rows+='<tr><th scope="row">'+esc(labelFor(def))+'<span class="sub-label">'+(rule&&rule.status==='candidate'?'Candidato':'')+'</span></th><td data-label="Base"><strong>'+esc(fmtBase(def,base.value))+'</strong></td><td data-label="Fator Awakening">'+(canCalc?'<span class="factor '+cls+'">× '+esc(fmt(mult.value))+'</span>':'<span class="unmapped">Sem pareamento</span>')+'</td><td data-label="Total estimado" class="result '+(rule&&rule.display_label==='Attack (ATQ)'?'attack':'')+'">'+(canCalc?'<strong>'+esc(fmtTotal(def,base.value*mult.value))+'</strong>':'<span class="unmapped">—</span>')+'</td></tr>'});rows+='</tbody>'});document.getElementById('calcTable').innerHTML='<colgroup><col><col><col><col></colgroup><thead><tr><th>Atributo</th><th>Base</th><th>Fator Awakening</th><th>Total estimado</th></tr></thead>'+rows;document.getElementById('relatedBase').innerHTML=''}
+function technicalRows(profile,group){const attr=profile.character_record.attributes;return defs.filter(function(d){return d.group===group}).map(function(def){const item=attr[def.editor_label];return '<tr><th scope="row">'+esc(labelFor(def))+'<small>Campo ELF: '+esc(def.source_property)+'</small></th><td>'+esc(fmt(item.value))+'<small>'+esc(item.raw_word_hex)+'</small></td><td><small class="address">EE '+esc(item.ee_ram_address)+'<br>ELF '+esc(item.elf_file_offset)+'</small></td></tr>'}).join('')}
+function renderTechnical(profile,links){const record=profile.character_record;const a=profile.awakening_activation_static;const trigger=a.trigger_record||{};const activation=[['Activation Type',trigger['Activation Type']?trigger['Activation Type'].raw_mask:'—'],['PL Sound',trigger['PL Sound']?trigger['PL Sound'].value_signed:'—'],['Condição catalogada',a.catalog_condition||'—'],['Limiar de HP',a.catalog_hp_threshold_percent===null?'—':(a.catalog_hp_threshold_percent===undefined?'—':fmt(a.catalog_hp_threshold_percent)+'%')],['Limiar de combo',a.catalog_combo_threshold===undefined?'—':a.catalog_combo_threshold],['Limiar de armas',a.catalog_weapon_threshold===undefined?'—':a.catalog_weapon_threshold],['Animação ID',a.catalog_animation_id===undefined?'—':a.catalog_animation_id],['Endereço do registro',record.record_ee_ram_address],['Offset do ELF',record.record_elf_file_offset]];const groups=['Atributos base','Mobilidade no solo','Mobilidade no ar'];const groupHtml=groups.map(function(g){return '<section class="tech-group"><h3>'+esc(g)+'</h3><table class="tech-table"><tbody>'+technicalRows(profile,g)+'</tbody></table></section>'}).join('');const effectsHtml=links.length?links.map(function(link){const effect=effects.get(link.effect_id);if(!effect)return '';const rows=effectDefs.map(function(def){const item=effect.fields[def.editor_label];if(!item)return '';const display=displayLabels.awakening_effect_record_fields[def.editor_label]||def.editor_label;return '<tr><th scope="row">'+esc(display)+'<small>Campo do editor: '+esc(def.editor_label)+' · '+esc(def.source_property)+' · '+esc(def.storage_type)+'</small></th><td>'+esc(fmt(item.editor_display_value===undefined?item.value:item.editor_display_value))+'<small>'+esc(item.raw_word_hex)+' · EE '+esc(item.ee_ram_address)+'</small></td></tr>'}).join('');const relations=(link.relationship_sources||[]).map(function(src){return '<li>'+esc(sourceLine(src))+(src.source_va?' · '+esc(src.source_va):'')+'</li>'}).join('');return '<section class="effect-block"><h3>E'+effect.effect_id+' · '+esc(ougiContext(link))+'</h3><p>Visão do registro '+esc(effect.record_view_ee_address)+' · entrada da tabela '+esc(effect.ghidra_table_entry_ee_address)+' · '+esc(link.runtime_application_status||'vínculo estático')+'</p><table class="effect-fields"><tbody>'+rows+'</tbody></table><div class="relations"><strong>Origens registradas</strong><ul>'+relations+'</ul></div></section>'}).join(''):'<p class="empty">Este perfil não tem efeito direto ligado no catálogo.</p>';const related=profile.related_base_profile_ougi_effects||[];const relatedHtml=related.length?'<div class="related-base"><strong>Referência do perfil base '+esc(profile.profile.base_code)+'</strong><p>Esses Ougis pertencem ao perfil base. A associação como Awakening próprio desta forma permanece pendente.</p><ul>'+related.map(function(x){return '<li>E'+x.effect_id+' · '+esc(x.ougi_type)+' #'+x.ougi_id+' · nível '+x.level+' · custo '+fmt(x.chakra_cost)+'</li>'}).join('')+'</ul></div>':'';const raw=record.unlabelled_record_fields||{};const rawRows=Object.keys(raw).map(function(k){return '<tr><th>'+esc(k)+'</th><td>'+esc(fmt(raw[k].value))+' · '+esc(raw[k].raw_word_hex)+'</td><td>'+esc(raw[k].ee_ram_address)+'</td></tr>'}).join('');return '<header class="profile-head"><div><h2>Dados técnicos do perfil</h2><div class="profile-meta">'+esc(profile.profile.code)+' · ID '+profile.profile.internal_id+' · '+esc(profile.profile.form)+'</div></div><div class="profile-address">EE <code>'+esc(record.record_ee_ram_address)+'</code><br>ELF <code>'+esc(record.record_elf_file_offset)+'</code></div></header><section class="tech-section"><div class="section-head"><h3>31 parâmetros do personagem</h3><p>Valores e endereços do ELF japonês</p></div><div class="tech-groups">'+groupHtml+'</div>'+(rawRows?'<details><summary>Campos adicionais sem rótulo no editor</summary><table class="tech-table"><tbody>'+rawRows+'</tbody></table></details>':'')+'</section><section class="tech-section"><div class="section-head"><h3>Ativação e contexto catalogado</h3><p>Os vínculos estáticos não confirmam a execução em luta.</p></div><div class="activation-grid">'+activation.map(function(x){return '<div class="activation-item"><span>'+esc(x[0])+'</span><strong>'+esc(String(x[1]))+'</strong></div>'}).join('')+'</div><p style="margin-top:10px">'+esc(a.interpretation_limit||'')+'</p></section><section class="tech-section"><div class="section-head"><h3>Efeitos ligados a Awakening e Ougi</h3><p>'+links.length+' registro(s) direto(s) neste perfil</p></div><div class="effects-list">'+effectsHtml+'</div>'+relatedHtml+'</section>'}
+function render(){const profile=DATA.profiles.find(function(x){return x.profile.code===profileSelect.value});if(!profile)return;document.getElementById('profileName').textContent=profile.profile.name;document.getElementById('profileMeta').innerHTML='<strong>'+esc(profile.profile.code)+'</strong> · ID '+profile.profile.internal_id+' · '+esc(profile.profile.form);document.getElementById('recordAddress').innerHTML='EE <code>'+esc(profile.character_record.record_ee_ram_address)+'</code><br>ELF <code>'+esc(profile.character_record.record_elf_file_offset)+'</code>';const links=setEffectOptions(profile);const selected=links.find(function(x){return String(x.effect_id)===effectSelect.value})||links[0];if(selected)effectSelect.value=String(selected.effect_id);const effect=selected?effects.get(selected.effect_id):null;renderCalculation(profile,selected,effect);document.getElementById('techView').innerHTML=renderTechnical(profile,profile.awakening_and_ougi_effect_links)}
+function chooseMode(mode){document.getElementById('calcView').classList.toggle('hidden',mode!=='calc');document.getElementById('techView').classList.toggle('hidden',mode!=='tech');document.getElementById('tab-calc').setAttribute('aria-selected',mode==='calc'?'true':'false');document.getElementById('tab-tech').setAttribute('aria-selected',mode==='tech'?'true':'false')}
+document.getElementById('recordCount').textContent=DATA.profiles.length+' perfis · '+defs.length+' parâmetros por perfil · '+DATA.effects.length+' efeitos catalogados';
+searchInput.addEventListener('input',populateProfiles);profileSelect.addEventListener('change',render);effectSelect.addEventListener('change',render);document.getElementById('tab-calc').addEventListener('click',function(){chooseMode('calc')});document.getElementById('tab-tech').addEventListener('click',function(){chooseMode('tech')});populateProfiles();
+  })
+  .catch(function(error){
+    loadStatus.textContent='Não foi possível carregar o JSON de Awakening. Confirme o arquivo em data/ e recarregue a página.';
+    loadStatus.classList.remove('hidden');
+    console.error('Falha no catálogo de Awakening:',error);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1120">
+  <title>Moveset · Naruto Lab</title>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-brand" href="index.html"><span class="site-mark">NL</span><span><strong>Naruto Lab</strong><small>Accel 2 · SLPS-25837</small></span></a>
+    <nav class="site-nav" aria-label="Navegação principal">
+      <details class="site-dropdown active">
+        <summary>Personagens <span aria-hidden="true">⌄</span></summary>
+        <div class="site-submenu">
+        <a href="personagens.html">Visão geral</a>
+        <a href="atributos-personagens.html">Atributos</a>
+        <a href="awakening.html">Awakening</a>
+        <a href="ougi.html">Ougi</a>
+        <a href="moveset.html" aria-current="page">Moveset</a>
+        <a href="item-especial.html">Item Especial</a>
+        </div>
+      </details>
+      <a class="site-nav-link" href="itens.html">Itens</a>
+      <a class="site-nav-link" href="relatorios.html">Relatórios</a>
+    </nav>
+  </div>
+</header>
+<main class="site-page">
+  <div class="site-intro">
+    <span class="site-kicker">PERSONAGENS · MOVESET</span>
+    <h1>Moveset, golpes e animações</h1>
+    <p>Lista de ataques por perfil. Cada linha poderá ligar o comando do jogador ao action slot, arquivo ANM, dano e medições de frames.</p>
+  </div>
+  <div class="site-note">Startup, Active, Recovery, hitstun e dano ficam identificados como medidos, extraídos ou pendentes quando os dados forem incluídos.</div>
+  <section class="site-panel" data-catalog-root data-catalog-source="data/moveset.json">
+    <div class="catalog-toolbar">
+      <input class="catalog-search" data-catalog-filter type="search" placeholder="Filtrar registros..." aria-label="Filtrar registros">
+      <span class="catalog-count" data-catalog-count>Carregando JSON...</span>
+    </div>
+    <div class="catalog-scroll">
+      <table class="catalog-table"><thead></thead><tbody></tbody></table>
+    </div>
+    <p class="catalog-state" data-catalog-state>Carregando catálogo local...</p>
+  </section>
+  <footer class="site-footer">Dados locais do Naruto Lab · sem valores de exemplo inventados.</footer>
+</main>
+<script src="catalog-renderer.js" defer></script>
+</body>
+</html>

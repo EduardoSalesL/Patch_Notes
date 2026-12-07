@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1120">
+  <title>Ougi · Naruto Lab</title>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-brand" href="index.html"><span class="site-mark">NL</span><span><strong>Naruto Lab</strong><small>Accel 2 · SLPS-25837</small></span></a>
+    <nav class="site-nav" aria-label="Navegação principal">
+      <details class="site-dropdown active">
+        <summary>Personagens <span aria-hidden="true">⌄</span></summary>
+        <div class="site-submenu">
+        <a href="personagens.html">Visão geral</a>
+        <a href="atributos-personagens.html">Atributos</a>
+        <a href="awakening.html">Awakening</a>
+        <a href="ougi.html" aria-current="page">Ougi</a>
+        <a href="moveset.html">Moveset</a>
+        <a href="item-especial.html">Item Especial</a>
+        </div>
+      </details>
+      <a class="site-nav-link" href="itens.html">Itens</a>
+      <a class="site-nav-link" href="relatorios.html">Relatórios</a>
+    </nav>
+  </div>
+</header>
+<main class="site-page">
+  <div class="site-intro">
+    <span class="site-kicker">PERSONAGENS · OUGI</span>
+    <h1>Ougis por personagem</h1>
+    <p>Comando, nível, custo de chakra, registro de efeito e vínculo com ACT/ANM. Um personagem pode ter vários Ougis; cada vínculo aparece em uma linha.</p>
+  </div>
+  <div class="site-note">Os IDs e custos serão preenchidos a partir do catálogo japonês. A tabela não trata um vínculo estático como prova de execução em combate.</div>
+  <section class="site-panel" data-catalog-root data-catalog-source="data/ougi.json">
+    <div class="catalog-toolbar">
+      <input class="catalog-search" data-catalog-filter type="search" placeholder="Filtrar registros..." aria-label="Filtrar registros">
+      <span class="catalog-count" data-catalog-count>Carregando JSON...</span>
+    </div>
+    <div class="catalog-scroll">
+      <table class="catalog-table"><thead></thead><tbody></tbody></table>
+    </div>
+    <p class="catalog-state" data-catalog-state>Carregando catálogo local...</p>
+  </section>
+  <footer class="site-footer">Dados locais do Naruto Lab · sem valores de exemplo inventados.</footer>
+</main>
+<script src="catalog-renderer.js" defer></script>
+</body>
+</html>

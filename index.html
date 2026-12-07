@@ -20,7 +20,7 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 2rem 1rem;
+      padding: 0 1rem 2rem;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg);
       color: var(--text);
@@ -193,15 +193,32 @@
       color: var(--muted);
     }
   </style>
+  <link rel="stylesheet" href="site.css">
 </head>
 <body>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-brand" href="index.html" aria-current="page"><span class="site-mark">NL</span><span><strong>Naruto Lab</strong><small>Accel 2 · SLPS-25837</small></span></a>
+    <nav class="site-nav" aria-label="Navegação principal">
+      <details class="site-dropdown">
+        <summary>Personagens <span aria-hidden="true">⌄</span></summary>
+        <div class="site-submenu">
+        <a href="personagens.html">Visão geral</a>
+        <a href="atributos-personagens.html">Atributos</a>
+        <a href="awakening.html">Awakening</a>
+        <a href="ougi.html">Ougi</a>
+        <a href="moveset.html">Moveset</a>
+        <a href="item-especial.html">Item Especial</a>
+        </div>
+      </details>
+      <a class="site-nav-link" href="itens.html">Itens</a>
+      <a class="site-nav-link" href="relatorios.html">Relatórios</a>
+    </nav>
+  </div>
+</header>
   <div class="container">
     <header>
       <h1>Patch Notes de Mecânicas de Combate — Rascunho</h1>
-      <nav class="site-nav" aria-label="Páginas">
-        <a href="index.html" aria-current="page">Patch Notes</a>
-        <a href="atributos-personagens.html">Atributos dos personagens</a>
-      </nav>
       <div class="meta-grid">
         <div><strong>Estado:</strong> Rascunho para conferência com Marcus.</div>
         <div><strong>Fonte:</strong> <code>main</code> em 04/12/2026, commit <code>bf2e461fdaaf09d1bdfa977702ab231852ab8603</code>.</div>

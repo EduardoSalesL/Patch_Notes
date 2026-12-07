@@ -1,0 +1,58 @@
+{
+  "title": "Ougi por personagem",
+  "schema": "naruto-lab.ougi-catalog",
+  "schema_version": 1,
+  "status": "estrutura_pronta_dados_pendentes",
+  "empty_message": "Os registros de Ougi serão preenchidos quando o catálogo for confirmado. Nenhum valor de combate foi presumido.",
+  "columns": [
+    {
+      "key": "profile_id",
+      "label": "ID perfil"
+    },
+    {
+      "key": "profile_code",
+      "label": "Código"
+    },
+    {
+      "key": "character",
+      "label": "Personagem / forma"
+    },
+    {
+      "key": "ougi_id",
+      "label": "Ougi ID"
+    },
+    {
+      "key": "tier",
+      "label": "Nível"
+    },
+    {
+      "key": "command",
+      "label": "Comando"
+    },
+    {
+      "key": "chakra_cost",
+      "label": "Custo de chakra"
+    },
+    {
+      "key": "effect_id",
+      "label": "ID do efeito"
+    },
+    {
+      "key": "act",
+      "label": "ACT / slot"
+    },
+    {
+      "key": "anm",
+      "label": "ANM"
+    },
+    {
+      "key": "status",
+      "label": "Confirmação"
+    },
+    {
+      "key": "source",
+      "label": "Fonte"
+    }
+  ],
+  "records": []
+}

@@ -1,0 +1,70 @@
+{
+  "title": "Moveset por personagem",
+  "schema": "naruto-lab.moveset-catalog",
+  "schema_version": 1,
+  "status": "estrutura_pronta_dados_pendentes",
+  "empty_message": "A tabela está pronta para receber os ataques. Os campos de frame data e dano permanecem vazios até medição ou confirmação.",
+  "columns": [
+    {
+      "key": "profile_id",
+      "label": "ID perfil"
+    },
+    {
+      "key": "profile_code",
+      "label": "Código"
+    },
+    {
+      "key": "character",
+      "label": "Personagem / forma"
+    },
+    {
+      "key": "command",
+      "label": "Comando"
+    },
+    {
+      "key": "category",
+      "label": "Categoria"
+    },
+    {
+      "key": "act",
+      "label": "ACT / slot"
+    },
+    {
+      "key": "anm",
+      "label": "ANM"
+    },
+    {
+      "key": "animation_speed",
+      "label": "Velocidade ANM"
+    },
+    {
+      "key": "startup",
+      "label": "Startup"
+    },
+    {
+      "key": "active",
+      "label": "Active"
+    },
+    {
+      "key": "recovery",
+      "label": "Recovery"
+    },
+    {
+      "key": "damage",
+      "label": "Dano"
+    },
+    {
+      "key": "hitstun",
+      "label": "Hitstun"
+    },
+    {
+      "key": "status",
+      "label": "Confirmação"
+    },
+    {
+      "key": "source",
+      "label": "Fonte"
+    }
+  ],
+  "records": []
+}

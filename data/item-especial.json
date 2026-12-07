@@ -1,0 +1,74 @@
+{
+  "title": "Projétil base e item especial",
+  "schema": "naruto-lab.character-special-item-catalog",
+  "schema_version": 1,
+  "status": "estrutura_pronta_dados_pendentes",
+  "empty_message": "Os dados de projétil e item inicial serão preenchidos após catalogação. Não há valores de dano, velocidade ou duração presumidos.",
+  "columns": [
+    {
+      "key": "profile_id",
+      "label": "ID perfil"
+    },
+    {
+      "key": "profile_code",
+      "label": "Código"
+    },
+    {
+      "key": "character",
+      "label": "Personagem / forma"
+    },
+    {
+      "key": "projectile_id",
+      "label": "Projétil base ID"
+    },
+    {
+      "key": "projectile",
+      "label": "Projétil base"
+    },
+    {
+      "key": "projectile_speed",
+      "label": "Velocidade"
+    },
+    {
+      "key": "projectile_hits",
+      "label": "Hits"
+    },
+    {
+      "key": "projectile_damage",
+      "label": "Dano do projétil"
+    },
+    {
+      "key": "starting_item_id",
+      "label": "Item inicial ID"
+    },
+    {
+      "key": "starting_item",
+      "label": "Item especial inicial"
+    },
+    {
+      "key": "item_damage",
+      "label": "Dano"
+    },
+    {
+      "key": "item_effect",
+      "label": "Efeito"
+    },
+    {
+      "key": "duration",
+      "label": "Duração"
+    },
+    {
+      "key": "mechanics",
+      "label": "Mecânica"
+    },
+    {
+      "key": "status",
+      "label": "Confirmação"
+    },
+    {
+      "key": "source",
+      "label": "Fonte"
+    }
+  ],
+  "records": []
+}
