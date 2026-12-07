@@ -349,6 +349,25 @@ button.active,.mobile-sort-button.selected { color:#0c0e12; background:#ff6b2b; 
   .editor-matrix tbody tr:nth-child(even) td { background:#191d26; }
   .editor-matrix tbody tr:hover td { background:#202630; }
 }
+
+/* Ordenação compacta: um único ícone junto ao título da coluna. */
+.sortable-heading { gap:4px; }
+.sort-buttons { display:none; }
+button.sort-button {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:17px; min-width:17px; height:17px; min-height:17px;
+  padding:0; color:#8493a8; background:transparent; border:0;
+  border-radius:4px; font-size:.72rem; line-height:1; cursor:pointer;
+}
+button.sort-button:hover { color:#e8edf7; background:#263550; }
+button.sort-button.selected { color:#ff9a59; background:rgba(255,107,43,.12); }
+.param-head-content { flex-direction:row; gap:2px; }
+.param-short-label { flex:1 1 auto; min-width:0; }
+button.sort-button.matrix-sort-button {
+  flex:none; width:12px; min-width:12px; height:15px; min-height:15px;
+  font-size:.62rem; padding:0; border-radius:3px;
+}
+button.mobile-sort-button { min-width:36px; width:36px; padding:6px; }
 </style>
 </head>
 <body>
@@ -403,13 +422,12 @@ button.active,.mobile-sort-button.selected { color:#0c0e12; background:#ff6b2b; 
     </select>
   </label>
   <div class="mobile-sort-buttons" role="group" aria-label="Ordem dos valores">
-    <button type="button" class="mobile-sort-button" data-sort-direction="asc" aria-label="Menor primeiro" title="Menor primeiro">↑</button>
-    <button type="button" class="mobile-sort-button" data-sort-direction="desc" aria-label="Maior primeiro" title="Maior primeiro">↓</button>
+    <button type="button" id="mobile-sort-toggle" class="mobile-sort-button" aria-label="Alternar ordem da coluna" title="Clique para ordenar">↕</button>
   </div>
 </div><section class="matrix-section" aria-label="Atributos do editor">
   <div class="matrix-intro"><strong>Parâmetros do editor</strong><span>Os fatores são exibidos em base 100 (1,00 = 100). Running Speed é MS e mantém o valor original, de 7 a 30. Frames, medidas e limites permanecem nas unidades do programa.</span></div>
   <div class="matrix-wrap"><table class="editor-matrix">
-    <caption>31 parâmetros em uma tabela compacta. ↑ ordena do menor para o maior; ↓ coloca o maior no topo. Passe o cursor sobre o cabeçalho para ver o nome completo.</caption>
+    <caption>31 parâmetros em uma tabela compacta. Clique no ícone ao lado do nome da coluna para ordenar pelo máximo; clique novamente para inverter. Passe o cursor sobre o cabeçalho para ver o nome completo.</caption>
     <thead>
       <tr class="group-row">
         <th rowspan="2" scope="col" class="identity-head id-head">ID</th>
@@ -433,11 +451,11 @@ button.active,.mobile-sort-button.selected { color:#0c0e12; background:#ff6b2b; 
   <th scope="col" title="ID interno">ID</th>
   <th scope="col">Personagem / código</th>
 
-  <th scope="col"><div class="sortable-heading"><span>Defesa</span><span class="sort-buttons"><button type="button" class="sort-button" data-sort-key="defensePct" data-sort-direction="asc" aria-label="Ordenar Defesa da menor para a maior" title="Menor primeiro">↑</button><button type="button" class="sort-button" data-sort-key="defensePct" data-sort-direction="desc" aria-label="Ordenar Defesa da maior para a menor" title="Maior primeiro">↓</button></span></div></th>
-  <th scope="col"><div class="sortable-heading"><span class="column-heading-stack"><span>Chakra</span><span class="sub-value">Total</span></span><span class="sort-buttons"><button type="button" class="sort-button" data-sort-key="chakraTotal" data-sort-direction="asc" aria-label="Ordenar Chakra total do menor para o maior" title="Menor primeiro">↑</button><button type="button" class="sort-button" data-sort-key="chakraTotal" data-sort-direction="desc" aria-label="Ordenar Chakra total do maior para o menor" title="Maior primeiro">↓</button></span></div></th>
-  <th scope="col"><div class="sortable-heading"><span title="Movement Speed - velocidade de movimento">MS</span><span class="sort-buttons"><button type="button" class="sort-button" data-sort-key="speed" data-sort-direction="asc" aria-label="Ordenar MS (Movement Speed) da menor para a maior" title="Menor primeiro">↑</button><button type="button" class="sort-button" data-sort-key="speed" data-sort-direction="desc" aria-label="Ordenar MS (Movement Speed) da maior para a menor" title="Maior primeiro">↓</button></span></div></th>
-  <th scope="col"><div class="sortable-heading"><span>Item</span><span class="sort-buttons"><button type="button" class="sort-button" data-sort-key="itemPct" data-sort-direction="asc" aria-label="Ordenar Item do menor para o maior" title="Menor primeiro">↑</button><button type="button" class="sort-button" data-sort-key="itemPct" data-sort-direction="desc" aria-label="Ordenar Item do maior para o menor" title="Maior primeiro">↓</button></span></div></th>
-  <th scope="col"><div class="sortable-heading"><span>Ofensivo</span><span class="sort-buttons"><button type="button" class="sort-button" data-sort-key="offensePct" data-sort-direction="asc" aria-label="Ordenar Ofensivo do menor para o maior" title="Menor primeiro">↑</button><button type="button" class="sort-button" data-sort-key="offensePct" data-sort-direction="desc" aria-label="Ordenar Ofensivo do maior para o menor" title="Maior primeiro">↓</button></span></div></th>
+  <th scope="col"><div class="sortable-heading"><span>Defesa</span><button type="button" class="sort-button" data-sort-key="defensePct" data-sort-label="Defesa" aria-label="Ordenar por Defesa" aria-pressed="false" title="Clique para ordenar">↕</button></div></th>
+  <th scope="col"><div class="sortable-heading"><span class="column-heading-stack"><span>Chakra</span><span class="sub-value">Total</span></span><button type="button" class="sort-button" data-sort-key="chakraTotal" data-sort-label="Chakra total" aria-label="Ordenar por Chakra total" aria-pressed="false" title="Clique para ordenar">↕</button></div></th>
+  <th scope="col"><div class="sortable-heading"><span title="Movement Speed - velocidade de movimento">MS</span><button type="button" class="sort-button" data-sort-key="speed" data-sort-label="MS (Movement Speed)" aria-label="Ordenar por MS (Movement Speed)" aria-pressed="false" title="Clique para ordenar">↕</button></div></th>
+  <th scope="col"><div class="sortable-heading"><span>Item</span><button type="button" class="sort-button" data-sort-key="itemPct" data-sort-label="Item" aria-label="Ordenar por Item" aria-pressed="false" title="Clique para ordenar">↕</button></div></th>
+  <th scope="col"><div class="sortable-heading"><span>Ofensivo</span><button type="button" class="sort-button" data-sort-key="offensePct" data-sort-label="Ofensivo" aria-label="Ordenar por Ofensivo" aria-pressed="false" title="Clique para ordenar">↕</button></div></th>
   <th scope="col"><span class="column-heading-stack"><span>Awakening</span><span class="sub-value">Buffs catalogados</span></span></th>
 </tr></thead>
 <tbody id="rows"></tbody>
@@ -475,24 +493,21 @@ button.active,.mobile-sort-button.selected { color:#0c0e12; background:#ff6b2b; 
     head.style.width=(matrixWidths[index]/matrixWidthTotal*70).toFixed(4)+"%";
     head.style.minWidth="0";
     head.title=spec.field;
-    head.setAttribute("aria-label",spec.field+"; use a seta para cima para ordenar pelo mínimo e para baixo para ordenar pelo máximo");
+    head.setAttribute("aria-label",spec.field+"; clique no ícone para ordenar. Um novo clique inverte a ordem.");
     short.className="param-short-label";
     short.textContent=spec.short;
     content.className="param-head-content";
     content.appendChild(short);
-    buttons.className="matrix-sort-buttons";
-    for(const [direction,glyph,meaning] of [["asc","↑","Menor primeiro"],["desc","↓","Maior primeiro"]]){
-      const button=document.createElement("button");
-      button.type="button";
-      button.className="sort-button matrix-sort-button";
-      button.dataset.sortKey="editor:"+index;
-      button.dataset.sortDirection=direction;
-      button.setAttribute("aria-label",meaning+": "+spec.field);
-      button.title=meaning+": "+spec.field;
-      button.textContent=glyph;
-      buttons.appendChild(button);
-    }
-    content.appendChild(buttons);
+    const button=document.createElement("button");
+    button.type="button";
+    button.className="sort-button matrix-sort-button";
+    button.dataset.sortKey="editor:"+index;
+    button.dataset.sortLabel=spec.field;
+    button.setAttribute("aria-label","Ordenar por "+spec.field);
+    button.setAttribute("aria-pressed","false");
+    button.title="Clique para ordenar";
+    button.textContent="↕";
+    content.appendChild(button);
     head.replaceChildren(content);
   });
 
@@ -505,7 +520,7 @@ button.active,.mobile-sort-button.selected { color:#0c0e12; background:#ff6b2b; 
   const sortButtons = [...document.querySelectorAll(".sort-button")];
   const mobileSortSelect = document.getElementById("mobile-sort-key");
   editorFields.forEach((spec,index)=>{const option=document.createElement("option");option.value="editor:"+index;option.textContent=spec.short;mobileSortSelect.appendChild(option);});
-  const mobileSortButtons = [...document.querySelectorAll(".mobile-sort-button")];
+  const mobileSortToggle = document.getElementById("mobile-sort-toggle");
   let sortState = {key:null,direction:1};
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const hasNumber = value => value !== null && value !== undefined && value !== "" && Number.isFinite(Number(value));
@@ -608,15 +623,25 @@ button.active,.mobile-sort-button.selected { color:#0c0e12; background:#ff6b2b; 
     picker.focus();
   };
   const updateSortButtons = () => {
-    for (const button of sortButtons) {
-      button.classList.toggle("selected",button.dataset.sortKey===sortState.key && (button.dataset.sortDirection==="asc"?1:-1)===sortState.direction);
-      button.setAttribute("aria-pressed",String(button.classList.contains("selected")));
-    }
-    for (const button of mobileSortButtons) {
-      button.classList.toggle("selected",(button.dataset.sortDirection==="asc"?1:-1)===sortState.direction && sortState.key===mobileSortSelect.value);
-      button.setAttribute("aria-pressed",String(button.classList.contains("selected")));
-    }
     mobileSortSelect.value=sortState.key || "defensePct";
+    for (const button of sortButtons) {
+      const active=button.dataset.sortKey===sortState.key;
+      const glyph=active ? (sortState.direction===1 ? "↑" : "↓") : "↕";
+      const meaning=active ? (sortState.direction===1 ? "Menor primeiro" : "Maior primeiro") : "Clique para ordenar";
+      button.classList.toggle("selected",active);
+      button.textContent=glyph;
+      button.setAttribute("aria-pressed",String(active));
+      button.setAttribute("aria-label",(active ? meaning+"; " : "Ordenar por ")+(button.dataset.sortLabel || button.dataset.sortKey));
+      button.title=active ? meaning : "Clique para ordenar";
+    }
+    const mobileActive=sortState.key===mobileSortSelect.value;
+    mobileSortToggle.textContent=mobileActive ? (sortState.direction===1 ? "↑" : "↓") : "↕";
+    mobileSortToggle.classList.toggle("selected",mobileActive);
+    mobileSortToggle.setAttribute("aria-pressed",String(mobileActive));
+    mobileSortToggle.setAttribute("aria-label",mobileActive
+      ? (sortState.direction===1 ? "Menor primeiro" : "Maior primeiro")+"; "+mobileSortSelect.options[mobileSortSelect.selectedIndex].text
+      : "Clique para ordenar por "+mobileSortSelect.options[mobileSortSelect.selectedIndex].text);
+    mobileSortToggle.title=mobileActive ? (sortState.direction===1 ? "Menor primeiro" : "Maior primeiro") : "Clique para ordenar";
   };
   const render = () => {
     const q=search.value.trim().toLowerCase(), form=formFilter.value;
@@ -651,7 +676,7 @@ button.active,.mobile-sort-button.selected { color:#0c0e12; background:#ff6b2b; 
       ? "Ordenado por "+sortLabel+": "+(sortState.direction===1?"menor primeiro":"maior primeiro; máximo no topo")+"."
       : compareCodes.size
         ? "Comparação ativa: "+compareCodes.size+" perfil(is). Remova um selo para ajustar a seleção."
-        : "Use ↑ para ver o menor primeiro e ↓ para colocar o máximo no topo. No celular, escolha o atributo no seletor.";    if (!filtered.length) {
+        : "Clique em ↕ ao lado do nome da coluna para ordenar pelo máximo; clique de novo para inverter. No celular, escolha o atributo e toque no ícone.";    if (!filtered.length) {
       body.innerHTML='<tr><td colspan="8" class="empty">Nenhum perfil corresponde a essa combinação de filtros.</td></tr>';
       editorBody.innerHTML='<tr><td colspan="36" class="empty">Nenhum perfil corresponde a essa combinação de filtros.</td></tr>';
       return;
@@ -681,8 +706,9 @@ button.active,.mobile-sort-button.selected { color:#0c0e12; background:#ff6b2b; 
   search.addEventListener("input",render);
   formFilter.addEventListener("change",render);
   sortButtons.forEach(button=>button.addEventListener("click",()=>{
-    sortState={key:button.dataset.sortKey,direction:button.dataset.sortDirection==="asc"?1:-1};
-    mobileSortSelect.value=sortState.key;
+    const key=button.dataset.sortKey;
+    sortState={key,direction:sortState.key===key ? -sortState.direction : -1};
+    mobileSortSelect.value=key;
     updateSortButtons();
     render();
   }));
@@ -691,11 +717,12 @@ button.active,.mobile-sort-button.selected { color:#0c0e12; background:#ff6b2b; 
     updateSortButtons();
     render();
   });
-  mobileSortButtons.forEach(button=>button.addEventListener("click",()=>{
-    sortState={key:mobileSortSelect.value,direction:button.dataset.sortDirection==="asc"?1:-1};
+  mobileSortToggle.addEventListener("click",()=>{
+    const key=mobileSortSelect.value;
+    sortState={key,direction:sortState.key===key ? -sortState.direction : -1};
     updateSortButtons();
     render();
-  }));  document.getElementById("add-character").addEventListener("click",addCharacter);
+  });  document.getElementById("add-character").addEventListener("click",addCharacter);
   picker.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();addCharacter();}});
   document.getElementById("clear-filters").addEventListener("click",()=>{
     search.value=""; formFilter.value=""; compareCodes.clear(); sortState={key:null,direction:1}; mobileSortSelect.value="defensePct";
