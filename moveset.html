@@ -6,8 +6,9 @@
   <meta name="theme-color" content="#0b1120">
   <title>Moveset · Naruto Lab</title>
   <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="moveset.css">
 </head>
-<body>
+<body class="moveset-page">
 <header class="site-header">
   <div class="site-header-inner">
     <a class="site-brand" href="index.html"><span class="site-mark">NL</span><span><strong>Naruto Lab</strong><small>Accel 2 · SLPS-25837</small></span></a>
@@ -28,25 +29,63 @@
     </nav>
   </div>
 </header>
-<main class="site-page">
-  <div class="site-intro">
-    <span class="site-kicker">PERSONAGENS · MOVESET</span>
-    <h1>Moveset, golpes e animações</h1>
-    <p>Lista de ataques por perfil. Cada linha poderá ligar o comando do jogador ao action slot, arquivo ANM, dano e medições de frames.</p>
-  </div>
-  <div class="site-note">Startup, Active, Recovery, hitstun e dano ficam identificados como medidos, extraídos ou pendentes quando os dados forem incluídos.</div>
-  <section class="site-panel" data-catalog-root data-catalog-source="data/moveset.json">
-    <div class="catalog-toolbar">
-      <input class="catalog-search" data-catalog-filter type="search" placeholder="Filtrar registros..." aria-label="Filtrar registros">
-      <span class="catalog-count" data-catalog-count>Carregando JSON...</span>
+
+<main class="moveset">
+  <section class="roster" aria-labelledby="roster-title">
+    <div class="roster-heading">
+      <h2 id="roster-title">Personagens</h2>
+      <small class="muted" id="roster-count"></small>
     </div>
-    <div class="catalog-scroll">
-      <table class="catalog-table"><thead></thead><tbody></tbody></table>
-    </div>
-    <p class="catalog-state" data-catalog-state>Carregando catálogo local...</p>
+    <div id="character-roster" class="portrait-roster" aria-labelledby="roster-title" role="group"></div>
   </section>
-  <footer class="site-footer">Dados locais do Naruto Lab · sem valores de exemplo inventados.</footer>
+  <header class="moveset-intro">
+    <h1>Moveset</h1>
+    <p>Comandos e parâmetros do Workshop PAL.</p>
+  </header>
+    <section class="workspace" aria-labelledby="character-title">
+      <div class="character-heading">
+        <h2 id="character-title" tabindex="-1">Golpes</h2>
+        <p id="character-meta"></p>
+      </div>
+      <div class="moveset-filters">
+        <div>
+          <label for="view-mode">Visualização</label>
+          <select id="view-mode">
+            <option value="combos">Combos</option>
+            <option value="attacks">Golpes individuais</option>
+          </select>
+        </div>
+        <div>
+          <label for="move-search">Buscar golpe</label>
+          <input id="move-search" type="search" placeholder="Nome, índice ou flag" disabled>
+        </div>
+        <div>
+          <label for="command-filter">Comando</label>
+          <select id="command-filter" disabled>
+            <option value="all">Todos os golpes</option>
+            <option value="with">Com comando</option>
+          </select>
+        </div>
+        <div>
+          <label for="defense-select">Defesa do alvo</label>
+          <select id="defense-select" aria-describedby="damage-note">
+            <option>80</option>
+            <option>85</option>
+            <option>90</option>
+            <option>95</option>
+            <option selected>100</option>
+            <option>105</option>
+            <option>110</option>
+            <option>115</option>
+            <option>120</option>
+          </select>
+        </div>
+      </div>
+      <p id="damage-note" class="combo-note">Estimativa pela defesa base, com redução de 0,10 ponto percentual por golpe e mínimo de 0%. Os totais somam os valores ajustados de cada etapa.</p>
+      <p class="move-count" id="move-status" role="status">Carregando catálogo…</p>
+      <ol class="move-list" id="move-list"></ol>
+    </section>
 </main>
-<script src="catalog-renderer.js" defer></script>
+<script src="moveset.js" defer></script>
 </body>
 </html>
