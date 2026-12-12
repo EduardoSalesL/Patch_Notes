@@ -13,6 +13,7 @@ const confirmedChains = {
   ANK: [{ ids: [0, 1], labels: ['Acerto inicial', 'Animação após o acerto'] }],
 };
 let current;
+let currentStrength = null;
 let selection = 0;
 
 const labels = {
@@ -173,10 +174,10 @@ function baseDamage(attack) {
 
 function simulatedDamage(attack) {
   const value = baseDamage(attack);
-  if (value == null) return null;
+  if (value == null || !Number.isFinite(currentStrength)) return null;
   const defense = Number(defenseSelect.value) / 100;
-  const defenseAdjusted = Math.min(1, value * (2 - defense));
-  return Math.max(0, defenseAdjusted - 0.001);
+  const formulaDamage = value * (currentStrength / 100) * (2 - defense);
+  return Math.max(0, formulaDamage - 0.001);
 }
 
 function formatDamage(value) {
@@ -290,8 +291,10 @@ async function selectCharacter(roster, code) {
   try {
     if (!cache.has(code)) cache.set(code, await readJSON('data/movesets/' + profile.file));
     if (request !== selection) return;
+    if (!Number.isFinite(profile.strength) || profile.strength <= 0) throw Error('Ataque base indisponível');
     current = cache.get(code);
-    document.querySelector('#character-meta').textContent += ' · Char ID ' + current.editorId;
+    currentStrength = profile.strength;
+    document.querySelector('#character-meta').textContent += ' · Char ID ' + current.editorId + ' · Ataque base ' + currentStrength;
     search.disabled = commandFilter.disabled = false;
     const url = new URL(location.href);
     url.searchParams.set('personagem', code);
