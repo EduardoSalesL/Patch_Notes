@@ -104,7 +104,7 @@ function renderAttack(attack, group) {
   if (command) head.append(commandView(command));
   const metrics = Object.fromEntries(Object.keys(labels).map(key => [key, attack.params?.[key]]));
   metrics.Damage = formatDamage(baseDamage(attack));
-  metrics['Dano simulado'] = formatDamage(simulatedDamage(attack));
+  metrics['Dano simulado'] = formatSimulatedDamage(simulatedDamageUnits(attack));
   const active = Object.entries(attack.flags).filter(([, checked]) => checked).map(([name]) => name);
   const flags = element('p', null, 'move-flags');
   flags.append(element('strong', 'Attack Flags '), active.length ? active.join(' · ') : 'Nenhuma marcada');
@@ -172,16 +172,25 @@ function baseDamage(attack) {
   return /^-?\d+(?:\.\d+)?$/.test(value) ? Number(value) : null;
 }
 
-function simulatedDamage(attack) {
+function simulatedDamageUnits(attack) {
   const value = baseDamage(attack);
   if (value == null || !Number.isFinite(currentStrength)) return null;
-  const defense = Number(defenseSelect.value) / 100;
-  const formulaDamage = value * (currentStrength / 100) * (2 - defense);
-  return Math.max(0, formulaDamage - 0.001);
+  const defense = Number(defenseSelect.value);
+  // Quatro casas no dano e dois atributos em porcentagem: escala exata de 10^8.
+  const nominalUnits = Math.round(value * 10000);
+  // 100000 / 10^8 = 0,001 (0,10 ponto percentual de ajuste empírico).
+  return Math.max(0, nominalUnits * currentStrength * (200 - defense) - 100000);
 }
 
 function formatDamage(value) {
   return value == null ? '—' : percent.format(value);
+}
+
+function formatSimulatedDamage(units) {
+  if (units == null) return '—';
+  // Arredonda para centésimos de porcentagem antes de montar o texto.
+  const hundredths = Math.floor((units + 5000) / 10000);
+  return Math.floor(hundredths / 100).toLocaleString('pt-BR') + ',' + String(hundredths % 100).padStart(2, '0') + '%';
 }
 
 function sumKnown(values) {
@@ -212,7 +221,7 @@ function renderCombo(route) {
     tr.append(title, ...values.map(value => element('td', value)), element('td', total, 'combo-total'));
   }
   const nominal = route.stages.map(baseDamage);
-  const estimated = route.stages.map(simulatedDamage);
+  const estimated = route.stages.map(simulatedDamageUnits);
   const hits = route.stages.map(stage => {
     if (stage.params?.Infinite) return '∞';
     const value = stage.params?.['Hit Count'];
@@ -220,7 +229,7 @@ function renderCombo(route) {
   });
   addMetric('Golpe', route.stages.map(stage => stage.name));
   addMetric('Dano nominal', nominal.map(formatDamage), formatDamage(sumKnown(nominal)));
-  addMetric('Dano simulado', estimated.map(formatDamage), formatDamage(sumKnown(estimated)));
+  addMetric('Dano simulado', estimated.map(formatSimulatedDamage), formatSimulatedDamage(sumKnown(estimated)));
   addMetric('Hit Count', hits.map(value => value ?? '—'), hits.includes('∞') ? '∞' : sumKnown(hits) ?? '—');
   addMetric('Kawarimi', route.stages.map(stage => stage.params?.['Kawarimi Window'] ?? '—'));
   const flags = [...new Set(route.stages.flatMap(stage => Object.keys(stage.flags).filter(key => stage.flags[key])))];
