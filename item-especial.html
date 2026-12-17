@@ -28,25 +28,4 @@
     </nav>
   </div>
 </header>
-<main class="site-page">
-  <div class="site-intro">
-    <span class="site-kicker">PERSONAGENS · ITEM ESPECIAL</span>
-    <h1>Projétil base e item especial</h1>
-    <p>Consulta por personagem do projétil base, velocidade, número de hits e dano. A mesma linha registra o item especial que o personagem leva para a partida e suas mecânicas.</p>
-  </div>
-  <div class="site-note">Os campos separam o projétil base do item inicial: dano, efeito, duração e mecânica não serão combinados em um único valor.</div>
-  <section class="site-panel" data-catalog-root data-catalog-source="data/item-especial.json">
-    <div class="catalog-toolbar">
-      <input class="catalog-search" data-catalog-filter type="search" placeholder="Filtrar registros..." aria-label="Filtrar registros">
-      <span class="catalog-count" data-catalog-count>Carregando JSON...</span>
-    </div>
-    <div class="catalog-scroll">
-      <table class="catalog-table"><thead></thead><tbody></tbody></table>
-    </div>
-    <p class="catalog-state" data-catalog-state>Carregando catálogo local...</p>
-  </section>
-  <footer class="site-footer">Dados locais do Naruto Lab · sem valores de exemplo inventados.</footer>
-</main>
-<script src="catalog-renderer.js" defer></script>
-</body>
-</html>
+<main class="site-page"><div class="site-intro"><span class="site-kicker">PERSONAGENS · ITEM ESPECIAL</span><h1>Projéteis e itens especiais</h1><p>Consulta dos perfis e dos registros extraídos do BTL. As três tabelas são independentes até que o vínculo com o personagem seja demonstrado.</p></div><div class="lab-metrics"><div class="lab-metric"><span>Perfis</span><strong>74</strong><small>Vínculos a conferir</small></div><div class="lab-metric"><span>Itens especiais</span><strong>19</strong><small>Registros BTL</small></div><div class="lab-metric"><span>Projéteis</span><strong>182</strong><small>Descritores extraídos</small></div><div class="lab-metric"><span>Vínculos confirmados</span><strong>—</strong><small>Sem mapeamento completo</small></div></div><div class="site-note"><strong>Limite da evidência:</strong> ainda não é possível afirmar qual item inicial ou qual projétil do □ pertence a cada personagem, nem inferir velocidade, hits ou dano final. O campo “quantidade de projéteis” é um parâmetro geral do personagem, não o ID do projétil.</div><section class="site-panel" data-catalog-root data-catalog-source="data/especiais-btl.json"><h2>Itens especiais · BTL</h2><p>IDs, duração de override e efeitos vinculados; não atribuímos portadores.</p><div class="catalog-toolbar"><input class="catalog-search" type="search" data-catalog-filter aria-label="Filtrar Itens especiais · BTL" placeholder="Ex.: aumento de ataque, 99, 0x63"><span class="catalog-count" data-catalog-count aria-live="polite">Carregando...</span></div><div class="catalog-scroll" tabindex="0" role="region" aria-label="Tabela Itens especiais · BTL"><table class="catalog-table"><thead></thead><tbody></tbody></table></div><p class="catalog-state" data-catalog-state aria-live="polite"></p></section><section class="site-panel" data-catalog-root data-catalog-source="data/projeteis.json"><h2>Projéteis · BTL</h2><p>Dano bruto e HP nominal quando extraídos. Coeficiente +10 não foi validado como velocidade; o dano final e o número de hits dependem da ação.</p><div class="catalog-toolbar"><input class="catalog-search" type="search" data-catalog-filter aria-label="Filtrar Projéteis · BTL" placeholder="Ex.: classe, ID, próprio"><span class="catalog-count" data-catalog-count aria-live="polite">Carregando...</span></div><div class="catalog-scroll" tabindex="0" role="region" aria-label="Tabela Projéteis · BTL"><table class="catalog-table"><thead></thead><tbody></tbody></table></div><p class="catalog-state" data-catalog-state aria-live="polite"></p></section><section class="site-panel" data-catalog-root data-catalog-source="data/item-especial.json"><h2>Consulta por personagem</h2><p>Estrutura original de consulta (projétil base e item inicial). Campos desconhecidos permanecem vazios, com status explícito.</p><div class="catalog-toolbar"><input class="catalog-search" type="search" data-catalog-filter aria-label="Filtrar Consulta por personagem" placeholder="Ex.: FIR, Naruto, Hiruko"><span class="catalog-count" data-catalog-count aria-live="polite">Carregando...</span></div><div class="catalog-scroll" tabindex="0" role="region" aria-label="Tabela Consulta por personagem"><table class="catalog-table"><thead></thead><tbody></tbody></table></div><p class="catalog-state" data-catalog-state aria-live="polite"></p></section><footer class="site-footer">Fonte: Naruto Lab · Main <code>a179bf62</code> · 17/12/2026. Dados originais do ELF japonês/BTL e alterações experimentais separados. “Pendente” não representa zero.</footer></main><script src="catalog-renderer.js"></script></body></html>

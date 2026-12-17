@@ -11,6 +11,7 @@
     if(typeof value==="object")return JSON.stringify(value);
     return String(value);
   }
+  function normalize(value){return String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR');}
   document.querySelectorAll("[data-catalog-root]").forEach(function(root){
     const status=root.querySelector("[data-catalog-state]");
     const count=root.querySelector("[data-catalog-count]");
@@ -20,10 +21,10 @@
     let catalog=null;
     function render(){
       if(!catalog)return;
-      const query=(filter?filter.value:"").trim().toLocaleLowerCase("pt-BR");
+      const query=normalize((filter?filter.value:"").trim());
       const rows=catalog.records.filter(function(record){
         return !query || catalog.columns.some(function(column){
-          return displayValue(record[column.key]).toLocaleLowerCase("pt-BR").includes(query);
+          return normalize(displayValue(record[column.key])).includes(query);
         });
       });
       if(count)count.textContent=rows.length+" / "+catalog.records.length+" registros";
@@ -48,6 +49,7 @@
       .then(function(data){
         catalog=data;
         head.innerHTML="<tr>"+catalog.columns.map(function(column){return '<th scope="col">'+escapeHtml(column.label)+"</th>";}).join("")+"</tr>";
+        if(filter && /(?:ougi|item-especial)\.html$/.test(location.pathname)){filter.value=new URLSearchParams(location.search).get('personagem')||filter.value;}
         render();
         if(filter)filter.addEventListener("input",render);
       })

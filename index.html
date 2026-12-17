@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101720">
-  <title>Patch Notes 01 — Naruto Lab</title>
+  <title>Patch Notes · Regra Geral — Naruto Lab</title>
   <link rel="stylesheet" href="site.css">
   <style>
     :root { color-scheme: dark; --patch-bg:#0d131a; --patch-surface:#151e28; --patch-row:#1a2530; --patch-line:#2a3847; --patch-text:#edf3f8; --patch-muted:#a9b6c3; --patch-accent:#74d2cc; --patch-warm:#f0a36b; --patch-ok:#8bd5a4; --patch-pending:#f3c775; }
@@ -83,7 +83,7 @@
       .item-row .hero-changes { padding-left:63px; }
     }
     @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; } }
-  </style>
+    .hero-row[hidden]{display:none!important}.patch-row,.hero-row{border-radius:7px;margin:5px 0}.patch-section .section-head{margin-bottom:10px}.item-row>div:last-child{min-width:0}@media(max-width:720px){.item-row>div:last-child{grid-column:1/-1;padding-left:0}.hero-changes{padding-left:0}.patch-row{padding:12px 10px}.hero-row{padding:12px}.source-note{margin-bottom:18px}} </style>
 </head>
 <body>
 <header class="site-header">
@@ -105,8 +105,9 @@
     <div><h1 id="patch-title">Patch Notes</h1><p id="patch-subtitle">Alterações registradas para Naruto Shippuden: Narutimate Accel 2.</p></div>
     <div class="patch-version" id="patch-version"></div>
   </header>
+  <div class="lab-metrics"><div class="lab-metric"><span>Comandos da regra geral</span><strong>8.216</strong><small>18 entregas ativas</small></div><div class="lab-metric"><span>Perfis do elenco</span><strong>74</strong><small>62 base + 12 formas</small></div><div class="lab-metric"><span>ACTs de Kawarimi</span><strong>566</strong><small>72 perfis</small></div><div class="lab-metric"><span>Estado do pacote</span><strong>Em teste</strong><small>Validação conjunta pendente</small></div></div>
   <nav class="patch-nav" aria-label="Seções do patch">
-    <a href="#geral">Sistema geral</a><a href="#itens">Itens</a><a href="#personagens">Personagens</a>
+    <a href="#geral">Sistema geral</a><a href="#itens">Itens</a><a href="#personagens">Personagens</a><a href="#construcao">Em construção</a><a href="relatorios.html">Relatórios →</a>
   </nav>
   <p class="source-note" id="source-note">Carregando dados locais do patch...</p>
   <section class="patch-section" id="geral">
@@ -122,12 +123,13 @@
     <div class="hero-tools"><input class="hero-search" id="hero-search" type="search" placeholder="Buscar nome, código ou ID..." aria-label="Buscar personagem"><span class="hero-count" id="hero-count"></span></div>
     <div id="hero-list"></div><p class="empty-state" id="empty-state">Nenhum personagem corresponde à busca.</p>
   </section>
-  <footer class="site-footer" id="source-footer"></footer>
+  <section class="patch-section" id="construcao"><div class="section-head"><h2>Em construção e fora da regra</h2><span id="pending-count"></span></div><div class="lab-pending-list" id="pending-list"></div></section><footer class="site-footer" id="source-footer"></footer>
 </main>
 <script>
   const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-  const statusKind = text => /confirmado|confirmada|testado/i.test(text) ? 'confirmed' : /pendente|candidato|configurado|aguardam/i.test(text) ? 'pending' : '';
+  const statusKind = text => /^(pendente|alvo|em revisão|em construção|fila|pausado|fora)/i.test(text) ? 'pending' : /confirmado|confirmada|aprovado|medido|decisão/i.test(text) ? 'confirmed' : /pendente|candidato|configurado|aguardam/i.test(text) ? 'pending' : '';
   const valueLine = (before, after) => `<span class="value-shift"><span class="before">${escapeHtml(before)}</span><span class="arrow" aria-hidden="true">→</span>${escapeHtml(after)}</span>`;
+  const avatar = person => person.portrait ? '<img class="hero-portrait" src="'+escapeHtml(person.portrait)+'" alt="Retrato de '+escapeHtml(person.name)+'" loading="lazy">' : '<span class="hero-portrait lab-fallback" aria-label="'+escapeHtml(person.name)+'">'+escapeHtml(person.code)+'</span>';
   const icon = symbol => `<span class="change-icon" aria-hidden="true">${escapeHtml(symbol)}</span>`;
   const systemSymbols = ['×','↗','△','◉','⇄','↩','◌'];
   function renderGeneral(entries) {
@@ -141,11 +143,11 @@
       return;
     }
     document.querySelector('#item-count').textContent = `${items.length} alteração`;
-    document.querySelector('#item-list').innerHTML = items.map(item => `<article class="patch-row item-row"><img class="hero-portrait" src="${item.portrait}" alt="Retrato de ${escapeHtml(item.name)}"><div class="hero-title"><h3>${escapeHtml(item.name)}</h3><p>${escapeHtml(item.code)} · ID ${escapeHtml(item.id)} <span class="form">· ${escapeHtml(item.form)}</span></p></div><div><ul><li><span class="change-label">${escapeHtml(item.attribute)}</span>: ${valueLine(item.before,item.after)}</li><li>${escapeHtml(item.effect)}</li></ul><p class="status-line" data-kind="${statusKind(item.status)}">${escapeHtml(item.status)}</p></div></article>`).join('');
+    document.querySelector('#item-list').innerHTML = items.map(item => `<article class="patch-row item-row">${avatar(item)}<div class="hero-title"><h3>${escapeHtml(item.name)}</h3><p>${escapeHtml(item.code)} · ID ${escapeHtml(item.id)} <span class="form">· ${escapeHtml(item.form)}</span></p></div><div><ul><li><span class="change-label">${escapeHtml(item.attribute)}</span>: ${valueLine(item.before,item.after)}</li><li>${escapeHtml(item.effect)}</li></ul><p class="status-line" data-kind="${statusKind(item.status)}">${escapeHtml(item.status)}</p></div></article>`).join('');
   }
   function heroRow(person) {
     const changes=person.changes.map(change=>`<li><span class="change-label">${escapeHtml(change.label)}</span><span class="change-values">${escapeHtml(change.before)}<span class="arrow" aria-hidden="true">→</span>${escapeHtml(change.after)}</span><span class="change-status" data-kind="${statusKind(change.status)}">${escapeHtml(change.status)}${change.note ? ` · ${escapeHtml(change.note)}` : ''}</span></li>`).join('');
-    return `<article class="hero-row" data-search="${escapeHtml(`${person.name} ${person.code} ${person.id} ${person.form}`.toLowerCase())}"><img class="hero-portrait" src="${person.portrait}" alt="Retrato de ${escapeHtml(person.name)}"><div class="hero-title"><h3>${escapeHtml(person.name)}</h3><p>${escapeHtml(person.code)} · ID ${escapeHtml(person.id)} <span class="form">· ${escapeHtml(person.form)}</span></p></div><ul class="hero-changes">${changes}</ul></article>`;
+    return `<article class="hero-row" data-search="${escapeHtml(`${person.name} ${person.code} ${person.id} ${person.form}`.toLowerCase())}">${avatar(person)}<div class="hero-title"><h3>${escapeHtml(person.name)}</h3><p>${escapeHtml(person.code)} · ID ${escapeHtml(person.id)} <span class="form">· ${escapeHtml(person.form)}</span></p></div><ul class="hero-changes">${changes}</ul></article>`;
   }
   async function loadPatch() {
     const response=await fetch('data/patch-notes-01.json',{cache:'no-cache'});
@@ -155,18 +157,21 @@
     document.querySelector('#patch-title').textContent=patch.title;
     document.querySelector('#patch-subtitle').textContent=`${patch.game} · atualizações para a versão japonesa SLPS-25837.`;
     document.querySelector('#patch-version').innerHTML=`<strong>Patch ${escapeHtml(patch.version)}</strong>${escapeHtml(new Date(`${patch.date}T12:00:00`).toLocaleDateString('pt-BR'))} · CRC ${escapeHtml(patch.crc)}`;
-    document.querySelector('#source-note').innerHTML=`<strong>Como ler:</strong> cada valor mostra o original antes do novo. O estado informa se a mudança foi testada em jogo ou se está apenas configurada no PNACH. O arquivo combinado ainda não foi validado por completo em uma única luta.`;
+    document.querySelector('#source-note').innerHTML=`<strong>Como ler:</strong> cada valor mostra o original antes do novo. O estado informa se a mudança foi testada em jogo ou se está apenas configurada no PNACH. Regra geral: 8.216 comandos em 18 entregas. Testes isolados não comprovam a composição completa. Os valores antigos retirados estão em Em construção e fora da regra.`;
     renderGeneral(data.general);
     renderItems(data.items);
+    document.querySelector('#pending-count').textContent=data.pending.length+' frentes';
+    document.querySelector('#pending-list').innerHTML=data.pending.map(p=>'<article class="lab-pending-card"><span class="lab-tag">'+escapeHtml(p.status)+'</span><h3>'+escapeHtml(p.title)+'</h3><p>'+escapeHtml(p.detail)+'</p></article>').join('');
+
     document.querySelector('#characters-summary').textContent=`${data.characters.length} perfis com alterações`;
     const list=document.querySelector('#hero-list');
     list.innerHTML=data.characters.map(heroRow).join('');
     const count=document.querySelector('#hero-count');
     const rows=[...list.querySelectorAll('.hero-row')];
     const update=()=>{ const query=document.querySelector('#hero-search').value.trim().toLocaleLowerCase('pt-BR'); let shown=0; for(const row of rows){ const visible=row.dataset.search.includes(query); row.hidden=!visible; if(visible) shown++; } count.textContent=`${shown} de ${rows.length} personagens`; document.querySelector('#empty-state').style.display=shown?'none':'block'; };
-    document.querySelector('#hero-search').addEventListener('input',update); update();
+    document.querySelector('#hero-search').value=new URLSearchParams(location.search).get('personagem')||''; document.querySelector('#hero-search').addEventListener('input',update); update();
     const source=patch.source;
-    document.querySelector('#source-footer').innerHTML=`Fonte do patch: <code>${escapeHtml(source.file)}</code> · Main <code>${escapeHtml(source.commit.slice(0,7))}</code> · SHA-256 <code>${escapeHtml(source.sha256.slice(0,16))}…</code>. Valores transcritos do PNACH; confirmação em partida aparece em cada linha.`;
+    document.querySelector('#source-footer').innerHTML=`Fonte do patch: <code>${escapeHtml(source.file)}</code> · Main <code>${escapeHtml(source.commit.slice(0,7))}</code> · SHA-256 <code>${escapeHtml(source.sha256.slice(0,16))}…</code>. Inventário consolidado das entregas, geradores e registros de validação. A confirmação em partida aparece em cada linha.`;
   }
   loadPatch().catch(error=>{document.querySelector('#source-note').textContent=`Falha ao abrir o catálogo local: ${error.message}`;});
 </script>

@@ -28,25 +28,4 @@
     </nav>
   </div>
 </header>
-<main class="site-page">
-  <div class="site-intro">
-    <span class="site-kicker">ITENS · CATÁLOGO</span>
-    <h1>Itens do jogo</h1>
-    <p>Catálogo geral de itens e efeitos. A estrutura permite filtrar por nome, categoria, ativação e mecânica quando o JSON estiver preenchido.</p>
-  </div>
-  <div class="site-note">A lista está vazia até a extração e a conferência dos itens. Nenhum efeito foi inferido nesta estrutura.</div>
-  <section class="site-panel" data-catalog-root data-catalog-source="data/itens.json">
-    <div class="catalog-toolbar">
-      <input class="catalog-search" data-catalog-filter type="search" placeholder="Filtrar registros..." aria-label="Filtrar registros">
-      <span class="catalog-count" data-catalog-count>Carregando JSON...</span>
-    </div>
-    <div class="catalog-scroll">
-      <table class="catalog-table"><thead></thead><tbody></tbody></table>
-    </div>
-    <p class="catalog-state" data-catalog-state>Carregando catálogo local...</p>
-  </section>
-  <footer class="site-footer">Dados locais do Naruto Lab · sem valores de exemplo inventados.</footer>
-</main>
-<script src="catalog-renderer.js" defer></script>
-</body>
-</html>
+<main class="site-page"><div class="site-intro"><span class="site-kicker">ITENS · CATÁLOGO</span><h1>Itens e efeitos</h1><p>Registros extraídos do jogo japonês, com interpretação funcional, duração em ticks e grau de evidência. A tabela preserva a separação entre efeito, dano, duração e mecânica.</p></div><div class="lab-metrics"><div class="lab-metric"><span>Registros ELF</span><strong>116</strong><small>Inclui entradas reservadas</small></div><div class="lab-metric"><span>Efeitos identificados</span><strong>14</strong><small>Parâmetros extraídos</small></div><div class="lab-metric"><span>Itens funcionalmente vinculados</span><strong>9</strong><small>Nomes e efeitos associados</small></div><div class="lab-metric"><span>Registros especiais BTL</span><strong>19</strong><small>Portador ainda pendente</small></div></div><div class="site-note"><strong>Duração:</strong> os valores em ticks são os campos originais, não tempos garantidos em segundos. A regra ITEM pode multiplicar diretamente ou inversamente a duração conforme o efeito. A associação de item especial a personagem está em <a class="lab-link" href="item-especial.html">Item Especial</a>. O multiplicador ITEM de Hiruko (2,0 → 1,0) é uma alteração do perfil, não do catálogo de consumíveis.</div><section class="site-panel" data-catalog-root data-catalog-source="data/itens.json"><h2>Catálogo geral de itens</h2><p>Pesquise por ID, categoria, efeito ou nome. Entradas não identificadas conservam os campos brutos e o status de evidência.</p><div class="catalog-toolbar"><input class="catalog-search" type="search" data-catalog-filter aria-label="Filtrar Catálogo geral de itens" placeholder="Ex.: defesa, 11, Chakra"><span class="catalog-count" data-catalog-count aria-live="polite">Carregando...</span></div><div class="catalog-scroll" tabindex="0" role="region" aria-label="Tabela Catálogo geral de itens"><table class="catalog-table"><thead></thead><tbody></tbody></table></div><p class="catalog-state" data-catalog-state aria-live="polite"></p></section> <section class="site-panel" data-catalog-root data-catalog-source="data/efeitos-itens.json"><h2>Tabela de efeitos</h2><p>Multiplicadores e duração-base; +1C, +20 e +24 são campos brutos, não equivalem automaticamente à velocidade de todos os eixos.</p><div class="catalog-toolbar"><input class="catalog-search" type="search" data-catalog-filter aria-label="Filtrar Tabela de efeitos" placeholder="Ex.: efeito 3, inversa, selamento"><span class="catalog-count" data-catalog-count aria-live="polite">Carregando...</span></div><div class="catalog-scroll" tabindex="0" role="region" aria-label="Tabela Tabela de efeitos"><table class="catalog-table"><thead></thead><tbody></tbody></table></div><p class="catalog-state" data-catalog-state aria-live="polite"></p></section><footer class="site-footer">Fonte: Naruto Lab · Main <code>a179bf62</code> · 17/12/2026. Dados originais do ELF japonês/BTL e alterações experimentais separados. “Pendente” não representa zero.</footer></main><script src="catalog-renderer.js"></script></body></html>
