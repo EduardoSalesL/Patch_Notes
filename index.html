@@ -105,7 +105,7 @@
     <div><h1 id="patch-title">Patch Notes</h1><p id="patch-subtitle">Alterações registradas para Naruto Shippuden: Narutimate Accel 2.</p></div>
     <div class="patch-version" id="patch-version"></div>
   </header>
-  <div class="lab-metrics"><div class="lab-metric"><span>Comandos da regra geral</span><strong>8.216</strong><small>18 entregas ativas</small></div><div class="lab-metric"><span>Perfis do elenco</span><strong>74</strong><small>62 base + 12 formas</small></div><div class="lab-metric"><span>ACTs de Kawarimi</span><strong>566</strong><small>72 perfis</small></div><div class="lab-metric"><span>Estado do pacote</span><strong>Em teste</strong><small>Validação conjunta pendente</small></div></div>
+  <div class="lab-metrics"><div class="lab-metric"><span>Comandos da regra geral</span><strong>8.583</strong><small>21 entregas ativas</small></div><div class="lab-metric"><span>Perfis do elenco</span><strong>74</strong><small>62 base + 12 formas</small></div><div class="lab-metric"><span>ACTs de Kawarimi</span><strong>651</strong><small>74 perfis</small></div><div class="lab-metric"><span>Estado do pacote</span><strong>Em teste</strong><small>Validação conjunta pendente</small></div></div>
   <nav class="patch-nav" aria-label="Seções do patch">
     <a href="#geral">Sistema geral</a><a href="#itens">Itens</a><a href="#personagens">Personagens</a><a href="#construcao">Em construção</a><a href="relatorios.html">Relatórios →</a>
   </nav>
@@ -157,7 +157,7 @@
     document.querySelector('#patch-title').textContent=patch.title;
     document.querySelector('#patch-subtitle').textContent=`${patch.game} · atualizações para a versão japonesa SLPS-25837.`;
     document.querySelector('#patch-version').innerHTML=`<strong>Patch ${escapeHtml(patch.version)}</strong>${escapeHtml(new Date(`${patch.date}T12:00:00`).toLocaleDateString('pt-BR'))} · CRC ${escapeHtml(patch.crc)}`;
-    document.querySelector('#source-note').innerHTML=`<strong>Como ler:</strong> cada valor mostra o original antes do novo. O estado informa se a mudança foi testada em jogo ou se está apenas configurada no PNACH. Regra geral: 8.216 comandos em 18 entregas. Testes isolados não comprovam a composição completa. Os valores antigos retirados estão em Em construção e fora da regra.`;
+    document.querySelector('#source-note').innerHTML=`<strong>Como ler:</strong> cada valor mostra o original antes do novo. O estado informa se a mudança foi testada em jogo ou se está apenas configurada no PNACH. Regra geral: 8.583 comandos em 21 entregas. Testes isolados não comprovam a composição completa. Os valores antigos retirados estão em Em construção e fora da regra.`;
     renderGeneral(data.general);
     renderItems(data.items);
     document.querySelector('#pending-count').textContent=data.pending.length+' frentes';
