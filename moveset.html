@@ -3,46 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1120">
+  <meta name="theme-color" content="#111214">
   <title>Moveset · Naruto Lab</title>
   <link rel="stylesheet" href="site.css">
   <link rel="stylesheet" href="moveset.css">
+<link rel="icon" href="assets/mark.svg">
+<script src="site.js" defer></script>
+<link rel="stylesheet" href="profiles.css">
 </head>
-<body class="moveset-page">
-<header class="site-header">
-  <div class="site-header-inner">
-    <a class="site-brand" href="index.html"><span class="site-mark">NL</span><span><strong>Naruto Lab</strong><small>Accel 2 · SLPS-25837</small></span></a>
-    <nav class="site-nav" aria-label="Navegação principal">
-      <details class="site-dropdown active">
-        <summary>Personagens <span aria-hidden="true">⌄</span></summary>
-        <div class="site-submenu">
-        <a href="personagens.html">Visão geral</a>
-        <a href="atributos-personagens.html">Atributos</a>
-        <a href="awakening.html">Awakening</a>
-        <a href="ougi.html">Ougi</a>
-        <a href="moveset.html" aria-current="page">Moveset</a>
-        <a href="item-especial.html">Item Especial</a>
-        </div>
-      </details>
-      <a class="site-nav-link" href="itens.html">Itens</a>
-      <a class="site-nav-link" href="relatorios.html">Relatórios</a>
-    </nav>
-  </div>
-</header>
+<body class="moveset-page" id="top">
+<header class="site-header"></header>
 
 <main class="moveset">
-  <section class="roster" aria-labelledby="roster-title">
+  <div class="site-intro"><h1>Moveset</h1><p>Explore comandos e combos de 24 perfis do Workshop PAL. Os golpes usam os dados originais do jogo.</p></div><section class="roster" aria-labelledby="roster-title">
     <div class="roster-heading">
       <h2 id="roster-title">Personagens</h2>
       <small class="muted" id="roster-count"></small>
     </div>
     <div id="character-roster" class="portrait-roster" aria-labelledby="roster-title" role="group"></div>
   </section>
-  <header class="moveset-intro">
-    <h1>Moveset</h1>
-    <p>Comandos e parâmetros originais do Workshop PAL · 24 perfis publicados. As novas regras de Kawarimi, counters e armadura são consultadas separadamente.</p>
-  </header><div class="site-note">Os valores abaixo são da captura original, não os valores modificados pelo PNACH. <a class="lab-link" href="relatorios.html">Consultar alterações de Kawarimi por ACT →</a></div>
-    <section class="workspace" aria-labelledby="character-title">
+  <a href="relatorios.html#kawarimi">Ver mudanças de Kawarimi por ação →</a>
+<section class="workspace" aria-labelledby="character-title">
       <div class="character-heading">
         <h2 id="character-title" tabindex="-1">Golpes</h2>
         <p id="character-meta"></p>
@@ -57,7 +38,7 @@
         </div>
         <div>
           <label for="move-search">Buscar golpe</label>
-          <input id="move-search" type="search" placeholder="Nome, índice ou flag" disabled>
+          <input id="move-search" type="search" placeholder="Nome ou ACT" disabled>
         </div>
         <div>
           <label for="command-filter">Comando</label>
@@ -81,7 +62,7 @@
           </select>
         </div>
       </div>
-      <p id="damage-note" class="combo-note">Dano pela fórmula: nominal × (Ataque base/100) × [2 − (Defesa/100)]. O dano simulado aplica ainda uma redução empírica de 0,10 ponto percentual por golpe, limitada a 0%, para aproximar as três medições da Anko. Os totais somam as estimativas de cada etapa.</p>
+      <details class="rules"><summary>Como o dano é calculado</summary><p id="damage-note" class="combo-note">Dano pela fórmula: nominal × (Ataque base/100) × [2 − (Defesa/100)]. O dano simulado aplica ainda uma redução empírica de 0,10 ponto percentual por golpe, limitada a 0%, para aproximar as três medições da Anko. Os totais somam as estimativas de cada etapa.</p></details>
       <p class="move-count" id="move-status" role="status">Carregando catálogo…</p>
       <ol class="move-list" id="move-list"></ol>
     </section>

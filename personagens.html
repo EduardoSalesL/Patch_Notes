@@ -1,31 +1,28 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1120">
-  <title>Personagens · Naruto Lab</title>
-  <link rel="stylesheet" href="site.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111214">
+<title>Personagens · Naruto Lab</title>
+<link rel="stylesheet" href="site.css">
+<link rel="icon" href="assets/mark.svg">
+<script src="site.js" defer></script>
 </head>
-<body>
-<header class="site-header">
-  <div class="site-header-inner">
-    <a class="site-brand" href="index.html"><span class="site-mark">NL</span><span><strong>Naruto Lab</strong><small>Accel 2 · SLPS-25837</small></span></a>
-    <nav class="site-nav" aria-label="Navegação principal">
-      <details class="site-dropdown active">
-        <summary>Personagens <span aria-hidden="true">⌄</span></summary>
-        <div class="site-submenu">
-          <a href="personagens.html" aria-current="page">Visão geral</a>
-          <a href="atributos-personagens.html">Atributos</a>
-          <a href="awakening.html">Awakening</a>
-          <a href="ougi.html">Ougi</a>
-          <a href="moveset.html">Moveset</a>
-          <a href="item-especial.html">Item Especial</a>
-        </div>
-      </details>
-      <a class="site-nav-link" href="itens.html">Itens</a>
-      <a class="site-nav-link" href="relatorios.html">Relatórios</a>
-    </nav>
+<body id="top">
+<header class="site-header"></header>
+<main class="site-page">
+<div class="site-intro"><h1>Personagens</h1><p>Consulte os atributos de 62 lutadores e 12 transformações. A seta indica o valor original e o ajuste da regra geral.</p></div>
+<section aria-label="Elenco">
+  <div class="filters">
+    <input id="roster-search" type="search" placeholder="Buscar nome, código ou ID" aria-label="Buscar personagem">
+    <select id="roster-form" aria-label="Forma"><option value="">Todas as formas</option><option value="Base">Forma base</option><option value="LVL2">Transformações</option></select>
+    <select id="roster-aura" aria-label="Custo de ativação"><option value="">Todos os custos</option><option value="free">Livre (Chiyo)</option><option value="55">55 pts</option><option value="70">70 pts</option><option value="80">80 pts</option><option value="100">100 pts</option><option value="105">105 pts</option><option value="145">145 pts</option><option value="155">155 pts</option><option value="170">170 pts</option><option value="185">185 pts</option><option value="195">195 pts</option><option value="200">200 pts</option><option value="235">235 pts</option><option value="245">245 pts</option><option value="260">260 pts</option><option value="270">270 pts</option><option value="300">300 pts</option><option value="350">350 pts</option><option value="360">360 pts</option><option value="none">Sem barra própria</option></select>
+    <span id="roster-count" aria-live="polite">Carregando…</span>
   </div>
-</header>
-<main class="site-page"><div class="site-intro"><span class="site-kicker">PERSONAGENS · ELENCO</span><h1>Visão geral dos personagens</h1><p>Explore os 74 perfis e formas. Compare os parâmetros originais do ELF japonês e consulte a barra de Awakening da regra atual.</p></div><div class="lab-metrics"><div class="lab-metric"><span>Personagens-base</span><strong>62</strong><small>Elenco original</small></div><div class="lab-metric"><span>Transformações</span><strong>12</strong><small>Perfis adicionais</small></div><div class="lab-metric"><span>Ougis</span><strong>198</strong><small>Registros catalogados</small></div><div class="lab-metric"><span>Movesets publicados</span><strong>24 / 74</strong><small>Workshop PAL</small></div></div><div class="site-grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))"><a class="site-card" href="atributos-personagens.html"><h2>Atributos</h2><p>31 parâmetros</p><span class="card-arrow">Consultar →</span></a><a class="site-card" href="awakening.html"><h2>Awakening</h2><p>Original e regra atual</p><span class="card-arrow">Consultar →</span></a><a class="site-card" href="ougi.html"><h2>Ougi</h2><p>198 registros</p><span class="card-arrow">Consultar →</span></a><a class="site-card" href="moveset.html"><h2>Moveset</h2><p>24 perfis publicados</p><span class="card-arrow">Consultar →</span></a><a class="site-card" href="item-especial.html"><h2>Item Especial</h2><p>Projéteis e itens</p><span class="card-arrow">Consultar →</span></a></div><section class="site-panel"><div class="lab-section-title"><h2>Elenco</h2><small>Valores base · multiplicadores em ×</small></div><p>Os valores alterados na regra atual aparecem explicitamente com uma seta. As demais estatísticas mantêm a referência original.</p><div class="lab-filter-row"><input type="search" class="lab-search" id="roster-search" placeholder="Nome, código ou ID" aria-label="Buscar personagem"><select class="lab-select" id="roster-form" aria-label="Filtrar forma"><option value="">Todas as formas</option><option value="Base">Forma base</option><option value="transformation">Transformações</option></select><select class="lab-select" id="roster-aura" aria-label="Filtrar custo de Awakening"><option value="">Todos os custos</option><option value="free">Livre (Chiyo)</option><option value="55">55 pts</option><option value="80">80 pts</option><option value="100">100 pts</option><option value="105">105 pts</option><option value="155">155 pts</option><option value="165">165 pts</option><option value="175">175 pts</option><option value="185">185 pts</option><option value="205">205 pts</option><option value="230">230 pts</option><option value="235">235 pts</option><option value="245">245 pts</option><option value="260">260 pts</option><option value="295">295 pts</option><option value="300">300 pts</option><option value="325">325 pts</option><option value="345">345 pts</option><option value="350">350 pts</option><option value="370">370 pts</option><option value="none">Sem barra própria</option></select><output id="roster-count" aria-live="polite">Carregando...</output></div><div class="lab-roster" id="roster-results"></div></section><footer class="site-footer">Fonte: Naruto Lab · Main <code>bab74d42</code> · 18/12/2026. Dados originais do ELF japonês/BTL e alterações experimentais separados. “Pendente” não representa zero.</footer></main><script src="personagens.js"></script></body></html>
+  <div id="roster-results" class="lab-roster"></div>
+</section>
+</main>
+<script src="personagens.js" defer></script>
+</body>
+</html>

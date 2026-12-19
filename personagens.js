@@ -1,27 +1,37 @@
 (() => {
-  "use strict";
-  const $ = id => document.getElementById(id);
-  const esc = x => String(x ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const norm = x => String(x ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("pt-BR");
-  const fmt = x => x===null||x===undefined?"—":Number(x).toLocaleString("pt-BR",{maximumFractionDigits:4});
-  const field = (k,v) => "<div><dt>"+esc(k)+"</dt><dd>"+esc(v)+"</dd></div>";
-  const card = p => {
-    const aura=p.awakening;
-    const text=aura?(aura.free?"R1 livre · sem fim":aura.auras.map(a=>a.cost+" pts · "+a.duration+" s").join(" / ")):"Transformação via Ougi";
-    const code=encodeURIComponent(p.code);
-    const portrait=p.portrait?'<img src="'+esc(p.portrait)+'" alt="" loading="lazy">':esc(p.code);
-    return '<article class="lab-profile"><div class="lab-profile-head"><div class="lab-avatar">'+portrait+'</div><div><h3>'+esc(p.name)+'</h3><div class="lab-profile-meta">'+esc(p.code)+' · ID '+p.id+' · '+esc(p.form)+'</div></div></div>'+
-      '<dl class="lab-stats">'+field("Ataque ×",fmt(p.strength))+field("Defesa ×",fmt(p.defense)+(p.defense_patch!==null?" → "+fmt(p.defense_patch):""))+field("Corrida",fmt(p.speed))+field("Chakra ×",fmt(p.chakra))+field("ITEM ×",fmt(p.item)+(p.item_patch!==null?" → "+fmt(p.item_patch):""))+field("Ougis",p.ougi_count)+'</dl>'+
-      '<div class="lab-aura-line"><strong>Awakening</strong><br>'+esc(text)+'</div><div class="lab-profile-links"><a href="atributos-personagens.html?personagem='+code+'">Atributos</a><a href="awakening.html?personagem='+code+'">Awakening</a><a href="ougi.html?personagem='+code+'">Ougi</a>'+(p.moveset?'<a href="moveset.html?personagem='+code+'">Moveset</a>':'<span class="lab-unavailable">Moveset pendente</span>')+'<a href="index.html?personagem='+code+'#personagens">Patch</a></div></article>';
-  };
-  fetch("data/personagens.json").then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(data=>{
-    const rows=data.records.slice().sort((a,b)=>a.name.localeCompare(b.name,"pt-BR"));
-    const render=()=>{
-      const q=norm($("roster-search").value.trim()), form=$("roster-form").value, aura=$("roster-aura").value;
-      const selected=rows.filter(p=>(!q||norm([p.name,p.code,p.id].join(" ")).includes(q))&&(!form||(form==="Base"?p.form==="Base":p.form!=="Base"))&&(!aura||(aura==="none"?!p.awakening:aura==="free"?p.awakening?.free:!p.awakening?.free&&p.awakening?.capacity===Number(aura))));
-      $("roster-count").textContent=selected.length+" de "+rows.length+" perfis";
-      $("roster-results").innerHTML=selected.length?selected.map(card).join(""):'<p class="lab-muted">Nenhum perfil corresponde à busca.</p>';
-    };
-    ["roster-search","roster-form","roster-aura"].forEach(id=>$(id).addEventListener(id==="roster-search"?"input":"change",render));render();
-  }).catch(()=>{$("roster-count").textContent="Catálogo indisponível";$("roster-results").textContent="Não foi possível carregar os perfis. Recarregue a página."});
+  const $=id=>document.getElementById(id);
+  const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const norm=x=>String(x).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const fmt=x=>x==null?'—':x.toLocaleString('pt-BR',{maximumFractionDigits:4});
+  const field=(label,n,patch)=>`<div><dt>${label}</dt><dd>${fmt(n)}${patch==null?'':` <b>→ ${fmt(patch)}</b>`}</dd></div>`;
+  function card(p){
+    const code=encodeURIComponent(p.code), aura=p.awakening;
+    const text=!aura?'Transformação por Ougi':aura.free?'R1 livre · sem limite':aura.auras.map(a=>a.cost).join(' / ')+' pts · '+aura.auras[0].duration+' s';
+    return `<article class="lab-profile">
+    <div class="lab-profile-head"><img loading="lazy" src="${esc(p.portrait)}" width="76" height="76" alt=""><div><h2>${esc(p.name)}</h2><small>${p.code} · ID ${p.id} · ${esc(p.form)}</small></div></div>
+    <dl class="lab-stats">${field('Ataque ×',p.strength)}${field('Defesa ×',p.defense,p.defense_patch)}${field('Corrida',p.speed)}${field('Chakra ×',p.chakra)}${field('Item ×',p.item,p.item_patch)}${field('Ougis',p.ougi_count)}</dl>
+    <a class="lab-aura-line" href="awakening.html?personagem=${code}"><span>Awakening</span><b>${text} ›</b></a>
+    <div class="lab-profile-links">
+    <a href="atributos-personagens.html?personagem=${code}">Atributos</a>
+    <a href="ougi.html?personagem=${code}">Ougi</a>
+    ${p.moveset?`<a href="moveset.html?personagem=${code}">Moveset</a>`:'<span title="Moveset pendente">Moveset —</span>'}
+    <a href="index.html?personagem=${code}#personagens">Patch</a>
+    <a href="relatorios.html?personagem=${code}#kawarimi">Kawarimi</a></div></article>`;
+  }
+  fetch('data/personagens.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(data=>{
+    const rows=data.records.sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
+    const search=$('roster-search'),form=$('roster-form'),aura=$('roster-aura');
+    search.value=new URLSearchParams(location.search).get('personagem')||'';
+    function render(){
+      const q=norm(search.value.trim()),cost=aura.value;
+      const exact=rows.some(p=>norm(p.code)===q);
+      const found=rows.filter(p=>
+        (!q||(exact?norm(p.code)===q:/^\d+$/.test(q)?p.id===Number(q):norm(p.name+' '+p.code).includes(q)))&&
+        (!form.value||(form.value==='Base'?p.form==='Base':p.form!=='Base'))&&
+        (!cost||(cost==='none'?!p.awakening:cost==='free'?p.awakening?.free:p.awakening?.auras.some(a=>a.cost===Number(cost)))));
+      $('roster-count').textContent=found.length+' de '+rows.length+' perfis';
+      $('roster-results').innerHTML=found.map(card).join('')||'<p>Nenhum resultado. Revise os filtros.</p>';
+    }
+    search.oninput=render;form.onchange=render;aura.onchange=render;render();
+  }).catch(e=>{console.error(e);$('roster-count').textContent='Erro ao carregar os perfis. Recarregue a página.'});
 })();

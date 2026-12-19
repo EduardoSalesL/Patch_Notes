@@ -1,52 +1,34 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1120">
-  <title>Ougi · Naruto Lab</title>
-  <link rel="stylesheet" href="site.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111214">
+<title>Ougi · Naruto Lab</title>
+<link rel="stylesheet" href="site.css">
+<link rel="icon" href="assets/mark.svg">
+<script src="site.js" defer></script>
 </head>
-<body>
-<header class="site-header">
-  <div class="site-header-inner">
-    <a class="site-brand" href="index.html"><span class="site-mark">NL</span><span><strong>Naruto Lab</strong><small>Accel 2 · SLPS-25837</small></span></a>
-    <nav class="site-nav" aria-label="Navegação principal">
-      <details class="site-dropdown active">
-        <summary>Personagens <span aria-hidden="true">⌄</span></summary>
-        <div class="site-submenu">
-        <a href="personagens.html">Visão geral</a>
-        <a href="atributos-personagens.html">Atributos</a>
-        <a href="awakening.html">Awakening</a>
-        <a href="ougi.html" aria-current="page">Ougi</a>
-        <a href="moveset.html">Moveset</a>
-        <a href="item-especial.html">Item Especial</a>
-        </div>
-      </details>
-      <a class="site-nav-link" href="itens.html">Itens</a>
-      <a class="site-nav-link" href="relatorios.html">Relatórios</a>
-    </nav>
-  </div>
-</header>
+<body id="top">
+<header class="site-header"></header>
 <main class="site-page">
-  <div class="site-intro">
-    <span class="site-kicker">PERSONAGENS · OUGI</span>
-    <h1>Ougis por personagem</h1>
-    <p>Todos os 198 Ougis das 74 formas, agrupados por personagem: ID do registro no ELF, tipo (Normal, Reversal, Awakening), condição de ativação, nome original, custo de chakra, efeito vinculado e dano. Digite o nome ou código do personagem no filtro para ver só os Ougis dele.</p>
+<div class="site-intro"><h1>Ougis por personagem</h1><p>Consulte os 198 Ougis das 74 formas. O catálogo mostra o custo e as condições originais. A medição de dano continua pendente.</p></div>
+<details class="rules"><summary>Como trocar de Ougi com △</summary>
+<p>O seletor passa por Normal, Reversal e Awakening. Ele pula opções que custam mais Chakra do que você tem. A reserva dura cerca de 2 s. Se expirar, há um bloqueio de mais 2 s.</p>
+<p>Azul indica Normal, vermelho indica Reversal e verde indica Awakening. A aura precisa estar ativa para escolher Awakening, exceto em Konohamaru e nas transformações. O Reversal de Itachi custa 15 de Chakra. Chakra Kaihou saiu do seletor.</p>
+<a href="index.html#geral">Ver regra geral →</a></details>
+
+<section class="site-panel" data-catalog-root data-catalog-source="data/ougi.json" id="ougi">
+  <h2>Catálogo de Ougis</h2>
+  <p>Abra cada Ougi para consultar o comando, o efeito e a condição original. O parceiro de strike pode mudar as opções.</p>
+  <div class="catalog-toolbar">
+    <input type="search" data-catalog-filter aria-label="Filtrar Catálogo de Ougis" placeholder="Buscar personagem, tipo, nome ou ID">
+    <span data-catalog-count aria-live="polite"></span>
   </div>
-  <div class="site-note">IDs, tipos e custos vêm do catálogo do Naruto Main (ELF japonês, conferido 198/198 no Ghidra). <strong>O dano dos Ougi ainda não foi extraído nem medido</strong>: a coluna Dano fica como Pendente até haver medição em partida. A condição desta tabela é a do jogo original (Reversal com HP ≤ 50%, Awakening durante o modo). Os registros repetidos do mesmo tipo dependem do strike.</div>
-  <section class="lab-aura-summary"><h2>Regra geral atual · Ougi Switcher</h2><p>△ seleciona Normal → Reversal → Awakening (com aura ativa; Konohamaru e transformações são exceções). Opções que excedem o Chakra disponível são puladas. A janela da reserva é fixa, aproximadamente 2 s, com bloqueio de ~2 s após vencer. Chakra Kaihou saiu do seletor; suas auras são ativadas pelo R1. O Reversal de Itachi requer 15 Chakra.</p><div class="lab-aura-rules"><span>Normal · azul</span><span>Reversal · vermelho</span><span>Awakening · verde</span><span>Anko 2 · magenta</span></div><a class="lab-link" href="index.html#geral">Ver alterações e status →</a></section><section class="site-panel" data-catalog-root data-catalog-source="data/ougi.json">
-    <div class="catalog-toolbar">
-      <input class="catalog-search" data-catalog-filter type="search" placeholder="Filtrar registros..." aria-label="Filtrar registros">
-      <span class="catalog-count" data-catalog-count>Carregando JSON...</span>
-    </div>
-    <div class="catalog-scroll">
-      <table class="catalog-table"><thead></thead><tbody></tbody></table>
-    </div>
-    <p class="catalog-state" data-catalog-state>Carregando catálogo local...</p>
-  </section>
-  <footer class="site-footer">Dados locais do Naruto Lab · sem valores de exemplo inventados.</footer>
-</main>
+  <div class="catalog-results"></div>
+  <p class="catalog-state" data-catalog-state role="status">Carregando…</p>
+  <button class="more" type="button" hidden>Ver mais</button>
+</section></main>
 <script src="catalog-renderer.js" defer></script>
 </body>
 </html>

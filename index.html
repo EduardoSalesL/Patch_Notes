@@ -3,177 +3,63 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101720">
-  <title>Patch Notes · Regra Geral — Naruto Lab</title>
+  <meta name="theme-color" content="#111214">
+  <title>Patch Notes · Narutimate Accel 2 | Naruto Lab</title>
+  <meta name="description" content="Consulte as novidades de 18 e 19 de dezembro no Versus, os ajustes de Awakening, Kawarimi e as mudanças por personagem.">
+  <link rel="icon" href="assets/mark.svg">
   <link rel="stylesheet" href="site.css">
-  <style>
-    :root { color-scheme: dark; --patch-bg:#0d131a; --patch-surface:#151e28; --patch-row:#1a2530; --patch-line:#2a3847; --patch-text:#edf3f8; --patch-muted:#a9b6c3; --patch-accent:#74d2cc; --patch-warm:#f0a36b; --patch-ok:#8bd5a4; --patch-pending:#f3c775; }
-    * { box-sizing:border-box; }
-    body { margin:0; background:var(--patch-bg); color:var(--patch-text); font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; }
-    .site-page { width:min(100% - 32px,1160px); margin:0 auto; padding:24px 0 64px; }
-    h1,h2,h3,p { margin-top:0; }
-    .patch-head { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px 28px; align-items:end; padding:12px 0 19px; border-bottom:1px solid var(--patch-line); }
-    .patch-head h1 { margin:0 0 8px; font-size:clamp(28px,4vw,42px); line-height:1.08; letter-spacing:-.035em; }
-    .patch-head p { max-width:720px; margin:0; color:var(--patch-muted); font-size:14px; line-height:1.5; }
-    .patch-version { align-self:start; color:#d6e0e8; text-align:right; font-size:13px; font-variant-numeric:tabular-nums; }
-    .patch-version strong { display:block; margin-bottom:5px; color:var(--patch-warm); font-size:15px; }
-    .patch-nav { display:flex; flex-wrap:wrap; gap:8px 20px; margin:17px 0 14px; padding-bottom:12px; border-bottom:1px solid var(--patch-line); }
-    .patch-nav a { color:var(--patch-accent); font-size:13px; font-weight:650; text-decoration:none; }
-    .patch-nav a:hover { color:#fff; text-decoration:underline; }
-    .source-note { margin:12px 0 25px; padding:11px 14px; border-left:3px solid var(--patch-warm); background:#151d25; color:#cbd6df; font-size:13px; line-height:1.5; }
-    .source-note strong { color:#fff; }
-    .patch-section { margin:27px 0 35px; scroll-margin-top:90px; }
-    .section-head { display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding-bottom:10px; border-bottom:2px solid #374959; }
-    .section-head h2 { margin:0; color:#f5f8fa; font-size:22px; letter-spacing:-.02em; }
-    .section-head span { color:var(--patch-muted); font-size:12px; }
-    .patch-row { display:grid; grid-template-columns:64px minmax(0,1fr); gap:14px; padding:17px 9px; border-bottom:1px solid var(--patch-line); }
-    .patch-row:nth-of-type(even) { background:rgba(255,255,255,.018); }
-    .change-icon { display:grid; place-items:center; width:58px; height:58px; border:1px solid #3a5061; border-radius:8px; color:var(--patch-accent); background:#202d39; font-size:24px; font-weight:750; }
-    .patch-row h3 { margin:0 0 7px; color:#fff; font-size:17px; line-height:1.25; }
-    .patch-row ul { margin:0; padding-left:18px; color:#c1ccd5; font-size:14px; line-height:1.5; }
-    .patch-row li { padding:1px 0; }
-    .value-shift { color:#e8edf1; font-variant-numeric:tabular-nums; }
-    .value-shift .before { color:#b4c0ca; }
-    .value-shift .arrow { padding:0 5px; color:var(--patch-warm); font-weight:800; }
-    .status-line { margin:8px 0 0; color:var(--patch-muted); font-size:12px; line-height:1.45; }
-    .status-line[data-kind="confirmed"] { color:var(--patch-ok); }
-    .status-line[data-kind="pending"] { color:var(--patch-pending); }
-    .hero-tools { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:14px 0 3px; }
-    .hero-search { width:min(100%,400px); padding:10px 12px; border:1px solid #394b5a; border-radius:7px; background:#111a23; color:#fff; font:inherit; font-size:14px; }
-    .hero-search:focus { outline:2px solid #72d2cc; outline-offset:2px; }
-    .hero-count { color:var(--patch-muted); font-size:13px; font-variant-numeric:tabular-nums; }
-    .hero-row { display:grid; grid-template-columns:56px minmax(145px,205px) minmax(0,1fr); gap:13px; align-items:start; padding:13px 9px; border-bottom:1px solid var(--patch-line); }
-    .hero-row:nth-child(even) { background:rgba(255,255,255,.018); }
-    .hero-portrait { display:block; width:52px; height:68px; object-fit:cover; object-position:center 20%; border:1px solid #596b7a; border-radius:5px; background:#202d39; }
-    .hero-title { padding-top:2px; }
-    .hero-title h3 { margin:0 0 5px; font-size:15px; line-height:1.25; }
-    .hero-title p { margin:0; color:var(--patch-accent); font-size:12px; font-weight:650; font-variant-numeric:tabular-nums; }
-    .hero-title .form { display:inline; color:var(--patch-muted); font-weight:450; }
-    .hero-changes { margin:0; padding:0; list-style:none; }
-    .hero-changes li { display:grid; grid-template-columns:minmax(140px,210px) minmax(160px,1fr); column-gap:13px; row-gap:3px; padding:3px 0 7px; border-bottom:1px solid rgba(255,255,255,.055); }
-    .hero-changes li:last-child { border-bottom:0; padding-bottom:0; }
-    .change-label { color:#bdc9d2; font-size:13px; }
-    .change-values { color:#f0f3f5; font-size:13px; font-weight:650; font-variant-numeric:tabular-nums; }
-    .change-values .arrow { padding:0 5px; color:var(--patch-warm); }
-    .change-status { grid-column:2; color:var(--patch-muted); font-size:11px; line-height:1.4; }
-    .change-status[data-kind="confirmed"] { color:var(--patch-ok); }
-    .change-status[data-kind="pending"] { color:var(--patch-pending); }
-    .item-row { grid-template-columns:66px minmax(145px,205px) minmax(0,1fr); }
-    .item-row .hero-portrait { width:60px; height:78px; }
-    .site-footer { margin-top:35px; }
-    .empty-state { display:none; padding:20px 8px; color:var(--patch-muted); }
-    .empty-items { margin:0; padding:15px 0; color:var(--patch-muted); font-size:14px; }
-    @media (max-width:720px) {
-      .site-page { width:calc(100% - 22px); padding-top:14px; }
-      .patch-head { grid-template-columns:1fr; gap:9px; }
-      .patch-version { text-align:left; }
-      .patch-nav { gap:10px 16px; }
-      .patch-row { grid-template-columns:44px minmax(0,1fr); gap:11px; padding:14px 5px; }
-      .change-icon { width:42px; height:42px; border-radius:6px; font-size:19px; }
-      .hero-tools { align-items:stretch; flex-direction:column; }
-      .hero-search { width:100%; }
-      .hero-row { grid-template-columns:44px minmax(0,1fr); gap:9px 11px; padding:12px 4px; }
-      .hero-portrait { width:42px; height:56px; }
-      .hero-title { min-height:56px; }
-      .hero-changes { grid-column:1 / -1; padding-left:55px; }
-      .hero-changes li { grid-template-columns:1fr; gap:2px; padding:6px 0; }
-      .change-status { grid-column:1; }
-      .item-row { grid-template-columns:52px minmax(0,1fr); }
-      .item-row .hero-portrait { width:48px; height:64px; }
-      .item-row .hero-changes { padding-left:63px; }
-    }
-    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; } }
-    .hero-row[hidden]{display:none!important}.patch-row,.hero-row{border-radius:7px;margin:5px 0}.patch-section .section-head{margin-bottom:10px}.item-row>div:last-child{min-width:0}@media(max-width:720px){.item-row>div:last-child{grid-column:1/-1;padding-left:0}.hero-changes{padding-left:0}.patch-row{padding:12px 10px}.hero-row{padding:12px}.source-note{margin-bottom:18px}} </style>
+  <script src="site.js" defer></script>
+  <script src="patch.js" defer></script>
 </head>
-<body>
-<header class="site-header">
-  <div class="site-header-inner">
-    <a class="site-brand" href="index.html" aria-current="page"><span class="site-mark">NL</span><span><strong>Naruto Lab</strong><small>Accel 2 · SLPS-25837</small></span></a>
-    <nav class="site-nav" aria-label="Navegação principal">
-      <details class="site-dropdown">
-        <summary>Personagens <span aria-hidden="true">⌄</span></summary>
-        <div class="site-submenu">
-          <a href="personagens.html">Visão geral</a><a href="atributos-personagens.html">Atributos</a><a href="awakening.html">Awakening</a><a href="ougi.html">Ougi</a><a href="moveset.html">Moveset</a><a href="item-especial.html">Item Especial</a>
-        </div>
-      </details>
-      <a class="site-nav-link" href="itens.html">Itens</a><a class="site-nav-link" href="relatorios.html">Relatórios</a>
+<body id="top">
+<header class="site-header"></header>
+<main>
+  <div class="cover">
+    <div class="cover-inner">
+      <div class="cover-type">
+        <h1>Patch <em>Notes</em></h1>
+        <p>Naruto Shippuden <span>·</span> Narutimate Accel 2</p>
+        <div class="cover-version"><svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 10h18"/></svg><span>18 e 19 de dezembro de 2026</span><span class="short-date">18 e 19 dez 2026</span></div>
+      </div>
+      <div class="squad" aria-hidden="true">
+        <div class="sun"></div>
+        <svg class="speed" viewBox="0 0 640 290" preserveAspectRatio="none">
+          <path fill="#ff7a32" d="M5 249 426 22 262 140 605 9 478 99 699 51 356 264 549 202 443 287 20 287 141 216 69 236 203 161Z"/>
+          <path fill="#121316" d="M0 217 218 115 109 175 226 138 26 240ZM656 64 523 126 637 88 450 204 740 103ZM-35 291 179 207 36 284 324 210 197 303Z"/>
+          <path fill="none" stroke="#ff8038" stroke-width="2" d="M18 196 265 63M124 152 388 18M8 267 300 141M401 170 659 38M522 211 679 134M495 255 600 211"/>
+        </svg>
+        <img class="kakashi" src="assets/portraits/KKW.png" alt="">
+        <img class="sakura" src="assets/portraits/SKW.png" alt="">
+        <img class="naruto" src="assets/portraits/NRW.png" alt="">
+      </div>
+    </div>
+  </div>
+  <div class="chapter-bar">
+    <nav class="chapters" aria-label="Seções das notas">
+      <a href="#novidades">Novidades</a>
+      <a href="#geral">Regra geral</a>
+      <a href="#personagens">Personagens</a>
+      <a href="#itens">Itens</a>
+      <a href="#construcao">Pendências</a>
     </nav>
   </div>
-</header>
-<main class="site-page">
-  <header class="patch-head">
-    <div><h1 id="patch-title">Patch Notes</h1><p id="patch-subtitle">Alterações registradas para Naruto Shippuden: Narutimate Accel 2.</p></div>
-    <div class="patch-version" id="patch-version"></div>
-  </header>
-  <div class="lab-metrics"><div class="lab-metric"><span>Comandos da regra geral</span><strong>8.583</strong><small>21 entregas ativas</small></div><div class="lab-metric"><span>Perfis do elenco</span><strong>74</strong><small>62 base + 12 formas</small></div><div class="lab-metric"><span>ACTs de Kawarimi</span><strong>651</strong><small>74 perfis</small></div><div class="lab-metric"><span>Estado do pacote</span><strong>Em teste</strong><small>Validação conjunta pendente</small></div></div>
-  <nav class="patch-nav" aria-label="Seções do patch">
-    <a href="#geral">Sistema geral</a><a href="#itens">Itens</a><a href="#personagens">Personagens</a><a href="#construcao">Em construção</a><a href="relatorios.html">Relatórios →</a>
-  </nav>
-  <p class="source-note" id="source-note">Carregando dados locais do patch...</p>
-  <section class="patch-section" id="geral">
-    <div class="section-head"><h2>Alterações no sistema geral</h2><span id="general-count"></span></div>
-    <div id="general-list"></div>
-  </section>
-  <section class="patch-section" id="itens">
-    <div class="section-head"><h2>Alterações nos itens</h2><span id="item-count"></span></div>
-    <div id="item-list"></div>
-  </section>
-  <section class="patch-section" id="personagens">
-    <div class="section-head"><h2>Alterações nos personagens</h2><span id="characters-summary"></span></div>
-    <div class="hero-tools"><input class="hero-search" id="hero-search" type="search" placeholder="Buscar nome, código ou ID..." aria-label="Buscar personagem"><span class="hero-count" id="hero-count"></span></div>
-    <div id="hero-list"></div><p class="empty-state" id="empty-state">Nenhum personagem corresponde à busca.</p>
-  </section>
-  <section class="patch-section" id="construcao"><div class="section-head"><h2>Em construção e fora da regra</h2><span id="pending-count"></span></div><div class="lab-pending-list" id="pending-list"></div></section><footer class="site-footer" id="source-footer"></footer>
+  <div class="patch-layout">
+    <div id="feed" aria-live="polite">Carregando as alterações…</div>
+    <aside class="rail">
+      <section>
+        <h2>Buscar personagem</h2>
+        <label class="finder"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="lookup" placeholder="Nome, código ou ID" aria-label="Buscar personagem"></label>
+        <div id="suggestions"></div>
+        <a class="roster-link" href="personagens.html">Ver elenco completo <span>→</span></a>
+      </section>
+      <section class="build">
+        <h2>Regra em teste</h2>
+        <p>Os testes isolados cobrem parte das mudanças. A equipe ainda precisa testar o conjunto em partida.</p>
+        <div id="source"></div>
+        <a href="relatorios.html">Abrir relatórios →</a>
+      </section>
+    </aside>
+  </div>
 </main>
-<script>
-  const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-  const statusKind = text => /^(pendente|alvo|em revisão|em construção|fila|pausado|fora)/i.test(text) ? 'pending' : /confirmado|confirmada|aprovado|medido|decisão/i.test(text) ? 'confirmed' : /pendente|candidato|configurado|aguardam/i.test(text) ? 'pending' : '';
-  const valueLine = (before, after) => `<span class="value-shift"><span class="before">${escapeHtml(before)}</span><span class="arrow" aria-hidden="true">→</span>${escapeHtml(after)}</span>`;
-  const avatar = person => person.portrait ? '<img class="hero-portrait" src="'+escapeHtml(person.portrait)+'" alt="Retrato de '+escapeHtml(person.name)+'" loading="lazy">' : '<span class="hero-portrait lab-fallback" aria-label="'+escapeHtml(person.name)+'">'+escapeHtml(person.code)+'</span>';
-  const icon = symbol => `<span class="change-icon" aria-hidden="true">${escapeHtml(symbol)}</span>`;
-  const systemSymbols = ['×','↗','△','◉','⇄','↩','◌'];
-  function renderGeneral(entries) {
-    document.querySelector('#general-count').textContent = `${entries.length} alterações`;
-    document.querySelector('#general-list').innerHTML = entries.map((entry,index) => `<article class="patch-row">${icon(systemSymbols[index % systemSymbols.length])}<div><h3>${escapeHtml(entry.title)}</h3><ul><li>${valueLine(entry.before,entry.after)}</li></ul><p class="status-line" data-kind="${statusKind(entry.status)}">${escapeHtml(entry.status)}</p></div></article>`).join('');
-  }
-  function renderItems(items) {
-    if (!items.length) {
-      document.querySelector('#item-count').textContent = '0 alterações';
-      document.querySelector('#item-list').innerHTML = '<p class="empty-items">Nenhuma alteração de item neste patch.</p>';
-      return;
-    }
-    document.querySelector('#item-count').textContent = `${items.length} alteração`;
-    document.querySelector('#item-list').innerHTML = items.map(item => `<article class="patch-row item-row">${avatar(item)}<div class="hero-title"><h3>${escapeHtml(item.name)}</h3><p>${escapeHtml(item.code)} · ID ${escapeHtml(item.id)} <span class="form">· ${escapeHtml(item.form)}</span></p></div><div><ul><li><span class="change-label">${escapeHtml(item.attribute)}</span>: ${valueLine(item.before,item.after)}</li><li>${escapeHtml(item.effect)}</li></ul><p class="status-line" data-kind="${statusKind(item.status)}">${escapeHtml(item.status)}</p></div></article>`).join('');
-  }
-  function heroRow(person) {
-    const changes=person.changes.map(change=>`<li><span class="change-label">${escapeHtml(change.label)}</span><span class="change-values">${escapeHtml(change.before)}<span class="arrow" aria-hidden="true">→</span>${escapeHtml(change.after)}</span><span class="change-status" data-kind="${statusKind(change.status)}">${escapeHtml(change.status)}${change.note ? ` · ${escapeHtml(change.note)}` : ''}</span></li>`).join('');
-    return `<article class="hero-row" data-search="${escapeHtml(`${person.name} ${person.code} ${person.id} ${person.form}`.toLowerCase())}">${avatar(person)}<div class="hero-title"><h3>${escapeHtml(person.name)}</h3><p>${escapeHtml(person.code)} · ID ${escapeHtml(person.id)} <span class="form">· ${escapeHtml(person.form)}</span></p></div><ul class="hero-changes">${changes}</ul></article>`;
-  }
-  async function loadPatch() {
-    const response=await fetch('data/patch-notes-01.json',{cache:'no-cache'});
-    if(!response.ok) throw new Error(`Não foi possível carregar data/patch-notes-01.json (${response.status})`);
-    const data=await response.json(), patch=data.patch;
-    document.title=`${patch.title} — Naruto Lab`;
-    document.querySelector('#patch-title').textContent=patch.title;
-    document.querySelector('#patch-subtitle').textContent=`${patch.game} · atualizações para a versão japonesa SLPS-25837.`;
-    document.querySelector('#patch-version').innerHTML=`<strong>Patch ${escapeHtml(patch.version)}</strong>${escapeHtml(new Date(`${patch.date}T12:00:00`).toLocaleDateString('pt-BR'))} · CRC ${escapeHtml(patch.crc)}`;
-    document.querySelector('#source-note').innerHTML=`<strong>Como ler:</strong> cada valor mostra o original antes do novo. O estado informa se a mudança foi testada em jogo ou se está apenas configurada no PNACH. Regra geral: 8.583 comandos em 21 entregas. Testes isolados não comprovam a composição completa. Os valores antigos retirados estão em Em construção e fora da regra.`;
-    renderGeneral(data.general);
-    renderItems(data.items);
-    document.querySelector('#pending-count').textContent=data.pending.length+' frentes';
-    document.querySelector('#pending-list').innerHTML=data.pending.map(p=>'<article class="lab-pending-card"><span class="lab-tag">'+escapeHtml(p.status)+'</span><h3>'+escapeHtml(p.title)+'</h3><p>'+escapeHtml(p.detail)+'</p></article>').join('');
-
-    document.querySelector('#characters-summary').textContent=`${data.characters.length} perfis com alterações`;
-    const list=document.querySelector('#hero-list');
-    list.innerHTML=data.characters.map(heroRow).join('');
-    const count=document.querySelector('#hero-count');
-    const rows=[...list.querySelectorAll('.hero-row')];
-    const update=()=>{ const query=document.querySelector('#hero-search').value.trim().toLocaleLowerCase('pt-BR'); let shown=0; for(const row of rows){ const visible=row.dataset.search.includes(query); row.hidden=!visible; if(visible) shown++; } count.textContent=`${shown} de ${rows.length} personagens`; document.querySelector('#empty-state').style.display=shown?'none':'block'; };
-    document.querySelector('#hero-search').value=new URLSearchParams(location.search).get('personagem')||''; document.querySelector('#hero-search').addEventListener('input',update); update();
-    const source=patch.source;
-    document.querySelector('#source-footer').innerHTML=`Fonte do patch: <code>${escapeHtml(source.file)}</code> · Main <code>${escapeHtml(source.commit.slice(0,7))}</code> · SHA-256 <code>${escapeHtml(source.sha256.slice(0,16))}…</code>. Inventário consolidado das entregas, geradores e registros de validação. A confirmação em partida aparece em cada linha.`;
-  }
-  loadPatch().catch(error=>{document.querySelector('#source-note').textContent=`Falha ao abrir o catálogo local: ${error.message}`;});
-</script>
 </body>
 </html>

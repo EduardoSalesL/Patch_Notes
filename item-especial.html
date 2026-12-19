@@ -1,31 +1,51 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1120">
-  <title>Item Especial · Naruto Lab</title>
-  <link rel="stylesheet" href="site.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111214">
+<title>Itens especiais · Naruto Lab</title>
+<link rel="stylesheet" href="site.css">
+<link rel="icon" href="assets/mark.svg">
+<script src="site.js" defer></script>
 </head>
-<body>
-<header class="site-header">
-  <div class="site-header-inner">
-    <a class="site-brand" href="index.html"><span class="site-mark">NL</span><span><strong>Naruto Lab</strong><small>Accel 2 · SLPS-25837</small></span></a>
-    <nav class="site-nav" aria-label="Navegação principal">
-      <details class="site-dropdown active">
-        <summary>Personagens <span aria-hidden="true">⌄</span></summary>
-        <div class="site-submenu">
-        <a href="personagens.html">Visão geral</a>
-        <a href="atributos-personagens.html">Atributos</a>
-        <a href="awakening.html">Awakening</a>
-        <a href="ougi.html">Ougi</a>
-        <a href="moveset.html">Moveset</a>
-        <a href="item-especial.html" aria-current="page">Item Especial</a>
-        </div>
-      </details>
-      <a class="site-nav-link" href="itens.html">Itens</a>
-      <a class="site-nav-link" href="relatorios.html">Relatórios</a>
-    </nav>
+<body id="top">
+<header class="site-header"></header>
+<main class="site-page">
+<div class="site-intro"><h1>Itens especiais e projéteis</h1><p>Consulte os 19 itens especiais e 182 registros de projéteis. A equipe ainda está identificando quais pertencem a cada lutador.</p></div><nav class="jump" aria-label="Nesta página"><a href="#especiais-btl">Itens especiais</a><a href="#projeteis">Projéteis</a><a href="#perfis">Personagens</a></nav>
+<section class="site-panel" data-catalog-root data-catalog-source="data/especiais-btl.json" id="especiais-btl">
+  <h2>Itens especiais</h2>
+  <p>Os efeitos e a duração vêm das tabelas de batalha do jogo.</p>
+  <div class="catalog-toolbar">
+    <input type="search" data-catalog-filter aria-label="Filtrar Itens especiais" placeholder="Buscar por ID, efeito ou duração">
+    <span data-catalog-count aria-live="polite"></span>
   </div>
-</header>
-<main class="site-page"><div class="site-intro"><span class="site-kicker">PERSONAGENS · ITEM ESPECIAL</span><h1>Projéteis e itens especiais</h1><p>Consulta dos perfis e dos registros extraídos do BTL. As três tabelas são independentes até que o vínculo com o personagem seja demonstrado.</p></div><div class="lab-metrics"><div class="lab-metric"><span>Perfis</span><strong>74</strong><small>Vínculos a conferir</small></div><div class="lab-metric"><span>Itens especiais</span><strong>19</strong><small>Registros BTL</small></div><div class="lab-metric"><span>Projéteis</span><strong>182</strong><small>Descritores extraídos</small></div><div class="lab-metric"><span>Vínculos confirmados</span><strong>—</strong><small>Sem mapeamento completo</small></div></div><div class="site-note"><strong>Limite da evidência:</strong> ainda não é possível afirmar qual item inicial ou qual projétil do □ pertence a cada personagem, nem inferir velocidade, hits ou dano final. O campo “quantidade de projéteis” é um parâmetro geral do personagem, não o ID do projétil.</div><section class="site-panel" data-catalog-root data-catalog-source="data/especiais-btl.json"><h2>Itens especiais · BTL</h2><p>IDs, duração de override e efeitos vinculados; não atribuímos portadores.</p><div class="catalog-toolbar"><input class="catalog-search" type="search" data-catalog-filter aria-label="Filtrar Itens especiais · BTL" placeholder="Ex.: aumento de ataque, 99, 0x63"><span class="catalog-count" data-catalog-count aria-live="polite">Carregando...</span></div><div class="catalog-scroll" tabindex="0" role="region" aria-label="Tabela Itens especiais · BTL"><table class="catalog-table"><thead></thead><tbody></tbody></table></div><p class="catalog-state" data-catalog-state aria-live="polite"></p></section><section class="site-panel" data-catalog-root data-catalog-source="data/projeteis.json"><h2>Projéteis · BTL</h2><p>Dano bruto e HP nominal quando extraídos. Coeficiente +10 não foi validado como velocidade; o dano final e o número de hits dependem da ação.</p><div class="catalog-toolbar"><input class="catalog-search" type="search" data-catalog-filter aria-label="Filtrar Projéteis · BTL" placeholder="Ex.: classe, ID, próprio"><span class="catalog-count" data-catalog-count aria-live="polite">Carregando...</span></div><div class="catalog-scroll" tabindex="0" role="region" aria-label="Tabela Projéteis · BTL"><table class="catalog-table"><thead></thead><tbody></tbody></table></div><p class="catalog-state" data-catalog-state aria-live="polite"></p></section><section class="site-panel" data-catalog-root data-catalog-source="data/item-especial.json"><h2>Consulta por personagem</h2><p>Estrutura original de consulta (projétil base e item inicial). Campos desconhecidos permanecem vazios, com status explícito.</p><div class="catalog-toolbar"><input class="catalog-search" type="search" data-catalog-filter aria-label="Filtrar Consulta por personagem" placeholder="Ex.: FIR, Naruto, Hiruko"><span class="catalog-count" data-catalog-count aria-live="polite">Carregando...</span></div><div class="catalog-scroll" tabindex="0" role="region" aria-label="Tabela Consulta por personagem"><table class="catalog-table"><thead></thead><tbody></tbody></table></div><p class="catalog-state" data-catalog-state aria-live="polite"></p></section><footer class="site-footer">Fonte: Naruto Lab · Main <code>a179bf62</code> · 17/12/2026. Dados originais do ELF japonês/BTL e alterações experimentais separados. “Pendente” não representa zero.</footer></main><script src="catalog-renderer.js"></script></body></html>
+  <div class="catalog-results"></div>
+  <p class="catalog-state" data-catalog-state role="status">Carregando…</p>
+  <button class="more" type="button" hidden>Ver mais</button>
+</section>
+<section class="site-panel" data-catalog-root data-catalog-source="data/projeteis.json" id="projeteis">
+  <h2>Projéteis</h2>
+  <p>O coeficiente ainda não foi confirmado como velocidade. Dano final e número de acertos dependem do golpe.</p>
+  <div class="catalog-toolbar">
+    <input type="search" data-catalog-filter aria-label="Filtrar Projéteis" placeholder="Buscar por ID ou classe">
+    <span data-catalog-count aria-live="polite"></span>
+  </div>
+  <div class="catalog-results"></div>
+  <p class="catalog-state" data-catalog-state role="status">Carregando…</p>
+  <button class="more" type="button" hidden>Ver mais</button>
+</section>
+<section class="site-panel" data-catalog-root data-catalog-source="data/item-especial.json" id="perfis">
+  <h2>Vínculos por personagem</h2>
+  <p>A quantidade de projéteis é um atributo geral. O projétil do □ e o item inicial seguem pendentes.</p>
+  <div class="catalog-toolbar">
+    <input type="search" data-catalog-filter aria-label="Filtrar Vínculos por personagem" placeholder="Buscar personagem ou código">
+    <span data-catalog-count aria-live="polite"></span>
+  </div>
+  <div class="catalog-results"></div>
+  <p class="catalog-state" data-catalog-state role="status">Carregando…</p>
+  <button class="more" type="button" hidden>Ver mais</button>
+</section></main>
+<script src="catalog-renderer.js" defer></script>
+</body>
+</html>

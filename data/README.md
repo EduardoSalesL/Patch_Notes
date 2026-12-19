@@ -1,13 +1,16 @@
-# Publicação dos catálogos · 18/12/2026
+# Catálogos de 18 e 19 de dezembro de 2026
 
-Versão de referência da main do Naruto Lab: `bab74d42`. Regra geral: 8.583 comandos em 21 entregas, SHA-256 `708f476d4198b2ad631503e5572d4897abdb1a314b2815f78dc206d131cc5d7b`.
+A publicação compara os fechamentos da main de NarutimateAccel2Lab, no horário de Brasília.
 
-- `patch-notes-01.json`: inventário consolidado das entregas atuais, por personagem e frentes pendentes. Não equivale a confirmação comportamental integrada.
-- `personagens.json`: projeção dos 74 perfis, atributos estáticos do ELF JP, cobertura pública de Ougi e moveset, e regra atual.
-- `awakening-current.json`: custos, duração e efeitos do gerador da barra; multiplicadores ELF e propriedades adicionais do inventário de 17/12, com os ajustes da regra geral de 18/12, destacando limites de validação. Catálogo original permanece separado.
-- `itens.json`, `efeitos-itens.json`, `especiais-btl.json`, `projeteis.json`: projeções do catálogo estruturado. Duração em ticks; coeficientes brutos não são automaticamente velocidade ou dano final. `item-especial.json`: vínculos pendentes por perfil.
-- `kawarimi-current.json`: 651 ACTs de 74 perfis, pela planilha do time de 18/12; configuração candidata, a validar em luta.
+| Dia | Commit | Comandos da regra geral | Entregas | SHA-256 do PNACH em LF |
+|---|---|---:|---:|---|
+| 18/12 | e80388a | 9.371 | 21 | 2abdadf5fb456efd63119a8af9ff13167c4112cda2993b715f2e9a0cd6a5979d |
+| 19/12 | f22f0b1 | 10.206 | 21 | b2d13f3554360c718a348b5898980a23f140db773344cc16ce47a06ff40e923e |
 
-Não foram copiados caminhos locais, endereços de memória de fontes privadas, dados pessoais ou blobs de jogo. Os 74 retratos já públicos na página de atributos foram reaproveitados como arquivos de imagem compartilhados (sem criar arte nova). Os cartões usam esses arquivos. A escala de atributos, os catálogos de Ougi e os movesets originais não foram substituídos por valores candidatos.
+A versão de 19/12 aguarda teste conjunto. Medições de uma entrega ou de uma versão intermediária têm alcance limitado.
 
-Os arquivos `itens.json`, `efeitos-itens.json`, `especiais-btl.json`, `projeteis.json` e `item-especial.json` não mudaram desde `a179bf62` e mantêm essa referência no campo `source`.
+- `patch-notes-01.json` reúne as notas por dia, as diferenças de custo entre fechamentos, as regras vigentes e as mudanças por personagem. Os seis custos de 18/12 usam a versão anterior a 90ed22a como referência. Os 36 de 19/12 incluem a rodada final de 29.
+- `awakening-current.json` e `personagens.json` usam o gerador `barra_awakening/gerar.py`. Há 62 personagens base e 12 transformações. TS Hinata pode ativar com 145 ou 195 pontos. Chiyo alterna livremente. As propriedades combinam o inventário anterior e as revisões registradas em DISCOVERY_PROPOSTA_AWAKENINGS e DISCOVERY_BARRA_AWAKENING.
+- `kawarimi-current.json` reúne 651 pares de personagem e ação de `kawarimi_proposta2/mudancas.json`. Das 642 mudanças de janela ou sorteio e 11 liberações, duas ações recebem ambas as mudanças (DDR 44 e TOV 29).
+- O catálogo original do ELF japonês, os 198 Ougis e os 24 movesets do Workshop PAL permanecem separados da regra geral. As imagens são os retratos do próprio site.
+- Os dados de itens, efeitos, especiais BTL, projéteis e vínculos por personagem mantêm a referência a a179bf62. Os campos pendentes são desconhecidos.
