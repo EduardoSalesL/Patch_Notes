@@ -265,445 +265,1111 @@
    "code": "NRT",
    "item": 15,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    7,
+    5,
+    5
+   ],
+   "duracao": [
+    20,
+    15
+   ]
   },
   {
    "code": "SSK",
    "item": 16,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    7,
+    5,
+    5
+   ],
+   "duracao": [
+    20,
+    20
+   ]
   },
   {
    "code": "ROC",
    "item": 15,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    8,
+    5,
+    5
+   ],
+   "duracao": [
+    24,
+    14
+   ]
   },
   {
    "code": "GAR",
    "item": 18,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    8,
+    5,
+    5
+   ],
+   "duracao": [
+    26,
+    16
+   ]
   },
   {
    "code": "SIK",
    "item": 16,
    "parado": 3,
-   "correndo": 4
+   "correndo": 4,
+   "saida": [
+    10,
+    5,
+    5
+   ],
+   "duracao": [
+    23,
+    15
+   ]
   },
   {
    "code": "NEJ",
    "item": 15,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    8,
+    5,
+    8
+   ],
+   "duracao": [
+    17,
+    14
+   ]
   },
   {
    "code": "SKR",
    "item": 16,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    7,
+    5,
+    7
+   ],
+   "duracao": [
+    19,
+    15
+   ]
   },
   {
    "code": "HAK",
    "item": 17,
    "parado": 4,
-   "correndo": 5
+   "correndo": 5,
+   "saida": [
+    9,
+    4,
+    7
+   ],
+   "duracao": [
+    24,
+    15
+   ]
   },
   {
    "code": "ZBZ",
    "item": 16,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    7,
+    5,
+    5
+   ],
+   "duracao": [
+    20,
+    15
+   ]
   },
   {
    "code": "HNT",
    "item": 15,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    7,
+    5,
+    7
+   ],
+   "duracao": [
+    16,
+    16
+   ]
   },
   {
    "code": "TEN",
    "item": 19,
    "parado": 4,
-   "correndo": 5
+   "correndo": 5,
+   "saida": [
+    5,
+    5,
+    5
+   ],
+   "duracao": [
+    11,
+    18
+   ]
   },
   {
    "code": "TYO",
    "item": 15,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    9,
+    8,
+    5
+   ],
+   "duracao": [
+    20,
+    15
+   ]
   },
   {
    "code": "INO",
    "item": 16,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    7,
+    5,
+    7
+   ],
+   "duracao": [
+    13,
+    15
+   ]
   },
   {
    "code": "KIB",
    "item": 15,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    7,
+    5,
+    7
+   ],
+   "duracao": [
+    19,
+    15
+   ]
   },
   {
    "code": "SIN",
    "item": 21,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    5,
+    5,
+    5
+   ],
+   "duracao": [
+    15,
+    16
+   ]
   },
   {
    "code": "KNK",
    "item": 15,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    7,
+    5,
+    7
+   ],
+   "duracao": [
+    19,
+    16
+   ]
   },
   {
    "code": "TMR",
    "item": 16,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    7,
+    5,
+    7
+   ],
+   "duracao": [
+    16,
+    20
+   ]
   },
   {
    "code": "HKG",
    "item": 15,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    7,
+    5,
+    7
+   ],
+   "duracao": [
+    18,
+    20
+   ]
   },
   {
    "code": "JRB",
    "item": 23,
    "parado": 1,
-   "correndo": 1
+   "correndo": 1,
+   "saida": [
+    5,
+    4,
+    8
+   ],
+   "duracao": [
+    17,
+    16
+   ]
   },
   {
    "code": "KDM",
    "item": 24,
    "parado": 3,
-   "correndo": 4
+   "correndo": 4,
+   "saida": [
+    7,
+    5,
+    8
+   ],
+   "duracao": [
+    18,
+    15
+   ]
   },
   {
    "code": "TYY",
    "item": 25,
    "parado": 1,
-   "correndo": 1
+   "correndo": 1,
+   "saida": [
+    6,
+    5,
+    5
+   ],
+   "duracao": [
+    13,
+    18
+   ]
   },
   {
    "code": "SKN",
    "item": 16,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    7,
+    7,
+    7
+   ],
+   "duracao": [
+    13,
+    16
+   ]
   },
   {
    "code": "KMM",
    "item": 27,
    "parado": 6,
-   "correndo": 6
+   "correndo": 6,
+   "saida": [
+    4,
+    5,
+    7
+   ],
+   "duracao": [
+    15,
+    22
+   ]
   },
   {
    "code": "FOU",
    "item": 28,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    7,
+    8,
+    6
+   ],
+   "duracao": [
+    16,
+    20
+   ]
   },
   {
    "code": "KHM",
    "item": 29,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    9,
+    5,
+    8
+   ],
+   "duracao": [
+    20,
+    15
+   ]
   },
   {
    "code": "HNB",
    "item": 16,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    7,
+    5,
+    7
+   ],
+   "duracao": [
+    13,
+    18
+   ]
   },
   {
    "code": "FIR",
    "item": 15,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    5,
+    5,
+    7
+   ],
+   "duracao": [
+    13,
+    16
+   ]
   },
   {
    "code": "SEC",
    "item": 16,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    6,
+    5,
+    7
+   ],
+   "duracao": [
+    16,
+    16
+   ]
   },
   {
    "code": "ANK",
    "item": 16,
    "parado": 3,
-   "correndo": 4
+   "correndo": 4,
+   "saida": [
+    7,
+    5,
+    9
+   ],
+   "duracao": [
+    13,
+    16
+   ]
   },
   {
    "code": "NRV",
    "item": 15,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    7,
+    5,
+    7
+   ],
+   "duracao": [
+    19,
+    24
+   ]
   },
   {
    "code": "SSV",
    "item": 16,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    7,
+    5,
+    7
+   ],
+   "duracao": [
+    18,
+    22
+   ]
   },
   {
    "code": "ROV",
    "item": 15,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    7,
+    5,
+    7
+   ],
+   "duracao": [
+    19,
+    14
+   ]
   },
   {
    "code": "GAV",
    "item": 18,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    5,
+    2,
+    9
+   ],
+   "duracao": [
+    16,
+    10
+   ]
   },
   {
    "code": "TOV",
    "item": 15,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    7,
+    5,
+    7
+   ],
+   "duracao": [
+    16,
+    14
+   ]
   },
   {
    "code": "JRV",
    "item": 23,
    "parado": 1,
-   "correndo": 1
+   "correndo": 1,
+   "saida": [
+    7,
+    5,
+    7
+   ],
+   "duracao": [
+    15,
+    16
+   ]
   },
   {
    "code": "KDV",
    "item": 24,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    7,
+    5,
+    7
+   ],
+   "duracao": [
+    18,
+    18
+   ]
   },
   {
    "code": "TYV",
    "item": 26,
    "parado": 1,
-   "correndo": 1
+   "correndo": 1,
+   "saida": [
+    7,
+    5,
+    7
+   ],
+   "duracao": [
+    13,
+    18
+   ]
   },
   {
    "code": "SKV",
    "item": 16,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    7,
+    5,
+    7
+   ],
+   "duracao": [
+    13,
+    16
+   ]
   },
   {
    "code": "KMV",
    "item": 27,
    "parado": 6,
-   "correndo": 6
+   "correndo": 6,
+   "saida": [
+    7,
+    5,
+    7
+   ],
+   "duracao": [
+    16,
+    15
+   ]
   },
   {
    "code": "NRW",
    "item": 15,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    7,
+    5,
+    7
+   ],
+   "duracao": [
+    19,
+    15
+   ]
   },
   {
    "code": "SKW",
    "item": 16,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    5,
+    4,
+    7
+   ],
+   "duracao": [
+    16,
+    17
+   ]
   },
   {
    "code": "GAW",
    "item": 18,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    3,
+    7,
+    7
+   ],
+   "duracao": [
+    13,
+    17
+   ]
   },
   {
    "code": "KNW",
    "item": 15,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    7,
+    5,
+    7
+   ],
+   "duracao": [
+    19,
+    16
+   ]
   },
   {
    "code": "TMW",
    "item": 16,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    7,
+    5,
+    7
+   ],
+   "duracao": [
+    16,
+    18
+   ]
   },
   {
    "code": "CHY",
    "item": 16,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    3,
+    3,
+    7
+   ],
+   "duracao": [
+    15,
+    16
+   ]
   },
   {
    "code": "SCO",
    "item": 31,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    3,
+    3,
+    7
+   ],
+   "duracao": [
+    19,
+    16
+   ]
   },
   {
    "code": "DDR",
    "item": 30,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    5,
+    7,
+    7
+   ],
+   "duracao": [
+    13,
+    16
+   ]
   },
   {
    "code": "NEW",
    "item": 15,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    6,
+    5,
+    7
+   ],
+   "duracao": [
+    14,
+    15
+   ]
   },
   {
    "code": "TEW",
    "item": 19,
    "parado": 4,
-   "correndo": 5
+   "correndo": 5,
+   "saida": [
+    2,
+    2,
+    7
+   ],
+   "duracao": [
+    11,
+    18
+   ]
   },
   {
    "code": "ROW",
    "item": 15,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    7,
+    5,
+    7
+   ],
+   "duracao": [
+    19,
+    15
+   ]
   },
   {
    "code": "SIW",
    "item": 16,
    "parado": 3,
-   "correndo": 4
+   "correndo": 4,
+   "saida": [
+    5,
+    5,
+    7
+   ],
+   "duracao": [
+    15,
+    15
+   ]
   },
   {
    "code": "GUW",
    "item": 22,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    7,
+    5,
+    7
+   ],
+   "duracao": [
+    19,
+    15
+   ]
   },
   {
    "code": "KKW",
    "item": 16,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    5,
+    6,
+    7
+   ],
+   "duracao": [
+    13,
+    15
+   ]
   },
   {
    "code": "ITW",
    "item": 15,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    5,
+    7,
+    7
+   ],
+   "duracao": [
+    13,
+    16
+   ]
   },
   {
    "code": "KSW",
    "item": 15,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    7,
+    8,
+    5
+   ],
+   "duracao": [
+    19,
+    17
+   ]
   },
   {
    "code": "NWV",
    "item": 32,
    "parado": 1,
-   "correndo": 1
+   "correndo": 1,
+   "saida": [
+    7,
+    5,
+    7
+   ],
+   "duracao": [
+    19,
+    24
+   ]
   },
   {
    "code": "SCV",
    "item": 34,
    "parado": 1,
-   "correndo": 1
+   "correndo": 1,
+   "saida": [
+    7,
+    5,
+    7
+   ],
+   "duracao": [
+    13,
+    22
+   ]
   },
   {
    "code": "SCH",
    "item": 17,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    7,
+    5,
+    7
+   ],
+   "duracao": [
+    15,
+    16
+   ]
   },
   {
    "code": "CYB",
    "item": 16,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    7,
+    5,
+    7
+   ],
+   "duracao": [
+    15,
+    18
+   ]
   },
   {
    "code": "KIW",
    "item": 15,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    7,
+    5,
+    7
+   ],
+   "duracao": [
+    19,
+    15
+   ]
   },
   {
    "code": "SNW",
    "item": 21,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    5,
+    4,
+    5
+   ],
+   "duracao": [
+    15,
+    16
+   ]
   },
   {
    "code": "HNW",
    "item": 15,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    7,
+    5,
+    7
+   ],
+   "duracao": [
+    18,
+    16
+   ]
   },
   {
    "code": "TYW",
    "item": 15,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    7,
+    5,
+    7
+   ],
+   "duracao": [
+    18,
+    16
+   ]
   },
   {
    "code": "INW",
    "item": 17,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    5,
+    5,
+    5
+   ],
+   "duracao": [
+    15,
+    15
+   ]
   },
   {
    "code": "JRW",
    "item": 15,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    7,
+    5,
+    7
+   ],
+   "duracao": [
+    17,
+    18
+   ]
   },
   {
    "code": "TNW",
    "item": 17,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    6,
+    6,
+    5
+   ],
+   "duracao": [
+    19,
+    15
+   ]
   },
   {
    "code": "SZW",
    "item": 17,
    "parado": 3,
-   "correndo": 4
+   "correndo": 4,
+   "saida": [
+    5,
+    7,
+    6
+   ],
+   "duracao": [
+    15,
+    18
+   ]
   },
   {
    "code": "ASW",
    "item": 15,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    7,
+    5,
+    7
+   ],
+   "duracao": [
+    15,
+    20
+   ]
   },
   {
    "code": "KRW",
    "item": 16,
    "parado": 3,
-   "correndo": 4
+   "correndo": 4,
+   "saida": [
+    7,
+    5,
+    7
+   ],
+   "duracao": [
+    15,
+    24
+   ]
   },
   {
    "code": "ORW",
    "item": 16,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    3,
+    4,
+    5
+   ],
+   "duracao": [
+    13,
+    15
+   ]
   },
   {
    "code": "KBW",
    "item": 33,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    7,
+    5,
+    7
+   ],
+   "duracao": [
+    19,
+    17
+   ]
   },
   {
    "code": "YMT",
    "item": 16,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    4,
+    4,
+    5
+   ],
+   "duracao": [
+    13,
+    16
+   ]
   },
   {
    "code": "SAI",
    "item": 16,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    7,
+    5,
+    7
+   ],
+   "duracao": [
+    13,
+    22
+   ]
   },
   {
    "code": "SSW",
    "item": 16,
    "parado": 2,
-   "correndo": 3
+   "correndo": 3,
+   "saida": [
+    5,
+    9,
+    6
+   ],
+   "duracao": [
+    19,
+    20
+   ]
   }
  ]
 }

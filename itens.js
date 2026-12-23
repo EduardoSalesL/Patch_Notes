@@ -31,6 +31,7 @@ const life = value => number(value) + '%';
 const total = hit => hit.maximo ? damage(hit.dano) * hit.maximo : null;
 const mainHit = item => item.golpes[0];
 // O contador dos efeitos desce 1 por atualização da luta, e a luta roda a 30 por segundo.
+const fine = ticks => (ticks / 30).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' s';
 const seconds = ticks => Number(ticks / 30).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' s';
 // O jogo multiplica a duração dos efeitos bons (regra Direta) pelo atributo Item de quem recebe. No especial, já se sabe quem é.
 const ticksOf = (item, { id, ticks }) => item.personagens && effects[id].regra === 'Direta' ? Math.trunc(ticks * people[item.personagens[0]].item + 1e-6) : ticks;
@@ -158,13 +159,13 @@ const middle = ({ type }) => (type.velocidade[0] + type.velocidade[1]) / 2;
 const SHOT_COLUMNS = {
   name: { label: 'Personagem', value: shot => shot.person.name },
   type: { label: 'Projétil', value: shot => shot.type.nome },
+  startup: { label: 'Startup', num: true, asc: true, value: shot => shot.saida[0], text: shot => fine(shot.saida[0]) },
+  length: { label: 'Arremesso', num: true, asc: true, value: shot => shot.duracao[0], text: shot => fine(shot.duracao[0]) },
   hit: { label: 'Por acerto', num: true, value: shotDamage, text: shot => life(shotDamage(shot)) },
   still: { label: 'Projéteis', num: true, value: shot => shot.parado, text: shot => shot.parado },
   total: { label: 'Dano total', num: true, value: shot => shotDamage(shot) * shot.parado, text: shot => life(shotDamage(shot) * shot.parado) },
   speed: { label: 'Velocidade', num: true, value: middle, text: shotSpeed },
-  path: { label: 'Trajeto', value: shot => shot.type.trajeto },
-  running: { label: 'Correndo', num: true, value: shot => shot.correndo, text: shot => shot.correndo },
-  runTotal: { label: 'Total correndo', num: true, value: shot => shotDamage(shot) * shot.correndo, text: shot => life(shotDamage(shot) * shot.correndo) },
+  running: { label: 'Proj. correndo', num: true, value: shot => shot.correndo, text: shot => shot.correndo },
 };
 // Fora do padrão: projétil diferente de kunai e shuriken com 2 parado e 3 correndo.
 const isCommon = shot => shot.type.comum && shot.parado === 2 && shot.correndo === 3;
@@ -180,14 +181,14 @@ function renderShots() {
   $('#q-table').replaceChildren(
     el('thead', {}, el('tr', {}, Object.entries(SHOT_COLUMNS).map(([key, column]) => el('th', { scope: 'col', class: column.num ? 'num' : null, 'aria-sort': key === state.sort ? (state.desc ? 'descending' : 'ascending') : null },
       el('button', { type: 'button', 'data-sort': key, onclick: () => {
-        Object.assign(state, { desc: key === state.sort ? !state.desc : Boolean(column.num), sort: key });
+        Object.assign(state, { desc: key === state.sort ? !state.desc : Boolean(column.num && !column.asc), sort: key });
         renderShots();
         $(`#q-table [data-sort="${key}"]`).focus({ preventScroll: true });
       } }, column.label, key === state.sort ? el('i', { 'aria-hidden': 'true', text: state.desc ? '↓' : '↑' }) : null))))),
     el('tbody', {}, rows.length ? rows.map(shot => el('tr', { onclick: () => openShot(shot) },
       Object.entries(SHOT_COLUMNS).map(([key, column]) => key === 'name'
         ? el('td', { class: 'it-name it-person' }, el('button', { type: 'button', class: 'mv-link' }, portrait(shot.person.code, 40), shot.person.name))
-        : el('td', { class: column.num ? 'num' : null, text: (column.text ?? column.value)(shot) })))) : el('tr', {}, el('td', { colspan: 9, text: 'Nenhum personagem corresponde a esses filtros.' }))));
+        : el('td', { class: column.num ? 'num' : null, text: (column.text ?? column.value)(shot) })))) : el('tr', {}, el('td', { colspan: Object.keys(SHOT_COLUMNS).length, text: 'Nenhum personagem corresponde a esses filtros.' }))));
 }
 function openShot(shot) {
   state.shot = shot.person.code;
@@ -197,16 +198,19 @@ function openShot(shot) {
   if (!$('#drawer').open) $('#drawer').showModal();
   $('#drawer').scrollTop = 0;
 }
-function fillShot({ person, type, parado, correndo }) {
+function fillShot({ person, type, parado, correndo, saida, duracao }) {
   const each = damage(type.dano), others = shots.filter(shot => shot.type === type && shot.person !== person);
   const facts = rows => el('dl', { class: 'mv-facts' }, rows.map(([label, value, note]) => el('div', {}, el('dt', {}, label, note ? el('small', { text: note }) : null), el('dd', {}, value))));
   const throwing = (label, count) => [label, life(each * count), count + (count > 1 ? ' projéteis de ' : ' projétil de ') + life(each)];
+  const time = (label, ticks) => [label, fine(ticks), ticks + ' ticks'];
   $('#drawer').replaceChildren(
     el('div', { class: 'mv-panel-head' }, el('div', { class: 'it-who it-shot' }, portrait(person.code, 60), el('div', {}, el('p', { class: 'muted', text: 'Shuriken/Kunai Base · ' + type.nome }), el('h3', { id: 'drawer-title', text: person.name }))),
       el('button', { type: 'button', class: 'mv-close', 'aria-label': 'Fechar', text: '×', onclick: () => $('#drawer').close() })),
     el('div', { class: 'mv-panel-body' },
       type.duvida ? el('section', { class: 'mv-sec' }, el('h4', { text: 'A confirmar' }), el('p', { class: 'it-warn', text: type.duvida })) : null,
       el('section', { class: 'mv-sec' }, el('h4', { text: 'Dano se todos acertarem' }), facts(parado === correndo ? [throwing('Parado, no ar ou correndo', parado)] : [throwing('Parado ou no ar', parado), throwing('Correndo', correndo)])),
+      el('section', { class: 'mv-sec' }, el('h4', { text: 'Startup' }), facts([time('Parado', saida[0]), time('No ar', saida[1]), time('Correndo', saida[2])])),
+      el('section', { class: 'mv-sec' }, el('h4', { text: 'Arremesso completo' }), facts([time('Parado', duracao[0]), time('Correndo', duracao[1])])),
       el('section', { class: 'mv-sec' }, el('h4', { text: 'Voo' }), facts([['Velocidade', shotSpeed({ type }), type.freia ? 'Unidades por tick ao sair. Perde ' + number(type.freia) + ' por tick' : 'Unidades por tick'], ['Trajeto', type.trajeto], ['IDs no jogo', type.item + ' / ' + type.projetil, 'Item / projétil']]),
         type.detalhes.length ? el('ul', { class: 'it-details' }, type.detalhes.map(text => el('li', { text }))) : null),
       others.length ? el('section', { class: 'mv-sec' }, el('h4', { text: 'Quem mais usa' }), el('ul', { class: 'it-owners it-same' }, others.map(shot => el('li', {}, el('button', { type: 'button', title: shot.person.name, onclick: () => openShot(shot) }, el('img', { src: 'assets/portraits/' + shot.person.code + '.png', alt: shot.person.name, width: 44, height: 44, loading: 'lazy' })))))) : null));

@@ -4,14 +4,20 @@ Tudo sai da versão japonesa do jogo (SLPS-25837). O script só lê a pasta do j
 - 0x898D70: item infinito de cada personagem (lido em 0x70F740, no começo da luta);
 - 0x89C910: registro dos projéteis (dano em +0xC, velocidade em +0x1C, peças em +8, projétil filho em +6);
 - 0x604DC0: mínimo e máximo de projéteis por arremesso (conta em 0x737E30);
-- ficha de cada personagem (endereços em FICHAS): atributo de quantidade na palavra 0x34.
+- ficha de cada personagem (endereços em FICHAS): atributo de quantidade na palavra 0x34;
+- 0x8A1530: tempos do arremesso por personagem, 0x18 bytes a partir do ID 1, 8 para cada ação (99 chão, 100 ar, 101 correndo).
+  Byte 0: tick em que sai o primeiro projétil. Palavra curta em +6: velocidade da animação, com 256 = 1;
+- DATA/Data/PL/2<código>BOD1.CCS: quadros das animações itm0 (chão) e itm1 (correndo), que dão a duração do arremesso.
 Os nomes, trajetos e detalhes vêm da leitura do código e das texturas e estão em TIPOS.
 
 Uso:
     python tools/gerar_projeteis.py PASTA_DO_JOGO_ABERTO
 """
+import gzip
 import json
+import math
 import pathlib
+import struct
 import sys
 
 from gerar_itens import SITE, Memoria
@@ -59,6 +65,25 @@ TIPOS = {
     34: dict(nome='Disparo de Sasori', trajeto='Reto', solo=True,
              duvida='O nome é descritivo. O projétil é um efeito visual, e a aparência em luta não foi conferida.'),
 }
+
+
+def quadros(caminho, nomes):
+    """Quadros das animações pedidas de um CCS. O índice de nomes é o bloco 0002 e cada animação é um bloco 0700."""
+    dados = caminho.read_bytes()
+    if dados[:2] == b'\x1f\x8b':
+        dados = gzip.decompress(dados)
+    bloco = lambda tipo: struct.pack('<I', 0xCCCC0000 | tipo)
+    inicio = dados.index(bloco(2)) + 8
+    arquivos, objetos = struct.unpack_from('<II', dados, inicio)
+    inicio += 8 + 32 * arquivos
+    nome = [dados[inicio + 32 * i:inicio + 32 * i + 30].split(b'\0')[0].decode('latin1') for i in range(objetos)]
+    achados, pos = {}, dados.find(bloco(0x700))
+    while pos >= 0:
+        _, objeto, total = struct.unpack_from('<3I', dados, pos + 4)
+        if pos % 4 == 0 and objeto < objetos and nome[objeto] in nomes:
+            achados[nome[objeto]] = total
+        pos = dados.find(bloco(0x700), pos + 4)
+    return [achados[n] for n in nomes]
 
 
 def main():
@@ -112,8 +137,13 @@ def main():
     for i, p in personagens.items():
         assert jogo.ler('I', FICHAS[i])[0] == i and abs(jogo.ler('f', FICHAS[i] + 4 * 0x30)[0] - p['defense']) < 1e-4, p['code']
         atributo, = jogo.ler('f', FICHAS[i] + 4 * 0x34)
+        chao, ar, correndo = [jogo.ler('4B2h', 0x8A1530 + 0x18 * (i - 1) + 8 * acao) for acao in range(3)]
+        prefixo = 'ANM_p' + p['code'].lower()
+        no_chao, na_corrida = quadros(pathlib.Path(sys.argv[1]) / 'DATA' / 'Data' / 'PL' / f"2{p['code']}BOD1.CCS", [prefixo + 'itm0', prefixo + 'itm1'])
+        ticks = lambda total, acao: math.ceil((total - 1) * 256 / acao[5])
         lista.append({'code': p['code'], 'item': usado[i], 'parado': quantidade(usado[i], atributo, chao_min, chao_max),
-                      'correndo': quantidade(usado[i], atributo, correndo_min, correndo_max)})
+                      'correndo': quantidade(usado[i], atributo, correndo_min, correndo_max),
+                      'saida': [chao[0], ar[0], correndo[0]], 'duracao': [ticks(no_chao, chao), ticks(na_corrida, correndo)]})
     assert {p['item'] for p in lista} == set(TIPOS)
     dados = {'fonte': 'Versão japonesa, SLPS-25837', 'tipos': tipos, 'personagens': lista}
     (SITE / 'data' / 'projeteis-quadrado.json').write_text(json.dumps(dados, ensure_ascii=False, indent=1) + '\n', 'utf-8')
