@@ -289,7 +289,7 @@ function kawarimiSection(move) {
     ...move.kawarimi.map((rule, index) => [move.stages.length > 1 ? 'Golpe ' + (index + 1) : 'Regra', data.kawarimi[rule]]),
     move.contacts != null ? ['Contatos medidos', number(move.contacts), 'Cada contato é uma nova chance de Kawarimi.'] : null,
     move.window != null ? ['Janela somada', number(move.window) + ' ms'] : null]),
-  el('p', {}, el('a', { href: 'relatorios.html#kawarimi', text: 'Ver mudanças de Kawarimi por ação →' })));
+  el('p', {}, el('a', { href: 'kawarimi.html', text: 'Entender a chance de Kawarimi →' })));
 }
 function stageDetails(move, index) {
   const action = move.stages[index];
