@@ -234,13 +234,41 @@ function moveRow(move, index) {
 const section = (title, ...content) => el('section', { class: 'mv-sec' }, el('h4', { text: title }), ...content);
 const facts = rows => el('dl', { class: 'mv-facts' }, rows.filter(Boolean).map(([label, value, hint]) => el('div', {}, el('dt', {}, label, hint ? el('small', { text: hint }) : null), el('dd', {}, value))));
 
+// Vídeos dos golpes: assets/golpes/CÓDIGO-ações.webm e .mp4. Cada um só é baixado quando o golpe é aberto.
+const CLIPS = new Set(['SSK-21-22-23-25']);
+const clipCache = new Map(); // o mesmo elemento volta ao trocar de aba, sem baixar nem recomeçar
+function clipView(move) {
+  const file = move.code + '-' + move.key;
+  if (!CLIPS.has(file)) return null;
+  let view = clipCache.get(file);
+  if (!view) {
+    const video = el('video', { width: 560, height: 420, preload: 'auto' },
+      el('source', { src: 'assets/golpes/' + file + '.webm', type: 'video/webm; codecs="av01.0.01M.08"' }),
+      el('source', { src: 'assets/golpes/' + file + '.mp4', type: 'video/mp4' }));
+    Object.assign(video, { muted: true, loop: true, playsInline: true });
+    view = el('button', { type: 'button', class: 'mv-clip-video is-paused', onclick: () => { view.stopped = !video.paused; video.paused ? play(view) : video.pause(); } }, video);
+    const label = () => {
+      view.classList.toggle('is-paused', video.paused);
+      view.setAttribute('aria-label', (video.paused ? 'Tocar' : 'Pausar') + ' o vídeo de ' + moveTitle(move));
+    };
+    video.addEventListener('play', label);
+    video.addEventListener('pause', label);
+    video.lastChild.addEventListener('error', () => { CLIPS.delete(file); if (state.move === move) renderPanel(); });
+    view.stopped = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    label();
+    clipCache.set(file, view);
+  }
+  return view;
+}
+const play = view => view.firstChild.play().catch(() => {}); // sem permissão para tocar sozinho, fica o botão
+
 function renderPanel() {
   const panel = $('#panel');
   const move = state.view === 'anm' ? null : state.move;
   panel.hidden = !move;
   $('#workspace').classList.toggle('is-open', Boolean(move) && state.view === 'golpes');
   document.body.classList.toggle('mv-panel-open', Boolean(move));
-  if (!move) return;
+  if (!move) { clipCache.forEach(view => view.firstChild.pause()); return; }
   // Na tela de golpes o painel divide o espaço com a lista; na tabela ele abre por cima.
   (state.view === 'golpes' ? $('#workspace') : $('main')).append(panel);
   panel.classList.toggle('is-drawer', state.view !== 'golpes');
@@ -248,12 +276,14 @@ function renderPanel() {
   const many = move.stages.length > 1;
   const tabs = many ? [GROUPS[move.group] === 'Jutsu' ? 'Jutsu completo' : 'Combo completo', ...move.stages.map((_, index) => 'Golpe ' + (index + 1))] : null;
   const select = index => { state.tab = index; renderPanel(); $('#panel [aria-selected="true"]')?.focus(); };
+  const clip = clipView(move);
   panel.replaceChildren(
-    el('header', { class: 'mv-panel-head' },
+    el('header', { class: 'mv-panel-head' + (clip ? ' has-clip' : '') },
       el('div', {}, el('p', { class: 'muted', text: character.name + (character.form === 'Base' ? '' : ' · ' + character.form) + ' · ' + (GROUPS[move.group] ?? 'Ação') }),
         el('h3', { id: 'panel-title', text: moveTitle(move) }),
         el('p', { class: 'mv-original', text: [move.namePt && move.name !== move.namePt && !move.name.startsWith('(') ? move.name : null, move.nameJp].filter(Boolean).join(' · ') }),
         el('div', { class: 'mv-row-command' }, commandView(move.command), moveNote(move) ? el('small', { text: moveNote(move) }) : null)),
+      clip,
       el('button', { type: 'button', class: 'mv-close', 'aria-label': 'Fechar detalhes', onclick: closePanel, text: '×' }),
       el('div', { class: 'mv-total' }, el('strong', { text: percent(moveUnits(move)) }), el('span', { text: 'de dano na vida' }))),
     tabs ? el('div', { class: 'mv-tabs', role: 'tablist', 'aria-label': 'Partes do golpe' }, tabs.map((label, index) => el('button', {
@@ -267,6 +297,7 @@ function renderPanel() {
     el('div', { class: 'mv-panel-body', id: 'tab-body', role: tabs ? 'tabpanel' : null, 'aria-labelledby': tabs ? 'tab-' + state.tab : null },
       many && state.tab === 0 ? comboDetails(move) : stageDetails(move, many ? state.tab - 1 : 0),
       el('button', { type: 'button', class: 'secondary mv-anm-link', onclick: () => openAnm(move, Math.max(0, state.tab - 1)), text: 'Ver animação (ANM) →' })));
+  if (clip && !clip.stopped) play(clip);
 }
 function openAnm(move, stage) {
   state.view = 'anm'; state.move = move; state.code = move.code; state.stage = stage; state.anm = 0;
