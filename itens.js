@@ -202,7 +202,7 @@ function fillShot({ person, type, parado, correndo }) {
   const facts = rows => el('dl', { class: 'mv-facts' }, rows.map(([label, value, note]) => el('div', {}, el('dt', {}, label, note ? el('small', { text: note }) : null), el('dd', {}, value))));
   const throwing = (label, count) => [label, life(each * count), count + (count > 1 ? ' projéteis de ' : ' projétil de ') + life(each)];
   $('#drawer').replaceChildren(
-    el('div', { class: 'mv-panel-head' }, el('div', { class: 'it-who it-shot' }, portrait(person.code, 60), el('div', {}, el('p', { class: 'muted', text: 'Botão □ · ' + type.nome }), el('h3', { id: 'drawer-title', text: person.name }))),
+    el('div', { class: 'mv-panel-head' }, el('div', { class: 'it-who it-shot' }, portrait(person.code, 60), el('div', {}, el('p', { class: 'muted', text: 'Shuriken/Kunai Base · ' + type.nome }), el('h3', { id: 'drawer-title', text: person.name }))),
       el('button', { type: 'button', class: 'mv-close', 'aria-label': 'Fechar', text: '×', onclick: () => $('#drawer').close() })),
     el('div', { class: 'mv-panel-body' },
       type.duvida ? el('section', { class: 'mv-sec' }, el('h4', { text: 'A confirmar' }), el('p', { class: 'it-warn', text: type.duvida })) : null,
