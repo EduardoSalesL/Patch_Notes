@@ -122,22 +122,26 @@ NORMAIS = {
     40: dict(grupo='ataque', nome='Selo explosivo', resumo='Fica no chão e abre explosões em sequência para os dois lados.', golpes=[(41, 'Cada explosão', None)],
              detalhes=['São 9 explosões: uma no centro, 4 acima dela e 4 ao longo do chão.', 'Também atinge quem colocou o selo.'],
              medicao='No Recomp, tirou 90 de vida do Rock Lee e 100 de quem usou.'),
-    46: dict(grupo='ataque', nome='Selo detonador', resumo='Gruda no adversário e explode depois de 89 ticks.', golpes=[(46, 'Explosão', 1)]),
+    46: dict(grupo='ataque', nome='Selo detonador', resumo='Gruda no adversário e explode depois de 3 segundos.', golpes=[(46, 'Explosão', 1)],
+             detalhes=['A contagem de 89 ticks aparece em cima do personagem.']),
     47: dict(grupo='ataque', nome='Óleo de sapo', resumo='Quebra no chão e abre uma área de fogo.', golpes=[(68, 'Fogo', 1)],
              detalhes=['Também atinge quem jogou.'], medicao='No Recomp, tirou 90 de vida do Rock Lee e 100 de quem usou.'),
-    38: dict(grupo='enfraquece', nome='Bomba de fumaça venenosa', resumo='Acerta de leve e solta uma nuvem de veneno.', golpes=[(12, 'Impacto', 1)], efeitos=[7]),
+    38: dict(grupo='enfraquece', nome='Bomba de fumaça venenosa', resumo='Acerta de leve e solta uma nuvem de veneno.', golpes=[(12, 'Impacto', 1)], efeitos=[7],
+             detalhes=['Quem só encosta na nuvem fica envenenado por 5 segundos (150 ticks).']),
     49: dict(grupo='enfraquece', nome='Bola paralisante', resumo='Acerta de leve e paralisa.', golpes=[(133, 'Impacto', 1)], efeitos=[1]),
     36: dict(grupo='enfraquece', nome='Peso da força de vontade', resumo='Deixa o adversário lento.', efeitos=[6]),
     42: dict(grupo='enfraquece', nome='Selo maldito quebra-armadura', resumo='O adversário recebe 50% a mais de dano.', efeitos=[4]),
     41: dict(grupo='enfraquece', nome='Selo de pontos de pressão', sem_nome=True, resumo='Sela o Chakra do adversário.', efeitos=[10]),
-    48: dict(grupo='utilidade', nome='Bola de aposta', resumo='Sorteia um de seis resultados quando cai.', golpes=[(40, 'Cada explosão', None)], sorteio=True),
+    48: dict(grupo='utilidade', nome='Bola de aposta', resumo='Sorteia um de seis resultados quando cai.', golpes=[(40, 'Cada explosão', None)], sorteio=True,
+             detalhes=['Cada nuvem envenena por 5 segundos (150 ticks).']),
 }
 ESPECIAIS = {
     81: dict(grupo='ataque', nome='Shuriken moinho de vento tripla', resumo='A shuriken se divide em três.', golpes=[(125, 'Cada acerto', None)]),
     82: dict(grupo='melhora', nome='Kit médico de Sakura', resumo='Aumenta ataque e velocidade.'),
     83: dict(grupo='melhora', nome='Armadura de areia', resumo='A areia protege da maioria dos itens.',
              duvida='O jogo marca um efeito próprio (nº 60). A proteção vem da descrição da FAQ e falta conferir em luta.'),
-    84: dict(grupo='enfraquece', nome='Bomba de veneno em área', resumo='Acerta de leve e abre 5 nuvens de veneno lado a lado.', golpes=[(161, 'Impacto', 1)]),
+    84: dict(grupo='enfraquece', nome='Bomba de veneno em área', resumo='Acerta de leve e abre 5 nuvens de veneno lado a lado.', golpes=[(161, 'Impacto', 1)],
+             detalhes=['Quem só encosta na nuvem fica envenenado por 5 segundos (150 ticks).']),
     85: dict(grupo='melhora', nome='Saco de pílulas de Temari', resumo='Aumenta velocidade e pulo.'),
     86: dict(grupo='melhora', nome='Kit médico de Chiyo', resumo='Aumenta ataque e velocidade.'),
     87: dict(grupo='ataque', nome='Rajada de kunais envenenadas', resumo='Três rajadas de 5 kunais com veneno.', golpes=[(137, 'Cada kunai', 15)]),
@@ -161,14 +165,15 @@ ESPECIAIS = {
     103: dict(grupo='cura', nome='Tigela de lámen', resumo='Recupera 10% da vida.'),
     104: dict(grupo='melhora', nome='Kit médico de Ino', resumo='Aumenta a defesa.'),
     105: dict(grupo='ataque', nome='Pote de óleo de Jiraiya', resumo='Quebra no chão e abre uma área de fogo.', golpes=[(155, 'Fogo', 1)]),
-    106: dict(grupo='utilidade', nome='Bolas de aposta de Tsunade', resumo='Funciona como a bola de aposta e vem com 3 unidades.', golpes=[(40, 'Cada explosão', None)], sorteio=True),
+    106: dict(grupo='utilidade', nome='Bolas de aposta de Tsunade', resumo='Funciona como a bola de aposta e vem com 3 unidades.', golpes=[(40, 'Cada explosão', None)], sorteio=True,
+              detalhes=['Cada nuvem envenena por 5 segundos (150 ticks).']),
     107: dict(grupo='ataque', nome='Tonton', resumo='A porquinha corre para a frente e derruba.',
               duvida='O registro marca dano 0. Falta medir em luta se o tombo tira vida.'),
     108: dict(grupo='ataque', nome='Lâmina de Chakra', resumo='Um único arremesso rápido.', golpes=[(173, 'Impacto', 1)]),
     109: dict(grupo='melhora', nome='Pergaminho de Kurenai', resumo='Kawarimi automático e invisibilidade.'),
     110: dict(grupo='ataque', nome='Cobras venenosas', resumo='Solta 10 cobras que envenenam.', golpes=[(157, 'Cada cobra', 10)], tempo={7: 85}),
     111: dict(grupo='enfraquece', nome='Bola misteriosa', resumo='Acerta de leve e sorteia uma nuvem.', golpes=[(176, 'Impacto', 1)],
-              resultados=[[45, 'Defesa reduzida e lentidão por 150 ticks'], [30, 'Nuvem de veneno'], [20, 'Paralisia por 90 ticks'], [5, 'Outra paralisia, por 60 ticks']]),
+              resultados=[[45, 'Defesa reduzida e lentidão por 5 s'], [30, 'Nuvem de veneno por 5 s'], [20, 'Paralisia por 3 s'], [5, 'Outra paralisia, por 2 s']]),
     112: dict(grupo='melhora', nome='Saco de pílulas de Yamato', resumo='Aumenta a defesa.'),
     113: dict(grupo='melhora', nome='Livro de Sai', resumo='Recupera 5% da vida e aumenta o ataque.'),
     114: dict(grupo='melhora', nome='Saco de pílulas de Sasuke', resumo='Aumenta defesa e velocidade.'),
@@ -177,7 +182,8 @@ ESPECIAIS = {
 APOSTA = ['5 explosões', '3 nuvens de veneno', 'Nada', '1 explosão', '1 nuvem de veneno', '3 explosões empilhadas']
 # Efeitos numerados do jogo. Fator lido na tabela já publicada em data/efeitos-itens.json.
 EFEITOS = {
-    0: ('Paralisia', 'Restringe as ações. O nome exato ainda não foi confirmado.', False), 1: ('Paralisia', 'Restringe as ações.', False),
+    0: ('Paralisia', 'Restringe as ações. Apertar botões faz passar antes. O nome exato ainda não foi confirmado.', False),
+    1: ('Paralisia', 'Restringe as ações. Apertar botões faz passar antes.', False),
     2: ('Ataque', 'Ataque × 1,5.', True), 3: ('Defesa', 'Dano recebido × 0,5.', True), 4: ('Defesa reduzida', 'Dano recebido × 1,5.', False),
     5: ('Velocidade', 'Velocidade × 1,25.', True), 6: ('Lentidão', 'Velocidade × 0,75.', False), 7: ('Veneno', 'Tira vida aos poucos.', False),
     8: ('Invisibilidade', 'Some da tela e ignora projéteis.', True), 9: ('Kawarimi automático', 'Esquiva sozinho dos golpes.', True),
@@ -195,7 +201,9 @@ def main():
     jogo, folha = Memoria(pasta), texturas(ccs)
     personagens = {p['id']: p for p in json.loads((SITE / 'data' / 'personagens.json').read_text('utf-8'))['records']}
     originais = {jogo.ler('I', 0x5B03F0 + 8 * i)[0]: re.sub(r'<ruby([^|>]*)\|[^>]*>', r'\1', jogo.texto(jogo.ler('I', 0x5B03F4 + 8 * i)[0])) for i in range(22)}
-    duracao = {e['id']: e['ticks'] for e in json.loads((SITE / 'data' / 'efeitos-itens.json').read_text('utf-8'))['records']}
+    registros = json.loads((SITE / 'data' / 'efeitos-itens.json').read_text('utf-8'))['records']
+    duracao = {e['id']: e['ticks'] for e in registros}
+    regra = {e['id']: e['rule'] for e in registros}
     pesos = jogo.ler('6B', 0x604DF0)
 
     icones, botoes = SITE / 'assets' / 'itens', SITE / 'assets' / 'botoes'
@@ -267,7 +275,7 @@ def main():
         assert jogo.ler('f', 0x5B04F0 + 12 * i + 4)[0] == esperado, i
     dados = {'fonte': 'Versão japonesa, SLPS-25837', 'itens': [monta(i, t, False) for i, t in NORMAIS.items()],
              'especiais': [monta(i, t, True) for i, t in ESPECIAIS.items()],
-             'efeitos': [{'id': i, 'nome': nome, 'texto': descricao, 'bom': bom, 'ticks': duracao.get(i)}
+             'efeitos': [{'id': i, 'nome': nome, 'texto': descricao, 'bom': bom, 'ticks': duracao.get(i), 'regra': regra.get(i, 'Fixa')}
                          for i, (nome, descricao, bom) in EFEITOS.items()]}
     (SITE / 'data' / 'itens-jogo.json').write_text(json.dumps(dados, ensure_ascii=False, indent=1) + '\n', 'utf-8')
 

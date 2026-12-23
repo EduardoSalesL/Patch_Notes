@@ -5,7 +5,7 @@
     ougi: r=>[r.character, r.tier, r.chakra_cost, r.name_jp],
     'item-especial':r=>[r.character, r.profile_code, 'Vínculo pendente'],
     itens:r=>[r.name, 'ID '+r.item_id, r.effect || r.category, r.duration],
-    'efeitos-itens':r=>[r.name, 'ID '+r.id, r.ticks+' ticks',r.rule],
+    'efeitos-itens':r=>[r.name, 'ID '+r.id, (r.ticks/30).toLocaleString('pt-BR',{maximumFractionDigits:1})+' s ('+r.ticks+' ticks)',r.rule],
     'especiais-btl':r=>['Item '+r.id, r.hex, r.duration+' ticks',r.mechanics],
     projeteis:r=>['Projétil '+r.id, r.class, 'Busca '+r.search_id, r.damage_evidence],
     'kawarimi-current':r=>[r.character, 'ACT '+r.act, r.before+' → '+r.after]

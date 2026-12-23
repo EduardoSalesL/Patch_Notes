@@ -300,8 +300,10 @@
    "original": "起爆シール",
    "grupo": "ataque",
    "uso": "bolsa",
-   "resumo": "Gruda no adversário e explode depois de 89 ticks.",
-   "detalhes": [],
+   "resumo": "Gruda no adversário e explode depois de 3 segundos.",
+   "detalhes": [
+    "A contagem de 89 ticks aparece em cima do personagem."
+   ],
    "golpes": [
     {
      "rotulo": "Explosão",
@@ -340,7 +342,9 @@
    "grupo": "enfraquece",
    "uso": "bolsa",
    "resumo": "Acerta de leve e solta uma nuvem de veneno.",
-   "detalhes": [],
+   "detalhes": [
+    "Quem só encosta na nuvem fica envenenado por 5 segundos (150 ticks)."
+   ],
    "golpes": [
     {
      "rotulo": "Impacto",
@@ -435,7 +439,9 @@
    "grupo": "utilidade",
    "uso": "bolsa",
    "resumo": "Sorteia um de seis resultados quando cai.",
-   "detalhes": [],
+   "detalhes": [
+    "Cada nuvem envenena por 5 segundos (150 ticks)."
+   ],
    "golpes": [
     {
      "rotulo": "Cada explosão",
@@ -551,7 +557,9 @@
    "grupo": "enfraquece",
    "uso": "bolsa",
    "resumo": "Acerta de leve e abre 5 nuvens de veneno lado a lado.",
-   "detalhes": [],
+   "detalhes": [
+    "Quem só encosta na nuvem fica envenenado por 5 segundos (150 ticks)."
+   ],
    "golpes": [
     {
      "rotulo": "Impacto",
@@ -1063,7 +1071,9 @@
    "grupo": "utilidade",
    "uso": "bolsa",
    "resumo": "Funciona como a bola de aposta e vem com 3 unidades.",
-   "detalhes": [],
+   "detalhes": [
+    "Cada nuvem envenena por 5 segundos (150 ticks)."
+   ],
    "golpes": [
     {
      "rotulo": "Cada explosão",
@@ -1218,19 +1228,19 @@
    "resultados": [
     [
      45,
-     "Defesa reduzida e lentidão por 150 ticks"
+     "Defesa reduzida e lentidão por 5 s"
     ],
     [
      30,
-     "Nuvem de veneno"
+     "Nuvem de veneno por 5 s"
     ],
     [
      20,
-     "Paralisia por 90 ticks"
+     "Paralisia por 3 s"
     ],
     [
      5,
-     "Outra paralisia, por 60 ticks"
+     "Outra paralisia, por 2 s"
     ]
    ],
    "descritivo": true,
@@ -1311,107 +1321,122 @@
   {
    "id": 0,
    "nome": "Paralisia",
-   "texto": "Restringe as ações. O nome exato ainda não foi confirmado.",
+   "texto": "Restringe as ações. Apertar botões faz passar antes. O nome exato ainda não foi confirmado.",
    "bom": false,
-   "ticks": 300
+   "ticks": 300,
+   "regra": "Inversa"
   },
   {
    "id": 1,
    "nome": "Paralisia",
-   "texto": "Restringe as ações.",
+   "texto": "Restringe as ações. Apertar botões faz passar antes.",
    "bom": false,
-   "ticks": 300
+   "ticks": 300,
+   "regra": "Inversa"
   },
   {
    "id": 2,
    "nome": "Ataque",
    "texto": "Ataque × 1,5.",
    "bom": true,
-   "ticks": 300
+   "ticks": 300,
+   "regra": "Direta"
   },
   {
    "id": 3,
    "nome": "Defesa",
    "texto": "Dano recebido × 0,5.",
    "bom": true,
-   "ticks": 300
+   "ticks": 300,
+   "regra": "Direta"
   },
   {
    "id": 4,
    "nome": "Defesa reduzida",
    "texto": "Dano recebido × 1,5.",
    "bom": false,
-   "ticks": 300
+   "ticks": 300,
+   "regra": "Inversa"
   },
   {
    "id": 5,
    "nome": "Velocidade",
    "texto": "Velocidade × 1,25.",
    "bom": true,
-   "ticks": 240
+   "ticks": 240,
+   "regra": "Direta"
   },
   {
    "id": 6,
    "nome": "Lentidão",
    "texto": "Velocidade × 0,75.",
    "bom": false,
-   "ticks": 240
+   "ticks": 240,
+   "regra": "Inversa"
   },
   {
    "id": 7,
    "nome": "Veneno",
    "texto": "Tira vida aos poucos.",
    "bom": false,
-   "ticks": 300
+   "ticks": 300,
+   "regra": "Inversa"
   },
   {
    "id": 8,
    "nome": "Invisibilidade",
    "texto": "Some da tela e ignora projéteis.",
    "bom": true,
-   "ticks": 300
+   "ticks": 300,
+   "regra": "Direta"
   },
   {
    "id": 9,
    "nome": "Kawarimi automático",
    "texto": "Esquiva sozinho dos golpes.",
    "bom": true,
-   "ticks": 240
+   "ticks": 240,
+   "regra": "Direta"
   },
   {
    "id": 10,
    "nome": "Chakra selado",
    "texto": "Não recupera Chakra.",
    "bom": false,
-   "ticks": 450
+   "ticks": 450,
+   "regra": "Inversa"
   },
   {
    "id": 11,
    "nome": "Chakra infinito",
    "texto": "A barra fica cheia.",
    "bom": true,
-   "ticks": 300
+   "ticks": 300,
+   "regra": "Direta"
   },
   {
    "id": 12,
    "nome": "Pulo",
    "texto": "Pulo × 1,5.",
    "bom": true,
-   "ticks": 450
+   "ticks": 450,
+   "regra": "Direta"
   },
   {
    "id": 13,
    "nome": "Lentidão",
    "texto": "Lentidão causada pelos insetos de Shino.",
    "bom": false,
-   "ticks": 240
+   "ticks": 240,
+   "regra": "Fixa"
   },
   {
    "id": 60,
    "nome": "Armadura de areia",
    "texto": "Protege da maioria dos itens. Só Gaara usa.",
    "bom": true,
-   "ticks": null
+   "ticks": null,
+   "regra": "Fixa"
   }
  ]
 }

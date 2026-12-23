@@ -79,7 +79,7 @@
     <dt>Dano</dt><dd>Em % da vida do alvo. A defesa do alvo muda o valor. O ataque de quem usa o item não muda.</dd>
     <dt>Máximo</dt><dd>É a soma se todos os acertos entrarem, o que nem sempre dá para fazer em luta. Quando aparece “por acerto”, o número de acertos depende da distância.</dd>
     <dt>Handicap</dt><dd>A opção de handicap também muda o dano. Os valores daqui são para o handicap neutro.</dd>
-    <dt>Duração</dt><dd>Em ticks do jogo. O atributo Item do personagem pode mudar o tempo de alguns efeitos. A conversão para segundos ainda não foi medida.</dd>
+    <dt>Duração</dt><dd>Em segundos, com 30 ticks por segundo. O jogo guarda o tempo em ticks e desconta 1 a cada atualização da luta. Em testes gravados, 600 ticks duraram 1.202 quadros a 60 por segundo, ou 20 segundos. O atributo Item de quem recebe muda esse tempo: valor maior estica os efeitos bons e encurta os ruins. Os itens da fase mostram o tempo com atributo Item 1. Os especiais já usam o atributo do dono nos efeitos bons. A lentidão de Shino e a armadura de Gaara não mudam.</dd>
     <dt>Medido em luta</dt><dd>São os testes da equipe no Recomp, feitos com Sasuke contra Rock Lee, que tem defesa 110, em uma barra de 1.000 de vida. Os demais números foram lidos no código e não foram medidos em luta.</dd>
     <dt>Nomes</dt><dd>O jogo guarda o nome de 22 itens. Os outros, incluindo os especiais, têm um nome descritivo criado pelo site.</dd>
   </dl></details>
