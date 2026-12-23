@@ -21,8 +21,12 @@
 .mv-roster input { max-width: 300px; }
 /* Grade no formato da seleção do terceiro jogo: o painel de madeira e as molduras são inclinados juntos, e só a imagem
    desfaz a inclinação, para o rosto não entortar. A margem lateral é o que a inclinação avança. */
-.mv-portraits { --slant: 18deg; --wood: repeating-linear-gradient(90deg, #0000 0 5px, #0002 5px 6px, #0000 6px 13px, #ffffff08 13px 14px), repeating-linear-gradient(0deg, #0003 0 1px, #0000 1px 47px), linear-gradient(#6d4322, #4a2b14); display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 8px; margin: 14px 7% 4px; padding: 10px 22px; border: 2px solid #b07a3e; background: var(--wood); transform: skewX(calc(var(--slant) * -1)); }
-.mv-portraits.is-narrow { grid-template-columns: repeat(12, minmax(0, 1fr)); margin-inline: 15.5%; }
+.mv-portraits { --slant: 18deg; --wood: repeating-linear-gradient(90deg, #0000 0 5px, #0002 5px 6px, #0000 6px 13px, #ffffff08 13px 14px), repeating-linear-gradient(0deg, #0003 0 1px, #0000 1px 47px), linear-gradient(#6d4322, #4a2b14); display: grid; grid-template-columns: repeat(25, minmax(0, 1fr)); gap: 6px; margin: 14px 2.8% 4px; padding: 9px 14px; border: 2px solid #b07a3e; background: var(--wood); transform: skewX(calc(var(--slant) * -1)); }
+.mv-portraits.is-narrow { grid-template-columns: repeat(12, minmax(0, 1fr)); margin-inline: 26%; }
+@media (max-width: 1000px) {
+  .mv-portraits { grid-template-columns: repeat(15, minmax(0, 1fr)); margin-inline: 7%; }
+  .mv-portraits.is-narrow { margin-inline: 14%; }
+}
 .mv-portrait, .mv-random { position: relative; aspect-ratio: .69; padding: 0; overflow: hidden; border: 3px solid; border-color: #c98d42 #9a642b #7d4d20 #b67c37; border-radius: 0; background: #d1c5a4; box-shadow: 0 0 0 1px #241307, 2px 3px 5px #0007; transition: transform .12s; }
 .mv-portrait img, .mv-random img { position: absolute; top: -1%; left: 50%; width: auto; height: 102%; max-width: none; aspect-ratio: 1; transform: translateX(-50%) skewX(var(--slant)); }
 .mv-portrait:hover, .mv-random:hover { z-index: 1; border-color: #fff; }
