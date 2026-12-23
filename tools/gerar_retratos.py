@@ -1,10 +1,12 @@
-"""Gera assets/portraits/*.png, os retratos dos 74 personagens usados em todo o site.
+"""Gera os retratos dos 74 personagens: assets/portraits/*.png (todo o site) e assets/grade/*.png (grade de seleção).
 
 Tudo sai da versão japonesa do jogo (SLPS-25837). O script só lê a pasta do jogo:
 - DATA/Data/HOME.CCS: texturas TEX_pure_home_01 a 11, com os cartões de moldura de madeira dos 62 personagens;
 - DATA/Data/CHARSEL1.CCS: texturas TEX_purecharsel08 e 09, com os retratos das 12 formas LVL 2.
 O jogo não tem cartão de moldura de madeira para as formas LVL 2.
-O cartão com a interrogação (TEX_pure_home_11) vira assets/aleatorio.png, o botão de escolha ao acaso.
+O cartão com a interrogação (TEX_pure_home_11) vira assets/grade/aleatorio.png, o botão de escolha ao acaso.
+Na grade a moldura é inclinada e desenhada no CSS: cada quadro é a parte de cima do cartão, sem a moldura reta.
+Nas formas LVL 2 o quadro vem da TEX_sp_* de DATA/Data/3EYE/3<código>3PCT.CCS, que não tem moldura.
 
 Uso (precisa de numpy e Pillow):
     python tools/gerar_retratos.py PASTA_DO_JOGO_ABERTO
@@ -27,6 +29,12 @@ FORMAS = {'08': 'NRV SSV ROV GAV TOV JRV KDV TYV SKV', '09': 'KMV NWV SCV'}
 CARTAO = (170, 256)
 FORMA_X, FORMA_Y, FORMA = (22, 190, 358), (2, 170, 338), (126, 165)
 
+ALEATORIO = 'aleatorio'
+# Quadro da grade: (x, y, lado) dentro do cartão ou da TEX_sp_*, com exceções para rostos fora do meio.
+LADO = 160
+RECORTE_CARTAO, RECORTE_FORMA = (6, 6, 158), (64, 0, 128)
+RECORTES = {'SIN': (39, 6, 125), 'SCV': (82, 0, 92)}
+
 
 def recortes(pasta):
     folha = texturas(pasta / 'HOME.CCS')
@@ -38,7 +46,7 @@ def recortes(pasta):
             yield codigo, cartao
     interrogacao = folha['TEX_pure_home_11'].crop((341, 0, 341 + CARTAO[0], CARTAO[1]))
     interrogacao.putalpha(255)
-    yield None, interrogacao
+    yield ALEATORIO, interrogacao
     folha = texturas(pasta / 'CHARSEL1.CCS')
     for numero, codigos in FORMAS.items():
         for i, codigo in enumerate(codigos.split()):
@@ -48,10 +56,19 @@ def recortes(pasta):
 
 def main():
     destino = SITE / 'assets' / 'portraits'
+    grade = SITE / 'assets' / 'grade'
+    grade.mkdir(exist_ok=True)
+    pasta = pathlib.Path(sys.argv[1]) / 'DATA' / 'Data'
+    formas = ' '.join(FORMAS.values()).split()
     feitos = set()
-    for codigo, desenho in recortes(pathlib.Path(sys.argv[1]) / 'DATA' / 'Data'):
-        if codigo is None:
-            desenho.save(SITE / 'assets' / 'aleatorio.png', optimize=True)
+    for codigo, desenho in recortes(pasta):
+        if codigo in formas:
+            quadro = texturas(pasta / '3EYE' / f'3{codigo}3PCT.CCS')['TEX_sp_' + codigo.lower()]
+        else:
+            quadro = desenho
+        x, y, lado = RECORTES.get(codigo, RECORTE_FORMA if codigo in formas else RECORTE_CARTAO)
+        quadro.crop((x, y, x + lado, y + lado)).resize((LADO, LADO), Image.LANCZOS).save(grade / (codigo + '.png'), optimize=True)
+        if codigo == ALEATORIO:
             continue
         desenho.save(destino / (codigo + '.png'), optimize=True)
         feitos.add(codigo)

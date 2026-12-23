@@ -14,8 +14,8 @@ window.LabRoster = (() => {
     button.className = 'mv-random';
     button.title = 'Escolher ao acaso';
     button.setAttribute('aria-label', button.title);
-    const image = new Image(170, 256);
-    image.src = 'assets/aleatorio.png';
+    const image = new Image(160, 160);
+    image.src = 'assets/grade/aleatorio.png';
     image.alt = '';
     button.append(image);
     button.addEventListener('click', () => {
@@ -41,8 +41,8 @@ window.LabRoster = (() => {
       button.dataset.code = character.code;
       button.title = character.name + (base || character.name.includes('(') ? '' : ' (LVL 2)');
       button.setAttribute('aria-label', button.title);
-      const image = new Image(170, 256);
-      image.src = 'assets/portraits/' + character.code + '.png';
+      const image = new Image(160, 160);
+      image.src = 'assets/grade/' + character.code + '.png';
       image.alt = '';
       button.append(image);
       if (!base) button.append(Object.assign(document.createElement('i'), { textContent: '2' }));

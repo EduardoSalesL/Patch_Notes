@@ -19,14 +19,14 @@
 /* personagens */
 .mv-roster { padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
 .mv-roster input { max-width: 300px; }
-/* Grade no formato da seleção do terceiro jogo: o painel de madeira é inclinado e cada cartão desfaz a inclinação,
-   então fica em pé, inteiro, e cada linha avança um pouco. A margem lateral é o que a inclinação avança. */
+/* Grade no formato da seleção do terceiro jogo: o painel de madeira e as molduras são inclinados juntos, e só a imagem
+   desfaz a inclinação, para o rosto não entortar. A margem lateral é o que a inclinação avança. */
 .mv-portraits { --slant: 18deg; --wood: repeating-linear-gradient(90deg, #0000 0 5px, #0002 5px 6px, #0000 6px 13px, #ffffff08 13px 14px), repeating-linear-gradient(0deg, #0003 0 1px, #0000 1px 47px), linear-gradient(#6d4322, #4a2b14); display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 8px; margin: 14px 7% 4px; padding: 10px 22px; border: 2px solid #b07a3e; background: var(--wood); transform: skewX(calc(var(--slant) * -1)); }
 .mv-portraits.is-narrow { grid-template-columns: repeat(12, minmax(0, 1fr)); margin-inline: 15.5%; }
-.mv-portrait, .mv-random { position: relative; aspect-ratio: 170 / 256; padding: 0; border: 0; border-radius: 2px; background: none; transform: skewX(var(--slant)); transition: transform .12s; }
-.mv-portrait img, .mv-random img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.mv-portrait:hover, .mv-random:hover { z-index: 1; box-shadow: 0 0 0 2px #fff; }
-.mv-portrait[aria-pressed=true] { z-index: 2; box-shadow: 0 0 0 3px var(--accent), 0 4px 14px #000a; transform: skewX(var(--slant)) scale(1.12); }
+.mv-portrait, .mv-random { position: relative; aspect-ratio: .69; padding: 0; overflow: hidden; border: 3px solid; border-color: #c98d42 #9a642b #7d4d20 #b67c37; border-radius: 0; background: #d1c5a4; box-shadow: 0 0 0 1px #241307, 2px 3px 5px #0007; transition: transform .12s; }
+.mv-portrait img, .mv-random img { position: absolute; top: -1%; left: 50%; width: auto; height: 102%; max-width: none; aspect-ratio: 1; transform: translateX(-50%) skewX(var(--slant)); }
+.mv-portrait:hover, .mv-random:hover { z-index: 1; border-color: #fff; }
+.mv-portrait[aria-pressed=true] { z-index: 2; border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent), 0 4px 14px #000a; transform: scale(1.14); }
 .roster-empty { grid-column: 1 / -1; padding: 10px 16px; color: #f0e2cd; transform: skewX(var(--slant)); }
 .mv-portrait i { position: absolute; right: 0; bottom: 0; padding: 0 5px; background: var(--accent); color: #1b1513; font: 700 13px/18px Barlow, sans-serif; }
 
@@ -208,11 +208,13 @@
   .mv-panel-open { overflow: hidden; }
 }
 @media (max-width: 760px) {
-  /* No celular a grade rola para o lado, com três linhas, e o painel fica reto. */
-  .mv-portraits, .mv-portraits.is-narrow { grid-template: repeat(3, 81px) / none; grid-auto-flow: column; grid-auto-columns: 54px; margin: 12px 0 0; padding: 10px; overflow-x: auto; transform: none; }
-  .mv-portrait, .mv-random, .roster-empty { transform: none; }
-  .mv-portrait[aria-pressed=true] { transform: scale(1.08); }
-  .roster-empty { grid-area: 1 / 1 / -1 / auto; width: 240px; }
+  /* No celular a grade rola para o lado, com três linhas: o painel fica reto e cada linha de molduras avança 29px. */
+  .mv-portraits, .mv-portraits.is-narrow { grid-template: repeat(3, 81px) / none; grid-auto-flow: column; grid-auto-columns: 56px; margin: 12px 0 0; padding: 12px 50px; overflow-x: auto; transform: none; }
+  .mv-portrait, .mv-random { --row: 0px; aspect-ratio: auto; transform: translateX(var(--row)) skewX(calc(var(--slant) * -1)); }
+  .mv-portraits > :nth-child(3n+1) { --row: 29px; }
+  .mv-portraits > :nth-child(3n) { --row: -29px; }
+  .mv-portrait[aria-pressed=true] { transform: translateX(var(--row)) skewX(calc(var(--slant) * -1)) scale(1.1); }
+  .mv-portraits > .roster-empty { grid-area: 1 / 1 / -1 / auto; width: 240px; margin-left: -40px; transform: none; }
   .mv-roster input { max-width: none; }
   .mv select, .mv input[type=search] { font-size: 16px; }
   .mv-views { width: 100%; }
