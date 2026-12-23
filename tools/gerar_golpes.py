@@ -24,6 +24,9 @@ SITE = pathlib.Path(__file__).resolve().parent.parent
 MOVESETS = SITE / 'data' / 'movesets'
 # Golpes com dano no Workshop PAL que não aparecem em nenhuma sequência da base.
 EXTRAS = {'ROV': [[34, 35]], 'SNW': [[28], [30]], 'TMW': [[38]], 'YMT': [[41, 42]]}
+# Ações que a base inclui por engano. Kurenai: a 27 é o final de ○○○ ←+○, mas aparece também nos outros
+# três combos. O Workshop liga 24, 25 e 26 direto na 23, e a medição em jogo fez 21, 22, 23 e o final.
+SOBRANDO = {('KRW', (21, 22, 23, 27, final)): 27 for final in (24, 25, 26)}
 REGRA_PARAM = {0: 'normal', 1: 'janela 2x maior', 2: 'janela 3x maior',
                -1: 'sorteio de 1 em 3', -2: 'sorteio de 1 em 5', -3: 'sorteio de 1 em 7'}
 REGRAS = [*REGRA_PARAM.values(), 'impossível', 'objeto (regra não lida)']
@@ -77,6 +80,13 @@ def main():
     nomes = {chave(r['nome_chave']): r['portugues'] for r in ler(pasta, 'dim_golpe_nome')}
     if len(sys.argv) > 2:
         conferir_csv(golpes, sys.argv[2])
+
+    for g in golpes:
+        sobra = SOBRANDO.get((g['codigo'], tuple(g['sequencia_acoes'])))
+        if sobra is not None:
+            fora = list(g['sequencia_acoes']).index(sobra)
+            g['sequencia_acoes'] = [i for i in g['sequencia_acoes'] if i != sobra]
+            g['kawarimi'] = ' > '.join(r for n, r in enumerate(g['kawarimi'].split(' > ')) if n != fora)
 
     indice = json.loads((MOVESETS / 'index.json').read_text('utf-8'))['characters']
     identidade = {r['codigo']: (r['personagem'], 'LVL 2' if r['forma'] == 'lvl2' else 'Base') for r in golpes}
