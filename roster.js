@@ -16,8 +16,8 @@ window.LabRoster = (() => {
       button.dataset.code = character.code;
       button.title = character.name + (base || character.name.includes('(') ? '' : ' (LVL 2)');
       button.setAttribute('aria-label', button.title);
-      const image = new Image(52, 52);
-      image.src = 'assets/portraits/' + character.code + '.png';
+      const image = new Image(80, 80);
+      image.src = 'assets/grade/' + character.code + '.png';
       image.alt = '';
       button.append(image);
       if (!base) button.append(Object.assign(document.createElement('i'), { textContent: '2' }));

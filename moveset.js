@@ -185,7 +185,7 @@ function renderRoster() {
     const label = c.name + (c.form === 'Base' ? '' : ' (' + c.form + ')');
     return el('button', { type: 'button', class: 'mv-portrait', 'data-code': c.code, title: label, 'aria-label': label, 'aria-pressed': String(c.code === state.code),
       onclick: () => { selectCharacter(c.code); if (matchMedia('(max-width: 760px)').matches) $('#hero').scrollIntoView({ block: 'start' }); } },
-    el('img', { src: 'assets/portraits/' + c.code + '.png', alt: '', width: 52, height: 52 }), c.form === 'Base' ? null : el('i', { text: '2' }));
+    el('img', { src: 'assets/grade/' + c.code + '.png', alt: '', width: 80, height: 80 }), c.form === 'Base' ? null : el('i', { text: '2' }));
   }));
 }
 function renderCharacter() {

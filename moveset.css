@@ -19,13 +19,17 @@
 /* personagens */
 .mv-roster { padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
 .mv-roster input { max-width: 300px; }
-.mv-portraits { display: grid; grid-template-columns: repeat(auto-fill, minmax(50px, 1fr)); gap: 6px; margin-top: 12px; }
-.mv-portrait { position: relative; aspect-ratio: 1; padding: 0; overflow: hidden; border: 2px solid transparent; border-radius: 8px; background: var(--site-bg); }
-.mv-portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 14%; }
-.mv-portrait:hover { border-color: #7a7e88; }
-.mv-portrait[aria-pressed=true] { border-color: var(--accent); }
-.roster-empty { grid-column: 1 / -1; padding: 10px 0; color: var(--muted); }
-.mv-portrait i { position: absolute; right: 0; bottom: 0; padding: 0 5px; border-radius: 6px 0 0; background: var(--accent); color: #1b1513; font: 700 13px/18px Barlow, sans-serif; }
+/* Grade inclinada, como a seleção do terceiro jogo: a grade toda é inclinada e cada retrato desfaz a inclinação.
+   A margem lateral é metade do que a inclinação avança (altura da grade × 0,325), em % da largura. */
+.mv-portraits { --slant: 18deg; display: grid; grid-template-columns: repeat(19, minmax(0, 1fr)); gap: 3px; margin: 12px 4.6% 2px; padding: 3px; background: #3b3220; box-shadow: 0 0 0 2px #cfc39b; transform: skewX(calc(var(--slant) * -1)); }
+.mv-portrait { position: relative; aspect-ratio: 53 / 77; padding: 0; overflow: hidden; border: 0; border-radius: 0; background: linear-gradient(#97834f, #62532f); box-shadow: 0 0 0 1px #b7a469; transition: transform .12s; }
+.mv-portrait img { position: absolute; top: 0; left: 50%; width: auto; height: 100%; max-width: none; aspect-ratio: 1; transform: translateX(-50%) skewX(var(--slant)); filter: brightness(.86); }
+.mv-portrait:hover { z-index: 1; box-shadow: 0 0 0 2px #fff; }
+.mv-portrait:hover img, .mv-portrait[aria-pressed=true] img { filter: none; }
+.mv-portrait[aria-pressed=true] { z-index: 2; box-shadow: 0 0 0 3px var(--accent), 0 4px 14px #000a; transform: scale(1.14); }
+.mv-portrait i { position: absolute; right: 0; bottom: 0; padding: 0 5px; background: var(--accent); color: #1b1513; font: 700 13px/18px Barlow, sans-serif; }
+.roster-empty { grid-column: 1 / -1; padding: 10px 16px; color: #e6dcc0; transform: skewX(var(--slant)); }
+@media (max-width: 1000px) { .mv-portraits { grid-template-columns: repeat(13, minmax(0, 1fr)); margin-inline: 9.2%; } }
 
 .mv-hero { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; margin: 28px 0 20px; scroll-margin-top: 12px; }
 .mv-hero > img { width: 76px; height: 76px; border-radius: 10px; object-fit: cover; object-position: 50% 14%; background: var(--panel); }
@@ -205,7 +209,13 @@
   .mv-panel-open { overflow: hidden; }
 }
 @media (max-width: 760px) {
-  .mv-portraits { grid-template: repeat(3, 54px) / none; grid-auto-flow: column; grid-auto-columns: 54px; overflow-x: auto; padding-bottom: 6px; }
+  /* No celular a grade rola para o lado: cada retrato se inclina sozinho e cada linha avança 26px. */
+  .mv-portraits { grid-template: repeat(3, 77px) / none; grid-auto-flow: column; grid-auto-columns: 53px; margin: 12px 0 0; padding: 8px 46px 10px; overflow-x: auto; background: none; box-shadow: none; transform: none; }
+  .mv-portrait { --row: 0px; aspect-ratio: auto; transform: translateX(var(--row)) skewX(calc(var(--slant) * -1)); }
+  .mv-portrait:nth-child(3n+1) { --row: 26px; }
+  .mv-portrait:nth-child(3n) { --row: -26px; }
+  .mv-portrait[aria-pressed=true] { transform: translateX(var(--row)) skewX(calc(var(--slant) * -1)) scale(1.1); }
+  .roster-empty { grid-row: 1 / -1; width: 240px; margin-left: -30px; transform: none; }
   .mv-roster input { max-width: none; }
   .mv select, .mv input[type=search] { font-size: 16px; }
   .mv-views { width: 100%; }
