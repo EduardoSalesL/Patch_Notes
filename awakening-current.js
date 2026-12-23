@@ -9,7 +9,7 @@
     const code=select.value,p=data[code];
     if(!code){host.textContent='Nenhum personagem encontrado. Tente outro nome ou código.';return}
     const name=select.selectedOptions[0].textContent.split(' · ')[2]||code;
-    const title=`<div class="aura-heading"><img class="avatar" src="assets/portraits/${esc(code)}.png" alt=""><div><h2>${esc(name)}</h2><small>${esc(code)} · Regra geral</small></div><a href="index.html?personagem=${esc(code)}#personagens">Ver patch →</a></div>`;
+    const title=`<div class="mv-hero"><img src="assets/portraits/${esc(code)}.png" alt="" width="76" height="76"><div><h2>${esc(name)}</h2><p>${esc(code)} · Regra geral</p></div><a class="hero-link" href="index.html?personagem=${esc(code)}#personagens">Ver patch →</a></div>`;
     if(!p){host.innerHTML=title+'<p>Transformação por Ougi, sem barra de Awakening própria.</p>';return}
     host.innerHTML=title+`<p>${p.free?'A barra fica cheia. R1 liga e desliga a aura sem custo.':code==='HNW'?'Use R1 ao passar pela divisória para rebater kunais ou espere a barra cheia para ativar o segundo efeito.':'Com a barra cheia, pressione R1 no chão. O Taunt de ativação dura 2,1 s.'}</p>
     <div class="aura-grid">${p.auras.map(a=>{

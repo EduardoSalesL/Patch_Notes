@@ -6,23 +6,67 @@
 <meta name="theme-color" content="#111214">
 <title>Personagens · Naruto Lab</title>
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="moveset.css">
+<link rel="stylesheet" href="personagens.css">
 <link rel="icon" href="assets/mark.svg">
 <script src="site.js" defer></script>
 </head>
 <body id="top">
 <header class="site-header"></header>
-<main class="site-page">
-<div class="site-intro"><h1>Personagens</h1><p>Consulte os atributos de 62 lutadores e 12 transformações. A seta indica o valor original e o ajuste da regra geral.</p></div>
-<section aria-label="Elenco">
-  <div class="filters">
-    <input id="roster-search" type="search" placeholder="Buscar nome, código ou ID" aria-label="Buscar personagem">
-    <select id="roster-form" aria-label="Forma"><option value="">Todas as formas</option><option value="Base">Forma base</option><option value="LVL2">Transformações</option></select>
-    <select id="roster-aura" aria-label="Custo de ativação"><option value="">Todos os custos</option><option value="free">Livre (Chiyo)</option><option value="55">55 pts</option><option value="70">70 pts</option><option value="80">80 pts</option><option value="100">100 pts</option><option value="105">105 pts</option><option value="145">145 pts</option><option value="155">155 pts</option><option value="170">170 pts</option><option value="185">185 pts</option><option value="195">195 pts</option><option value="200">200 pts</option><option value="235">235 pts</option><option value="245">245 pts</option><option value="260">260 pts</option><option value="270">270 pts</option><option value="300">300 pts</option><option value="350">350 pts</option><option value="360">360 pts</option><option value="none">Sem barra própria</option></select>
-    <span id="roster-count" aria-live="polite">Carregando…</span>
+<main class="mv">
+  <div class="site-intro"><h1>Personagens</h1><p>Atributos de 62 lutadores e 12 transformações. Veja a ficha de cada um ou compare todos na tabela.</p></div>
+
+  <div class="mv-bar">
+    <nav class="mv-views" aria-label="Telas de personagens">
+      <button type="button" data-view="ficha">Ficha</button>
+      <button type="button" data-view="tabela">Tabela de atributos</button>
+    </nav>
   </div>
-  <div id="roster-results" class="lab-roster"></div>
-</section>
+  <p id="status" class="mv-status" role="status">Carregando personagens…</p>
+
+  <section id="view-ficha" hidden aria-label="Ficha do personagem">
+    <div class="mv-roster">
+      <div class="pg-roster-filters">
+        <input id="roster-search" type="search" placeholder="Buscar nome, código ou ID" aria-label="Buscar personagem">
+        <select id="roster-form" aria-label="Forma"><option value="">Todas as formas</option><option value="Base">Forma base</option><option value="LVL2">Transformações</option></select>
+        <select id="roster-aura" aria-label="Custo de ativação do Awakening"><option value="">Todos os custos de Awakening</option></select>
+        <span id="roster-count" class="muted" aria-live="polite"></span>
+      </div>
+      <div id="roster" class="mv-portraits" role="group" aria-label="Personagens"></div>
+    </div>
+    <div id="hero" class="mv-hero"></div>
+    <nav id="links" class="pg-links" aria-label="Mais sobre o personagem"></nav>
+    <div id="sheet"></div>
+  </section>
+
+  <section id="view-tabela" hidden aria-label="Tabela de atributos">
+    <div class="mv-presets" id="categories" role="group" aria-label="Categorias de atributos"></div>
+    <div class="mv-filters pg-filters">
+      <label>Buscar<input id="t-search" type="search" placeholder="Nome, código, arquétipo ou efeito" autocomplete="off"></label>
+      <label>Forma<select id="t-form"><option value="">Todas</option><option value="Base">Base</option><option value="LVL2">LVL 2</option></select></label>
+      <label>Atributos<select id="t-group"></select></label>
+      <form id="t-compare"><label for="t-picker">Comparar personagens</label><div><input id="t-picker" type="search" list="t-characters" placeholder="Código ou nome" autocomplete="off"><button class="secondary">Adicionar</button></div><datalist id="t-characters"></datalist></form>
+      <button id="t-clear" type="button" class="secondary">Limpar</button>
+    </div>
+    <div id="t-chips" class="pg-chips" aria-live="polite"></div>
+    <div class="pg-table-info"><p id="t-count" class="mv-status" role="status"></p><p class="pg-legend"><span class="is-max">Maior</span><span class="is-min">Menor</span> valor entre as linhas mostradas</p></div>
+    <div class="mv-table-wrap pg-table-wrap" tabindex="0" role="region" aria-label="Tabela de atributos, role para os lados"><table class="mv-table" id="table"></table></div>
+    <p class="site-note">A regra geral só muda a base de Hiruko: defesa de 100 para 50 (em teste) e item de 200 para 100 (confirmado). A tabela mostra os valores originais. <a href="?personagem=SCH">Ver ficha →</a></p>
+    <details class="mv-help"><summary>Como ler os dados</summary><dl>
+      <dt>Origem</dt><dd>Os 62 perfis base vêm do UN5 Modding Workshop. Os 12 perfis LVL 2 usam o ELF japonês. A aplicação em luta ainda precisa de validação.</dd>
+      <dt>Valor com asterisco (*)</dt><dd>O número do editor é diferente do que está no ELF japonês. Passe o mouse sobre ele, ou abra a ficha, para ver os dois.</dd>
+      <dt>Escalas</dt><dd>Ataque, defesa, item, cura, recarga de Chakra, empurrões e peso aparecem em base 100: 120 equivale a 1,20 no jogo. Velocidade inicial, deslizamento, distância do recuo e limites da parede também são multiplicados por 100. Os demais mantêm o valor original.</dd>
+      <dt>Maior e menor</dt><dd>A cor não aparece quando mais da metade das linhas tem o mesmo valor.</dd>
+      <dt>Chakra no resumo</dt><dd>É um índice calculado a partir da recarga base. Não confirma uma capacidade máxima. A coluna Kawarimi mostra as cargas catalogadas.</dd>
+      <dt>Arquétipos</dt><dd>Importados da planilha para os 62 perfis base. Os 12 perfis LVL 2 aguardam classificação.</dd>
+      <dt>Efeitos de Awakening</dt><dd>São os multiplicadores do jogo original e as descrições da FAQ da comunidade, sem validação no ELF. Nas durações da FAQ, 2 segundos reais equivalem a 1 segundo de jogo. Não há valor base de velocidade de ataque catalogado.</dd>
+      <dt>Campos fora da tabela</dt><dd>A regeneração bruta dos efeitos não aparece como bônus porque o recurso não está identificado. Parâmetros auxiliares sem sentido confirmado também ficam de fora.</dd>
+    </dl></details>
+  </section>
+
+  <dialog id="drawer" class="mv-panel pg-drawer" aria-labelledby="drawer-title"></dialog>
 </main>
+<script src="roster.js" defer></script>
 <script src="personagens.js" defer></script>
 </body>
 </html>
