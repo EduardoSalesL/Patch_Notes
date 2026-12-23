@@ -4,10 +4,10 @@ const $ = selector => document.querySelector(selector);
 const { plain } = LabRoster;
 const number = value => Number(value).toLocaleString('pt-BR', { maximumFractionDigits: 2 });
 const GROUPS = { cura: 'Vida e Chakra', melhora: 'Melhoria', ataque: 'Ataque', enfraquece: 'Enfraquece', utilidade: 'Utilidade' };
-const VIEWS = ['itens', 'especiais', 'tabela', 'tecnico'];
+const VIEWS = ['itens', 'especiais', 'quadrado', 'tabela', 'tecnico'];
 
-let items = [], specials = [], effects = {}, people = {}, owners = [];
-const state = { view: 'itens', code: 'NRW', item: null, group: '' };
+let items = [], specials = [], effects = {}, people = {}, owners = [], shots = [];
+const state = { view: 'itens', code: 'NRW', item: null, group: '', shot: null, common: true, sort: 'total', desc: true };
 
 function el(tag, props = {}, ...children) {
   const node = document.createElement(tag);
@@ -51,6 +51,7 @@ function writeUrl(push) {
   const query = new URLSearchParams();
   if (state.view !== 'itens') query.set('ver', state.view);
   if (state.view === 'especiais') query.set('personagem', state.code);
+  if (state.view === 'quadrado' && state.shot) query.set('personagem', state.shot);
   if (state.item) query.set('item', state.item);
   const url = location.pathname + (query.size ? '?' + query : '');
   if (url !== location.pathname + location.search) history[push ? 'pushState' : 'replaceState'](null, '', url);
@@ -61,10 +62,10 @@ function readUrl() {
   state.view = VIEWS.includes(view) ? view : wanted ? 'especiais' : 'itens';
   if (owners.some(person => person.code === code)) state.code = code;
   $('#roster-search').value = wanted && state.code !== code ? wanted : '';
-  state.item = null;
+  state.item = state.shot = null;
   render();
-  const item = byId(Number(query.get('item')));
-  if (item) openDrawer(item); else if ($('#drawer').open) $('#drawer').close();
+  const item = byId(Number(query.get('item'))), shot = state.view === 'quadrado' && shots.find(entry => entry.person.code === code);
+  if (item) openDrawer(item); else if (shot) openShot(shot); else if ($('#drawer').open) $('#drawer').close();
 }
 function render() {
   for (const button of document.querySelectorAll('.mv-views button')) {
@@ -74,6 +75,7 @@ function render() {
   $('.mv-defense').hidden = state.view === 'tecnico';
   if (state.view === 'itens') renderGroups();
   if (state.view === 'especiais') { renderRoster(); renderSpecial(); }
+  if (state.view === 'quadrado') renderShots();
   if (state.view === 'tabela') renderTable();
 }
 
@@ -114,6 +116,7 @@ function ownerLinks(item) {
 }
 function openDrawer(item) {
   state.item = item.id;
+  state.shot = null;
   writeUrl(false);
   fillDrawer(item);
   if (!$('#drawer').open) $('#drawer').showModal();
@@ -148,6 +151,67 @@ function renderSpecial() {
   $('#sheet').replaceChildren(...sections(item));
 }
 
+// ---------- botão □
+const shotDamage = shot => damage(shot.type.dano);
+const shotSpeed = ({ type }) => [...new Set(type.velocidade)].map(number).join(' a ');
+const middle = ({ type }) => (type.velocidade[0] + type.velocidade[1]) / 2;
+const SHOT_COLUMNS = {
+  name: { label: 'Personagem', value: shot => shot.person.name },
+  type: { label: 'Projétil', value: shot => shot.type.nome },
+  hit: { label: 'Por acerto', num: true, value: shotDamage, text: shot => life(shotDamage(shot)) },
+  still: { label: 'Projéteis', num: true, value: shot => shot.parado, text: shot => shot.parado },
+  total: { label: 'Dano total', num: true, value: shot => shotDamage(shot) * shot.parado, text: shot => life(shotDamage(shot) * shot.parado) },
+  speed: { label: 'Velocidade', num: true, value: middle, text: shotSpeed },
+  path: { label: 'Trajeto', value: shot => shot.type.trajeto },
+  running: { label: 'Correndo', num: true, value: shot => shot.correndo, text: shot => shot.correndo },
+  runTotal: { label: 'Total correndo', num: true, value: shot => shotDamage(shot) * shot.correndo, text: shot => life(shotDamage(shot) * shot.correndo) },
+};
+// Fora do padrão: projétil diferente de kunai e shuriken com 2 parado e 3 correndo.
+const isCommon = shot => shot.type.comum && shot.parado === 2 && shot.correndo === 3;
+function renderShots() {
+  const query = plain($('#q-search').value).trim(), { value } = SHOT_COLUMNS[state.sort];
+  const rows = shots.filter(shot => (state.common || !isCommon(shot)) && (!query || plain([shot.person.name, shot.person.code, shot.type.nome, shot.type.trajeto].join(' ')).includes(query)));
+  rows.sort((a, b) => {
+    const [first, second] = [value(a), value(b)], order = typeof first === 'string' ? first.localeCompare(second, 'pt-BR') : first - second;
+    return (state.desc ? -order : order) || a.person.name.localeCompare(b.person.name, 'pt-BR');
+  });
+  for (const button of document.querySelectorAll('#q-presets button')) button.setAttribute('aria-pressed', String((button.dataset.common === 'true') === state.common));
+  $('#q-count').textContent = rows.length + ' de ' + shots.length + ' personagens e formas · contra defesa ' + $('#defense').value;
+  $('#q-table').replaceChildren(
+    el('thead', {}, el('tr', {}, Object.entries(SHOT_COLUMNS).map(([key, column]) => el('th', { scope: 'col', class: column.num ? 'num' : null, 'aria-sort': key === state.sort ? (state.desc ? 'descending' : 'ascending') : null },
+      el('button', { type: 'button', 'data-sort': key, onclick: () => {
+        Object.assign(state, { desc: key === state.sort ? !state.desc : Boolean(column.num), sort: key });
+        renderShots();
+        $(`#q-table [data-sort="${key}"]`).focus({ preventScroll: true });
+      } }, column.label, key === state.sort ? el('i', { 'aria-hidden': 'true', text: state.desc ? '↓' : '↑' }) : null))))),
+    el('tbody', {}, rows.length ? rows.map(shot => el('tr', { onclick: () => openShot(shot) },
+      Object.entries(SHOT_COLUMNS).map(([key, column]) => key === 'name'
+        ? el('td', { class: 'it-name it-person' }, el('button', { type: 'button', class: 'mv-link' }, portrait(shot.person.code, 40), shot.person.name))
+        : el('td', { class: column.num ? 'num' : null, text: (column.text ?? column.value)(shot) })))) : el('tr', {}, el('td', { colspan: 9, text: 'Nenhum personagem corresponde a esses filtros.' }))));
+}
+function openShot(shot) {
+  state.shot = shot.person.code;
+  state.item = null;
+  writeUrl(false);
+  fillShot(shot);
+  if (!$('#drawer').open) $('#drawer').showModal();
+  $('#drawer').scrollTop = 0;
+}
+function fillShot({ person, type, parado, correndo }) {
+  const each = damage(type.dano), others = shots.filter(shot => shot.type === type && shot.person !== person);
+  const facts = rows => el('dl', { class: 'mv-facts' }, rows.map(([label, value, note]) => el('div', {}, el('dt', {}, label, note ? el('small', { text: note }) : null), el('dd', {}, value))));
+  const throwing = (label, count) => [label, life(each * count), count + (count > 1 ? ' projéteis de ' : ' projétil de ') + life(each)];
+  $('#drawer').replaceChildren(
+    el('div', { class: 'mv-panel-head' }, el('div', { class: 'it-who it-shot' }, portrait(person.code, 60), el('div', {}, el('p', { class: 'muted', text: 'Botão □ · ' + type.nome }), el('h3', { id: 'drawer-title', text: person.name }))),
+      el('button', { type: 'button', class: 'mv-close', 'aria-label': 'Fechar', text: '×', onclick: () => $('#drawer').close() })),
+    el('div', { class: 'mv-panel-body' },
+      type.duvida ? el('section', { class: 'mv-sec' }, el('h4', { text: 'A confirmar' }), el('p', { class: 'it-warn', text: type.duvida })) : null,
+      el('section', { class: 'mv-sec' }, el('h4', { text: 'Dano se todos acertarem' }), facts(parado === correndo ? [throwing('Parado, no ar ou correndo', parado)] : [throwing('Parado ou no ar', parado), throwing('Correndo', correndo)])),
+      el('section', { class: 'mv-sec' }, el('h4', { text: 'Voo' }), facts([['Velocidade', shotSpeed({ type }), type.freia ? 'Unidades por tick ao sair. Perde ' + number(type.freia) + ' por tick' : 'Unidades por tick'], ['Trajeto', type.trajeto], ['IDs no jogo', type.item + ' / ' + type.projetil, 'Item / projétil']]),
+        type.detalhes.length ? el('ul', { class: 'it-details' }, type.detalhes.map(text => el('li', { text }))) : null),
+      others.length ? el('section', { class: 'mv-sec' }, el('h4', { text: 'Quem mais usa' }), el('ul', { class: 'it-owners it-same' }, others.map(shot => el('li', {}, el('button', { type: 'button', title: shot.person.name, onclick: () => openShot(shot) }, el('img', { src: 'assets/portraits/' + shot.person.code + '.png', alt: shot.person.name, width: 44, height: 44, loading: 'lazy' })))))) : null));
+}
+
 // ---------- tabela
 function renderTable() {
   const query = plain($('#t-search').value).trim(), all = [...items, ...specials];
@@ -176,19 +240,23 @@ async function load(file) {
   if (!response.ok) throw new Error(file + ': ' + response.status);
   return response.json();
 }
-Promise.all([load('data/itens-jogo.json'), load('data/personagens.json')]).then(([data, characters]) => {
+Promise.all([load('data/itens-jogo.json'), load('data/personagens.json'), load('data/projeteis-quadrado.json')]).then(([data, characters, square]) => {
   items = data.itens;
   specials = data.especiais;
   effects = Object.fromEntries(data.efeitos.map(effect => [effect.id, effect]));
   people = Object.fromEntries(characters.records.map(person => [person.code, person]));
   owners = specials.flatMap(item => item.personagens).map(code => people[code]);
+  const types = Object.fromEntries(square.tipos.map(type => [type.item, type]));
+  shots = square.personagens.map(entry => ({ ...entry, person: people[entry.code], type: types[entry.item] }));
+  $('#q-presets').append(...[[true, 'Todos'], [false, 'Só os diferentes']].map(([common, text]) => el('button', { type: 'button', 'data-common': String(common), text, onclick: () => { state.common = common; renderShots(); } })));
+  $('#q-search').addEventListener('input', renderShots);
   $('#presets').append(...[['', 'Todos'], ...Object.entries(GROUPS), ['especial', 'Especiais']].map(([key, text]) => el('button', { type: 'button', 'data-group': key, text, onclick: () => { state.group = key; renderTable(); } })));
   for (const button of document.querySelectorAll('.mv-views button')) button.addEventListener('click', () => { state.view = button.dataset.view; writeUrl(true); render(); });
   $('#defense').addEventListener('change', render);
   $('#roster-search').addEventListener('input', renderRoster);
   $('#t-search').addEventListener('input', renderTable);
   $('#drawer').addEventListener('click', event => { if (event.target === $('#drawer')) $('#drawer').close(); });
-  $('#drawer').addEventListener('close', () => { state.item = null; writeUrl(false); });
+  $('#drawer').addEventListener('close', () => { state.item = state.shot = null; writeUrl(false); });
   addEventListener('popstate', readUrl);
   $('#status').hidden = true;
   readUrl();

@@ -21,6 +21,7 @@
     <nav class="mv-views" aria-label="Telas de itens">
       <button type="button" data-view="itens">Itens</button>
       <button type="button" data-view="especiais">Especiais</button>
+      <button type="button" data-view="quadrado">Botão □</button>
       <button type="button" data-view="tabela">Tabela</button>
       <button type="button" data-view="tecnico">Dados técnicos</button>
     </nav>
@@ -48,6 +49,14 @@
     <p class="site-note">Quem tem item especial já começa a luta com 1 unidade. Tsunade começa com 3. Os personagens da fase clássica não têm item especial.</p>
   </section>
 
+  <section id="view-quadrado" hidden aria-label="Projétil do botão □ por personagem">
+    <p class="it-how"><span class="it-keys"><img src="assets/botoes/quadrado.png" alt="□" width="48" height="48"></span><span>arremessa o projétil do personagem, sem limite de uso. Cada projétil acerta uma vez, e correndo a maioria joga um a mais.</span></p>
+    <div class="mv-presets" id="q-presets" role="group" aria-label="Personagens mostrados"></div>
+    <div class="mv-filters it-filters"><label>Buscar<input id="q-search" type="search" placeholder="Personagem, código ou projétil" autocomplete="off"></label></div>
+    <p id="q-count" class="mv-status" role="status"></p>
+    <div class="mv-table-wrap" tabindex="0" role="region" aria-label="Tabela de projéteis do □, role para os lados"><table class="mv-table" id="q-table"></table></div>
+  </section>
+
   <section id="view-tabela" hidden aria-label="Tabela de itens">
     <div class="mv-presets" id="presets" role="group" aria-label="Tipos de item"></div>
     <div class="mv-filters it-filters"><label>Buscar<input id="t-search" type="search" placeholder="Item, personagem ou efeito" autocomplete="off"></label></div>
@@ -66,7 +75,7 @@
     </section>
     <section class="site-panel" data-catalog-root data-catalog-source="data/projeteis.json" id="projeteis">
       <h2>Projéteis</h2>
-      <p>Os 182 registros usados por itens, golpes e pelo projétil do □. Ainda falta ligar o projétil do □ a cada personagem.</p>
+      <p>Os 182 registros usados por itens, golpes e pelo projétil do □. O projétil do □ de cada personagem está na tela Botão □.</p>
       <div class="catalog-toolbar"><input type="search" data-catalog-filter aria-label="Filtrar projéteis" placeholder="Buscar por ID ou classe"><span data-catalog-count aria-live="polite"></span></div>
       <div class="catalog-results"></div>
       <p class="catalog-state" data-catalog-state role="status">Carregando…</p>
@@ -80,8 +89,9 @@
     <dt>Máximo</dt><dd>É a soma se todos os acertos entrarem, o que nem sempre dá para fazer em luta. Quando aparece “por acerto”, o número de acertos depende da distância.</dd>
     <dt>Handicap</dt><dd>A opção de handicap também muda o dano. Os valores daqui são para o handicap neutro.</dd>
     <dt>Duração</dt><dd>Em segundos, com 30 ticks por segundo. O jogo guarda o tempo em ticks e desconta 1 a cada atualização da luta. Em testes gravados, 600 ticks duraram 1.202 quadros a 60 por segundo, ou 20 segundos. O atributo Item de quem recebe muda esse tempo: valor maior estica os efeitos bons e encurta os ruins. Os itens da fase mostram o tempo com atributo Item 1. Os especiais já usam o atributo do dono nos efeitos bons. A lentidão de Shino e a armadura de Gaara não mudam.</dd>
+    <dt>Botão □</dt><dd>Projétil, dano, velocidade e quantidade foram lidos no código. O dano total supõe que todos acertem. Defender corta o dano pela metade. A velocidade está em unidades por tick: a 50, o projétil anda 1.500 unidades por segundo. Em lutas gravadas no Recomp, Asuma, Shodaime, Yondaime, TS Naruto, Jiraya e TS Temari acertaram com o dano e a quantidade previstos, sempre com kunai, shuriken ou kunai com selo. Os outros projéteis não foram medidos em luta.</dd>
     <dt>Medido em luta</dt><dd>São os testes da equipe no Recomp, feitos com Sasuke contra Rock Lee, que tem defesa 110, em uma barra de 1.000 de vida. Os demais números foram lidos no código e não foram medidos em luta.</dd>
-    <dt>Nomes</dt><dd>O jogo guarda o nome de 22 itens. Os outros, incluindo os especiais, têm um nome descritivo criado pelo site.</dd>
+    <dt>Nomes</dt><dd>O jogo guarda o nome de 22 itens. Os outros, incluindo os especiais, têm um nome descritivo criado pelo site. O mesmo vale para os projéteis do □.</dd>
   </dl></details>
 
   <dialog id="drawer" class="mv-panel pg-drawer" aria-labelledby="drawer-title"></dialog>

@@ -27,11 +27,19 @@
 #table .it-wrap { white-space: normal; min-width: 210px; }
 #table .it-name { min-width: 210px; white-space: normal; }
 #table .it-name .mv-link { display: flex; align-items: center; gap: 12px; }
+#q-table .it-person { white-space: normal; min-width: 170px; max-width: 240px; }
+#q-table .it-person .mv-link { display: flex; align-items: center; gap: 12px; }
+.it-person img, .it-shot img, .it-same img { border-radius: 6px; object-fit: cover; object-position: 50% 14%; }
+.it-same button { display: block; min-width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 6px; background: none; }
+.it-same button:hover { outline: 2px solid var(--accent); }
 @media (max-width: 760px) {
   .it-how { align-items: flex-start; font-size: 14px; }
-  .mv-views { overflow-x: auto; }
+  .mv-views { overflow-x: auto; scrollbar-width: none; }
   .mv-views button { flex: 1 0 auto; padding-inline: 8px; }
   .mv-hero > img.it-icon { width: 60px; height: 60px; }
   #table .it-name { min-width: 0; max-width: 150px; }
   #table .it-name .mv-link { flex-direction: column; align-items: flex-start; gap: 4px; }
+  #q-table .it-person { min-width: 0; max-width: 118px; }
+  #q-table .it-person .mv-link { flex-direction: column; align-items: flex-start; gap: 4px; }
+  #q-table th button, #q-table td:not(.it-person) { padding-inline: 9px; }
 }

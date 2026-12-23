@@ -1,0 +1,709 @@
+{
+ "fonte": "Versão japonesa, SLPS-25837",
+ "tipos": [
+  {
+   "item": 15,
+   "projetil": 0,
+   "nome": "Shuriken",
+   "dano": 0.25,
+   "velocidade": [
+    50.0,
+    50.0
+   ],
+   "trajeto": "Reto",
+   "detalhes": [],
+   "comum": true
+  },
+  {
+   "item": 16,
+   "projetil": 1,
+   "nome": "Kunai",
+   "dano": 0.25,
+   "velocidade": [
+    50.0,
+    50.0
+   ],
+   "trajeto": "Reto",
+   "detalhes": [],
+   "comum": true
+  },
+  {
+   "item": 17,
+   "projetil": 2,
+   "nome": "Senbon",
+   "dano": 0.25,
+   "velocidade": [
+    50.0,
+    50.0
+   ],
+   "trajeto": "Reto",
+   "detalhes": []
+  },
+  {
+   "item": 18,
+   "projetil": 3,
+   "nome": "Shuriken de areia",
+   "dano": 0.25,
+   "velocidade": [
+    50.0,
+    50.0
+   ],
+   "trajeto": "Reto",
+   "detalhes": []
+  },
+  {
+   "item": 19,
+   "projetil": 14,
+   "nome": "Arma sorteada",
+   "dano": 0.25,
+   "velocidade": [
+    50.0,
+    50.0
+   ],
+   "trajeto": "Reto",
+   "detalhes": [
+    "Cada peça é sorteada entre shuriken, kunai e kunai de cabo vermelho. As três têm o mesmo dano e a mesma velocidade."
+   ]
+  },
+  {
+   "item": 21,
+   "projetil": 15,
+   "nome": "Enxame de insetos",
+   "dano": 0.5,
+   "velocidade": [
+    35,
+    45
+   ],
+   "trajeto": "Persegue",
+   "detalhes": [
+    "A velocidade de cada enxame é sorteada.",
+    "Ajusta a direção para o adversário durante um trecho curto do voo."
+   ]
+  },
+  {
+   "item": 22,
+   "projetil": 17,
+   "nome": "Cata-vento",
+   "dano": 0.25,
+   "velocidade": [
+    50.0,
+    50.0
+   ],
+   "trajeto": "Reto",
+   "detalhes": []
+  },
+  {
+   "item": 23,
+   "projetil": 54,
+   "nome": "Pedra",
+   "dano": 0.25,
+   "velocidade": [
+    50.0,
+    50.0
+   ],
+   "trajeto": "Arco",
+   "detalhes": [
+    "Sobe e cai mirando na posição do adversário."
+   ]
+  },
+  {
+   "item": 24,
+   "projetil": 55,
+   "nome": "Kunai dourada",
+   "dano": 0.25,
+   "velocidade": [
+    50.0,
+    50.0
+   ],
+   "trajeto": "Curva",
+   "detalhes": [
+    "Sai 7° para um lado, alternando a cada peça, e depois ajusta a direção para o adversário."
+   ]
+  },
+  {
+   "item": 25,
+   "projetil": 56,
+   "nome": "Onda sonora",
+   "dano": 0.25,
+   "velocidade": [
+    40.0,
+    40.0
+   ],
+   "trajeto": "Freia e para",
+   "detalhes": [
+    "Perde velocidade até parar a cerca de 550 unidades e some 80 ticks depois de sair.",
+    "Ajusta um pouco a direção no começo do voo."
+   ],
+   "freia": 1.5
+  },
+  {
+   "item": 26,
+   "projetil": 57,
+   "nome": "Onda sonora (LVL 2)",
+   "dano": 0.25,
+   "velocidade": [
+    40.0,
+    40.0
+   ],
+   "trajeto": "Freia e para",
+   "detalhes": [
+    "Perde velocidade até parar a cerca de 550 unidades e some 70 ticks depois de sair, um pouco antes da versão base.",
+    "Ajusta um pouco a direção no começo do voo."
+   ],
+   "freia": 1.5
+  },
+  {
+   "item": 27,
+   "projetil": 60,
+   "nome": "Balas de osso",
+   "dano": 0.2,
+   "velocidade": [
+    50.0,
+    50.0
+   ],
+   "trajeto": "Reto",
+   "detalhes": [
+    "São 2 disparos com 3 balas cada. As balas se espalham um pouco.",
+    "A quantidade é a mesma no chão, no ar e correndo."
+   ]
+  },
+  {
+   "item": 28,
+   "projetil": 58,
+   "nome": "Kunai com selo",
+   "dano": 0.25,
+   "velocidade": [
+    50.0,
+    50.0
+   ],
+   "trajeto": "Reto",
+   "detalhes": []
+  },
+  {
+   "item": 29,
+   "projetil": 59,
+   "nome": "Pedrinha",
+   "dano": 0.25,
+   "velocidade": [
+    50.0,
+    50.0
+   ],
+   "trajeto": "Arco",
+   "detalhes": [
+    "Sobe e cai mirando na posição do adversário."
+   ]
+  },
+  {
+   "item": 30,
+   "projetil": 138,
+   "nome": "Pássaro de argila",
+   "dano": 0.25,
+   "velocidade": [
+    45.0,
+    45.0
+   ],
+   "trajeto": "Ondulado",
+   "detalhes": [
+    "Balança enquanto avança."
+   ]
+  },
+  {
+   "item": 31,
+   "projetil": 145,
+   "nome": "Senbon escura",
+   "dano": 0.25,
+   "velocidade": [
+    50.0,
+    50.0
+   ],
+   "trajeto": "Reto",
+   "detalhes": []
+  },
+  {
+   "item": 32,
+   "projetil": 124,
+   "nome": "Rajada de Chakra",
+   "dano": 1.5,
+   "velocidade": [
+    70.0,
+    70.0
+   ],
+   "trajeto": "Freia e some",
+   "detalhes": [
+    "Perde 8,5% da velocidade por tick e começa a sumir na metade dela, a cerca de 420 unidades."
+   ],
+   "duvida": "O nome é descritivo. A aparência em luta não foi conferida."
+  },
+  {
+   "item": 33,
+   "projetil": 174,
+   "nome": "Bisturi",
+   "dano": 0.25,
+   "velocidade": [
+    50.0,
+    50.0
+   ],
+   "trajeto": "Reto",
+   "detalhes": []
+  },
+  {
+   "item": 34,
+   "projetil": 146,
+   "nome": "Disparo de Sasori",
+   "dano": 0.5,
+   "velocidade": [
+    60.0,
+    60.0
+   ],
+   "trajeto": "Reto",
+   "detalhes": [],
+   "duvida": "O nome é descritivo. O projétil é um efeito visual, e a aparência em luta não foi conferida."
+  }
+ ],
+ "personagens": [
+  {
+   "code": "NRT",
+   "item": 15,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "SSK",
+   "item": 16,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "ROC",
+   "item": 15,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "GAR",
+   "item": 18,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "SIK",
+   "item": 16,
+   "parado": 3,
+   "correndo": 4
+  },
+  {
+   "code": "NEJ",
+   "item": 15,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "SKR",
+   "item": 16,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "HAK",
+   "item": 17,
+   "parado": 4,
+   "correndo": 5
+  },
+  {
+   "code": "ZBZ",
+   "item": 16,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "HNT",
+   "item": 15,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "TEN",
+   "item": 19,
+   "parado": 4,
+   "correndo": 5
+  },
+  {
+   "code": "TYO",
+   "item": 15,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "INO",
+   "item": 16,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "KIB",
+   "item": 15,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "SIN",
+   "item": 21,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "KNK",
+   "item": 15,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "TMR",
+   "item": 16,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "HKG",
+   "item": 15,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "JRB",
+   "item": 23,
+   "parado": 1,
+   "correndo": 1
+  },
+  {
+   "code": "KDM",
+   "item": 24,
+   "parado": 3,
+   "correndo": 4
+  },
+  {
+   "code": "TYY",
+   "item": 25,
+   "parado": 1,
+   "correndo": 1
+  },
+  {
+   "code": "SKN",
+   "item": 16,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "KMM",
+   "item": 27,
+   "parado": 6,
+   "correndo": 6
+  },
+  {
+   "code": "FOU",
+   "item": 28,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "KHM",
+   "item": 29,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "HNB",
+   "item": 16,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "FIR",
+   "item": 15,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "SEC",
+   "item": 16,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "ANK",
+   "item": 16,
+   "parado": 3,
+   "correndo": 4
+  },
+  {
+   "code": "NRV",
+   "item": 15,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "SSV",
+   "item": 16,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "ROV",
+   "item": 15,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "GAV",
+   "item": 18,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "TOV",
+   "item": 15,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "JRV",
+   "item": 23,
+   "parado": 1,
+   "correndo": 1
+  },
+  {
+   "code": "KDV",
+   "item": 24,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "TYV",
+   "item": 26,
+   "parado": 1,
+   "correndo": 1
+  },
+  {
+   "code": "SKV",
+   "item": 16,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "KMV",
+   "item": 27,
+   "parado": 6,
+   "correndo": 6
+  },
+  {
+   "code": "NRW",
+   "item": 15,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "SKW",
+   "item": 16,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "GAW",
+   "item": 18,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "KNW",
+   "item": 15,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "TMW",
+   "item": 16,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "CHY",
+   "item": 16,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "SCO",
+   "item": 31,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "DDR",
+   "item": 30,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "NEW",
+   "item": 15,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "TEW",
+   "item": 19,
+   "parado": 4,
+   "correndo": 5
+  },
+  {
+   "code": "ROW",
+   "item": 15,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "SIW",
+   "item": 16,
+   "parado": 3,
+   "correndo": 4
+  },
+  {
+   "code": "GUW",
+   "item": 22,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "KKW",
+   "item": 16,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "ITW",
+   "item": 15,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "KSW",
+   "item": 15,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "NWV",
+   "item": 32,
+   "parado": 1,
+   "correndo": 1
+  },
+  {
+   "code": "SCV",
+   "item": 34,
+   "parado": 1,
+   "correndo": 1
+  },
+  {
+   "code": "SCH",
+   "item": 17,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "CYB",
+   "item": 16,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "KIW",
+   "item": 15,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "SNW",
+   "item": 21,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "HNW",
+   "item": 15,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "TYW",
+   "item": 15,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "INW",
+   "item": 17,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "JRW",
+   "item": 15,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "TNW",
+   "item": 17,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "SZW",
+   "item": 17,
+   "parado": 3,
+   "correndo": 4
+  },
+  {
+   "code": "ASW",
+   "item": 15,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "KRW",
+   "item": 16,
+   "parado": 3,
+   "correndo": 4
+  },
+  {
+   "code": "ORW",
+   "item": 16,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "KBW",
+   "item": 33,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "YMT",
+   "item": 16,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "SAI",
+   "item": 16,
+   "parado": 2,
+   "correndo": 3
+  },
+  {
+   "code": "SSW",
+   "item": 16,
+   "parado": 2,
+   "correndo": 3
+  }
+ ]
+}
