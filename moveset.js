@@ -181,12 +181,10 @@ function render() {
 // ---------- tela 1: golpes do personagem
 function renderRoster() {
   const needle = plain($('#roster-search').value).trim();
-  $('#roster').replaceChildren(...data.characters.filter(c => plain(c.name + ' ' + c.form + ' ' + c.code).includes(needle)).map(c => {
-    const label = c.name + (c.form === 'Base' ? '' : ' (' + c.form + ')');
-    return el('button', { type: 'button', class: 'mv-portrait', 'data-code': c.code, title: label, 'aria-label': label, 'aria-pressed': String(c.code === state.code),
-      onclick: () => { selectCharacter(c.code); if (matchMedia('(max-width: 760px)').matches) $('#hero').scrollIntoView({ block: 'start' }); } },
-    el('img', { src: 'assets/grade/' + c.code + '.png', alt: '', width: 80, height: 80 }), c.form === 'Base' ? null : el('i', { text: '2' }));
-  }));
+  LabRoster.render($('#roster'), data.characters.filter(c => plain(c.name + ' ' + c.form + ' ' + c.code).includes(needle)), state.code, code => {
+    selectCharacter(code);
+    if (matchMedia('(max-width: 760px)').matches) $('#hero').scrollIntoView({ block: 'start' });
+  });
 }
 function renderCharacter() {
   for (const button of document.querySelectorAll('.mv-portrait')) button.setAttribute('aria-pressed', String(button.dataset.code === state.code));

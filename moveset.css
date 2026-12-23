@@ -19,17 +19,16 @@
 /* personagens */
 .mv-roster { padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
 .mv-roster input { max-width: 300px; }
-/* Grade inclinada, como a seleção do terceiro jogo: a grade toda é inclinada e cada retrato desfaz a inclinação.
-   A margem lateral é metade do que a inclinação avança (altura da grade × 0,325), em % da largura. */
-.mv-portraits { --slant: 18deg; display: grid; grid-template-columns: repeat(19, minmax(0, 1fr)); gap: 3px; margin: 12px 4.6% 2px; padding: 3px; background: #3b3220; box-shadow: 0 0 0 2px #cfc39b; transform: skewX(calc(var(--slant) * -1)); }
-.mv-portrait { position: relative; aspect-ratio: 53 / 77; padding: 0; overflow: hidden; border: 0; border-radius: 0; background: linear-gradient(#97834f, #62532f); box-shadow: 0 0 0 1px #b7a469; transition: transform .12s; }
-.mv-portrait img { position: absolute; top: 0; left: 50%; width: auto; height: 100%; max-width: none; aspect-ratio: 1; transform: translateX(-50%) skewX(var(--slant)); filter: brightness(.86); }
-.mv-portrait:hover { z-index: 1; box-shadow: 0 0 0 2px #fff; }
-.mv-portrait:hover img, .mv-portrait[aria-pressed=true] img { filter: none; }
-.mv-portrait[aria-pressed=true] { z-index: 2; box-shadow: 0 0 0 3px var(--accent), 0 4px 14px #000a; transform: scale(1.14); }
+/* Grade no formato da seleção do terceiro jogo: o painel de madeira é inclinado e cada cartão desfaz a inclinação,
+   então fica em pé, inteiro, e cada linha avança um pouco. A margem lateral é o que a inclinação avança. */
+.mv-portraits { --slant: 18deg; --wood: repeating-linear-gradient(90deg, #0000 0 5px, #0002 5px 6px, #0000 6px 13px, #ffffff08 13px 14px), repeating-linear-gradient(0deg, #0003 0 1px, #0000 1px 47px), linear-gradient(#6d4322, #4a2b14); display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 8px; margin: 14px 7% 4px; padding: 10px 22px; border: 2px solid #b07a3e; background: var(--wood); transform: skewX(calc(var(--slant) * -1)); }
+.mv-portraits.is-narrow { grid-template-columns: repeat(12, minmax(0, 1fr)); margin-inline: 15.5%; }
+.mv-portrait, .mv-random { position: relative; aspect-ratio: 170 / 256; padding: 0; border: 0; border-radius: 2px; background: none; transform: skewX(var(--slant)); transition: transform .12s; }
+.mv-portrait img, .mv-random img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.mv-portrait:hover, .mv-random:hover { z-index: 1; box-shadow: 0 0 0 2px #fff; }
+.mv-portrait[aria-pressed=true] { z-index: 2; box-shadow: 0 0 0 3px var(--accent), 0 4px 14px #000a; transform: skewX(var(--slant)) scale(1.12); }
+.roster-empty { grid-column: 1 / -1; padding: 10px 16px; color: #f0e2cd; transform: skewX(var(--slant)); }
 .mv-portrait i { position: absolute; right: 0; bottom: 0; padding: 0 5px; background: var(--accent); color: #1b1513; font: 700 13px/18px Barlow, sans-serif; }
-.roster-empty { grid-column: 1 / -1; padding: 10px 16px; color: #e6dcc0; transform: skewX(var(--slant)); }
-@media (max-width: 1000px) { .mv-portraits { grid-template-columns: repeat(13, minmax(0, 1fr)); margin-inline: 9.2%; } }
 
 .mv-hero { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; margin: 28px 0 20px; scroll-margin-top: 12px; }
 .mv-hero > img { width: 76px; height: 76px; border-radius: 10px; object-fit: cover; object-position: 50% 14%; background: var(--panel); }
@@ -209,13 +208,11 @@
   .mv-panel-open { overflow: hidden; }
 }
 @media (max-width: 760px) {
-  /* No celular a grade rola para o lado: cada retrato se inclina sozinho e cada linha avança 26px. */
-  .mv-portraits { grid-template: repeat(3, 77px) / none; grid-auto-flow: column; grid-auto-columns: 53px; margin: 12px 0 0; padding: 8px 46px 10px; overflow-x: auto; background: none; box-shadow: none; transform: none; }
-  .mv-portrait { --row: 0px; aspect-ratio: auto; transform: translateX(var(--row)) skewX(calc(var(--slant) * -1)); }
-  .mv-portrait:nth-child(3n+1) { --row: 26px; }
-  .mv-portrait:nth-child(3n) { --row: -26px; }
-  .mv-portrait[aria-pressed=true] { transform: translateX(var(--row)) skewX(calc(var(--slant) * -1)) scale(1.1); }
-  .roster-empty { grid-row: 1 / -1; width: 240px; margin-left: -30px; transform: none; }
+  /* No celular a grade rola para o lado, com três linhas, e o painel fica reto. */
+  .mv-portraits, .mv-portraits.is-narrow { grid-template: repeat(3, 81px) / none; grid-auto-flow: column; grid-auto-columns: 54px; margin: 12px 0 0; padding: 10px; overflow-x: auto; transform: none; }
+  .mv-portrait, .mv-random, .roster-empty { transform: none; }
+  .mv-portrait[aria-pressed=true] { transform: scale(1.08); }
+  .roster-empty { grid-area: 1 / 1 / -1 / auto; width: 240px; }
   .mv-roster input { max-width: none; }
   .mv select, .mv input[type=search] { font-size: 16px; }
   .mv-views { width: 100%; }
