@@ -1,352 +1,535 @@
-
 'use strict';
 
-const characterRoster = document.querySelector('#character-roster');
-const search = document.querySelector('#move-search');
-const viewMode = document.querySelector('#view-mode');
-const defenseSelect = document.querySelector('#defense-select');
-const commandFilter = document.querySelector('#command-filter');
-const status = document.querySelector('#move-status');
-const list = document.querySelector('#move-list');
-const cache = new Map();
-const confirmedChains = {
-  ANK: [{ ids: [0, 1], labels: ['Acerto inicial', 'Animação após o acerto'] }],
+const $ = selector => document.querySelector(selector);
+const FPS = 30;
+const GROUPS = {
+  combo: 'Combo', simples: 'Combo simples', aereo: 'Combo aéreo', outros: 'Outros golpes', jutsu: 'Jutsu', extra: 'Extra-hit',
 };
-let current;
-let currentStrength = null;
-let selection = 0;
+const GROUP_NOTES = { outros: 'O Workshop não diz em que situação eles saem.' };
+// Descrições só para as flags com efeito já documentado no projeto.
+const FLAG_INFO = {
+  'Break Defense': ['Quebra defesa', 'Quebra a guarda do oponente.'],
+  'Damage on Defense': ['Dano na defesa', 'Causa dano mesmo defendido.'],
+  'Unkawarimable': ['Sem Kawarimi', 'Não pode ser evitado com Kawarimi.'],
+  'Hit Fallen': ['Acerta caído', 'Acerta o oponente no chão.'],
+  'Without Wall KB': ['Sem recuo na parede', 'Não empurra o alvo contra a parede.'],
+  'Undefendable': ['Indefensável'], 'Damage on Counter Attack': ['Dano no contra-ataque'], 'Anti Counter': ['Anticontra-ataque'],
+  'Follow up': ['Continuação'], 'Side Extra-Hit': ['Extra-hit lateral'], 'Up Extra-Hit': ['Extra-hit para cima'], 'Down Extra-Hit': ['Extra-hit para baixo'],
+  'Backdash': ['Recuo'], 'Ground': ['Chão'], 'Air': ['Ar'], 'Up': ['Cima'], 'Down': ['Baixo'], 'Front': ['Frente'], 'Back': ['Trás'],
+  'Hit Stop Only on the Enemy': ['Pausa só no oponente'], 'Never Bounce off the Enemy': ['Nunca quica no oponente'],
+  'Always Bounce off the Enemy': ['Sempre quica no oponente'], 'Hit Fainted': ['Acerta desmaiado'],
+};
+const FLAG_GROUPS = [
+  ['Defesa', ['Break Defense', 'Damage on Defense', 'Undefendable', 'Unkawarimable', 'Damage on Counter Attack', 'Anti Counter']],
+  ['Extra-hit e continuação', ['Side Extra-Hit', 'Up Extra-Hit', 'Down Extra-Hit', 'Follow up', 'Backdash']],
+  ['Contato', ['Hit Fallen', 'Hit Fainted', 'Without Wall KB', 'Hit Stop Only on the Enemy', 'Never Bounce off the Enemy', 'Always Bounce off the Enemy']],
+  ['Direção e posição', ['Ground', 'Air', 'Up', 'Down', 'Front', 'Back']],
+];
 
-const labels = {
-  'Damage': 'Dano', 'Chakra': 'Chakra', 'Kawarimi Window': 'Kawarimi',
-  'Knockback': 'Knockback', 'Knockback Direction': 'Direção do knockback',
-};
-const icons = {
-  '□': 'square', '▢': 'square', '△': 'triangle', '×': 'cross', '✕': 'cross',
-  '○': 'circle', '◯': 'circle', '↑': 'up', '↓': 'down', '←': 'left', '→': 'right',
-};
+let data;
+let moves = [];
+let actions = {};
+let byCode = {};
+let individual = [];
+const state = { view: 'golpes', code: 'ANK', move: null, tab: 0, sort: 'damage', desc: true, limit: 100, stage: 0, anm: 0 };
+const fileCache = new Map();
 
-function element(tag, text, className) {
+// ---------- utilidades
+function el(tag, props = {}, ...children) {
   const node = document.createElement(tag);
-  if (text != null) node.textContent = text;
-  if (className) node.className = className;
+  for (const [key, value] of Object.entries(props)) {
+    if (value == null || value === false) continue;
+    if (key === 'class') node.className = value;
+    else if (key.startsWith('on')) node.addEventListener(key.slice(2), value);
+    else if (key === 'text') node.textContent = value;
+    else node.setAttribute(key, value === true ? '' : value);
+  }
+  node.append(...children.flat().filter(child => child != null && child !== false));
   return node;
 }
+const plain = text => String(text ?? '').normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+const number = (value, digits = 2) => value == null ? '—' : value.toLocaleString('pt-BR', { maximumFractionDigits: digits });
+const plural = (count, one, many) => number(count) + ' ' + (count === 1 ? one : many);
+const toMs = frames => frames == null ? null : Math.round(frames * 1000 / FPS);
+const speedText = (frames, minimum) => frames == null ? '—' : frames === 0 ? 'imediato' : (minimum ? 'a partir de ' : '') + toMs(frames) + ' ms';
 
-function valueText(value) {
-  if (value == null || value === '') return '—';
-  if (Array.isArray(value)) return value.length ? value.map(valueText).join(', ') : '—';
-  if (typeof value === 'object') return Object.entries(value).map(([key, item]) => key + ' ' + valueText(item)).join(' · ');
-  return String(value);
+// Dano em unidades inteiras (10^-6 %) para a soma não acumular erro de arredondamento.
+function damageUnits(action, code) {
+  return Math.round((action.damage ?? 0) * 10000) * byCode[code].strength * (200 - Number($('#defense').value));
+}
+const unitsToPercent = units => Math.floor((units + 5000) / 10000) / 100;
+function percent(units, digits = 2) {
+  return unitsToPercent(units).toLocaleString('pt-BR', { minimumFractionDigits: digits, maximumFractionDigits: digits }) + '%';
+}
+const moveUnits = move => move.stages.reduce((total, action) => total + damageUnits(action, move.code), 0);
+const hasFlag = (action, flag) => action.flags.includes(flag);
+const flagLabel = flag => FLAG_INFO[flag]?.[0] ?? flag;
+const moveTitle = move => move.namePt ?? move.name;
+function actionTitle(action) {
+  if (action.namePt) return action.namePt;
+  const special = action.name.match(/^\((.+)\)$/)?.[1];
+  if (!special) return action.name;
+  return special.replace('Base Combo', 'Golpe base').replace('Extra-Hit Side', 'Extra-hit lateral').replace('Extra-Hit Up', 'Extra-hit para cima')
+    .replace('Extra-Hit Down', 'Extra-hit para baixo').replace(/Ultimate Jutsu (\d) Buff/, 'Ougi $1 (melhoria)').replace('Ultimate Jutsu', 'Ougi').replace('JanKenPon', 'Jan-ken-pon');
 }
 
-function properties(data, className = 'property-list') {
-  const result = element('dl', null, className);
-  for (const [key, value] of Object.entries(data ?? {})) {
-    const pair = element('div');
-    pair.append(element('dt', labels[key] ?? key.replaceAll('_', ' ')), element('dd', valueText(value)));
-    result.append(pair);
-  }
-  return result;
-}
-
+// ---------- comandos
+const ARMS = { '↑': 'M8 1h6v7l-3 3-3-3z', '→': 'M21 8v6h-7l-3-3 3-3z', '↓': 'M8 21h6v-7l-3-3-3 3z', '←': 'M1 8v6h7l3-3-3-3z' };
+const FACES = { '○': '<circle cx="11" cy="11" r="4.6"/>', '△': '<path d="M11 6.2l5 8.6H6z"/>', '□': '<path d="M7 7h8v8H7z"/>', '×': '<path d="M7 7l8 8M15 7l-8 8"/>' };
+const WORDS = { '↑': 'cima', '→': 'frente', '↓': 'baixo', '←': 'trás', '○': 'círculo', '△': 'triângulo', '□': 'quadrado', '×': 'xis', '+': 'mais' };
 function commandView(command) {
-  const area = element('div', null, 'move-command');
-  const sequence = element('span', null, 'move-command');
-  sequence.setAttribute('role', 'img');
-  sequence.setAttribute('aria-label', 'Comando: ' + command.text);
-  for (const token of command.text.match(/[□▢△×✕○◯↑↓←→]|[^□▢△×✕○◯↑↓←→]+/gu) ?? []) {
-    const icon = icons[token];
-    if (!icon) {
-      if (token.trim()) sequence.append(document.createTextNode(token));
-      continue;
-    }
-    const group = '↑↓←→'.includes(token) ? 'direction' : 'face';
-    const glyph = element('span', group === 'direction' ? token : null, 'ps2 ps2-' + group + ' ps2-' + icon);
-    glyph.setAttribute('aria-hidden', 'true');
-    sequence.append(glyph);
-  }
-  const origin = element('small', command.origin ?? (/candidato|revisar|pendente/i.test(command.status) ? 'Candidato JP' : 'Catálogo JP'));
-  if (command.source) origin.title = command.source + ' · ' + command.status;
-  if (command.condition) origin.textContent += ' · ' + command.condition;
-  area.append(sequence, origin);
-  return area;
+  const keys = command.replace(/ \(.*\)/, '');
+  const view = el('span', { class: 'cmd', role: 'img', 'aria-label': 'Comando: ' + ([...keys].map(key => WORDS[key]).filter(Boolean).join(' ') || 'sem comando') });
+  if (!keys) return el('span', { class: 'muted', text: 'Sem comando' });
+  view.innerHTML = [...keys].map(key => ARMS[key]
+    ? '<svg viewBox="0 0 22 22" class="pad">' + Object.entries(ARMS).map(([arm, path]) => `<path d="${path}"${arm === key ? ' class="on"' : ''}/>`).join('') + '</svg>'
+    : FACES[key] ? `<svg viewBox="0 0 22 22" class="face f${Object.keys(FACES).indexOf(key)}"><circle class="base" cx="11" cy="11" r="10"/>${FACES[key]}</svg>`
+      : key === '+' ? '<b>+</b>' : '').join('');
+  return view;
 }
-
-function renderDetails(container, attack) {
-  const remaining = Object.fromEntries(Object.entries(attack.params ?? {}).filter(([key]) => !(key in labels)));
-
-  container.append(element('h4', 'Entradas ANM (' + attack.animations.length + ')'));
-  if (!attack.animations.length) container.append(element('p', 'Nenhuma entrada ANM registrada.', 'muted'));
-  for (const animation of attack.animations) {
-    const section = element('section', null, 'anm');
-    section.append(element('h4', '#' + animation.id + ' · ' + (animation.empty ? 'Slot vazio' : animation.name ?? 'Nome indisponível')));
-    section.append(properties({ 'Play Anm': animation.play, ...animation.general }));
-    const boxes = element('div', null, 'anm-boxes');
-    for (const [index, fields] of (animation.hitboxes ?? []).entries()) {
-      const column = element('section');
-      column.append(element('h4', 'Caixa de hit ' + (index + 1)), properties(fields));
-      boxes.append(column);
-    }
-    section.append(boxes);
-    container.append(section);
-  }
-  container.append(element('h4', 'Outros parâmetros do golpe'), properties(remaining));
-  container.append(element('h4', 'Estados das 32 Attack Flags'), properties(attack.flags));
+function moveNote(move) {
+  if (move.group === 'jutsu') return 'Consome chakra' + (chakra(move) ? ' (' + number(chakra(move)) + ')' : '');
+  if (move.command.startsWith('←+○') && move.group === 'aereo') return 'Arremesso aéreo';
+  if (move.command.includes('(chão)')) return 'Arremesso no chão';
+  return move.group === 'aereo' ? 'Pulando' : '';
 }
+const chakra = move => move.stages.reduce((total, action) => total + (action.chakra ?? 0), 0);
+const breakStages = move => move.stages.flatMap((action, index) => hasFlag(action, 'Break Defense') ? [index + 1] : []);
+const stageList = list => (list.length > 1 ? 'golpes ' : 'golpe ') + list.join(' e ').replace(/ e (?=.* e )/g, ', ');
+const breakChip = text => el('span', { class: 'chip chip-break', title: 'Break Defense: quebra a guarda do oponente' }, text ?? 'Quebra defesa');
 
-function renderAttack(attack, group) {
-  const row = element('li', null, 'move');
-  const head = element('div', null, 'move-head');
-  const title = element('h3');
-  title.append(element('span', '#' + attack.id, 'move-index'), ' ', attack.name);
-  head.append(title);
-  const command = group?.command ?? attack.command;
-  if (command) head.append(commandView(command));
-  const metrics = Object.fromEntries(Object.keys(labels).map(key => [key, attack.params?.[key]]));
-  metrics.Damage = formatDamage(baseDamage(attack));
-  metrics['Dano simulado'] = formatSimulatedDamage(simulatedDamageUnits(attack));
-  const active = Object.entries(attack.flags).filter(([, checked]) => checked).map(([name]) => name);
-  const flags = element('p', null, 'move-flags');
-  flags.append(element('strong', 'Attack Flags '), active.length ? active.join(' · ') : 'Nenhuma marcada');
-  const details = element('details', null, 'move-details');
-  const summary = element('summary', 'Show Stats for Nerds');
-  details.append(summary);
-  details.addEventListener('toggle', () => {
-    summary.textContent = details.open ? 'Hide Stats for Nerds' : 'Show Stats for Nerds';
-    if (details.open && details.childElementCount === 1) renderDetails(details, attack);
-  });
-  if (!group) {
-    row.append(head, properties(metrics, 'move-metrics'), flags, details);
-    return row;
-  }
-  title.firstChild.textContent = group.stages.map(stage => '#' + stage.id).join(' → ');
-  row.append(head, element('p', 'A segunda etapa acontece após o acerto inicial.', 'chain-note'));
-  const stages = element('div', null, 'move-stages');
-  for (const [index, stage] of group.stages.entries()) {
-    const item = renderAttack(stage);
-    item.firstChild.replaceChildren(element('h4', '#' + stage.id + ' · ' + group.labels[index]));
-    const panel = element('section', null, 'move-stage');
-    panel.append(...item.childNodes);
-    stages.append(panel);
-  }
-  row.append(stages);
-  return row;
+// ---------- navegação
+function writeUrl(push) {
+  const query = new URLSearchParams({ personagem: state.code });
+  if (state.view !== 'golpes') query.set('ver', state.view);
+  if (state.move) query.set('golpe', state.move.key);
+  const url = '?' + query;
+  if (url !== location.search) history[push ? 'pushState' : 'replaceState'](null, '', url);
 }
-
-function searchable(text) {
-  return String(text ?? '').normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+function readUrl() {
+  const query = new URLSearchParams(location.search);
+  state.code = byCode[query.get('personagem')] ? query.get('personagem') : 'ANK';
+  state.view = ['golpes', 'tabela', 'anm'].includes(query.get('ver')) ? query.get('ver') : 'golpes';
+  state.move = findMove(state.code, query.get('golpe'));
+  state.tab = 0;
+  render();
 }
-
-
-const ankoComboNames = {
-  24: 'Combo para cima', 25: 'Combo para frente',
-  26: 'Combo para baixo', 28: 'Combo para trás',
-};
-
-function comboRoutes(profile) {
-  const byId = new Map(profile.attacks.map(attack => [attack.id, attack]));
-  const parents = new Set(profile.attacks.map(attack => attack.previous));
-  return profile.attacks.filter(attack => attack.previous != null && !parents.has(attack.id)).flatMap(end => {
-    const stages = [end];
-    const visited = new Set([end.id]);
-    while (stages[0].previous != null) {
-      const parent = byId.get(stages[0].previous);
-      if (!parent || visited.has(parent.id)) return [];
-      stages.unshift(parent);
-      visited.add(parent.id);
-    }
-    const base = stages[0].name === '(Base Combo)';
-    const title = profile.code === 'ANK' && ankoComboNames[end.id]
-      ? ankoComboNames[end.id] : base ? 'Combo · ' + end.name : end.name;
-    return [{ title, stages, command: end.command ?? stages.findLast(stage => stage.command)?.command }];
-  });
+function findMove(code, key) {
+  if (!key) return null;
+  return moves.find(move => move.code === code && move.key === key)
+    ?? (actions[code]?.[key] ? singleMove(code, Number(key)) : null);
 }
-
-
-const percent = new Intl.NumberFormat('pt-BR', {
-  style: 'percent', minimumFractionDigits: 2, maximumFractionDigits: 2,
-});
-
-function baseDamage(attack) {
-  const value = String(attack.params?.Damage ?? '').replace(',', '.').trim();
-  return /^-?\d+(?:\.\d+)?$/.test(value) ? Number(value) : null;
+function singleMove(code, id) {
+  const action = actions[code][id];
+  return { code, group: action.condition === 'Extra-Hit' ? 'extra' : 'acao', namePt: actionTitle(action), name: action.name, command: action.command,
+    ids: [id], key: String(id), stages: [action], first: action.first, kawarimi: [action.kawarimi], contacts: null, window: null };
 }
-
-function simulatedDamageUnits(attack) {
-  const value = baseDamage(attack);
-  if (value == null || !Number.isFinite(currentStrength)) return null;
-  const defense = Number(defenseSelect.value);
-  // Quatro casas no dano e dois atributos em porcentagem: escala exata de 10^8.
-  const nominalUnits = Math.round(value * 10000);
-  // 100000 / 10^8 = 0,001 (0,10 ponto percentual de ajuste empírico).
-  return Math.max(0, nominalUnits * currentStrength * (200 - defense) - 100000);
+function setView(view) {
+  state.view = view;
+  if (view === 'anm' && !state.move) state.move = moves.find(move => move.code === state.code);
+  if (view !== 'anm') state.move = null;
+  state.stage = state.anm = 0;
+  writeUrl(true);
+  render();
 }
-
-function formatDamage(value) {
-  return value == null ? '—' : percent.format(value);
+function selectCharacter(code) {
+  state.code = code;
+  state.move = state.view === 'anm' ? moves.find(move => move.code === code) : null;
+  state.stage = state.anm = 0;
+  writeUrl(true);
+  render();
 }
-
-function formatSimulatedDamage(units) {
-  if (units == null) return '—';
-  // Arredonda para centésimos de porcentagem antes de montar o texto.
-  const hundredths = Math.floor((units + 5000) / 10000);
-  return Math.floor(hundredths / 100).toLocaleString('pt-BR') + ',' + String(hundredths % 100).padStart(2, '0') + '%';
+function openMove(move, tab = 0) {
+  state.move = move;
+  state.code = move.code;
+  state.tab = tab;
+  writeUrl();
+  if (state.view === 'golpes') renderCharacter();
+  renderPanel();
+  $('#panel').focus({ preventScroll: true });
 }
-
-function sumKnown(values) {
-  return values.every(Number.isFinite) ? values.reduce((total, value) => total + value, 0) : null;
+function closePanel() {
+  const key = state.move?.key;
+  state.move = null;
+  writeUrl();
+  if (state.view === 'golpes') renderCharacter();
+  renderPanel();
+  (document.querySelector(`#view-${state.view} [data-move="${state.code}:${key}"]`))?.focus({ preventScroll: true });
 }
-
-function renderCombo(route) {
-  const row = element('li', null, 'move combo-card');
-  const head = element('div', null, 'move-head');
-  head.append(element('h3', route.title));
-  if (route.command) head.append(commandView(route.command));
-  const wrapper = element('div', null, 'combo-table-scroll');
-  wrapper.tabIndex = 0;
-  wrapper.setAttribute('role', 'region');
-  wrapper.setAttribute('aria-label', 'Etapas do combo ' + route.title);
-  const table = element('table', null, 'combo-table');
-  const header = table.createTHead().insertRow();
-  for (const text of ['Etapa', ...route.stages.map(stage => '#' + stage.id), 'Total']) {
-    const cell = element('th', text);
-    cell.scope = 'col';
-    header.append(cell);
-  }
-  const body = table.createTBody();
-  function addMetric(label, values, total = '—') {
-    const tr = body.insertRow();
-    const title = element('th', label);
-    title.scope = 'row';
-    tr.append(title, ...values.map(value => element('td', value)), element('td', total, 'combo-total'));
-  }
-  const nominal = route.stages.map(baseDamage);
-  const estimated = route.stages.map(simulatedDamageUnits);
-  const hits = route.stages.map(stage => {
-    if (stage.params?.Infinite) return '∞';
-    const value = stage.params?.['Hit Count'];
-    return /^\d+$/.test(String(value)) ? Number(value) : null;
-  });
-  addMetric('Golpe', route.stages.map(stage => stage.name));
-  addMetric('Dano nominal', nominal.map(formatDamage), formatDamage(sumKnown(nominal)));
-  addMetric('Dano simulado', estimated.map(formatSimulatedDamage), formatSimulatedDamage(sumKnown(estimated)));
-  addMetric('Hit Count', hits.map(value => value ?? '—'), hits.includes('∞') ? '∞' : sumKnown(hits) ?? '—');
-  addMetric('Kawarimi', route.stages.map(stage => stage.params?.['Kawarimi Window'] ?? '—'));
-  const flags = [...new Set(route.stages.flatMap(stage => Object.keys(stage.flags).filter(key => stage.flags[key])))];
-  for (const flag of flags) addMetric(flag, route.stages.map(stage => stage.flags[flag] ? '✓' : '—'));
-  wrapper.append(table);
-  row.append(head, wrapper);
-  return row;
-}
-
-function renderCombos() {
-  const needle = searchable(search.value).trim();
-  const routes = comboRoutes(current);
-  const visible = routes.filter(route => {
-    const terms = [route.title, route.command?.text, ...route.stages.flatMap(stage => [
-      stage.id, stage.name, ...Object.keys(stage.flags).filter(key => stage.flags[key]),
-    ])];
-    return (commandFilter.value !== 'with' || route.command) && searchable(terms.join(' ')).includes(needle);
-  });
-  status.textContent = visible.length ? visible.length + ' de ' + routes.length + ' sequências' : 'Nenhuma sequência corresponde aos filtros.';
-  list.replaceChildren(...visible.map(renderCombo));
-}
-
 function render() {
-  if (!current) return;
-  const comboMode = viewMode.value === 'combos';
-  if (comboMode) { renderCombos(); return; }
-  const needle = searchable(search.value).trim();
-  const filter = commandFilter.value;
-  const groups = (confirmedChains[current.code] ?? []).map(chain => ({
-    ...chain, stages: chain.ids.map(id => current.attacks.find(attack => attack.id === id)),
-  })).filter(chain => chain.stages.every(Boolean));
-  const grouped = new Map(groups.flatMap(group => group.ids.map(id => [id, group])));
-  const cards = current.attacks.filter(attack => !grouped.has(attack.id) || grouped.get(attack.id).ids[0] === attack.id);
-  const visible = cards.filter(attack => {
-    const group = grouped.get(attack.id);
-    const command = group?.command ?? attack.command;
-    if (filter === 'with' && !command) return false;
-    const terms = (group?.stages ?? [attack]).flatMap(stage => [
-      stage.id, stage.name, ...Object.keys(stage.flags).filter(key => stage.flags[key]),
-    ]);
-    return searchable([command?.text, ...terms].join(' ')).includes(needle);
+  for (const button of document.querySelectorAll('.mv-views button')) {
+    if (button.dataset.view === state.view) button.setAttribute('aria-current', 'page'); else button.removeAttribute('aria-current');
+  }
+  for (const view of ['golpes', 'tabela', 'anm']) $('#view-' + view).hidden = view !== state.view;
+  $('.mv-defense').hidden = state.view === 'anm';
+  if (state.view === 'golpes') renderCharacter();
+  if (state.view === 'tabela') renderTable();
+  if (state.view === 'anm') renderAnm();
+  renderPanel();
+}
+
+// ---------- tela 1: golpes do personagem
+function renderRoster() {
+  const needle = plain($('#roster-search').value).trim();
+  $('#roster').replaceChildren(...data.characters.filter(c => plain(c.name + ' ' + c.form + ' ' + c.code).includes(needle)).map(c => {
+    const label = c.name + (c.form === 'Base' ? '' : ' (' + c.form + ')');
+    return el('button', { type: 'button', class: 'mv-portrait', 'data-code': c.code, title: label, 'aria-label': label, 'aria-pressed': String(c.code === state.code),
+      onclick: () => { selectCharacter(c.code); if (matchMedia('(max-width: 760px)').matches) $('#hero').scrollIntoView({ block: 'start' }); } },
+    el('img', { src: 'assets/portraits/' + c.code + '.png', alt: '', width: 52, height: 52 }), c.form === 'Base' ? null : el('i', { text: '2' }));
+  }));
+}
+function renderCharacter() {
+  for (const button of document.querySelectorAll('.mv-portrait')) button.setAttribute('aria-pressed', String(button.dataset.code === state.code));
+  const character = byCode[state.code];
+  const own = moves.filter(move => move.code === state.code);
+  const attacks = own.filter(move => move.group !== 'jutsu');
+  const strongest = attacks.reduce((best, move) => moveUnits(move) > moveUnits(best) ? move : best);
+  const fastest = attacks.filter(move => move.first != null && move.group !== 'aereo').reduce((best, move) => !best || move.first < best.first ? move : best, null);
+  const breakers = own.filter(move => breakStages(move).length);
+  const highlight = (label, value, name, action) => el('button', { type: 'button', class: 'mv-stat', onclick: action, disabled: !action }, el('span', { text: label }), el('strong', { text: value }), el('small', { text: name }));
+  $('#hero').replaceChildren(
+    el('img', { src: 'assets/portraits/' + state.code + '.png', alt: '', width: 84, height: 84 }),
+    el('div', { class: 'mv-hero-name' }, el('h2', { text: character.name }), el('p', { text: (character.form === 'Base' ? 'Forma base' : 'Forma ' + character.form) + ' · Ataque ' + character.strength })),
+    el('div', { class: 'mv-stats' },
+      highlight('Maior dano', percent(moveUnits(strongest)), moveTitle(strongest), () => openMove(strongest)),
+      fastest && highlight('Mais rápido no chão', speedText(fastest.first), moveTitle(fastest), () => openMove(fastest)),
+      highlight('Quebram defesa', String(breakers.length), breakers.length ? 'Ver na tabela' : 'Nenhum golpe com a flag', breakers.length ? () => {
+        resetFilters(); $('#f-char').value = state.code; $('#f-break').checked = true; setView('tabela');
+      } : null)));
+  let index = 0;
+  $('#groups').replaceChildren(...['combo', 'simples', 'aereo', 'outros', 'jutsu'].map(group => {
+    const list = own.filter(move => move.group === group);
+    if (!list.length) return null;
+    return el('section', { class: 'mv-group mv-group-' + group }, el('h3', { text: GROUPS[group] }),
+      GROUP_NOTES[group] ? el('p', { class: 'muted', text: GROUP_NOTES[group] }) : null,
+      el('ol', {}, list.map(move => moveRow(move, ++index))));
+  }).filter(Boolean));
+}
+function moveRow(move, index) {
+  const open = state.move?.key === move.key;
+  const breaks = breakStages(move);
+  return el('li', {}, el('button', { type: 'button', class: 'mv-row', 'data-move': move.code + ':' + move.key, 'aria-expanded': String(open), 'aria-controls': 'panel', onclick: () => open ? closePanel() : openMove(move) },
+    el('span', { class: 'mv-index', text: index }),
+    el('span', { class: 'mv-row-main' }, el('span', { class: 'mv-name', text: moveTitle(move) }),
+      el('span', { class: 'mv-row-command' }, commandView(move.command), moveNote(move) ? el('small', { text: moveNote(move) }) : null),
+      breaks.length ? breakChip() : null),
+    el('span', { class: 'mv-damage' }, el('small', { text: 'Dano' }), el('strong', { text: percent(moveUnits(move)) })),
+    el('span', { class: 'mv-arrow', 'aria-hidden': 'true', text: '›' })));
+}
+
+// ---------- painel de detalhes
+const section = (title, ...content) => el('section', { class: 'mv-sec' }, el('h4', { text: title }), ...content);
+const facts = rows => el('dl', { class: 'mv-facts' }, rows.filter(Boolean).map(([label, value, hint]) => el('div', {}, el('dt', {}, label, hint ? el('small', { text: hint }) : null), el('dd', {}, value))));
+
+function renderPanel() {
+  const panel = $('#panel');
+  const move = state.view === 'anm' ? null : state.move;
+  panel.hidden = !move;
+  $('#workspace').classList.toggle('is-open', Boolean(move) && state.view === 'golpes');
+  document.body.classList.toggle('mv-panel-open', Boolean(move));
+  if (!move) return;
+  // Na tela de golpes o painel divide o espaço com a lista; na tabela ele abre por cima.
+  (state.view === 'golpes' ? $('#workspace') : $('main')).append(panel);
+  panel.classList.toggle('is-drawer', state.view !== 'golpes');
+  const character = byCode[move.code];
+  const many = move.stages.length > 1;
+  const tabs = many ? [GROUPS[move.group] === 'Jutsu' ? 'Jutsu completo' : 'Combo completo', ...move.stages.map((_, index) => 'Golpe ' + (index + 1))] : null;
+  const select = index => { state.tab = index; renderPanel(); $('#panel [aria-selected="true"]')?.focus(); };
+  panel.replaceChildren(
+    el('header', { class: 'mv-panel-head' },
+      el('div', {}, el('p', { class: 'muted', text: character.name + (character.form === 'Base' ? '' : ' · ' + character.form) + ' · ' + (GROUPS[move.group] ?? 'Ação') }),
+        el('h3', { id: 'panel-title', text: moveTitle(move) }),
+        el('p', { class: 'mv-original', text: [move.namePt && move.name !== move.namePt && !move.name.startsWith('(') ? move.name : null, move.nameJp].filter(Boolean).join(' · ') }),
+        el('div', { class: 'mv-row-command' }, commandView(move.command), moveNote(move) ? el('small', { text: moveNote(move) }) : null)),
+      el('button', { type: 'button', class: 'mv-close', 'aria-label': 'Fechar detalhes', onclick: closePanel, text: '×' }),
+      el('div', { class: 'mv-total' }, el('strong', { text: percent(moveUnits(move)) }), el('span', { text: 'de dano na vida' }))),
+    tabs ? el('div', { class: 'mv-tabs', role: 'tablist', 'aria-label': 'Partes do golpe' }, tabs.map((label, index) => el('button', {
+      type: 'button', role: 'tab', id: 'tab-' + index, 'aria-controls': 'tab-body', 'aria-selected': String(index === state.tab), tabindex: index === state.tab ? 0 : -1, onclick: () => select(index),
+      onkeydown: event => {
+        const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+        if (step) { event.preventDefault(); select((state.tab + step + tabs.length) % tabs.length); }
+      },
+    }, label, index && hasFlag(move.stages[index - 1], 'Break Defense') ? el('i', { class: 'dot', title: 'Quebra defesa' }) : null))) : '',
+    el('div', { class: 'mv-panel-body', id: 'tab-body', role: tabs ? 'tabpanel' : null, 'aria-labelledby': tabs ? 'tab-' + state.tab : null },
+      many && state.tab === 0 ? comboDetails(move) : stageDetails(move, many ? state.tab - 1 : 0),
+      el('button', { type: 'button', class: 'secondary mv-anm-link', onclick: () => openAnm(move, Math.max(0, state.tab - 1)), text: 'Ver animação (ANM) →' })));
+}
+function openAnm(move, stage) {
+  state.view = 'anm'; state.move = move; state.code = move.code; state.stage = stage; state.anm = 0;
+  writeUrl(true); render(); scrollTo({ top: $('.mv-bar').offsetTop });
+}
+function comboDetails(move) {
+  const units = move.stages.map(action => damageUnits(action, move.code));
+  const peak = Math.max(...units, 1);
+  const hits = move.stages.reduce((total, action) => total + (action.hits ?? 0), 0);
+  const active = data.flags.filter(flag => move.stages.some(action => hasFlag(action, flag)));
+  const known = FLAG_GROUPS.flatMap(([, flags]) => flags).filter(flag => active.includes(flag));
+  const where = flag => stageList(move.stages.flatMap((action, index) => hasFlag(action, flag) ? [index + 1] : []));
+  return [
+    breakStages(move).length ? el('p', { class: 'mv-callout' }, breakChip(), ' no ' + stageList(breakStages(move)) + ' da sequência.') : null,
+    section('Dano por golpe', el('table', { class: 'mv-mini' },
+      el('thead', {}, el('tr', {}, ['Golpe', 'Hits', 'Por hit', 'Dano'].map(text => el('th', { scope: 'col', text })))),
+      el('tbody', {}, move.stages.map((action, index) => el('tr', {},
+        el('th', { scope: 'row' }, String(index + 1), hasFlag(action, 'Break Defense') ? breakChip() : null),
+        el('td', { text: number(action.hits) }), el('td', { text: perHit(action, move.code) }),
+        el('td', {}, percent(units[index]), el('i', { class: 'bar', style: 'width:' + units[index] / peak * 100 + '%' }))))),
+      el('tfoot', {}, el('tr', {}, el('th', { scope: 'row', text: 'Total' }), el('td', { text: number(hits) }), el('td'), el('td', { text: percent(moveUnits(move)) }))))),
+    section('Ritmo', facts([
+      ['Golpes na sequência', number(move.stages.length)], ['Hits somados', number(hits)],
+      ['Primeiro acerto', move.first == null ? '—' : speedText(move.first, move.stages[0].minimum) + ' (' + plural(move.first, 'quadro', 'quadros') + ')', move.first == null ? 'O primeiro golpe não tem caixa de acerto própria.' : null],
+      chakra(move) ? ['Chakra', number(chakra(move))] : null])),
+    kawarimiSection(move),
+    section('Attack Flags', facts(known.map(flag => [flagLabel(flag), where(flag), FLAG_INFO[flag]?.[1]]))),
+    move.unlisted ? el('p', { class: 'muted', text: 'Este golpe existe no Workshop, mas não está na lista de combos conferida do projeto.' }) : null,
+  ].filter(Boolean);
+}
+const perHit = (action, code) => action.hits && action.damage ? percent(damageUnits(action, code) / action.hits) : '—';
+function kawarimiSection(move) {
+  return section('Kawarimi (jogo original)', facts([
+    ...move.kawarimi.map((rule, index) => [move.stages.length > 1 ? 'Golpe ' + (index + 1) : 'Regra', data.kawarimi[rule]]),
+    move.contacts != null ? ['Contatos medidos', number(move.contacts), 'Cada contato é uma nova chance de Kawarimi.'] : null,
+    move.window != null ? ['Janela somada', number(move.window) + ' ms'] : null]),
+  el('p', {}, el('a', { href: 'relatorios.html#kawarimi', text: 'Ver mudanças de Kawarimi por ação →' })));
+}
+function stageDetails(move, index) {
+  const action = move.stages[index];
+  const active = FLAG_GROUPS.map(([title, flags]) => [title, flags.filter(flag => hasFlag(action, flag))]).filter(([, flags]) => flags.length);
+  const unknown = action.flags.filter(flag => flag.startsWith('Unk ') );
+  return [
+    el('p', { class: 'mv-callout' }, el('strong', { text: actionTitle(action) }), el('span', { class: 'muted', text: 'ação #' + move.ids[index] }), hasFlag(action, 'Break Defense') ? breakChip() : null),
+    section('Dano', facts([
+      ['Dano do golpe', percent(damageUnits(action, move.code))], ['Hits', number(action.hits)], ['Dano por hit', perHit(action, move.code)],
+      ['Valor gravado no golpe', number(action.damage * 100, 3) + '%', 'Antes do ataque do personagem e da defesa do alvo.']])),
+    section('Acerto', facts([
+      ['Primeiro acerto', action.first == null ? '—' : speedText(action.first, action.minimum) + ' (' + plural(action.first, 'quadro', 'quadros') + ')'],
+      action.active != null ? ['Caixa ativa', plural(action.active, 'quadro', 'quadros')] : null,
+      action.hitStop != null ? ['Pausa no impacto (Hit Stop)', number(action.hitStop)] : null,
+      action.hitInterval != null ? ['Intervalo entre hits', number(action.hitInterval)] : null,
+      action.chakra ? ['Chakra', number(action.chakra)] : null])),
+    section('Reação do oponente', facts([
+      ['Ao ser atingido', action.reaction ?? '—'], ['Ao defender', action.guard ?? '—'], ['Knockback', number(action.knockback)], ['Direção do knockback', number(action.direction)]])),
+    section('Kawarimi (jogo original)', facts([['Regra', data.kawarimi[move.kawarimi[index]]]])),
+    section('Attack Flags', ...active.map(([title, flags]) => el('div', { class: 'mv-gems' }, el('h5', { text: title }),
+      el('ul', {}, flags.map(flag => el('li', { class: flag === 'Break Defense' ? 'is-break' : null }, el('strong', { text: flagLabel(flag) }), el('small', { text: FLAG_INFO[flag]?.[1] ?? flag })))))),
+    unknown.length ? el('p', { class: 'muted', text: 'Marcadas sem significado conhecido: ' + unknown.join(', ') + '.' }) : null,
+    action.flags.length ? null : el('p', { class: 'muted', text: 'Nenhuma flag marcada.' })),
+  ];
+}
+
+// ---------- tela 2: tabela geral
+const character = row => byCode[row.code];
+const kawarimiCell = row => el('span', { class: 'mv-kaw' }, row.kawarimi.map((rule, index) => (index ? ' › ' : '') + data.kawarimi[rule].replace(' (regra não lida)', '')).join(''));
+const COLUMNS = {
+  name: { label: 'Personagem', value: row => character(row).name + character(row).form, cell: row => el('span', { class: 'mv-who' }, el('img', { src: 'assets/portraits/' + row.code + '.png', alt: '', width: 30, height: 30, loading: 'lazy' }), character(row).name, character(row).form === 'Base' ? null : el('span', { class: 'chip', text: 'LVL 2' })) },
+  move: { label: 'Golpe', value: moveTitle, cell: row => el('button', { type: 'button', class: 'mv-link', 'data-move': row.code + ':' + row.key, onclick: () => openRow(row) }, moveTitle(row), row.parent?.stages.length > 1 ? el('small', { text: 'golpe ' + (row.parent.ids.indexOf(row.ids[0]) + 1) + ' de ' + row.parent.stages.length }) : null) },
+  command: { label: 'Comando', value: row => row.command, cell: row => el('span', { class: 'mv-row-command' }, commandView(row.command), row.group === 'aereo' ? el('small', { text: 'ar' }) : null) },
+  group: { label: 'Tipo', value: row => GROUPS[row.group], cell: row => GROUPS[row.group] },
+  damage: { label: 'Dano', num: true, desc: true, value: moveUnits, cell: row => el('strong', { text: percent(moveUnits(row)) }) },
+  perHit: { label: 'Por hit', num: true, desc: true, only: 'act', value: row => row.stages[0].hits ? moveUnits(row) / row.stages[0].hits : null, cell: row => perHit(row.stages[0], row.code) },
+  first: { label: '1º acerto', num: true, value: row => row.first, cell: row => speedText(row.first, row.stages[0].minimum) },
+  active: { label: 'Ativo', num: true, desc: true, only: 'act', value: row => row.stages[0].active, cell: row => row.stages[0].active == null ? '—' : toMs(row.stages[0].active) + ' ms' },
+  breaks: { label: 'Quebra defesa', desc: true, value: row => breakStages(row).length ? 1 : 0, cell: row => breakStages(row).length ? breakChip(row.stages.length > 1 ? 'Sim, ' + stageList(breakStages(row)) : 'Sim') : el('span', { class: 'muted', text: '—' }) },
+  stages: { label: 'Golpes', num: true, desc: true, only: 'seq', value: row => row.stages.length, cell: row => row.stages.length },
+  hits: { label: 'Hits', num: true, desc: true, value: row => row.stages.reduce((total, action) => total + (action.hits ?? 0), 0), cell: row => number(COLUMNS.hits.value(row)) },
+  kawarimi: { label: 'Kawarimi', value: row => row.kawarimi.map(rule => data.kawarimi[rule]).join(), cell: kawarimiCell },
+  contacts: { label: 'Contatos', num: true, desc: true, only: 'seq', value: row => row.contacts, cell: row => number(row.contacts) },
+  window: { label: 'Janela', num: true, only: 'seq', value: row => row.window, cell: row => row.window == null ? '—' : number(row.window) + ' ms' },
+  flags: { label: 'Outras flags', only: 'act', value: row => otherFlags(row), cell: row => el('span', { class: 'mv-kaw', text: otherFlags(row) || '—' }) },
+  chakra: { label: 'Chakra', num: true, desc: true, value: row => chakra(row) || null, cell: row => chakra(row) ? number(chakra(row)) : '—' },
+  ids: { label: 'Ações', value: row => row.ids[0], cell: row => el('span', { class: 'muted', text: row.ids.join(' › ') }) },
+};
+const otherFlags = row => row.stages[0].flags.filter(flag => flag !== 'Break Defense' && !flag.startsWith('Unk ') && !['Ground', 'Air'].includes(flag)).map(flagLabel).join(', ');
+const PRESETS = [
+  ['Maior dano', () => sortBy('damage', true)],
+  ['Mais rápidos', () => sortBy('first', false)],
+  ['Quebram defesa', () => { $('#f-break').checked = true; sortBy('damage', true); }],
+  ['Combo de chão mais forte', () => { $('#f-group').value = 'combo'; sortBy('damage', true); }],
+  ['Menor janela de Kawarimi', () => sortBy('window', false)],
+];
+function openRow(row) {
+  const parent = row.parent;
+  if (parent) openMove(parent, parent.stages.length > 1 ? parent.ids.indexOf(row.ids[0]) + 1 : 0);
+  else openMove(row);
+}
+function sortBy(key, desc) { state.sort = key; state.desc = desc; state.limit = 100; renderTable(); }
+function resetFilters() {
+  $('#f-mode').value = 'seq';
+  for (const id of ['#f-text', '#f-char', '#f-form', '#f-group', '#f-kaw']) $(id).value = '';
+  $('#f-break').checked = false;
+  Object.assign(state, { sort: 'damage', desc: true, limit: 100 });
+}
+function renderTable() {
+  const mode = $('#f-mode').value;
+  const columns = Object.entries(COLUMNS).filter(([, column]) => !column.only || column.only === mode);
+  if (!columns.some(([key]) => key === state.sort)) Object.assign(state, { sort: 'damage', desc: true });
+  const words = plain($('#f-text').value).split(/\s+/).filter(Boolean);
+  const [code, form, group, kaw] = ['#f-char', '#f-form', '#f-group', '#f-kaw'].map(id => $(id).value);
+  const source = mode === 'seq' ? moves : individual;
+  const rows = source.filter(row => (!code || row.code === code) && (!form || character(row).form === form) && (!group || row.group === group)
+    && (!kaw || row.kawarimi.includes(Number(kaw))) && (!$('#f-break').checked || breakStages(row).length)
+    && words.every(word => (row.search ??= plain([character(row).name, row.code, row.namePt, row.name, row.nameJp, row.command].join(' '))).includes(word)));
+  const { value } = COLUMNS[state.sort];
+  const keyed = rows.map(row => [value(row), row]);
+  keyed.sort(([a, first], [b, second]) => {
+    if (a == null || b == null) return (a == null) - (b == null) || 0; // vazios sempre no fim
+    const order = typeof a === 'string' ? a.localeCompare(b, 'pt-BR') : a - b;
+    return (state.desc ? -order : order) || moveUnits(second) - moveUnits(first);
   });
-  status.textContent = visible.length ? visible.length + ' de ' + cards.length + ' fichas · ' + current.attacks.length + ' registros do Workshop' : 'Nenhum golpe corresponde aos filtros.';
-  list.replaceChildren(...visible.map(attack => renderAttack(attack, grouped.get(attack.id))));
+  $('#table thead').replaceChildren(el('tr', {}, columns.map(([key, column]) => el('th', { scope: 'col', class: column.num ? 'num' : null, 'aria-sort': key === state.sort ? (state.desc ? 'descending' : 'ascending') : null },
+    el('button', { type: 'button', 'data-sort': key, onclick: () => { sortBy(key, key === state.sort ? !state.desc : Boolean(column.desc)); $(`[data-sort="${key}"]`).focus(); } }, column.label, el('i', { 'aria-hidden': 'true', text: key === state.sort ? (state.desc ? '↓' : '↑') : '' }))))));
+  $('#table tbody').replaceChildren(...keyed.slice(0, state.limit).map(([, row]) => el('tr', {
+    onclick: event => { if (!event.target.closest('button')) openRow(row); },
+  }, columns.map(([, column]) => el('td', { class: column.num ? 'num' : null }, column.cell(row))))));
+  $('#table-status').textContent = rows.length ? number(rows.length) + ' de ' + number(source.length) + (mode === 'seq' ? ' combos e golpes' : ' golpes individuais') + ' · contra defesa ' + $('#defense').value : 'Nenhum golpe corresponde aos filtros.';
+  $('#more').hidden = rows.length <= state.limit;
 }
 
+// ---------- tela 3: animação
 async function readJSON(path) {
-  const response = await fetch(path);
-  if (!response.ok) throw Error('HTTP ' + response.status);
-  return response.json();
-}
-
-async function selectCharacter(roster, code) {
-  const profile = roster.find(entry => entry.code === code);
-  if (!profile) return;
-  const request = ++selection;
-  for (const button of characterRoster.querySelectorAll('button')) {
-    button.setAttribute('aria-pressed', String(button.dataset.code === code));
+  if (!fileCache.has(path)) {
+    fileCache.set(path, fetch(path).then(response => { if (!response.ok) throw Error('HTTP ' + response.status); return response.json(); })
+      .catch(error => { fileCache.delete(path); throw error; }));
   }
-  current = null;
-  list.replaceChildren();
-  search.value = '';
-  search.disabled = commandFilter.disabled = true;
-  commandFilter.value = 'all';
-  status.textContent = 'Carregando golpes…';
-  document.querySelector('#character-title').textContent = profile.name;
-  document.querySelector('#character-meta').textContent = profile.code + ' · ' + profile.form;
+  return fileCache.get(path);
+}
+async function renderAnm() {
+  const move = state.move;
+  $('#a-char').value = state.code;
+  const own = moves.filter(item => item.code === state.code);
+  const used = new Set(own.flatMap(item => item.ids));
+  const rest = Object.keys(actions[state.code]).map(Number).filter(id => !used.has(id));
+  const option = item => el('option', { value: item.key, text: moveTitle(item) + (item.command ? '  ' + item.command : '') });
+  $('#a-move').replaceChildren(...['combo', 'simples', 'aereo', 'outros', 'jutsu'].map(group => {
+    const list = own.filter(item => item.group === group);
+    return list.length ? el('optgroup', { label: GROUPS[group] }, list.map(option)) : null;
+  }).filter(Boolean), el('optgroup', { label: 'Extra-hit, Ougi, dash e outras ações' }, rest.map(id => option(singleMove(state.code, id)))));
+  $('#a-move').value = move.key;
+  const area = $('#anm');
+  area.replaceChildren(el('p', { class: 'muted', text: 'Carregando animações…' }));
+  let profile, timing;
   try {
-    if (!cache.has(code)) cache.set(code, await readJSON('data/movesets/' + profile.file));
-    if (request !== selection) return;
-    if (!Number.isFinite(profile.strength) || profile.strength <= 0) throw Error('Ataque base indisponível');
-    current = cache.get(code);
-    currentStrength = profile.strength;
-    document.querySelector('#character-meta').textContent += ' · Char ID ' + current.editorId + ' · Ataque base ' + currentStrength;
-    search.disabled = commandFilter.disabled = false;
-    const url = new URL(location.href);
-    url.searchParams.set('personagem', code);
-    history.replaceState(null, '', url);
-    render();
+    [profile, timing] = await Promise.all([readJSON('data/movesets/' + move.code + '.json'), readJSON('data/anm-tempo.json')]);
   } catch {
-    if (request === selection) status.textContent = 'Não foi possível carregar os golpes deste personagem.';
+    if (state.move === move) area.replaceChildren(el('p', { text: 'Não foi possível carregar as animações.' }));
+    return;
   }
+  if (state.move !== move || state.view !== 'anm') return;
+  const id = move.ids[state.stage];
+  const action = move.stages[state.stage];
+  const attack = profile.attacks.find(item => item.id === id);
+  const times = new Map((timing.actions[move.code]?.[id] ?? []).map(([anm, frames, speed, a1, a2, b1, b2, advance]) => [anm, { frames, speed: speed / 100 || 1, /* 0 = pose parada */ boxes: [[a1, a2], [b1, b2]], advance }]));
+  let clock = 0;
+  const clips = attack.animations.filter(item => !item.empty).map(item => {
+    const time = times.get(item.id);
+    // Duração 0, ou menor que o início do acerto, quer dizer que o trecho depende da luta (alvo, queda, repetição).
+    const marks = time ? time.boxes.flat().filter(value => value != null && value < 1000) : [];
+    const variable = !time || time.frames === 0 || time.boxes.some(([from]) => from != null && from < 1000 && from >= time.frames);
+    const frames = variable ? Math.max(6, time?.frames ?? 0, ...marks.map(value => value + 1)) : time.frames;
+    const clip = { item, time, variable, frames, start: clock, length: frames / (time?.speed ?? 1) };
+    clock += clip.length;
+    return clip;
+  });
+  const changing = clips.filter(clip => clip.variable).length;
+  const fixed = clips.reduce((sum, clip) => sum + (clip.variable ? 0 : clip.length), 0);
+  const again = change => { Object.assign(state, change); renderAnm(); };
+  const frame = value => number(value, 1);
+  area.replaceChildren(
+    move.ids.length > 1 ? el('ol', { class: 'mv-steps' }, move.ids.map((step, index) => el('li', {}, el('button', { type: 'button', 'aria-pressed': String(index === state.stage), onclick: () => again({ stage: index, anm: 0 }) },
+      el('small', { text: 'Golpe ' + (index + 1) }), el('strong', { text: percent(damageUnits(move.stages[index], move.code)) }))))) : '',
+    el('div', { class: 'mv-anm-head' }, el('h2', { text: actionTitle(action) }), el('span', { class: 'muted', text: 'ação #' + id }), hasFlag(action, 'Break Defense') ? breakChip() : null),
+    ...(clips.length ? [
+      el('p', { text: 'O golpe toca ' + plural(clips.length, 'animação', 'animações em sequência') + ', com ' + frame(fixed) + ' quadros' + (changing ? ' fixos e ' + plural(changing, 'trecho', 'trechos') + ' de duração variável. ' : ' no total (' + number(fixed / FPS) + ' s). ') + (action.first == null ? 'Nenhuma delas tem caixa de acerto própria.' : 'O primeiro acerto fica ativo ' + (action.first ? 'depois de ' + (action.minimum ? 'pelo menos ' : '') + plural(action.first, 'quadro', 'quadros') : 'logo no primeiro quadro') + '.') }),
+      timeline(clips, clock, again), clipTable(clips, again), clipDetails(clips[Math.min(state.anm, clips.length - 1)], Math.min(state.anm, clips.length - 1)),
+      el('p', { class: 'muted mv-foot', text: 'O jogo roda a 30 quadros por segundo. ' + (changing ? 'Os trechos listrados não têm duração fixa, e o tamanho deles na linha é só ilustrativo. ' : '') + 'Os tempos vêm dos arquivos do jogo e não contam a pausa de impacto nem o atraso do comando.' }),
+    ] : [el('p', { class: 'muted', text: 'Este golpe não tem animação registrada.' })]));
+}
+function boxSpan(clip, box) {
+  let [start, end] = clip.time?.boxes[box] ?? [];
+  if (start == null || start >= clip.frames) return null;
+  const last = Math.max(clip.frames - 1, start); // o jogo grava 32767 quando a caixa fica ligada até o fim
+  start = Math.max(0, start);
+  return { start, end: Math.min(Math.max(end ?? start, start), last), open: end > last };
+}
+function timeline(clips, total, again) {
+  const place = (start, length) => `left:${start / total * 100}%;width:${length / total * 100}%`;
+  const step = [1, 2, 5, 10, 20, 50, 100].find(size => total / size <= 10) ?? 200;
+  const lanes = [0, 1].filter(box => clips.some(clip => boxSpan(clip, box)));
+  return el('div', { class: 'mv-timeline', role: 'group', 'aria-label': 'Linha do tempo das animações' },
+    el('span', { text: 'Animação' }), el('div', { class: 'mv-track' }, clips.map((clip, index) => el('button', { type: 'button', class: 'mv-clip' + (clip.variable ? ' is-variable' : ''), style: place(clip.start, clip.length), 'aria-pressed': String(index === state.anm), title: clip.item.name, 'aria-label': 'Animação ' + (index + 1) + ', ' + clipLength(clip), onclick: () => again({ anm: index }) }, String(index + 1)))),
+    lanes.map(box => [el('span', { text: 'Acerto ' + (box + 1) }), el('div', { class: 'mv-track mv-lane' }, clips.map(clip => {
+      const span = boxSpan(clip, box);
+      return span ? el('i', { class: 'mv-hit', style: place(clip.start + span.start / clip.time.speed, (span.end - span.start + 1) / clip.time.speed), title: 'Quadros ' + span.start + ' a ' + span.end + ' da animação' }) : null;
+    }))]).flat(),
+    el('span', { text: 'Quadros' }), el('div', { class: 'mv-axis', 'aria-hidden': 'true' }, Array.from({ length: Math.floor(total / step) + 1 }, (_, index) => el('i', { style: `left:${index * step / total * 100}%`, text: index * step }))));
+}
+const clipLength = clip => clip.variable ? 'variável' : plural(clip.time.frames, 'quadro', 'quadros');
+const boxText = (clip, box) => { const span = boxSpan(clip, box); return !span ? '—' : span.open ? 'do quadro ' + span.start + ' ao fim' : span.start === span.end ? 'quadro ' + span.start : 'quadros ' + span.start + ' a ' + span.end; };
+function clipTable(clips, again) {
+  return el('div', { class: 'mv-table-wrap', tabindex: 0, role: 'region', 'aria-label': 'Animações do golpe' }, el('table', { class: 'mv-table mv-clips' },
+    el('thead', {}, el('tr', {}, ['Nº', 'Animação', 'Duração', 'Velocidade', 'Acerto 1', 'Acerto 2', 'Avanço'].map(text => el('th', { scope: 'col', text })))),
+    el('tbody', {}, clips.map((clip, index) => el('tr', { class: index === state.anm ? 'is-on' : null, onclick: () => again({ anm: index }) },
+      el('td', { text: index + 1 }), el('td', {}, el('button', { type: 'button', class: 'mv-link', text: clip.item.name ?? 'Sem nome' })),
+      el('td', { text: clipLength(clip) }), el('td', { text: number(clip.item.general.speed) + '×' }),
+      el('td', { text: boxText(clip, 0) }), el('td', { text: boxText(clip, 1) }), el('td', { text: number(clip.time?.advance) }))))));
+}
+function clipDetails(clip, index) {
+  const { general, hitboxes = [] } = clip.item;
+  const box = (fields, position) => {
+    if (!fields || fields.none) return section('Caixa de acerto ' + (position + 1), el('p', { class: 'muted', text: 'Não usada nesta animação.' }));
+    const marked = fields.flags_marcadas ?? Object.keys(fields.flags ?? {}).filter(flag => fields.flags[flag]);
+    return section('Caixa de acerto ' + (position + 1), facts([
+      ['Fica ativa', boxText(clip, position)], ['Presa em', fields.base_bone ? fields.base_bone.replace(/^OBJ_\w+ /, '') : 'Posição do personagem', fields.base_bone || null],
+      ['Tamanho', number(fields.scale)], ['Posição X / Y', number(fields.x_pos) + ' / ' + number(fields.y_pos)], ['Flags da caixa', marked.length ? marked.join(', ') : 'Nenhuma']]));
+  };
+  return el('div', { class: 'mv-clip-detail' }, el('h3', { text: 'Animação ' + (index + 1) + ' · ' + (clip.item.name ?? 'Sem nome') }),
+    el('div', { class: 'mv-clip-grid' },
+      section('Reprodução', facts([['Quadros tocados', clipLength(clip), clip.variable ? 'O arquivo não fixa a duração deste trecho.' : null], ['Começa no quadro', number(general.start_frame)], ['Velocidade', number(general.speed) + '×'], ['Duração no editor', general.duration_length_exibida + (general.duration_kind === 'customized' ? ' (' + number(general.duration_value) + ')' : '')]])),
+      section('Movimento do personagem', facts([['Avanço calculado', number(clip.time?.advance), 'Em unidades do jogo.'], ['Começa a andar no quadro', general.char_start_move_frame_none ? '—' : number(general.char_start_move_frame), general.char_start_move_frame < 0 ? 'Negativo conta a partir do fim.' : null], ['Distância X / Y', number(general.char_x_distance) + ' / ' + number(general.char_y_distance)], ['Deslize X / Y', number(general.char_x_slide) + ' / ' + number(general.char_y_slide)]])),
+      box(hitboxes[0], 0), box(hitboxes[1], 1)));
 }
 
+// ---------- início
 async function start() {
-  const { characters } = await readJSON('data/movesets/index.json');
-  const roster = [...characters].sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
-  for (const profile of roster) {
-    const button = element('button', null, 'portrait-choice');
-    button.type = 'button';
-    button.dataset.code = profile.code;
-    button.setAttribute('aria-pressed', 'false');
-    const portrait = element('img');
-    portrait.src = 'assets/portraits/' + profile.code + '.png';
-    portrait.alt = '';
-    portrait.width = portrait.height = 52;
-    button.setAttribute('aria-label', profile.name);
-    button.title = profile.name;
-    button.append(portrait);
-    button.addEventListener('click', () => {
-      selectCharacter(roster, profile.code);
-      if (matchMedia('(max-width: 760px)').matches) {
-        const heading = document.querySelector('#character-title');
-        heading.focus({ preventScroll: true });
-        heading.scrollIntoView({ block: 'start' });
-      }
-    });
-    characterRoster.append(button);
+  data = await readJSON('data/golpes.json');
+  byCode = Object.fromEntries(data.characters.map(item => [item.code, item]));
+  const text = index => index < 0 ? null : data.texts[index];
+  for (const [code, list] of Object.entries(data.actions)) {
+    actions[code] = Object.fromEntries(Object.entries(list).map(([id, [name, namePt, command, damage, hits, chakraCost, flags, first, active, reaction, knockback, direction, hitStop, hitInterval, kawarimi, condition, guard, minimum]]) =>
+      [id, { name, namePt, command, damage, hits, chakra: chakraCost, flags: flags.map(flag => data.flags[flag]), first, active, reaction: text(reaction), knockback, direction, hitStop, hitInterval, kawarimi, condition: text(condition), guard: text(guard), minimum }]));
   }
-  document.querySelector('#roster-count').textContent = roster.length + ' listas catalogadas';
-  const requested = new URLSearchParams(location.search).get('personagem');
-  const initial = roster.some(profile => profile.code === requested) ? requested : roster[0].code;
-  search.addEventListener('input', render);
-  commandFilter.addEventListener('change', render);
-  viewMode.addEventListener('change', render);
-  defenseSelect.addEventListener('change', render);
-  await selectCharacter(roster, initial);
+  moves = data.moves.map(([code, group, namePt, name, command, ids, first, kawarimi, contacts, window, nameJp, unlisted]) =>
+    ({ code, group, namePt, name, command, ids, key: ids.join('-'), first, kawarimi, contacts, window, nameJp, unlisted, stages: ids.map(id => actions[code][id]) }));
+  // As etapas iniciais só têm o nome em inglês; quando é o mesmo golpe, usam o nome em português da sequência.
+  for (const move of moves) for (const action of move.stages) if (action.name === move.name) action.namePt ??= move.namePt;
+  const seen = new Set();
+  for (const move of moves) {
+    move.ids.forEach((id, index) => {
+      if (seen.has(move.code + id)) return;
+      seen.add(move.code + id);
+      individual.push({ ...singleMove(move.code, id), group: move.group, nameJp: null, command: move.stages[index].command + (move.group === 'aereo' ? ' (ar)' : ''), kawarimi: [move.kawarimi[index]], parent: move });
+    });
+  }
+  for (const code of Object.keys(actions)) for (const [id, action] of Object.entries(actions[code])) if (action.condition === 'Extra-Hit' && !seen.has(code + id)) individual.push(singleMove(code, Number(id)));
+
+  const label = c => c.name + (c.form === 'Base' ? '' : ' (' + c.form + ')');
+  for (const id of ['#f-char', '#a-char']) $(id).append(...data.characters.map(c => el('option', { value: c.code, text: label(c) })));
+  $('#f-group').append(...Object.entries(GROUPS).map(([value, name]) => el('option', { value, text: name })));
+  $('#f-kaw').append(...data.kawarimi.map((rule, value) => el('option', { value, text: rule })));
+  $('#presets').append(...PRESETS.map(([name, apply]) => el('button', { type: 'button', onclick: () => { const code = $('#f-char').value, mode = $('#f-mode').value; resetFilters(); $('#f-char').value = code; $('#f-mode').value = name.startsWith('Menor') ? 'seq' : mode; apply(); }, text: name })));
+
+  for (const button of document.querySelectorAll('.mv-views button')) button.addEventListener('click', () => setView(button.dataset.view));
+  $('#roster-search').addEventListener('input', renderRoster);
+  $('#defense').addEventListener('change', render);
+  $('.mv-filters').addEventListener('input', () => { state.limit = 100; renderTable(); });
+  $('#f-clear').addEventListener('click', () => { resetFilters(); renderTable(); });
+  $('#more').addEventListener('click', () => { state.limit += 200; renderTable(); });
+  $('#a-char').addEventListener('change', event => selectCharacter(event.target.value));
+  $('#a-move').addEventListener('change', event => { state.move = findMove(state.code, event.target.value); state.stage = state.anm = 0; writeUrl(); renderAnm(); });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && !$('#panel').hidden) closePanel(); });
+  addEventListener('popstate', readUrl);
+  $('#status').hidden = true;
+  renderRoster();
+  readUrl();
 }
 
-start().catch(() => { status.textContent = 'Não foi possível carregar o catálogo de movesets.'; });
+start().catch(error => { console.error(error); $('#status').hidden = false; $('#status').textContent = 'Não foi possível carregar os golpes.'; });

@@ -14,58 +14,67 @@
 <body class="moveset-page" id="top">
 <header class="site-header"></header>
 
-<main class="moveset">
-  <div class="site-intro"><h1>Moveset</h1><p>Explore comandos e combos de 74 perfis do Workshop PAL. Os golpes usam os dados originais do jogo.</p></div><section class="roster" aria-labelledby="roster-title">
-    <div class="roster-heading">
-      <h2 id="roster-title">Personagens</h2>
-      <small class="muted" id="roster-count"></small>
+<main class="mv">
+  <div class="site-intro"><h1>Moveset</h1><p>Combos, Jutsus e dano dos 74 personagens e formas. Clique em um golpe para ver os detalhes.</p></div>
+
+  <div class="mv-bar">
+    <nav class="mv-views" aria-label="Telas do moveset">
+      <button type="button" data-view="golpes">Golpes</button>
+      <button type="button" data-view="tabela">Tabela geral</button>
+      <button type="button" data-view="anm">Animação (ANM)</button>
+    </nav>
+    <label class="mv-defense">Defesa do alvo
+      <select id="defense"><option>80</option><option>85</option><option>90</option><option>95</option><option selected>100</option><option>105</option><option>110</option><option>115</option><option>120</option></select>
+    </label>
+  </div>
+  <p id="status" class="mv-status" role="status">Carregando golpes…</p>
+
+  <section id="view-golpes" hidden aria-label="Golpes por personagem">
+    <div class="mv-roster">
+      <input id="roster-search" type="search" placeholder="Buscar personagem" aria-label="Buscar personagem">
+      <div id="roster" class="mv-portraits" role="group" aria-label="Personagens"></div>
     </div>
-    <div id="character-roster" class="portrait-roster" aria-labelledby="roster-title" role="group"></div>
+    <div id="hero" class="mv-hero"></div>
+    <div id="workspace" class="mv-workspace">
+      <div id="groups" class="mv-groups"></div>
+    </div>
   </section>
-  <a href="relatorios.html#kawarimi">Ver mudanças de Kawarimi por ação →</a>
-<section class="workspace" aria-labelledby="character-title">
-      <div class="character-heading">
-        <h2 id="character-title" tabindex="-1">Golpes</h2>
-        <p id="character-meta"></p>
-      </div>
-      <div class="moveset-filters">
-        <div>
-          <label for="view-mode">Visualização</label>
-          <select id="view-mode">
-            <option value="combos">Combos</option>
-            <option value="attacks">Golpes individuais</option>
-          </select>
-        </div>
-        <div>
-          <label for="move-search">Buscar golpe</label>
-          <input id="move-search" type="search" placeholder="Nome ou ACT" disabled>
-        </div>
-        <div>
-          <label for="command-filter">Comando</label>
-          <select id="command-filter" disabled>
-            <option value="all">Todos os golpes</option>
-            <option value="with">Com comando</option>
-          </select>
-        </div>
-        <div>
-          <label for="defense-select">Defesa do alvo</label>
-          <select id="defense-select" aria-describedby="damage-note">
-            <option>80</option>
-            <option>85</option>
-            <option>90</option>
-            <option>95</option>
-            <option selected>100</option>
-            <option>105</option>
-            <option>110</option>
-            <option>115</option>
-            <option>120</option>
-          </select>
-        </div>
-      </div>
-      <details class="rules"><summary>Como o dano é calculado</summary><p id="damage-note" class="combo-note">Dano pela fórmula: nominal × (Ataque base/100) × [2 − (Defesa/100)]. O dano simulado aplica ainda uma redução empírica de 0,10 ponto percentual por golpe, limitada a 0%, para aproximar as três medições da Anko. Os totais somam as estimativas de cada etapa.</p></details>
-      <p class="move-count" id="move-status" role="status">Carregando catálogo…</p>
-      <ol class="move-list" id="move-list"></ol>
-    </section>
+
+  <section id="view-tabela" hidden aria-label="Tabela geral de golpes">
+    <div class="mv-presets" id="presets" role="group" aria-label="Análises prontas"></div>
+    <div class="mv-filters">
+      <label>Listar<select id="f-mode"><option value="seq">Combos completos</option><option value="act">Golpes individuais</option></select></label>
+      <label>Buscar<input id="f-text" type="search" placeholder="Golpe, personagem ou comando"></label>
+      <label>Personagem<select id="f-char"><option value="">Todos</option></select></label>
+      <label>Forma<select id="f-form"><option value="">Todas</option><option>Base</option><option>LVL 2</option></select></label>
+      <label>Tipo<select id="f-group"><option value="">Todos</option></select></label>
+      <label>Kawarimi<select id="f-kaw"><option value="">Todas as regras</option></select></label>
+      <label class="mv-check"><input id="f-break" type="checkbox"> Só quebra defesa</label>
+      <button type="button" id="f-clear" class="secondary">Limpar</button>
+    </div>
+    <p id="table-status" class="mv-status" role="status"></p>
+    <div class="mv-table-wrap" tabindex="0" role="region" aria-label="Tabela de golpes"><table id="table" class="mv-table"><thead></thead><tbody></tbody></table></div>
+    <button type="button" id="more" class="secondary mv-more">Mostrar mais</button>
+    <details class="mv-help"><summary>O que cada coluna mostra</summary>
+      <dl>
+        <div><dt>Dano</dt><dd>Porcentagem da vida do alvo, somando todos os hits. Não inclui parede, chão nem extra-hit.</dd></div>
+        <div><dt>1º acerto</dt><dd>Tempo entre o início do golpe e a primeira caixa de acerto ativa. Quanto menor, mais rápido. Fica vazio quando o golpe não tem caixa própria, como em projéteis.</dd></div>
+        <div><dt>Contatos</dt><dd>Quantas vezes a sequência encostou no alvo parado, na medição em jogo. Cada contato é uma nova chance de Kawarimi.</dd></div>
+        <div><dt>Janela</dt><dd>Tempo somado em que apertar L2 ou R2 serve para o Kawarimi. Vazio quer dizer não medido.</dd></div>
+      </dl>
+      <p>Os Ougi (△+○) ficam fora porque o dano deles ainda não foi extraído. <a href="ougi.html">Ver Ougi →</a></p>
+    </details>
+  </section>
+
+  <section id="view-anm" hidden aria-label="Dados de animação">
+    <div class="mv-filters mv-anm-pick">
+      <label>Personagem<select id="a-char"></select></label>
+      <label>Golpe<select id="a-move"></select></label>
+    </div>
+    <div id="anm"></div>
+  </section>
+
+  <aside id="panel" class="mv-panel" hidden aria-labelledby="panel-title" tabindex="-1"></aside>
 </main>
 <script src="moveset.js" defer></script>
 </body>
