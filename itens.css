@@ -1,0 +1,37 @@
+/* Página Itens. A base visual (.mv-*, .pg-*) vem de moveset.css e personagens.css. */
+.it-icon, .it-keys img { image-rendering: pixelated; flex: none; }
+.it-how { display: flex; align-items: center; gap: 12px 16px; margin: 4px 0 28px; color: #bec1cb; }
+.it-keys { display: inline-flex; align-items: center; gap: 8px; flex: none; }
+.it-column { display: grid; gap: 30px; min-width: 0; }
+.it-row { grid-template-columns: 60px minmax(0, 1fr) auto 14px; }
+.it-row .mv-row-main { gap: 2px; }
+.it-row .mv-row-main small { color: var(--muted); font-size: 13px; line-height: 1.4; }
+.mv-hero > img.it-icon { width: 90px; height: 90px; padding: 0; object-fit: contain; background: none; border-radius: 0; }
+.it-sheet { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 24px 30px; align-items: start; }
+.it-sheet .mv-sec:only-child { max-width: 560px; }
+.it-original { display: block; color: var(--muted); font-size: 14px; }
+.it-warn { padding: 12px 14px; border-left: 3px solid var(--break); background: #3b3116; font-size: 14px; }
+.mv-sec > p.it-warn { margin-top: 0; }
+.it-good { color: #6fdcae; }
+.it-bad { color: #ff9a90; }
+.it-owners { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 10px 0 0; }
+.it-owners a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: inherit; }
+.it-owners a:hover { color: var(--accent); }
+.it-owners img { border-radius: 6px; object-fit: cover; object-position: 50% 14%; }
+.it-details { margin: 8px 0 0; padding-left: 18px; }
+.it-details li { margin-block: 5px; }
+.it-details li::marker { color: var(--accent); }
+.mv .it-filters { grid-template-columns: minmax(0, 420px); }
+.it-who { display: flex; align-items: center; gap: 12px; }
+#table thead tr:last-child th { vertical-align: middle; padding-block: 11px; }
+#table .it-wrap { white-space: normal; min-width: 210px; }
+#table .it-name { min-width: 210px; white-space: normal; }
+#table .it-name .mv-link { display: flex; align-items: center; gap: 12px; }
+@media (max-width: 760px) {
+  .it-how { align-items: flex-start; font-size: 14px; }
+  .mv-views { overflow-x: auto; }
+  .mv-views button { flex: 1 0 auto; padding-inline: 8px; }
+  .mv-hero > img.it-icon { width: 60px; height: 60px; }
+  #table .it-name { min-width: 0; max-width: 150px; }
+  #table .it-name .mv-link { flex-direction: column; align-items: flex-start; gap: 4px; }
+}

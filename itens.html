@@ -4,39 +4,90 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#111214">
-<title>Itens e efeitos · Naruto Lab</title>
+<title>Itens · Naruto Lab</title>
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="moveset.css">
+<link rel="stylesheet" href="personagens.css">
+<link rel="stylesheet" href="itens.css">
 <link rel="icon" href="assets/mark.svg">
 <script src="site.js" defer></script>
 </head>
 <body id="top">
 <header class="site-header"></header>
-<main class="site-page">
-<div class="site-intro"><h1>Itens e efeitos</h1><p>Consulte os 116 registros de itens e os 14 efeitos no jogo japonês. Abra uma linha para conferir os parâmetros e a origem dos dados.</p></div><nav class="jump" aria-label="Nesta página"><a href="#itens">Catálogo de itens</a><a href="#efeitos-itens">Efeitos</a></nav>
-<div class="site-note">A duração aparece em ticks do jogo. O atributo ITEM pode aumentar ou reduzir o tempo conforme o efeito. Para Hiruko, o multiplicador passou de 2,0 para 1,0. <a href="item-especial.html">Ver itens especiais →</a></div>
+<main class="mv">
+  <div class="site-intro"><h1>Itens</h1><p>Veja o que cada item faz, quanto dano causa e qual é o item especial de cada personagem do Shippuden.</p></div>
 
-<section class="site-panel" data-catalog-root data-catalog-source="data/itens.json" id="itens">
-  <h2>Catálogo de itens</h2>
-  <p>Nove itens têm nome e efeito associados. Os demais preservam os rótulos da extração.</p>
-  <div class="catalog-toolbar">
-    <input type="search" data-catalog-filter aria-label="Filtrar Catálogo de itens" placeholder="Buscar por nome, ID ou efeito">
-    <span data-catalog-count aria-live="polite"></span>
+  <div class="mv-bar">
+    <nav class="mv-views" aria-label="Telas de itens">
+      <button type="button" data-view="itens">Itens</button>
+      <button type="button" data-view="especiais">Especiais</button>
+      <button type="button" data-view="tabela">Tabela</button>
+      <button type="button" data-view="tecnico">Dados técnicos</button>
+    </nav>
+    <label class="mv-defense">Defesa do alvo
+      <select id="defense"><option>80</option><option>85</option><option>90</option><option>95</option><option selected>100</option><option>105</option><option>110</option><option>115</option><option>120</option></select>
+    </label>
   </div>
-  <div class="catalog-results"></div>
-  <p class="catalog-state" data-catalog-state role="status">Carregando…</p>
-  <button class="more" type="button" hidden>Ver mais</button>
-</section>
-<section class="site-panel" data-catalog-root data-catalog-source="data/efeitos-itens.json" id="efeitos-itens">
-  <h2>Efeitos</h2>
-  <p>Os multiplicadores são valores do jogo. Alguns efeitos ainda aguardam identificação.</p>
-  <div class="catalog-toolbar">
-    <input type="search" data-catalog-filter aria-label="Filtrar Efeitos" placeholder="Buscar efeito ou tipo de regra">
-    <span data-catalog-count aria-live="polite"></span>
-  </div>
-  <div class="catalog-results"></div>
-  <p class="catalog-state" data-catalog-state role="status">Carregando…</p>
-  <button class="more" type="button" hidden>Ver mais</button>
-</section></main>
+  <p id="status" class="mv-status" role="status">Carregando itens…</p>
+
+  <section id="view-itens" hidden aria-label="Itens da fase">
+    <p class="it-how"><span class="it-keys"><img src="assets/botoes/l1.png" alt="L1" width="60" height="34"> + <img src="assets/botoes/quadrado.png" alt="□" width="48" height="48"></span><span>usa o item guardado. Cabem 3 tipos, com até 9 unidades de cada. Os outros fazem efeito assim que você pega.</span></p>
+    <div id="groups" class="mv-groups"></div>
+  </section>
+
+  <section id="view-especiais" hidden aria-label="Item especial por personagem">
+    <div class="mv-roster">
+      <div class="pg-roster-filters">
+        <input id="roster-search" type="search" placeholder="Buscar nome, código ou ID" aria-label="Buscar personagem">
+        <span id="roster-count" class="muted" aria-live="polite"></span>
+      </div>
+      <div id="roster" class="mv-portraits" role="group" aria-label="Personagens com item especial"></div>
+    </div>
+    <div id="hero" class="mv-hero"></div>
+    <div id="sheet" class="it-sheet"></div>
+    <p class="site-note">Quem tem item especial já começa a luta com 1 unidade. Tsunade começa com 3. Os personagens da fase clássica não têm item especial.</p>
+  </section>
+
+  <section id="view-tabela" hidden aria-label="Tabela de itens">
+    <div class="mv-presets" id="presets" role="group" aria-label="Tipos de item"></div>
+    <div class="mv-filters it-filters"><label>Buscar<input id="t-search" type="search" placeholder="Item, personagem ou efeito" autocomplete="off"></label></div>
+    <p id="t-count" class="mv-status" role="status"></p>
+    <div class="mv-table-wrap" tabindex="0" role="region" aria-label="Tabela de itens, role para os lados"><table class="mv-table" id="table"></table></div>
+  </section>
+
+  <section id="view-tecnico" hidden aria-label="Dados técnicos">
+    <section class="site-panel" data-catalog-root data-catalog-source="data/efeitos-itens.json" id="efeitos-itens">
+      <h2>Efeitos</h2>
+      <p>Os 14 efeitos numerados do jogo, com duração e multiplicadores. Aqui ficam os nomes da primeira leitura, alguns ainda provisórios.</p>
+      <div class="catalog-toolbar"><input type="search" data-catalog-filter aria-label="Filtrar efeitos" placeholder="Buscar efeito ou tipo de regra"><span data-catalog-count aria-live="polite"></span></div>
+      <div class="catalog-results"></div>
+      <p class="catalog-state" data-catalog-state role="status">Carregando…</p>
+      <button class="more" type="button" hidden>Ver mais</button>
+    </section>
+    <section class="site-panel" data-catalog-root data-catalog-source="data/projeteis.json" id="projeteis">
+      <h2>Projéteis</h2>
+      <p>Os 182 registros usados por itens, golpes e pelo projétil do □. Ainda falta ligar o projétil do □ a cada personagem.</p>
+      <div class="catalog-toolbar"><input type="search" data-catalog-filter aria-label="Filtrar projéteis" placeholder="Buscar por ID ou classe"><span data-catalog-count aria-live="polite"></span></div>
+      <div class="catalog-results"></div>
+      <p class="catalog-state" data-catalog-state role="status">Carregando…</p>
+      <button class="more" type="button" hidden>Ver mais</button>
+    </section>
+  </section>
+
+  <details class="mv-help"><summary>Como ler os dados</summary><dl>
+    <dt>Origem</dt><dd>Ícones, danos, durações e donos dos itens especiais saem dos arquivos da versão japonesa (SLPS-25837). A versão PAL não foi conferida.</dd>
+    <dt>Dano</dt><dd>Em % da vida do alvo. A defesa do alvo muda o valor. O ataque de quem usa o item não muda.</dd>
+    <dt>Máximo</dt><dd>É a soma se todos os acertos entrarem, o que nem sempre dá para fazer em luta. Quando aparece “por acerto”, o número de acertos depende da distância.</dd>
+    <dt>Handicap</dt><dd>A opção de handicap também muda o dano. Os valores daqui são para o handicap neutro.</dd>
+    <dt>Duração</dt><dd>Em ticks do jogo. O atributo Item do personagem pode mudar o tempo de alguns efeitos. A conversão para segundos ainda não foi medida.</dd>
+    <dt>Medido em luta</dt><dd>São os testes da equipe no Recomp, feitos com Sasuke contra Rock Lee, que tem defesa 110, em uma barra de 1.000 de vida. Os demais números foram lidos no código e não foram medidos em luta.</dd>
+    <dt>Nomes</dt><dd>O jogo guarda o nome de 22 itens. Os outros, incluindo os especiais, têm um nome descritivo criado pelo site.</dd>
+  </dl></details>
+
+  <dialog id="drawer" class="mv-panel pg-drawer" aria-labelledby="drawer-title"></dialog>
+</main>
+<script src="roster.js" defer></script>
+<script src="itens.js" defer></script>
 <script src="catalog-renderer.js" defer></script>
 </body>
 </html>

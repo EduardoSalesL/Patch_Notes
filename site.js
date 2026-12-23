@@ -1,6 +1,6 @@
 (() => {
   const path = location.pathname.split('/').pop().replace('.html','') || 'index';
-  const pages = [['index','Patch Notes'],['personagens','Personagens'],['awakening','Awakening'],['ougi','Ougi'],['moveset','Moveset'],['kawarimi','Kawarimi'],['itens','Itens'],['item-especial','Itens especiais'],['relatorios','Relatórios']];
+  const pages = [['index','Patch Notes'],['personagens','Personagens'],['awakening','Awakening'],['ougi','Ougi'],['moveset','Moveset'],['kawarimi','Kawarimi'],['itens','Itens'],['relatorios','Relatórios']];
   const link = ([url,title]) => '<a href="'+url+'.html"'+(path===url?' aria-current="page"':'')+'>'+title+'</a>';
   const header = document.querySelector('.site-header');
   document.body.dataset.page = path;

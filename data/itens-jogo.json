@@ -1,0 +1,1417 @@
+{
+ "fonte": "Versão japonesa, SLPS-25837",
+ "itens": [
+  {
+   "id": 2,
+   "nome": "Sopa doce de feijão",
+   "original": null,
+   "grupo": "cura",
+   "uso": "pegar",
+   "resumo": "Recupera 10% da vida.",
+   "detalhes": [],
+   "golpes": [],
+   "efeitos": [],
+   "descritivo": true
+  },
+  {
+   "id": 13,
+   "nome": "Kit médico",
+   "original": "医療パック",
+   "grupo": "cura",
+   "uso": "pegar",
+   "resumo": "Recupera 2% da vida e tira os efeitos ruins.",
+   "detalhes": [
+    "Remove defesa reduzida, lentidão, veneno e Chakra selado."
+   ],
+   "golpes": [],
+   "efeitos": []
+  },
+  {
+   "id": 3,
+   "nome": "Bola de cristal",
+   "original": null,
+   "grupo": "cura",
+   "uso": "pegar",
+   "resumo": "Enche 5 de 15 unidades de Chakra, um terço da barra.",
+   "detalhes": [],
+   "golpes": [],
+   "efeitos": [],
+   "descritivo": true
+  },
+  {
+   "id": 4,
+   "nome": "Bola de Chakra",
+   "original": null,
+   "grupo": "cura",
+   "uso": "pegar",
+   "resumo": "Enche 0,75 de 15 unidades de Chakra, 5% da barra.",
+   "detalhes": [],
+   "golpes": [],
+   "efeitos": [],
+   "descritivo": true
+  },
+  {
+   "id": 12,
+   "nome": "Pílula de energia",
+   "original": "元気丸",
+   "grupo": "cura",
+   "uso": "pegar",
+   "resumo": "Enche a barra e deixa o Chakra infinito por um tempo.",
+   "detalhes": [],
+   "golpes": [],
+   "efeitos": [
+    {
+     "id": 11,
+     "ticks": 300
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "nome": "Pílula de soldado",
+   "original": "兵糧丸",
+   "grupo": "melhora",
+   "uso": "pegar",
+   "resumo": "Aumenta o ataque em 50%.",
+   "detalhes": [],
+   "golpes": [],
+   "efeitos": [
+    {
+     "id": 2,
+     "ticks": 300
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "nome": "Pílula casco de tartaruga",
+   "original": "亀甲丸",
+   "grupo": "melhora",
+   "uso": "pegar",
+   "resumo": "Corta pela metade o dano recebido.",
+   "detalhes": [],
+   "golpes": [],
+   "efeitos": [
+    {
+     "id": 3,
+     "ticks": 300
+    }
+   ],
+   "medicao": "No Recomp, o mesmo golpe tirou 15,75 de vida sem o efeito e 7,875 com ele."
+  },
+  {
+   "id": 6,
+   "nome": "Sapatos de jōnin",
+   "original": "上忍の靴",
+   "grupo": "melhora",
+   "uso": "pegar",
+   "resumo": "Aumenta a velocidade e o pulo.",
+   "detalhes": [
+    "São dois efeitos separados: o do pulo dura mais que o da velocidade."
+   ],
+   "golpes": [],
+   "efeitos": [
+    {
+     "id": 5,
+     "ticks": 240
+    },
+    {
+     "id": 12,
+     "ticks": 450
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "nome": "Pergaminho de ocultação da Vila da Nuvem",
+   "original": "雲隠れの巻物",
+   "grupo": "melhora",
+   "uso": "pegar",
+   "resumo": "Deixa invisível e protege de projéteis.",
+   "detalhes": [],
+   "golpes": [],
+   "efeitos": [
+    {
+     "id": 8,
+     "ticks": 300
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "nome": "Boneco do Kakashi",
+   "original": "カカシ人形",
+   "grupo": "melhora",
+   "uso": "pegar",
+   "resumo": "Faz Kawarimi automático por um tempo.",
+   "detalhes": [],
+   "golpes": [],
+   "efeitos": [
+    {
+     "id": 9,
+     "ticks": 240
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "nome": "Pergaminho do passo relâmpago",
+   "original": "瞬身の巻物",
+   "grupo": "utilidade",
+   "uso": "bolsa",
+   "resumo": "Leva para trás do adversário.",
+   "detalhes": [],
+   "golpes": [],
+   "efeitos": [],
+   "medicao": "No Recomp, o personagem passou para o outro lado do adversário, sem causar dano."
+  },
+  {
+   "id": 14,
+   "nome": "Bolsa de itens",
+   "original": "アイテムポーチ",
+   "grupo": "utilidade",
+   "uso": "bolsa",
+   "resumo": "Dá um item de arremesso, ou o item especial do personagem.",
+   "detalhes": [
+    "Personagens da fase clássica recebem um destes, com a mesma chance: peso, kunai explosiva, bomba de fumaça venenosa, estrepes ou selo explosivo.",
+    "Personagens do Shippuden recebem o próprio item especial."
+   ],
+   "golpes": [],
+   "efeitos": []
+  },
+  {
+   "id": 35,
+   "nome": "Shuriken moinho de vento",
+   "original": "風魔手裏剣",
+   "grupo": "ataque",
+   "uso": "bolsa",
+   "resumo": "Shuriken grande que acerta várias vezes.",
+   "detalhes": [],
+   "golpes": [
+    {
+     "rotulo": "Cada acerto",
+     "dano": 1.667,
+     "maximo": null,
+     "projetil": 4
+    }
+   ],
+   "efeitos": [],
+   "medicao": "No Recomp, foram 4 acertos de 15 de vida no Rock Lee."
+  },
+  {
+   "id": 43,
+   "nome": "Shuriken das mil sombras",
+   "original": "千影手裏剣",
+   "grupo": "ataque",
+   "uso": "bolsa",
+   "resumo": "Três rajadas de 5 shurikens.",
+   "detalhes": [],
+   "golpes": [
+    {
+     "rotulo": "Cada shuriken",
+     "dano": 0.75,
+     "maximo": 15,
+     "projetil": 27
+    }
+   ],
+   "efeitos": []
+  },
+  {
+   "id": 44,
+   "nome": "Kunai de estilhaço",
+   "original": "炸裂クナイ",
+   "grupo": "ataque",
+   "uso": "bolsa",
+   "resumo": "Abre no ar e solta 5 kunais.",
+   "detalhes": [],
+   "golpes": [
+    {
+     "rotulo": "Cada kunai",
+     "dano": 0.34,
+     "maximo": 5,
+     "projetil": 43
+    }
+   ],
+   "efeitos": [],
+   "medicao": "No Recomp, 4 das 5 kunais acertaram e tiraram 12,24 de vida no Rock Lee."
+  },
+  {
+   "id": 39,
+   "nome": "Estrepes",
+   "original": "撒き菱",
+   "grupo": "ataque",
+   "uso": "bolsa",
+   "resumo": "Espalha 10 estrepes no chão.",
+   "detalhes": [],
+   "golpes": [
+    {
+     "rotulo": "Cada estrepe",
+     "dano": 0.4,
+     "maximo": 10,
+     "projetil": 19
+    }
+   ],
+   "efeitos": []
+  },
+  {
+   "id": 37,
+   "nome": "Kunai explosiva",
+   "original": "起爆クナイ",
+   "grupo": "ataque",
+   "uso": "bolsa",
+   "resumo": "Explode no impacto ou quando o tempo acaba.",
+   "detalhes": [],
+   "golpes": [
+    {
+     "rotulo": "Explosão",
+     "dano": 10.0,
+     "maximo": 1,
+     "projetil": 24
+    }
+   ],
+   "efeitos": [],
+   "medicao": "No Recomp, a explosão tirou 90 de vida do Rock Lee. A batida que veio depois tirou mais 18, e esse valor não está na tabela do item."
+  },
+  {
+   "id": 40,
+   "nome": "Selo explosivo",
+   "original": "起爆札",
+   "grupo": "ataque",
+   "uso": "bolsa",
+   "resumo": "Fica no chão e abre explosões em sequência para os dois lados.",
+   "detalhes": [
+    "São 9 explosões: uma no centro, 4 acima dela e 4 ao longo do chão.",
+    "Também atinge quem colocou o selo."
+   ],
+   "golpes": [
+    {
+     "rotulo": "Cada explosão",
+     "dano": 10.0,
+     "maximo": null,
+     "projetil": 41
+    }
+   ],
+   "efeitos": [],
+   "medicao": "No Recomp, tirou 90 de vida do Rock Lee e 100 de quem usou."
+  },
+  {
+   "id": 46,
+   "nome": "Selo detonador",
+   "original": "起爆シール",
+   "grupo": "ataque",
+   "uso": "bolsa",
+   "resumo": "Gruda no adversário e explode depois de 89 ticks.",
+   "detalhes": [],
+   "golpes": [
+    {
+     "rotulo": "Explosão",
+     "dano": 13.0,
+     "maximo": 1,
+     "projetil": 46
+    }
+   ],
+   "efeitos": []
+  },
+  {
+   "id": 47,
+   "nome": "Óleo de sapo",
+   "original": "蝦蟇油",
+   "grupo": "ataque",
+   "uso": "bolsa",
+   "resumo": "Quebra no chão e abre uma área de fogo.",
+   "detalhes": [
+    "Também atinge quem jogou."
+   ],
+   "golpes": [
+    {
+     "rotulo": "Fogo",
+     "dano": 10.0,
+     "maximo": 1,
+     "projetil": 68
+    }
+   ],
+   "efeitos": [],
+   "medicao": "No Recomp, tirou 90 de vida do Rock Lee e 100 de quem usou."
+  },
+  {
+   "id": 38,
+   "nome": "Bomba de fumaça venenosa",
+   "original": "毒煙玉",
+   "grupo": "enfraquece",
+   "uso": "bolsa",
+   "resumo": "Acerta de leve e solta uma nuvem de veneno.",
+   "detalhes": [],
+   "golpes": [
+    {
+     "rotulo": "Impacto",
+     "dano": 1.0,
+     "maximo": 1,
+     "projetil": 12
+    }
+   ],
+   "efeitos": [
+    {
+     "id": 7,
+     "ticks": 300
+    }
+   ]
+  },
+  {
+   "id": 49,
+   "nome": "Bola paralisante",
+   "original": "痺れ玉",
+   "grupo": "enfraquece",
+   "uso": "bolsa",
+   "resumo": "Acerta de leve e paralisa.",
+   "detalhes": [],
+   "golpes": [
+    {
+     "rotulo": "Impacto",
+     "dano": 1.0,
+     "maximo": 1,
+     "projetil": 133
+    }
+   ],
+   "efeitos": [
+    {
+     "id": 1,
+     "ticks": 300
+    }
+   ]
+  },
+  {
+   "id": 36,
+   "nome": "Peso da força de vontade",
+   "original": "根性のおもり",
+   "grupo": "enfraquece",
+   "uso": "bolsa",
+   "resumo": "Deixa o adversário lento.",
+   "detalhes": [],
+   "golpes": [],
+   "efeitos": [
+    {
+     "id": 6,
+     "ticks": 240
+    }
+   ]
+  },
+  {
+   "id": 42,
+   "nome": "Selo maldito quebra-armadura",
+   "original": "呪札　鎧崩し",
+   "grupo": "enfraquece",
+   "uso": "bolsa",
+   "resumo": "O adversário recebe 50% a mais de dano.",
+   "detalhes": [],
+   "golpes": [],
+   "efeitos": [
+    {
+     "id": 4,
+     "ticks": 300
+    }
+   ]
+  },
+  {
+   "id": 41,
+   "nome": "Selo de pontos de pressão",
+   "original": null,
+   "grupo": "enfraquece",
+   "uso": "bolsa",
+   "resumo": "Sela o Chakra do adversário.",
+   "detalhes": [],
+   "golpes": [],
+   "efeitos": [
+    {
+     "id": 10,
+     "ticks": 450
+    }
+   ],
+   "descritivo": true
+  },
+  {
+   "id": 48,
+   "nome": "Bola de aposta",
+   "original": "博打玉",
+   "grupo": "utilidade",
+   "uso": "bolsa",
+   "resumo": "Sorteia um de seis resultados quando cai.",
+   "detalhes": [],
+   "golpes": [
+    {
+     "rotulo": "Cada explosão",
+     "dano": 10.0,
+     "maximo": null,
+     "projetil": 40
+    }
+   ],
+   "efeitos": [],
+   "resultados": [
+    [
+     18,
+     "5 explosões"
+    ],
+    [
+     18,
+     "3 nuvens de veneno"
+    ],
+    [
+     10,
+     "Nada"
+    ],
+    [
+     18,
+     "1 explosão"
+    ],
+    [
+     18,
+     "1 nuvem de veneno"
+    ],
+    [
+     18,
+     "3 explosões empilhadas"
+    ]
+   ]
+  }
+ ],
+ "especiais": [
+  {
+   "id": 81,
+   "nome": "Shuriken moinho de vento tripla",
+   "original": null,
+   "grupo": "ataque",
+   "uso": "bolsa",
+   "resumo": "A shuriken se divide em três.",
+   "detalhes": [],
+   "golpes": [
+    {
+     "rotulo": "Cada acerto",
+     "dano": 1.25,
+     "maximo": null,
+     "projetil": 125
+    }
+   ],
+   "efeitos": [],
+   "descritivo": true,
+   "personagens": [
+    "NRW"
+   ],
+   "troca": 35
+  },
+  {
+   "id": 82,
+   "nome": "Kit médico de Sakura",
+   "original": null,
+   "grupo": "melhora",
+   "uso": "bolsa",
+   "resumo": "Aumenta ataque e velocidade.",
+   "detalhes": [],
+   "golpes": [],
+   "efeitos": [
+    {
+     "id": 2,
+     "ticks": 200
+    },
+    {
+     "id": 5,
+     "ticks": 200
+    }
+   ],
+   "descritivo": true,
+   "personagens": [
+    "SKW"
+   ],
+   "troca": null
+  },
+  {
+   "id": 83,
+   "nome": "Armadura de areia",
+   "original": null,
+   "grupo": "melhora",
+   "uso": "bolsa",
+   "resumo": "A areia protege da maioria dos itens.",
+   "detalhes": [],
+   "golpes": [],
+   "efeitos": [
+    {
+     "id": 60,
+     "ticks": 300
+    }
+   ],
+   "duvida": "O jogo marca um efeito próprio (nº 60). A proteção vem da descrição da FAQ e falta conferir em luta.",
+   "descritivo": true,
+   "personagens": [
+    "GAW"
+   ],
+   "troca": null
+  },
+  {
+   "id": 84,
+   "nome": "Bomba de veneno em área",
+   "original": null,
+   "grupo": "enfraquece",
+   "uso": "bolsa",
+   "resumo": "Acerta de leve e abre 5 nuvens de veneno lado a lado.",
+   "detalhes": [],
+   "golpes": [
+    {
+     "rotulo": "Impacto",
+     "dano": 1.0,
+     "maximo": 1,
+     "projetil": 161
+    }
+   ],
+   "efeitos": [
+    {
+     "id": 7,
+     "ticks": 300
+    }
+   ],
+   "descritivo": true,
+   "personagens": [
+    "KNW"
+   ],
+   "troca": 38
+  },
+  {
+   "id": 85,
+   "nome": "Saco de pílulas de Temari",
+   "original": null,
+   "grupo": "melhora",
+   "uso": "bolsa",
+   "resumo": "Aumenta velocidade e pulo.",
+   "detalhes": [],
+   "golpes": [],
+   "efeitos": [
+    {
+     "id": 5,
+     "ticks": 300
+    },
+    {
+     "id": 12,
+     "ticks": 300
+    }
+   ],
+   "descritivo": true,
+   "personagens": [
+    "TMW"
+   ],
+   "troca": null
+  },
+  {
+   "id": 86,
+   "nome": "Kit médico de Chiyo",
+   "original": null,
+   "grupo": "melhora",
+   "uso": "bolsa",
+   "resumo": "Aumenta ataque e velocidade.",
+   "detalhes": [],
+   "golpes": [],
+   "efeitos": [
+    {
+     "id": 2,
+     "ticks": 250
+    },
+    {
+     "id": 5,
+     "ticks": 250
+    }
+   ],
+   "descritivo": true,
+   "personagens": [
+    "CHY"
+   ],
+   "troca": null
+  },
+  {
+   "id": 87,
+   "nome": "Rajada de kunais envenenadas",
+   "original": null,
+   "grupo": "ataque",
+   "uso": "bolsa",
+   "resumo": "Três rajadas de 5 kunais com veneno.",
+   "detalhes": [],
+   "golpes": [
+    {
+     "rotulo": "Cada kunai",
+     "dano": 0.3,
+     "maximo": 15,
+     "projetil": 137
+    }
+   ],
+   "efeitos": [
+    {
+     "id": 7,
+     "ticks": 300
+    }
+   ],
+   "descritivo": true,
+   "personagens": [
+    "SCO"
+   ],
+   "troca": null
+  },
+  {
+   "id": 88,
+   "nome": "Pássaros de argila",
+   "original": null,
+   "grupo": "ataque",
+   "uso": "bolsa",
+   "resumo": "Solta três pássaros em leque.",
+   "detalhes": [],
+   "golpes": [
+    {
+     "rotulo": "Cada pássaro",
+     "dano": 0.25,
+     "maximo": 3,
+     "projetil": 139
+    }
+   ],
+   "efeitos": [],
+   "duvida": "O registro marca só 0,25% por pássaro. Falta medir em luta se a explosão soma dano.",
+   "descritivo": true,
+   "personagens": [
+    "DDR"
+   ],
+   "troca": null
+  },
+  {
+   "id": 89,
+   "nome": "Saco de pílulas de Neji",
+   "original": null,
+   "grupo": "melhora",
+   "uso": "bolsa",
+   "resumo": "Aumenta a velocidade.",
+   "detalhes": [],
+   "golpes": [],
+   "efeitos": [
+    {
+     "id": 5,
+     "ticks": 200
+    }
+   ],
+   "descritivo": true,
+   "personagens": [
+    "NEW"
+   ],
+   "troca": null
+  },
+  {
+   "id": 90,
+   "nome": "Chuva de shurikens",
+   "original": null,
+   "grupo": "ataque",
+   "uso": "bolsa",
+   "resumo": "Lança 20 armas em leque.",
+   "detalhes": [],
+   "golpes": [
+    {
+     "rotulo": "Cada arma",
+     "dano": 1.0,
+     "maximo": 20,
+     "projetil": 130
+    }
+   ],
+   "efeitos": [],
+   "descritivo": true,
+   "personagens": [
+    "TEW"
+   ],
+   "troca": null
+  },
+  {
+   "id": 91,
+   "nome": "Tijolos de treino",
+   "original": null,
+   "grupo": "enfraquece",
+   "uso": "bolsa",
+   "resumo": "Quem joga fica mais rápido. Quem é atingido fica lento.",
+   "detalhes": [],
+   "golpes": [],
+   "efeitos": [
+    {
+     "id": 5,
+     "ticks": 180
+    },
+    {
+     "id": 6,
+     "ticks": 240
+    }
+   ],
+   "descritivo": true,
+   "personagens": [
+    "ROW",
+    "GUW"
+   ],
+   "troca": 36
+  },
+  {
+   "id": 92,
+   "nome": "Balões de kunai",
+   "original": null,
+   "grupo": "ataque",
+   "uso": "bolsa",
+   "resumo": "Seis balões que soltam 6 kunais cada.",
+   "detalhes": [],
+   "golpes": [
+    {
+     "rotulo": "Cada kunai",
+     "dano": 0.583,
+     "maximo": 36,
+     "projetil": 50
+    }
+   ],
+   "efeitos": [],
+   "duvida": "O máximo supõe que todas as kunais acertem, o que o espalhamento aleatório torna improvável.",
+   "descritivo": true,
+   "personagens": [
+    "SIW"
+   ],
+   "troca": null
+  },
+  {
+   "id": 93,
+   "nome": "Livro de Kakashi",
+   "original": null,
+   "grupo": "cura",
+   "uso": "bolsa",
+   "resumo": "Recupera 10% da vida e 2,5 de 15 unidades de Chakra.",
+   "detalhes": [],
+   "golpes": [],
+   "efeitos": [],
+   "descritivo": true,
+   "personagens": [
+    "KKW"
+   ],
+   "troca": null
+  },
+  {
+   "id": 94,
+   "nome": "Kunais ramificadas",
+   "original": null,
+   "grupo": "ataque",
+   "uso": "bolsa",
+   "resumo": "Três rajadas de 5 kunais.",
+   "detalhes": [],
+   "golpes": [
+    {
+     "rotulo": "Cada kunai",
+     "dano": 0.75,
+     "maximo": 15,
+     "projetil": 163
+    }
+   ],
+   "efeitos": [],
+   "descritivo": true,
+   "personagens": [
+    "ITW"
+   ],
+   "troca": null
+  },
+  {
+   "id": 95,
+   "nome": "Saco de pílulas de Kisame",
+   "original": null,
+   "grupo": "melhora",
+   "uso": "bolsa",
+   "resumo": "Aumenta o ataque.",
+   "detalhes": [],
+   "golpes": [],
+   "efeitos": [
+    {
+     "id": 2,
+     "ticks": 250
+    }
+   ],
+   "descritivo": true,
+   "personagens": [
+    "KSW"
+   ],
+   "troca": null
+  },
+  {
+   "id": 96,
+   "nome": "Saco de pílulas de Naruto",
+   "original": null,
+   "grupo": "melhora",
+   "uso": "bolsa",
+   "resumo": "Aumenta a defesa.",
+   "detalhes": [],
+   "golpes": [],
+   "efeitos": [
+    {
+     "id": 3,
+     "ticks": 180
+    }
+   ],
+   "descritivo": true,
+   "personagens": [
+    "NWV"
+   ],
+   "troca": null
+  },
+  {
+   "id": 97,
+   "nome": "Chama de Sasori",
+   "original": null,
+   "grupo": "ataque",
+   "uso": "bolsa",
+   "resumo": "Um único disparo forte.",
+   "detalhes": [],
+   "golpes": [
+    {
+     "rotulo": "Impacto",
+     "dano": 7.5,
+     "maximo": 1,
+     "projetil": 147
+    }
+   ],
+   "efeitos": [],
+   "descritivo": true,
+   "personagens": [
+    "SCV"
+   ],
+   "troca": null
+  },
+  {
+   "id": 98,
+   "nome": "Explosão de senbons",
+   "original": null,
+   "grupo": "ataque",
+   "uso": "bolsa",
+   "resumo": "Espalha 20 senbons.",
+   "detalhes": [],
+   "golpes": [
+    {
+     "rotulo": "Cada senbon",
+     "dano": 0.35,
+     "maximo": 20,
+     "projetil": 143
+    }
+   ],
+   "efeitos": [
+    {
+     "id": 7,
+     "ticks": 80
+    }
+   ],
+   "descritivo": true,
+   "personagens": [
+    "SCH"
+   ],
+   "troca": null
+  },
+  {
+   "id": 99,
+   "nome": "Saco de pílulas de Chiyo",
+   "original": null,
+   "grupo": "melhora",
+   "uso": "bolsa",
+   "resumo": "Aumenta ataque, defesa e velocidade.",
+   "detalhes": [],
+   "golpes": [],
+   "efeitos": [
+    {
+     "id": 2,
+     "ticks": 250
+    },
+    {
+     "id": 3,
+     "ticks": 250
+    },
+    {
+     "id": 5,
+     "ticks": 250
+    }
+   ],
+   "descritivo": true,
+   "personagens": [
+    "CYB"
+   ],
+   "troca": null
+  },
+  {
+   "id": 100,
+   "nome": "Saco de pílulas de Kiba",
+   "original": null,
+   "grupo": "melhora",
+   "uso": "bolsa",
+   "resumo": "Aumenta o ataque.",
+   "detalhes": [],
+   "golpes": [],
+   "efeitos": [
+    {
+     "id": 2,
+     "ticks": 200
+    }
+   ],
+   "descritivo": true,
+   "personagens": [
+    "KIW"
+   ],
+   "troca": null
+  },
+  {
+   "id": 101,
+   "nome": "Insetos de Shino",
+   "original": null,
+   "grupo": "enfraquece",
+   "uso": "bolsa",
+   "resumo": "Os insetos deixam o adversário lento.",
+   "detalhes": [],
+   "golpes": [],
+   "efeitos": [
+    {
+     "id": 13,
+     "ticks": 150
+    }
+   ],
+   "descritivo": true,
+   "personagens": [
+    "SNW"
+   ],
+   "troca": null
+  },
+  {
+   "id": 102,
+   "nome": "Kit médico de Hinata",
+   "original": null,
+   "grupo": "melhora",
+   "uso": "bolsa",
+   "resumo": "Aumenta ataque e defesa.",
+   "detalhes": [],
+   "golpes": [],
+   "efeitos": [
+    {
+     "id": 2,
+     "ticks": 250
+    },
+    {
+     "id": 3,
+     "ticks": 250
+    }
+   ],
+   "descritivo": true,
+   "personagens": [
+    "HNW"
+   ],
+   "troca": null
+  },
+  {
+   "id": 103,
+   "nome": "Tigela de lámen",
+   "original": null,
+   "grupo": "cura",
+   "uso": "bolsa",
+   "resumo": "Recupera 10% da vida.",
+   "detalhes": [],
+   "golpes": [],
+   "efeitos": [],
+   "descritivo": true,
+   "personagens": [
+    "TYW"
+   ],
+   "troca": null
+  },
+  {
+   "id": 104,
+   "nome": "Kit médico de Ino",
+   "original": null,
+   "grupo": "melhora",
+   "uso": "bolsa",
+   "resumo": "Aumenta a defesa.",
+   "detalhes": [],
+   "golpes": [],
+   "efeitos": [
+    {
+     "id": 3,
+     "ticks": 250
+    }
+   ],
+   "descritivo": true,
+   "personagens": [
+    "INW"
+   ],
+   "troca": null
+  },
+  {
+   "id": 105,
+   "nome": "Pote de óleo de Jiraiya",
+   "original": null,
+   "grupo": "ataque",
+   "uso": "bolsa",
+   "resumo": "Quebra no chão e abre uma área de fogo.",
+   "detalhes": [],
+   "golpes": [
+    {
+     "rotulo": "Fogo",
+     "dano": 7.5,
+     "maximo": 1,
+     "projetil": 155
+    }
+   ],
+   "efeitos": [],
+   "descritivo": true,
+   "personagens": [
+    "JRW"
+   ],
+   "troca": 47
+  },
+  {
+   "id": 106,
+   "nome": "Bolas de aposta de Tsunade",
+   "original": null,
+   "grupo": "utilidade",
+   "uso": "bolsa",
+   "resumo": "Funciona como a bola de aposta e vem com 3 unidades.",
+   "detalhes": [],
+   "golpes": [
+    {
+     "rotulo": "Cada explosão",
+     "dano": 10.0,
+     "maximo": null,
+     "projetil": 40
+    }
+   ],
+   "efeitos": [],
+   "resultados": [
+    [
+     18,
+     "5 explosões"
+    ],
+    [
+     18,
+     "3 nuvens de veneno"
+    ],
+    [
+     10,
+     "Nada"
+    ],
+    [
+     18,
+     "1 explosão"
+    ],
+    [
+     18,
+     "1 nuvem de veneno"
+    ],
+    [
+     18,
+     "3 explosões empilhadas"
+    ]
+   ],
+   "descritivo": true,
+   "personagens": [
+    "TNW"
+   ],
+   "troca": 48
+  },
+  {
+   "id": 107,
+   "nome": "Tonton",
+   "original": null,
+   "grupo": "ataque",
+   "uso": "bolsa",
+   "resumo": "A porquinha corre para a frente e derruba.",
+   "detalhes": [],
+   "golpes": [],
+   "efeitos": [],
+   "duvida": "O registro marca dano 0. Falta medir em luta se o tombo tira vida.",
+   "descritivo": true,
+   "personagens": [
+    "SZW"
+   ],
+   "troca": null
+  },
+  {
+   "id": 108,
+   "nome": "Lâmina de Chakra",
+   "original": null,
+   "grupo": "ataque",
+   "uso": "bolsa",
+   "resumo": "Um único arremesso rápido.",
+   "detalhes": [],
+   "golpes": [
+    {
+     "rotulo": "Impacto",
+     "dano": 5.0,
+     "maximo": 1,
+     "projetil": 173
+    }
+   ],
+   "efeitos": [],
+   "descritivo": true,
+   "personagens": [
+    "ASW"
+   ],
+   "troca": null
+  },
+  {
+   "id": 109,
+   "nome": "Pergaminho de Kurenai",
+   "original": null,
+   "grupo": "melhora",
+   "uso": "bolsa",
+   "resumo": "Kawarimi automático e invisibilidade.",
+   "detalhes": [],
+   "golpes": [],
+   "efeitos": [
+    {
+     "id": 9,
+     "ticks": 150
+    },
+    {
+     "id": 8,
+     "ticks": 150
+    }
+   ],
+   "descritivo": true,
+   "personagens": [
+    "KRW"
+   ],
+   "troca": null
+  },
+  {
+   "id": 110,
+   "nome": "Cobras venenosas",
+   "original": null,
+   "grupo": "ataque",
+   "uso": "bolsa",
+   "resumo": "Solta 10 cobras que envenenam.",
+   "detalhes": [],
+   "golpes": [
+    {
+     "rotulo": "Cada cobra",
+     "dano": 1.0,
+     "maximo": 10,
+     "projetil": 157
+    }
+   ],
+   "efeitos": [
+    {
+     "id": 7,
+     "ticks": 85
+    }
+   ],
+   "descritivo": true,
+   "personagens": [
+    "ORW"
+   ],
+   "troca": null
+  },
+  {
+   "id": 111,
+   "nome": "Bola misteriosa",
+   "original": null,
+   "grupo": "enfraquece",
+   "uso": "bolsa",
+   "resumo": "Acerta de leve e sorteia uma nuvem.",
+   "detalhes": [],
+   "golpes": [
+    {
+     "rotulo": "Impacto",
+     "dano": 1.0,
+     "maximo": 1,
+     "projetil": 176
+    }
+   ],
+   "efeitos": [],
+   "resultados": [
+    [
+     45,
+     "Defesa reduzida e lentidão por 150 ticks"
+    ],
+    [
+     30,
+     "Nuvem de veneno"
+    ],
+    [
+     20,
+     "Paralisia por 90 ticks"
+    ],
+    [
+     5,
+     "Outra paralisia, por 60 ticks"
+    ]
+   ],
+   "descritivo": true,
+   "personagens": [
+    "KBW"
+   ],
+   "troca": null
+  },
+  {
+   "id": 112,
+   "nome": "Saco de pílulas de Yamato",
+   "original": null,
+   "grupo": "melhora",
+   "uso": "bolsa",
+   "resumo": "Aumenta a defesa.",
+   "detalhes": [],
+   "golpes": [],
+   "efeitos": [
+    {
+     "id": 3,
+     "ticks": 250
+    }
+   ],
+   "descritivo": true,
+   "personagens": [
+    "YMT"
+   ],
+   "troca": null
+  },
+  {
+   "id": 113,
+   "nome": "Livro de Sai",
+   "original": null,
+   "grupo": "melhora",
+   "uso": "bolsa",
+   "resumo": "Recupera 5% da vida e aumenta o ataque.",
+   "detalhes": [],
+   "golpes": [],
+   "efeitos": [
+    {
+     "id": 2,
+     "ticks": 250
+    }
+   ],
+   "descritivo": true,
+   "personagens": [
+    "SAI"
+   ],
+   "troca": null
+  },
+  {
+   "id": 114,
+   "nome": "Saco de pílulas de Sasuke",
+   "original": null,
+   "grupo": "melhora",
+   "uso": "bolsa",
+   "resumo": "Aumenta defesa e velocidade.",
+   "detalhes": [],
+   "golpes": [],
+   "efeitos": [
+    {
+     "id": 5,
+     "ticks": 250
+    },
+    {
+     "id": 3,
+     "ticks": 250
+    }
+   ],
+   "descritivo": true,
+   "personagens": [
+    "SSW"
+   ],
+   "troca": null
+  }
+ ],
+ "efeitos": [
+  {
+   "id": 0,
+   "nome": "Paralisia",
+   "texto": "Restringe as ações. O nome exato ainda não foi confirmado.",
+   "bom": false,
+   "ticks": 300
+  },
+  {
+   "id": 1,
+   "nome": "Paralisia",
+   "texto": "Restringe as ações.",
+   "bom": false,
+   "ticks": 300
+  },
+  {
+   "id": 2,
+   "nome": "Ataque",
+   "texto": "Ataque × 1,5.",
+   "bom": true,
+   "ticks": 300
+  },
+  {
+   "id": 3,
+   "nome": "Defesa",
+   "texto": "Dano recebido × 0,5.",
+   "bom": true,
+   "ticks": 300
+  },
+  {
+   "id": 4,
+   "nome": "Defesa reduzida",
+   "texto": "Dano recebido × 1,5.",
+   "bom": false,
+   "ticks": 300
+  },
+  {
+   "id": 5,
+   "nome": "Velocidade",
+   "texto": "Velocidade × 1,25.",
+   "bom": true,
+   "ticks": 240
+  },
+  {
+   "id": 6,
+   "nome": "Lentidão",
+   "texto": "Velocidade × 0,75.",
+   "bom": false,
+   "ticks": 240
+  },
+  {
+   "id": 7,
+   "nome": "Veneno",
+   "texto": "Tira vida aos poucos.",
+   "bom": false,
+   "ticks": 300
+  },
+  {
+   "id": 8,
+   "nome": "Invisibilidade",
+   "texto": "Some da tela e ignora projéteis.",
+   "bom": true,
+   "ticks": 300
+  },
+  {
+   "id": 9,
+   "nome": "Kawarimi automático",
+   "texto": "Esquiva sozinho dos golpes.",
+   "bom": true,
+   "ticks": 240
+  },
+  {
+   "id": 10,
+   "nome": "Chakra selado",
+   "texto": "Não recupera Chakra.",
+   "bom": false,
+   "ticks": 450
+  },
+  {
+   "id": 11,
+   "nome": "Chakra infinito",
+   "texto": "A barra fica cheia.",
+   "bom": true,
+   "ticks": 300
+  },
+  {
+   "id": 12,
+   "nome": "Pulo",
+   "texto": "Pulo × 1,5.",
+   "bom": true,
+   "ticks": 450
+  },
+  {
+   "id": 13,
+   "nome": "Lentidão",
+   "texto": "Lentidão causada pelos insetos de Shino.",
+   "bom": false,
+   "ticks": 240
+  },
+  {
+   "id": 60,
+   "nome": "Armadura de areia",
+   "texto": "Protege da maioria dos itens. Só Gaara usa.",
+   "bom": true,
+   "ticks": null
+  }
+ ]
+}

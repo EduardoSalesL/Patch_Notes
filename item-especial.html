@@ -3,49 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#111214">
 <title>Itens especiais · Naruto Lab</title>
-<link rel="stylesheet" href="site.css">
-<link rel="icon" href="assets/mark.svg">
-<script src="site.js" defer></script>
+<meta http-equiv="refresh" content="1; url=itens.html?ver=especiais">
+<script>
+// A página de itens especiais agora faz parte de itens.html. Mantém o personagem do endereço antigo.
+const query = new URLSearchParams(location.search);
+query.set('ver', location.hash === '#projeteis' ? 'tecnico' : 'especiais');
+location.replace('itens.html?' + query);
+</script>
 </head>
-<body id="top">
-<header class="site-header"></header>
-<main class="site-page">
-<div class="site-intro"><h1>Itens especiais e projéteis</h1><p>Consulte os 19 itens especiais e 182 registros de projéteis. A equipe ainda está identificando quais pertencem a cada lutador.</p></div><nav class="jump" aria-label="Nesta página"><a href="#especiais-btl">Itens especiais</a><a href="#projeteis">Projéteis</a><a href="#perfis">Personagens</a></nav>
-<section class="site-panel" data-catalog-root data-catalog-source="data/especiais-btl.json" id="especiais-btl">
-  <h2>Itens especiais</h2>
-  <p>Os efeitos e a duração vêm das tabelas de batalha do jogo.</p>
-  <div class="catalog-toolbar">
-    <input type="search" data-catalog-filter aria-label="Filtrar Itens especiais" placeholder="Buscar por ID, efeito ou duração">
-    <span data-catalog-count aria-live="polite"></span>
-  </div>
-  <div class="catalog-results"></div>
-  <p class="catalog-state" data-catalog-state role="status">Carregando…</p>
-  <button class="more" type="button" hidden>Ver mais</button>
-</section>
-<section class="site-panel" data-catalog-root data-catalog-source="data/projeteis.json" id="projeteis">
-  <h2>Projéteis</h2>
-  <p>O coeficiente ainda não foi confirmado como velocidade. Dano final e número de acertos dependem do golpe.</p>
-  <div class="catalog-toolbar">
-    <input type="search" data-catalog-filter aria-label="Filtrar Projéteis" placeholder="Buscar por ID ou classe">
-    <span data-catalog-count aria-live="polite"></span>
-  </div>
-  <div class="catalog-results"></div>
-  <p class="catalog-state" data-catalog-state role="status">Carregando…</p>
-  <button class="more" type="button" hidden>Ver mais</button>
-</section>
-<section class="site-panel" data-catalog-root data-catalog-source="data/item-especial.json" id="perfis">
-  <h2>Vínculos por personagem</h2>
-  <p>A quantidade de projéteis é um atributo geral. O projétil do □ e o item inicial seguem pendentes.</p>
-  <div class="catalog-toolbar">
-    <input type="search" data-catalog-filter aria-label="Filtrar Vínculos por personagem" placeholder="Buscar personagem ou código">
-    <span data-catalog-count aria-live="polite"></span>
-  </div>
-  <div class="catalog-results"></div>
-  <p class="catalog-state" data-catalog-state role="status">Carregando…</p>
-  <button class="more" type="button" hidden>Ver mais</button>
-</section></main>
-<script src="catalog-renderer.js" defer></script>
-</body>
+<body><p>Os itens especiais agora ficam em <a href="itens.html?ver=especiais">Itens</a>.</p></body>
 </html>
