@@ -155,9 +155,17 @@ def main():
         return l[0], ordem_grupo.index(l[1]), not l[4].startswith('←') if l[1] == 'aereo' else 0, ordem_dir.get(d[-1], 9) if d else 9, l[5]
     linhas.sort(key=ordem)
 
+    # golpes impossíveis no jogo original que a regra atual do Lab liberou (estudo do Kawarimi)
+    liberados = {}
+    for g in json.loads((SITE / 'data' / 'kawarimi-estudo.json').read_text('utf-8'))['golpes']:
+        for i, antes, agora in zip(g['a'], g['b'], g['n']):
+            if antes == 'x' != agora and i not in liberados.setdefault(g['c'], []):
+                liberados[g['c']].append(i)
+    liberados = {c: sorted(ids) for c, ids in sorted(liberados.items()) if ids}
+
     gravar('golpes.json', dict(
         schema='naruto-lab.golpes', source='Workshop PAL · base gold 61c72b1 (NarutimateAccel2Lab)',
-        characters=personagens, flags=flags, texts=textos, kawarimi=REGRAS,
+        characters=personagens, flags=flags, texts=textos, kawarimi=REGRAS, kawarimi_freed=liberados,
         move_fields=['code', 'group', 'name_pt', 'name', 'command', 'actions', 'first_hit_frames', 'kawarimi', 'contacts', 'window_ms', 'name_jp', 'unlisted'],
         action_fields=['name', 'name_pt', 'command', 'damage', 'hits', 'chakra', 'flags', 'first_hit_frames', 'active_frames',
                        'hit_reaction', 'knockback', 'knockback_direction', 'hit_stop', 'hit_interval', 'kawarimi', 'condition', 'guard_reaction', 'first_hit_is_minimum'],
