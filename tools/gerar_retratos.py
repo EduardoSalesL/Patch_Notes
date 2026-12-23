@@ -31,9 +31,15 @@ FORMA_X, FORMA_Y, FORMA = (22, 190, 358), (2, 170, 338), (126, 165)
 
 ALEATORIO = 'aleatorio'
 # Quadro da grade: (x, y, lado) dentro do cartão ou da TEX_sp_*, com exceções para rostos fora do meio.
+# Nas formas LVL 2 o x põe o meio do rosto no meio da moldura, contando a inclinação de 18 graus.
 LADO = 160
-RECORTE_CARTAO, RECORTE_FORMA = (6, 6, 158), (64, 0, 128)
-RECORTES = {'SIN': (39, 6, 125), 'SCV': (82, 0, 92)}
+RECORTE_CARTAO = (6, 6, 158)
+RECORTES = {
+    'SIN': (39, 6, 125),
+    'NRV': (82, 0, 128), 'SSV': (65, 0, 128), 'ROV': (62, 0, 128), 'GAV': (62, 0, 128), 'TOV': (64, 0, 128),
+    'JRV': (81, 0, 128), 'KDV': (60, 0, 128), 'TYV': (69, 0, 128), 'SKV': (74, 0, 128), 'KMV': (67, 0, 128),
+    'NWV': (75, 0, 90), 'SCV': (79, 0, 88),
+}
 
 
 def recortes(pasta):
@@ -66,7 +72,7 @@ def main():
             quadro = texturas(pasta / '3EYE' / f'3{codigo}3PCT.CCS')['TEX_sp_' + codigo.lower()]
         else:
             quadro = desenho
-        x, y, lado = RECORTES.get(codigo, RECORTE_FORMA if codigo in formas else RECORTE_CARTAO)
+        x, y, lado = RECORTES.get(codigo, RECORTE_CARTAO)
         quadro.crop((x, y, x + lado, y + lado)).resize((LADO, LADO), Image.LANCZOS).save(grade / (codigo + '.png'), optimize=True)
         if codigo == ALEATORIO:
             continue

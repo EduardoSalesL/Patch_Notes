@@ -45,7 +45,6 @@ window.LabRoster = (() => {
       image.src = 'assets/grade/' + character.code + '.png';
       image.alt = '';
       button.append(image);
-      if (!base) button.append(Object.assign(document.createElement('i'), { textContent: '2' }));
       button.addEventListener('click', () => onPick(character.code));
       return button;
     });

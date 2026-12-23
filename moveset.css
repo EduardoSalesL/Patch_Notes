@@ -28,7 +28,6 @@
 .mv-portrait:hover, .mv-random:hover { z-index: 1; border-color: #fff; }
 .mv-portrait[aria-pressed=true] { z-index: 2; border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent), 0 4px 14px #000a; transform: scale(1.14); }
 .roster-empty { grid-column: 1 / -1; padding: 10px 16px; color: #f0e2cd; transform: skewX(var(--slant)); }
-.mv-portrait i { position: absolute; right: 0; bottom: 0; padding: 0 5px; background: var(--accent); color: #1b1513; font: 700 13px/18px Barlow, sans-serif; }
 
 .mv-hero { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; margin: 28px 0 20px; scroll-margin-top: 12px; }
 .mv-hero > img { width: 76px; height: 76px; border-radius: 10px; object-fit: cover; object-position: 50% 14%; background: var(--panel); }
