@@ -20,6 +20,8 @@ import sys
 import numpy as np
 from PIL import Image
 
+from ampliar_icones import melhora
+
 SITE = pathlib.Path(__file__).resolve().parent.parent
 BTL_BASE = 0x6B3F00
 
@@ -207,13 +209,18 @@ def main():
     pesos = jogo.ler('6B', 0x604DF0)
 
     icones, botoes = SITE / 'assets' / 'itens', SITE / 'assets' / 'botoes'
-    icones.mkdir(exist_ok=True)
-    botoes.mkdir(exist_ok=True)
+    for destino in (icones, botoes):
+        (destino / 'original').mkdir(parents=True, exist_ok=True)
+
+    def grava(desenho, destino, nome):  # original do jogo e versão ampliada que o site mostra
+        desenho.save(destino / 'original' / (nome + '.png'), optimize=True)
+        melhora(desenho).save(destino / (nome + '.png'), optimize=True)
+
     for nome, (x, y) in BOTOES.items():
-        folha['TEX_xosubotan'].crop((x, y, x + 24, y + 24)).save(botoes / (nome + '.png'), optimize=True)
-        folha['TEX_xosubotan'].crop((x + 24, y, x + 48, y + 24)).save(botoes / (nome + '-apertado.png'), optimize=True)
+        grava(folha['TEX_xosubotan'].crop((x, y, x + 24, y + 24)), botoes, nome)
+        grava(folha['TEX_xosubotan'].crop((x + 24, y, x + 48, y + 24)), botoes, nome + '-apertado')
     for nome, (x, y) in GATILHOS.items():
-        folha['TEX_xselect'].crop((x, y, x + 30, y + 17)).save(botoes / (nome + '.png'), optimize=True)
+        grava(folha['TEX_xselect'].crop((x, y, x + 30, y + 17)), botoes, nome)
 
     dono, troca = {}, {}
     for i in range(57, 94):
@@ -237,7 +244,7 @@ def main():
             pontos = np.array(desenho)
             pontos[..., 3] = pontos[..., :3].max(2)
             desenho = Image.fromarray(pontos, 'RGBA')
-        desenho.save(icones / f'{i}.png', optimize=True)
+        grava(desenho, icones, str(i))
         item = {'id': i, 'nome': texto['nome'], 'original': originais.get(i), 'grupo': texto['grupo'],
                 'uso': 'bolsa' if marcas & 0x80 else 'pegar', 'resumo': texto['resumo'], 'detalhes': texto.get('detalhes', [])}
         golpes = []
