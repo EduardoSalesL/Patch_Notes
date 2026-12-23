@@ -35,7 +35,7 @@ body>.site-header{position:relative;z-index:20;border-bottom:1px solid #ffffff12
 .brand{flex:none;gap:9px;white-space:nowrap;color:#fff;font:italic 900 29px/.97 Barlow,sans-serif;text-transform:uppercase;letter-spacing:-.02em}
 .brand b{color:var(--accent);font-weight:inherit}
 .brand img{transform:rotate(16deg)}
-#main-nav{gap:clamp(15px,1.95vw,32px);align-self:stretch}
+#main-nav{gap:clamp(12px,1.65vw,32px);align-self:stretch}
 #main-nav a,.chapters a{display:flex;align-items:center;position:relative;color:#c3c5ce;height:100%;font-size:14px;white-space:nowrap;letter-spacing:-.015em;font-weight:580}
 #main-nav a:hover,.chapters a:hover{color:white}
 #main-nav [aria-current],.chapters [aria-current]{color:var(--accent);font-weight:750}

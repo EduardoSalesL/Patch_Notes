@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111214">
+<title>Kawarimi: tempo e sorteio · Naruto Lab</title>
+<meta name="description" content="Estudo de Henrique Sales sobre como o jogo decide o Kawarimi: o tempo do botão, o sorteio de alguns golpes e o que muda nos combos.">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="kawarimi.css">
+<script src="site.js" defer></script>
+<script src="kawarimi.js" defer></script>
+</head>
+<body id="top">
+<header class="site-header"></header>
+<main class="site-page kw">
+<div class="site-intro">
+  <h1>Kawarimi</h1>
+  <p>Escapar de um golpe depende do tempo do botão. Em alguns golpes, acertar o tempo não basta: o jogo ainda faz um sorteio.</p>
+  <p class="kw-credit">Estudo de <strong>Henrique Sales</strong>, 14 a 17 de dezembro de 2026</p>
+</div>
+<nav class="jump" aria-label="Nesta página"><a href="#teste">Teste um golpe</a><a href="#sorteio">O sorteio</a><a href="#combos">Efeito nos combos</a><a href="#certeza">O que está comprovado</a><a href="#golpes">Todos os golpes</a></nav>
+
+<section class="site-panel" id="teste">
+  <h2>Teste um golpe</h2>
+  <p>Escolha o tipo de Kawarimi do golpe e quantas vezes ele encosta. O jogo confere o botão de novo a cada contato.</p>
+  <div class="kw-lab">
+    <div class="kw-controls">
+      <fieldset>
+        <legend>Tipo de Kawarimi</legend>
+        <div class="kw-types" id="types"></div>
+      </fieldset>
+      <label class="kw-range" for="hits"><span>Contatos do golpe</span><output id="hits-out" for="hits">1</output></label>
+      <input type="range" id="hits" min="1" max="12" value="1">
+      <div class="kw-presets"><span>Exemplos do jogo original</span><div id="presets"></div></div>
+    </div>
+    <div class="kw-result">
+      <h3 id="strip-title">Quando apertar L2 ou R2</h3>
+      <ol class="kw-strip" id="strip"></ol>
+      <p class="kw-explain" id="explain"></p>
+      <dl class="kw-odds" aria-live="polite">
+        <div><dt>Quem acerta o tempo de todos os contatos escapa</dt><dd id="odd-perfect"></dd></div>
+        <div><dt>Quem amassa L2 e R2 escapa</dt><dd id="odd-mash"></dd></div>
+      </dl>
+      <p class="kw-fine">Chance de escapar em pelo menos um contato. É conta do estudo, com contatos independentes. “Amassar” é apertar um botão novo a cada 3 leituras do controle, ou 10 por segundo.</p>
+    </div>
+  </div>
+</section>
+
+<section class="site-panel" id="sorteio">
+  <h2>Por que alguns golpes são mais difíceis</h2>
+  <div class="kw-reasons">
+    <div><h3>A janela é curta</h3><p>O jogo lê o controle 30 vezes por segundo. No golpe normal, só vale o botão apertado na leitura do contato, que dura 33 ms. As janelas 2x e 3x aceitam 67 e 100 ms.</p></div>
+    <div><h3>Alguns golpes sorteiam</h3><p>Com o tempo certo, o jogo ainda olha um valor pseudoaleatório do defensor, que muda a cada atualização. Só passa 1 resultado em 3, 5 ou 7, conforme o golpe.</p></div>
+    <div><h3>Cada contato é outra chance</h3><p>Um golpe que encosta 12 vezes faz 12 conferências. Por isso, um sorteio de 1 em 3 pode ser fácil de escapar no golpe inteiro.</p></div>
+  </div>
+  <h3 class="kw-sub">Como eram os golpes iniciais no jogo original</h3>
+  <div class="kw-share" role="img" aria-label="De 271 golpes iniciais, 155 eram normais, 70 tinham janela maior e 46 tinham sorteio."><i class="n" style="flex:155"></i><i class="j" style="flex:70"></i><i class="s" style="flex:46"></i></div>
+  <ul class="kw-key"><li class="n"><b>155</b> só dependem do tempo</li><li class="j"><b>70</b> têm janela maior, mais fáceis</li><li class="s"><b>46</b> têm sorteio, mais difíceis</li></ul>
+  <p class="kw-fine">271 golpes iniciais dos 62 personagens base. Jutsus e formas transformadas ficaram fora dessa contagem.</p>
+  <details class="entry"><summary><span><strong>Como o estudo confirmou o sorteio</strong><span class="brief">O valor lido na memória previu o resultado em todos os testes.</span></span></summary>
+    <div class="extended">
+      <p>O adversário apertou o botão na leitura exata do contato, e o teste guardou o valor aleatório daquele momento.</p>
+      <table class="kw-table"><thead><tr><th>Golpe</th><th>Regra</th><th>Esperado</th><th>Escapou</th></tr></thead><tbody>
+      <tr><td>Haku <span class="kw-o">○</span></td><td>1 em 3</td><td>33%</td><td>25 de 60 (42%)</td></tr>
+      <tr><td>TS Temari <span class="kw-a">→</span>+<span class="kw-o">○</span>, só no 1º contato</td><td>1 em 5</td><td>20%</td><td>9 de 60 (15%)</td></tr>
+      <tr><td>TS Temari <span class="kw-a">→</span>+<span class="kw-o">○</span>, nos 5 contatos</td><td>1 em 5</td><td>67%</td><td>38 de 60 (63%)</td></tr></tbody></table>
+      <p>O valor da memória explicou o primeiro contato nos 180 testes acima. Depois, explicou 270 de 270 resultados na Kurenai e 180 de 180 na Anko.</p>
+    </div></details>
+  <details class="entry"><summary><span><strong>Apertar cedo, segurar ou amassar</strong><span class="brief">Um aperto novo vale. Segurar a defesa por cerca de meio segundo bloqueia o Kawarimi.</span></span></summary>
+    <div class="extended"><ul>
+      <li>Uma leitura cedo demais, no golpe normal, vira defesa. Isso ainda protege, menos contra agarrão ou quebra de defesa.</li>
+      <li>Com a defesa segurada por 15 leituras, o Kawarimi saiu em 5 de 5 testes. Com 16 e 17, não saiu em nenhum dos 2.</li>
+      <li>É preciso ter pelo menos 1 de Chakra.</li>
+      <li>Amassando, o adversário escapou do <span class="kw-a">↑</span>+<span class="kw-o">○</span> do PTS Naruto em 15 de 45 testes (33%), igual à conta.</li>
+      <li>A duração do golpe não aumenta a janela. O número de contatos aumenta as chances.</li>
+    </ul></div></details>
+</section>
+
+<section class="site-panel" id="combos">
+  <h2>O que muda nos combos</h2>
+  <p>A regra de cada golpe pode ser alterada. Na Kurenai, o primeiro golpe e o último ficaram normais, e os do meio passaram a 1 em 3. O combo tira mais vida antes de o adversário escapar.</p>
+  <figure class="kw-fig">
+    <figcaption><strong>Kurenai: dano médio que passa contra quem amassa</strong><span>Em % da vida. Todos os quatro combos valem 10,9% quando entram inteiros.</span></figcaption>
+    <ul class="kw-key"><li class="was">Jogo original</li><li class="now">Regra atual</li></ul>
+    <div class="kw-bars" id="krw"></div>
+  </figure>
+  <p class="kw-fine">Os valores do gráfico são conta. No teste em treino, com o botão em ritmo fixo, o 1 em 3 no meio também aumentou o dano médio: de 1,2 para 2,7%, de 1,2 para 3,2%, de 4,6 para 5,5% e de 3,0 para 3,7%. Nesse teste, o ponto de partida já tinha as janelas 2x trocadas por normais.</p>
+  <div class="site-note"><strong>A mudança não favorece todo golpe.</strong> <span id="balance"></span></div>
+  <details class="entry"><summary><span><strong>Por que o primeiro golpe pesa tanto</strong><span class="brief">Escapar no primeiro contato cancela o resto do combo.</span></span></summary>
+    <div class="extended"><p>Nos combos que começam com <span class="kw-o">○</span><span class="kw-o">○</span>, o dano no papel fica perto de 11%. Contra quem amassa, a conta do estudo dá em média:</p>
+    <table class="kw-table"><thead><tr><th>Primeiro <span class="kw-o">○</span></th><th>Dano que passa</th></tr></thead><tbody><tr><td>Janela 2x</td><td>1,4%</td></tr><tr><td>Normal</td><td>4,1%</td></tr><tr><td>1 em 3</td><td>4,7%</td></tr></tbody></table>
+    <p>Dos 73 combos com mais de 8 contatos, 4% chegam ao fim.</p></div></details>
+  <details class="entry"><summary><span><strong>Como a regra chegou à versão atual</strong><span class="brief">Começou na Kurenai e na Anko e hoje cobre 74 personagens e formas.</span></span></summary>
+    <div class="extended"><ul>
+      <li><strong>14 e 15/12, Henrique:</strong> Kurenai e Anko, testadas em treino antes, com a regra e depois.</li>
+      <li><strong>17/12, Henrique:</strong> proposta para 566 ações. As janelas 2x e 3x viram normais, os golpes não começam nem terminam com sorteio, e parte do elenco recebe 1 em 3 no meio do combo.</li>
+      <li><strong>18/12, Marcus:</strong> planilha do time por cima da proposta. Mais 128 ações foram pedidas em 1 em 3, e 11 golpes deixaram de ser impossíveis.</li>
+      <li><strong>22/12, Marcus:</strong> três ações do Kidoumaru voltam ao normal, e o dano do agarrão com o rival preso passa a conferir o Kawarimi.</li>
+    </ul></div></details>
+</section>
+
+<section class="site-panel" id="certeza">
+  <h2>O que está comprovado</h2>
+  <div class="kw-proof">
+    <div><h3>Medido no jogo</h3><ul>
+      <li>As janelas de 1, 2 e 3 leituras, em um golpe de cada tipo.</li>
+      <li>Os sorteios de 1 em 3 e 1 em 5, previstos pelo valor da memória.</li>
+      <li>As mudanças da Kurenai e da Anko, em treino.</li>
+      <li>Os 653 valores da regra atual, carregados na luta em 74 personagens e formas (Marcus, 22/12).</li>
+      <li>No 2º <span class="kw-o">○</span> do Itachi, o rival escapou 12 de 23 vezes no normal e 5 de 51 em 1 em 3. O teste mostra a direção, não a chance exata (Marcus).</li>
+    </ul></div>
+    <div><h3>Conta ou hipótese</h3><ul>
+      <li>O dano que passa em cada combo é conta sobre os contatos medidos.</li>
+      <li>O sorteio de 1 em 7 foi lido no código e não foi testado.</li>
+      <li>Os outros golpes usam a mesma rotina, mas não foram testados um a um.</li>
+      <li>O efeito em partidas reais ainda não foi medido. Os testes são contra um adversário controlado, em treino ou na build isolada.</li>
+      <li>Alguns projéteis e objetos têm regra própria, que ainda não foi lida.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="site-panel" id="golpes">
+  <h2>Todos os golpes</h2>
+  <p>Compare o jogo original com a regra atual. Abra um golpe para ver a regra de cada parte.</p>
+  <div class="kw-filters">
+    <label>Personagem<select id="f-char"><option value="">Todos</option></select></label>
+    <label>Mostrar<select id="f-kind"><option value="">Todos os golpes</option><option value="changed">Só os que mudaram</option><option value="up">Passa mais dano</option><option value="down">Passa menos dano</option><option value="lottery">Com sorteio na regra atual</option><option value="blocked">Com parte impossível</option></select></label>
+    <label>Ordenar por<select id="f-sort"><option value="">Personagem</option><option value="gain">Maior aumento de dano</option><option value="loss">Maior queda de dano</option><option value="now">Mais dano que passa</option></select></label>
+  </div>
+  <p class="kw-count" id="count" role="status">Carregando…</p>
+  <div id="moves"></div>
+  <button class="more" id="more" type="button" hidden>Ver mais</button>
+  <p class="kw-fine">“Dano que passa” é o dano médio, em % da vida, antes de um adversário que amassa L2 e R2 escapar. Quando não há conta para a regra atual, o valor fica vazio.</p>
+</section>
+
+<section class="site-panel" id="tecnico">
+  <details class="rules"><summary>Detalhes técnicos</summary>
+    <p>A regra é o byte <code>0x1A</code> do registro de cada ação, que tem <code>0x54</code> bytes. O valor 0 é normal, 1 é janela 2x, 2 é janela 3x e −n é sorteio de 1 em 2n+1. Como o byte pertence à ação, mudá-lo afeta todos os golpes que a usam.</p>
+    <p>A rotina <code>0x00229130</code> só roda quando um contato é resolvido. Ela confere, nesta ordem, o bloqueio (<code>0x0022951C</code>), o sorteio com o valor em <code>ator+0x88</code> (<code>0x002295D8</code>), a defesa segurada (<code>0x00229620</code>), o aperto de L2 ou R2 (<code>0x00229644</code>) e o Chakra (<code>0x00229710</code>).</p>
+    <p>“Impossível” não vem desse byte. Vem do bit <code>0x8000</code> da ação, usado em posturas de counter e em alguns jutsus e finalizações.</p>
+    <p>Jogo SLPS-25837, CRC C0659AD1. A luta usa os valores carregados no começo, então a regra precisa estar ligada antes.</p>
+    <p>Fontes no NarutimateAccel2Lab: <code>JANELA_KAWARIMI_20261214.md</code> e <code>proposta_kawarimi_golpes.md</code>, na branch <code>dados/base-sql-notebook</code>; <code>KRW_KAWARIMI_COMBOS</code>, <code>ANK_KAWARIMI</code>, <code>KAWARIMI_TODOS</code> e <code>KAWARIMI_PROPOSTA2</code>, na main de 23/12/2026 (5cdbc1c).</p>
+  </details>
+</section>
+</main>
+</body>
+</html>
