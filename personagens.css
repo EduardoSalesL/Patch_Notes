@@ -2,10 +2,6 @@
 .mv { --high: #ffa36b; --low: #8dbbff; }
 
 /* ficha */
-.pg-roster-filters { display: flex; align-items: center; gap: 12px; }
-.pg-roster-filters input { flex: 1 1 260px; }
-.mv .pg-roster-filters select { width: auto; }
-.pg-roster-filters span { margin-left: auto; font-size: 14px; white-space: nowrap; }
 .mv .mv-stat .pg-patch { color: var(--accent); }
 .mv .mv-hero { margin-bottom: 14px; }
 .pg-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
@@ -78,13 +74,8 @@
 
 @media (max-width: 1000px) {
   .mv .pg-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pg-roster-filters { flex-wrap: wrap; }
 }
 @media (max-width: 760px) {
-  .pg-roster-filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 9px; }
-  .pg-roster-filters input { grid-column: 1 / -1; }
-  .mv .pg-roster-filters select { width: 100%; }
-  .pg-roster-filters span { margin: 0; }
   .mv .pg-filters { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .pg-filters > :first-child, #t-compare { grid-column: 1 / -1; }
   .mv-hero > div:nth-child(2) { flex: 1; min-width: 0; }

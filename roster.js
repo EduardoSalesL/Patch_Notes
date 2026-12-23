@@ -50,7 +50,8 @@ window.LabRoster = (() => {
     });
     // O "?" entra no meio quando completa a grade sem sobrar lugar: 74 + 1 = 3 x 25 e 35 + 1 = 3 x 12.
     const total = buttons.length + 1;
-    const columns = total % 25 && total % 12 === 0 ? 12 : 25;
+    // As colunas ficam as mesmas durante uma busca.
+    const columns = host.columns ??= total === 36 ? 12 : 25;
     host.classList.toggle('is-narrow', columns === 12);
     if (total > columns && total % columns === 0) buttons.splice(Math.floor(buttons.length / 2), 0, randomButton(host, sorted.map(character => character.code), onPick));
     host.replaceChildren(...buttons);
