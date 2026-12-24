@@ -102,8 +102,8 @@ const kawarimiChip = text => el('span', { class: 'chip chip-kaw', title: 'Não p
 // Ação que agarra, pelo campo de arremesso do jogo. A Unk 4 sozinha não serve: jutsus e contra-ataques também têm.
 const isThrow = (move, index) => Boolean(data.throws[move.code]?.includes(move.ids[index]));
 const throwStages = move => move.stages.flatMap((_, index) => isThrow(move, index) ? [index + 1] : []);
-const throwName = move => move.group === 'aereo' ? 'Arremesso aéreo' : 'Arremesso';
-const throwChip = text => el('span', { class: 'chip chip-throw', title: 'Agarra o oponente' }, text ?? 'Arremesso');
+const throwName = move => move.group === 'aereo' ? 'Throw aéreo' : 'Throw';
+const throwChip = text => el('span', { class: 'chip chip-throw', title: 'Agarra o oponente' }, text ?? 'Throw');
 const throwLabel = move => throwStages(move)[0] > 1 ? chipText(throwName(move), move, throwStages(move)) : throwName(move);
 const throwInfo = (move, index) => move.group === 'aereo' ? 'Só completa com o oponente no ar.'
   : hasFlag(move.stages[index], 'Unk 4') ? 'Pega também quem está defendendo.' : 'A defesa segura: a ação não tem a Unk 4.';
@@ -270,7 +270,7 @@ function renderPanel() {
       },
     }, label, index && hasFlag(move.stages[index - 1], 'Break Defense') ? el('i', { class: 'dot', title: 'Quebra defesa' }) : null,
     index && noKawarimi(move, index - 1) ? el('i', { class: 'dot dot-kaw', title: 'Sem Kawarimi' }) : null,
-    index && isThrow(move, index - 1) ? el('i', { class: 'dot dot-throw', title: 'Arremesso' }) : null))) : '',
+    index && isThrow(move, index - 1) ? el('i', { class: 'dot dot-throw', title: 'Throw' }) : null))) : '',
     el('div', { class: 'mv-panel-body', id: 'tab-body', role: tabs ? 'tabpanel' : null, 'aria-labelledby': tabs ? 'tab-' + state.tab : null },
       many && state.tab === 0 ? comboDetails(move) : stageDetails(move, many ? state.tab - 1 : 0),
       el('button', { type: 'button', class: 'secondary mv-anm-link', onclick: () => openAnm(move, Math.max(0, state.tab - 1)), text: 'Ver animação (ANM) →' })));
@@ -336,7 +336,7 @@ function stageDetails(move, index) {
     section('Kawarimi (jogo original)', facts([['Regra', data.kawarimi[move.kawarimi[index]], freedNow(move, index) ? FREED_NOTE : null]])),
     section('Attack Flags', ...active.map(([title, flags]) => el('div', { class: 'mv-gems' }, el('h5', { text: title }),
       el('ul', {}, flags.map(flag => el('li', { class: flag === 'Break Defense' ? 'is-break' : flag === 'Unkawarimable' && !unreadObject(move, index) ? 'is-kaw' : null }, el('strong', { text: flagLabel(flag) }), el('small', { text: flagInfo(move, flag, [index]) ?? flag })))))),
-    unknown.length ? el('p', { class: 'muted', text: 'Marcadas sem significado conhecido: ' + unknown.join(', ') + '.' + (unknown.includes('Unk 4') ? ' No arremesso, a Unk 4 é o que pega quem está defendendo.' : '') }) : null,
+    unknown.length ? el('p', { class: 'muted', text: 'Marcadas sem significado conhecido: ' + unknown.join(', ') + '.' + (unknown.includes('Unk 4') ? ' No Throw, a Unk 4 é o que pega quem está defendendo.' : '') }) : null,
     action.flags.length ? null : el('p', { class: 'muted', text: 'Nenhuma flag marcada.' })),
   ];
 }
@@ -352,7 +352,7 @@ const COLUMNS = {
   damage: { label: 'Dano', num: true, desc: true, value: moveUnits, cell: row => el('strong', { text: percent(moveUnits(row)) }) },
   breaks: { label: 'Quebra defesa', desc: true, value: row => breakStages(row).length ? 1 : 0, cell: row => breakStages(row).length ? breakChip(row.stages.length > 1 ? 'Sim, ' + stageList(breakStages(row)) : 'Sim') : el('span', { class: 'muted', text: '—' }) },
   noKaw: { label: 'Sem Kawarimi', desc: true, value: row => noKawarimiStages(row).length ? 1 : 0, cell: row => noKawarimiStages(row).length ? kawarimiChip(row.stages.length > 1 ? 'Sim, ' + stageList(noKawarimiStages(row)) : 'Sim') : el('span', { class: 'muted', text: '—' }) },
-  throws: { label: 'Arremesso', desc: true, value: row => throwStages(row).length ? 1 : 0, cell: row => throwStages(row).length ? throwChip(throwStages(row)[0] > 1 ? 'Sim, ' + stageList(throwStages(row)) : 'Sim') : el('span', { class: 'muted', text: '—' }) },
+  throws: { label: 'Throw', desc: true, value: row => throwStages(row).length ? 1 : 0, cell: row => throwStages(row).length ? throwChip(throwStages(row)[0] > 1 ? 'Sim, ' + stageList(throwStages(row)) : 'Sim') : el('span', { class: 'muted', text: '—' }) },
   perHit: { label: 'Por hit', num: true, desc: true, only: 'act', value: row => row.stages[0].hits ? moveUnits(row) / row.stages[0].hits : null, cell: row => perHit(row.stages[0], row.code) },
   first: { label: '1º acerto', num: true, value: row => row.first, cell: row => speedText(row.first, row.stages[0].minimum) },
   active: { label: 'Ativo', num: true, desc: true, only: 'act', value: row => row.stages[0].active, cell: row => row.stages[0].active == null ? '—' : toMs(row.stages[0].active) + ' ms' },
@@ -371,7 +371,7 @@ const PRESETS = [
   ['Mais rápidos', () => sortBy('first', false)],
   ['Quebram defesa', () => { $('#f-break').checked = true; sortBy('damage', true); }],
   ['Sem Kawarimi', () => { $('#f-nokaw').checked = true; sortBy('damage', true); }],
-  ['Arremessos', () => { $('#f-throw').checked = true; sortBy('damage', true); }],
+  ['Throws', () => { $('#f-throw').checked = true; sortBy('damage', true); }],
   ['Combo de chão mais forte', () => { $('#f-group').value = 'combo'; sortBy('damage', true); }],
   ['Menor janela de Kawarimi', () => sortBy('window', false)],
 ];
