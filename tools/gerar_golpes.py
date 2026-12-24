@@ -8,7 +8,7 @@ Fontes:
 Uso (precisa do pacote duckdb):
     python tools/gerar_golpes.py PASTA_COM_OS_PARQUET [dados_combos_personagens.csv]
 
-A pasta deve ter fato_acao, fato_golpe, dim_golpe_nome e acao_animacao (.parquet).
+A pasta deve ter fato_acao, fato_golpe, dim_golpe_nome, acao e acao_animacao (.parquet).
 Com o CSV, o script confere se ele e a base têm as mesmas linhas.
 """
 import collections
@@ -173,9 +173,15 @@ def main():
                 liberados[g['c']].append(i)
     liberados = {c: sorted(ids) for c, ids in sorted(liberados.items()) if ids}
 
+    # ação que agarra o oponente: campo de arremesso = 1 (o 2 é o golpe que vem depois)
+    arremessos = {}
+    for r in sorted(ler(pasta, 'acao'), key=lambda r: (codigo[r['personagem_id']], r['acao_id'])):
+        if r['arremesso'] == 1:
+            arremessos.setdefault(codigo[r['personagem_id']], []).append(r['acao_id'])
+
     gravar('golpes.json', dict(
         schema='naruto-lab.golpes', source='Workshop PAL · base gold 61c72b1 (NarutimateAccel2Lab)',
-        characters=personagens, flags=flags, texts=textos, kawarimi=REGRAS, kawarimi_freed=liberados,
+        characters=personagens, flags=flags, texts=textos, kawarimi=REGRAS, kawarimi_freed=liberados, throws=arremessos,
         move_fields=['code', 'group', 'name_pt', 'name', 'command', 'actions', 'first_hit_frames', 'kawarimi', 'contacts', 'window_ms', 'name_jp', 'unlisted'],
         action_fields=['name', 'name_pt', 'command', 'damage', 'hits', 'chakra', 'flags', 'first_hit_frames', 'active_frames',
                        'hit_reaction', 'knockback', 'knockback_direction', 'hit_stop', 'hit_interval', 'kawarimi', 'condition', 'guard_reaction', 'first_hit_is_minimum'],
