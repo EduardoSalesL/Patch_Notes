@@ -32,7 +32,16 @@
 .it-person img, .it-shot img, .it-same img { border-radius: 6px; object-fit: cover; object-position: 50% 14%; }
 .it-same button { display: block; min-width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 6px; background: none; }
 .it-same button:hover { outline: 2px solid var(--accent); }
+.it-drop-intro { max-width: 760px; margin: 6px 0 20px; color: #bec1cb; }
+#drop-table .it-name { min-width: 210px; white-space: normal; }
+#drop-table .it-name .mv-link { display: flex; align-items: center; gap: 12px; }
+.it-drop { display: grid; grid-template-columns: 62px minmax(60px, 260px); align-items: center; gap: 12px; }
+.it-drop i { height: 8px; width: calc(var(--drop) * 100%); border-radius: 4px; background: var(--accent); }
+.it-drop-notes { max-width: 760px; margin-top: 20px; color: #bec1cb; }
 @media (max-width: 760px) {
+  .it-drop-type { display: none; }
+  #drop-table .it-name { min-width: 0; }
+  .it-drop { grid-template-columns: 1fr; gap: 6px; min-width: 64px; }
   .it-how { align-items: flex-start; font-size: 14px; }
   .mv-views { overflow-x: auto; scrollbar-width: none; }
   .mv-views button { flex: 1 0 auto; padding-inline: 8px; }

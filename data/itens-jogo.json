@@ -11,7 +11,8 @@
    "detalhes": [],
    "golpes": [],
    "efeitos": [],
-   "descritivo": true
+   "descritivo": true,
+   "drop": 0
   },
   {
    "id": 13,
@@ -24,7 +25,8 @@
     "Remove defesa reduzida, lentidão, veneno e Chakra selado."
    ],
    "golpes": [],
-   "efeitos": []
+   "efeitos": [],
+   "drop": 1.75
   },
   {
    "id": 3,
@@ -36,7 +38,8 @@
    "detalhes": [],
    "golpes": [],
    "efeitos": [],
-   "descritivo": true
+   "descritivo": true,
+   "drop": 19.0
   },
   {
    "id": 4,
@@ -48,7 +51,8 @@
    "detalhes": [],
    "golpes": [],
    "efeitos": [],
-   "descritivo": true
+   "descritivo": true,
+   "drop": 0
   },
   {
    "id": 12,
@@ -64,7 +68,8 @@
      "id": 11,
      "ticks": 300
     }
-   ]
+   ],
+   "drop": 1.75
   },
   {
    "id": 7,
@@ -80,7 +85,8 @@
      "id": 2,
      "ticks": 300
     }
-   ]
+   ],
+   "drop": 1.75
   },
   {
    "id": 11,
@@ -97,7 +103,8 @@
      "ticks": 300
     }
    ],
-   "medicao": "No Recomp, o mesmo golpe tirou 15,75 de vida sem o efeito e 7,875 com ele."
+   "medicao": "No Recomp, o mesmo golpe tirou 15,75 de vida sem o efeito e 7,875 com ele.",
+   "drop": 1.75
   },
   {
    "id": 6,
@@ -119,7 +126,8 @@
      "id": 12,
      "ticks": 450
     }
-   ]
+   ],
+   "drop": 1.75
   },
   {
    "id": 8,
@@ -135,7 +143,8 @@
      "id": 8,
      "ticks": 300
     }
-   ]
+   ],
+   "drop": 1.75
   },
   {
    "id": 10,
@@ -151,7 +160,8 @@
      "id": 9,
      "ticks": 240
     }
-   ]
+   ],
+   "drop": 1.75
   },
   {
    "id": 9,
@@ -163,7 +173,8 @@
    "detalhes": [],
    "golpes": [],
    "efeitos": [],
-   "medicao": "No Recomp, o personagem passou para o outro lado do adversário, sem causar dano."
+   "medicao": "No Recomp, o personagem passou para o outro lado do adversário, sem causar dano.",
+   "drop": 1.75
   },
   {
    "id": 14,
@@ -177,7 +188,8 @@
     "Personagens do Shippuden recebem o próprio item especial."
    ],
    "golpes": [],
-   "efeitos": []
+   "efeitos": [],
+   "drop": 1.75
   },
   {
    "id": 35,
@@ -196,7 +208,8 @@
     }
    ],
    "efeitos": [],
-   "medicao": "No Recomp, foram 4 acertos de 15 de vida no Rock Lee."
+   "medicao": "No Recomp, foram 4 acertos de 15 de vida no Rock Lee.",
+   "drop": 4.0
   },
   {
    "id": 43,
@@ -214,7 +227,8 @@
      "projetil": 27
     }
    ],
-   "efeitos": []
+   "efeitos": [],
+   "drop": 9.75
   },
   {
    "id": 44,
@@ -233,7 +247,8 @@
     }
    ],
    "efeitos": [],
-   "medicao": "No Recomp, 4 das 5 kunais acertaram e tiraram 12,24 de vida no Rock Lee."
+   "medicao": "No Recomp, 4 das 5 kunais acertaram e tiraram 12,24 de vida no Rock Lee.",
+   "drop": 4.0
   },
   {
    "id": 39,
@@ -251,7 +266,8 @@
      "projetil": 19
     }
    ],
-   "efeitos": []
+   "efeitos": [],
+   "drop": 5.75
   },
   {
    "id": 37,
@@ -270,7 +286,8 @@
     }
    ],
    "efeitos": [],
-   "medicao": "No Recomp, a explosão tirou 90 de vida do Rock Lee. A batida que veio depois tirou mais 18, e esse valor não está na tabela do item."
+   "medicao": "No Recomp, a explosão tirou 90 de vida do Rock Lee. A batida que veio depois tirou mais 18, e esse valor não está na tabela do item.",
+   "drop": 5.75
   },
   {
    "id": 40,
@@ -292,7 +309,8 @@
     }
    ],
    "efeitos": [],
-   "medicao": "No Recomp, tirou 90 de vida do Rock Lee e 100 de quem usou."
+   "medicao": "No Recomp, tirou 90 de vida do Rock Lee e 100 de quem usou.",
+   "drop": 4.0
   },
   {
    "id": 46,
@@ -312,7 +330,8 @@
      "projetil": 46
     }
    ],
-   "efeitos": []
+   "efeitos": [],
+   "drop": 4.0
   },
   {
    "id": 47,
@@ -333,7 +352,8 @@
     }
    ],
    "efeitos": [],
-   "medicao": "No Recomp, tirou 90 de vida do Rock Lee e 100 de quem usou."
+   "medicao": "No Recomp, tirou 90 de vida do Rock Lee e 100 de quem usou.",
+   "drop": 4.0
   },
   {
    "id": 38,
@@ -358,7 +378,8 @@
      "id": 7,
      "ticks": 300
     }
-   ]
+   ],
+   "drop": 4.0
   },
   {
    "id": 49,
@@ -381,7 +402,8 @@
      "id": 1,
      "ticks": 300
     }
-   ]
+   ],
+   "drop": 4.0
   },
   {
    "id": 36,
@@ -397,7 +419,8 @@
      "id": 6,
      "ticks": 240
     }
-   ]
+   ],
+   "drop": 4.0
   },
   {
    "id": 42,
@@ -413,7 +436,8 @@
      "id": 4,
      "ticks": 300
     }
-   ]
+   ],
+   "drop": 4.0
   },
   {
    "id": 41,
@@ -430,7 +454,8 @@
      "ticks": 450
     }
    ],
-   "descritivo": true
+   "descritivo": true,
+   "drop": 4.0
   },
   {
    "id": 48,
@@ -476,7 +501,8 @@
      18,
      "3 explosões empilhadas"
     ]
-   ]
+   ],
+   "drop": 4.0
   }
  ],
  "especiais": [
@@ -501,7 +527,8 @@
    "personagens": [
     "NRW"
    ],
-   "troca": 35
+   "troca": 35,
+   "drop": 5.75
   },
   {
    "id": 82,
@@ -526,7 +553,8 @@
    "personagens": [
     "SKW"
    ],
-   "troca": null
+   "troca": null,
+   "drop": 1.75
   },
   {
    "id": 83,
@@ -548,7 +576,8 @@
    "personagens": [
     "GAW"
    ],
-   "troca": null
+   "troca": null,
+   "drop": 1.75
   },
   {
    "id": 84,
@@ -578,7 +607,8 @@
    "personagens": [
     "KNW"
    ],
-   "troca": 38
+   "troca": 38,
+   "drop": 5.75
   },
   {
    "id": 85,
@@ -603,7 +633,8 @@
    "personagens": [
     "TMW"
    ],
-   "troca": null
+   "troca": null,
+   "drop": 1.75
   },
   {
    "id": 86,
@@ -628,7 +659,8 @@
    "personagens": [
     "CHY"
    ],
-   "troca": null
+   "troca": null,
+   "drop": 1.75
   },
   {
    "id": 87,
@@ -656,7 +688,8 @@
    "personagens": [
     "SCO"
    ],
-   "troca": null
+   "troca": null,
+   "drop": 1.75
   },
   {
    "id": 88,
@@ -680,7 +713,8 @@
    "personagens": [
     "DDR"
    ],
-   "troca": null
+   "troca": null,
+   "drop": 1.75
   },
   {
    "id": 89,
@@ -701,7 +735,8 @@
    "personagens": [
     "NEW"
    ],
-   "troca": null
+   "troca": null,
+   "drop": 1.75
   },
   {
    "id": 90,
@@ -724,7 +759,8 @@
    "personagens": [
     "TEW"
    ],
-   "troca": null
+   "troca": null,
+   "drop": 1.75
   },
   {
    "id": 91,
@@ -750,7 +786,8 @@
     "ROW",
     "GUW"
    ],
-   "troca": 36
+   "troca": 36,
+   "drop": 5.75
   },
   {
    "id": 92,
@@ -774,7 +811,8 @@
    "personagens": [
     "SIW"
    ],
-   "troca": null
+   "troca": null,
+   "drop": 1.75
   },
   {
    "id": 93,
@@ -790,7 +828,8 @@
    "personagens": [
     "KKW"
    ],
-   "troca": null
+   "troca": null,
+   "drop": 1.75
   },
   {
    "id": 94,
@@ -813,7 +852,8 @@
    "personagens": [
     "ITW"
    ],
-   "troca": null
+   "troca": null,
+   "drop": 1.75
   },
   {
    "id": 95,
@@ -834,7 +874,8 @@
    "personagens": [
     "KSW"
    ],
-   "troca": null
+   "troca": null,
+   "drop": 1.75
   },
   {
    "id": 96,
@@ -855,7 +896,8 @@
    "personagens": [
     "NWV"
    ],
-   "troca": null
+   "troca": null,
+   "drop": 1.75
   },
   {
    "id": 97,
@@ -878,7 +920,8 @@
    "personagens": [
     "SCV"
    ],
-   "troca": null
+   "troca": null,
+   "drop": 1.75
   },
   {
    "id": 98,
@@ -906,7 +949,8 @@
    "personagens": [
     "SCH"
    ],
-   "troca": null
+   "troca": null,
+   "drop": 1.75
   },
   {
    "id": 99,
@@ -935,7 +979,8 @@
    "personagens": [
     "CYB"
    ],
-   "troca": null
+   "troca": null,
+   "drop": 1.75
   },
   {
    "id": 100,
@@ -956,7 +1001,8 @@
    "personagens": [
     "KIW"
    ],
-   "troca": null
+   "troca": null,
+   "drop": 1.75
   },
   {
    "id": 101,
@@ -977,7 +1023,8 @@
    "personagens": [
     "SNW"
    ],
-   "troca": null
+   "troca": null,
+   "drop": 1.75
   },
   {
    "id": 102,
@@ -1002,7 +1049,8 @@
    "personagens": [
     "HNW"
    ],
-   "troca": null
+   "troca": null,
+   "drop": 1.75
   },
   {
    "id": 103,
@@ -1018,7 +1066,8 @@
    "personagens": [
     "TYW"
    ],
-   "troca": null
+   "troca": null,
+   "drop": 1.75
   },
   {
    "id": 104,
@@ -1039,7 +1088,8 @@
    "personagens": [
     "INW"
    ],
-   "troca": null
+   "troca": null,
+   "drop": 1.75
   },
   {
    "id": 105,
@@ -1062,7 +1112,8 @@
    "personagens": [
     "JRW"
    ],
-   "troca": 47
+   "troca": 47,
+   "drop": 5.75
   },
   {
    "id": 106,
@@ -1113,7 +1164,8 @@
    "personagens": [
     "TNW"
    ],
-   "troca": 48
+   "troca": 48,
+   "drop": 5.75
   },
   {
    "id": 107,
@@ -1130,7 +1182,8 @@
    "personagens": [
     "SZW"
    ],
-   "troca": null
+   "troca": null,
+   "drop": 1.75
   },
   {
    "id": 108,
@@ -1153,7 +1206,8 @@
    "personagens": [
     "ASW"
    ],
-   "troca": null
+   "troca": null,
+   "drop": 1.75
   },
   {
    "id": 109,
@@ -1178,7 +1232,8 @@
    "personagens": [
     "KRW"
    ],
-   "troca": null
+   "troca": null,
+   "drop": 1.75
   },
   {
    "id": 110,
@@ -1206,7 +1261,8 @@
    "personagens": [
     "ORW"
    ],
-   "troca": null
+   "troca": null,
+   "drop": 1.75
   },
   {
    "id": 111,
@@ -1247,7 +1303,8 @@
    "personagens": [
     "KBW"
    ],
-   "troca": null
+   "troca": null,
+   "drop": 1.75
   },
   {
    "id": 112,
@@ -1268,7 +1325,8 @@
    "personagens": [
     "YMT"
    ],
-   "troca": null
+   "troca": null,
+   "drop": 1.75
   },
   {
    "id": 113,
@@ -1289,7 +1347,8 @@
    "personagens": [
     "SAI"
    ],
-   "troca": null
+   "troca": null,
+   "drop": 1.75
   },
   {
    "id": 114,
@@ -1314,7 +1373,8 @@
    "personagens": [
     "SSW"
    ],
-   "troca": null
+   "troca": null,
+   "drop": 1.75
   }
  ],
  "efeitos": [

@@ -3,8 +3,9 @@
 Tudo sai da versão japonesa do jogo (SLPS-25837). O script só lê a pasta do jogo:
 - DATA/Data/BATTLEGAUGE.CCS: texturas TEX_xselect (ícones de item, L1, R1, L2 e R2) e TEX_xosubotan (○ △ □ ×);
 - SLPS_258.37 (ELF): registro dos itens (0x5B04F0), nomes (0x5B03F0), recorte dos ícones (0x5B0A60)
-  e item especial de cada personagem (0x5B04A0);
-- PRG/BTL.bin (carregado em 0x6B3F00): projéteis (0x89C910) e efeitos dos itens especiais (0x898EF0).
+  e item especial de cada personagem (0x5B04A0) e listas do sorteio do cenário (0x5B3C10, 0x5B3C40, 0x6047A8);
+- PRG/BTL.bin (carregado em 0x6B3F00): projéteis (0x89C910), efeitos dos itens especiais (0x898EF0)
+  e pesos do sorteio do cenário (0x890CC0, 0x890D10, 0x891060).
 Os textos em português e o que cada item faz depois de lançado vêm da leitura do código e estão em NORMAIS e ESPECIAIS.
 
 Uso (precisa de numpy e Pillow):
@@ -197,6 +198,28 @@ BOTOES = {'circulo': (0, 0), 'triangulo': (0, 24), 'quadrado': (0, 48), 'xis': (
 GATILHOS = {'l1': (191, 221), 'r1': (224, 221), 'l2': (191, 238), 'r2': (224, 238)}
 
 
+# ---------- sorteio dos itens do cenário (0x3AE890)
+# O jogo tira um número de 0 a 99 e fica com a primeira lista cujo peso somado é maior ou igual a ele.
+# Por causa do "igual", a primeira lista ganha 1 ponto e a última perde 1. Depois, cada posição da lista tem a mesma chance.
+LISTAS = {1: (0x5B3C10, 12), 2: (0x5B3C40, 15), 3: (0x6047A8, 1)}
+
+
+def sorteio(jogo):
+    pesos = {jogo.ler('6i', va) for va in (0x890CC0, 0x890D10, 0x891060)}
+    assert len(pesos) == 1  # todos os objetos do cenário usam os mesmos pesos
+    pesos, = pesos
+    chance, soma, anterior = {}, 0, -1
+    for lista, peso in zip(pesos[::2], pesos[1::2]):
+        soma += peso
+        limite = min(soma, 99)
+        va, quantos = LISTAS[lista]
+        for i in jogo.ler(f'{quantos}i', va):
+            chance[i] = chance.get(i, 0) + (limite - anterior) / quantos
+        anterior = limite
+    assert abs(sum(chance.values()) - 100) < 1e-9
+    return {i: round(c, 4) for i, c in chance.items()}
+
+
 def main():
     pasta = pathlib.Path(sys.argv[1])
     ccs = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else pasta / 'DATA' / 'Data' / 'BATTLEGAUGE.CCS'
@@ -207,6 +230,8 @@ def main():
     duracao = {e['id']: e['ticks'] for e in registros}
     regra = {e['id']: e['rule'] for e in registros}
     pesos = jogo.ler('6B', 0x604DF0)
+
+    drop = sorteio(jogo)
 
     icones, botoes = SITE / 'assets' / 'itens', SITE / 'assets' / 'botoes'
     for destino in (icones, botoes):
@@ -275,6 +300,9 @@ def main():
         if especial:
             item['personagens'] = dono.get(i, [])
             item['troca'] = troca.get(i) or None
+            item['drop'] = drop[14] + drop.get(item['troca'], 0)  # a bolsa e, em seis personagens, o item comum que vira especial
+        else:
+            item['drop'] = drop.get(i, 0)
         return item
 
     # O texto fala em cura e Chakra: confere com o registro.

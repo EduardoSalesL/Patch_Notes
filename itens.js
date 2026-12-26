@@ -4,7 +4,7 @@ const $ = selector => document.querySelector(selector);
 const { plain } = LabRoster;
 const number = value => Number(value).toLocaleString('pt-BR', { maximumFractionDigits: 2 });
 const GROUPS = { cura: 'Vida e Chakra', melhora: 'Melhoria', ataque: 'Ataque', enfraquece: 'Enfraquece', utilidade: 'Utilidade' };
-const VIEWS = ['itens', 'especiais', 'quadrado', 'tabela', 'tecnico'];
+const VIEWS = ['itens', 'drop', 'especiais', 'quadrado', 'tabela', 'tecnico'];
 
 let items = [], specials = [], effects = {}, people = {}, owners = [], shots = [];
 const state = { view: 'itens', code: 'NRW', item: null, group: '', shot: null, common: true, sort: 'total', desc: true };
@@ -73,8 +73,9 @@ function render() {
     if (button.dataset.view === state.view) button.setAttribute('aria-current', 'page'); else button.removeAttribute('aria-current');
   }
   for (const view of VIEWS) $('#view-' + view).hidden = view !== state.view;
-  $('.mv-defense').hidden = state.view === 'tecnico';
+  $('.mv-defense').hidden = ['tecnico', 'drop'].includes(state.view);
   if (state.view === 'itens') renderGroups();
+  if (state.view === 'drop') renderDrop();
   if (state.view === 'especiais') { renderRoster(); renderSpecial(); }
   if (state.view === 'quadrado') renderShots();
   if (state.view === 'tabela') renderTable();
@@ -92,6 +93,27 @@ function renderGroups() {
     column.map(key => el('section', { class: 'mv-group' }, el('h3', { text: GROUPS[key] }), el('ol', {}, items.filter(item => item.grupo === key).map(row)))))));
 }
 
+// ---------- drop rate do jogo base
+const oneIn = chance => '1 em ' + Math.round(100 / chance);
+function renderDrop() {
+  const rows = items.filter(item => item.drop).sort((a, b) => b.drop - a.drop || a.nome.localeCompare(b.nome, 'pt-BR')), top = rows[0].drop;
+  const head = (text, className) => el('th', { scope: 'col', class: className, text });
+  $('#drop-table').replaceChildren(
+    el('thead', {}, el('tr', {}, head('Item'), head('Tipo', 'it-drop-type'), head('Drop rate'), head('Em média', 'num'))),
+    el('tbody', {}, rows.map(item => el('tr', { onclick: () => openDrawer(item) },
+      el('td', { class: 'it-name' }, el('button', { type: 'button', class: 'mv-link' }, icon(item, 30), item.nome)),
+      el('td', { class: 'it-drop-type', text: GROUPS[item.grupo] }),
+      el('td', {}, el('span', { class: 'it-drop' }, el('strong', { text: life(item.drop) }), el('i', { 'aria-hidden': 'true', style: '--drop:' + item.drop / top }))),
+      el('td', { class: 'num', text: oneIn(item.drop) })))));
+  const names = list => list.map(item => item.nome).join(' e ');
+  const swaps = specials.filter(item => item.troca), bag = byId(14);
+  $('#drop-notes').replaceChildren(...[
+    names(items.filter(item => !item.drop)) + ' não saem nesse sorteio.',
+    bag.nome + ': quem tem item especial recebe o próprio especial ao pegar. Os outros recebem um de 5 itens comuns, com 20% de chance cada.',
+    'Para ' + swaps.flatMap(item => item.personagens).map(code => people[code].name).join(', ') + ', um item comum também vira o especial. Com a bolsa, a chance de sair o especial sobe de ' + life(bag.drop) + ' para ' + life(swaps[0].drop) + '.',
+  ].map(text => el('li', { text })));
+}
+
 // ---------- ficha do item
 function sections(item) {
   const facts = rows => el('dl', { class: 'mv-facts' }, rows.map(([label, value, note]) => el('div', {}, el('dt', {}, label, note ? el('small', { text: note }) : null), el('dd', {}, value))));
@@ -106,6 +128,7 @@ function sections(item) {
     item.efeitos.length ? section('Efeitos', facts(item.efeitos.map(effect => [el('strong', { class: effects[effect.id].bom ? 'it-good' : 'it-bad', text: effects[effect.id].nome }), seconds(ticksOf(item, effect)), effectNote(item, effect)]))) : null,
     item.resultados ? section('Resultados do sorteio', facts(item.resultados.map(([chance, text]) => [text, chance + '%']))) : null,
     section('Uso', facts([['Como usar', item.uso === 'bolsa' ? el('span', { class: 'it-keys' }, el('img', { src: 'assets/botoes/l1.png', alt: 'L1', width: 30, height: 17 }), '+', el('img', { src: 'assets/botoes/quadrado.png', alt: '□', width: 24, height: 24 })) : 'Ao pegar'],
+      ['Drop rate no jogo base', item.drop ? life(item.drop) : 'Não sai no sorteio', item.drop ? oneIn(item.drop).replace('em', 'em cada') + (item.personagens ? ' itens do cenário, ' + (swap ? 'pela bolsa ou pelo item trocado' : 'só pela bolsa') : ' itens do cenário') : null],
       swap ? ['Aparece no lugar de', swap.nome, 'Ao pegar esse item, o personagem recebe o especial'] : null, ['ID no jogo', item.id]].filter(Boolean)),
       item.detalhes.length ? el('ul', { class: 'it-details' }, item.detalhes.map(text => el('li', { text }))) : null),
     item.medicao ? section('Medido em luta', el('p', { text: item.medicao })) : null,
