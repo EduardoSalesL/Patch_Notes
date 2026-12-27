@@ -64,11 +64,19 @@ A_MAO = {
     'YMT': [([33, 34], 'aura', 'Segue o clone', 'Só o clone avança', 'Ele vai até onde o clone acertou')],
     'NRW': [([34, 35], 'aura', 'Leva até o rival', 'Ele fica no lugar', 'A shuriken carregada (segurar ○) leva ele para perto do rival quando acerta')],
     'KBW': [([0, 1], 'sempre', 'Deixa o rival lento', 'Só dano', 'O acerto deixa o rival lento'),
-            ([2, 3], 'sempre', 'Jutsu trocado', 'Jutsu das Almas Mortas, com dano', 'Jutsu do sono, do Hero 3: as penas fazem o rival dormir uns 5 s, sem dano')],
+            ([2, 3], 'sempre', 'Jutsu trocado', 'Jutsu das Almas Mortas, com dano', 'Jutsu do sono, do Hero 3: as penas fazem o rival dormir uns 5 s, sem dano'),
+            ([2, 3], 'sempre', 'Kawarimi no sono', 'O jutsu trocado não fazia dormir', 'O rival não consegue usar Kawarimi enquanto dorme')],
     'HNB': [([30, 31], 'sempre', 'Dá para cancelar', 'A animação vai até o fim', 'Cancela com kunai ou back dash até o fim da animação')],
     'SSK': [([24], 'sempre', 'Dá para cancelar', 'A animação vai até o fim', 'Cancela com back dash depois de acertar')],
     'INW': [([2, 3], 'aura', 'Envenena', 'Sem veneno', 'Envenena por 10 s, no acerto e na defesa')],
     'SKN': [([2, 3], 'sempre', 'Jutsu trocado', 'Formação Mágica de Aniquilação', 'Portão do LVL 2 (Rashomon)')],
+}
+
+# Golpes trocados: nome novo e dano no mod, no formato de R1_DANO (None = sem dano). tag = etiqueta própria na lista.
+# Kawarimi no sono: Eduardo, 26/12/2026.
+TROCADOS = {
+    ('KBW', 'Jutsu trocado'): {'name': 'Jutsu do sono', 'damage': None},
+    ('KBW', 'Kawarimi no sono'): {'tag': 'Mod: Sem Kawarimi durante o sono'},
 }
 
 REMOVIDOS = {
@@ -354,6 +362,12 @@ def main():
     dados['SKV']['moves'] += golpe('SKV', 'Com ou sem aura', 'Dano do golpe que ativa o counter ↑○', '')
     for c, lista in A_MAO.items():
         dados[c]['moves'] += [{'acts': a, 'when': q, 'label': r, 'before': x, 'after': y} for a, q, r, x, y in lista if r]
+    for (c, rotulo), extra in TROCADOS.items():
+        alvo, = [m for m in dados[c]['moves'] if m['label'] == rotulo]
+        alvo.update({k: v for k, v in extra.items() if k != 'damage'})
+        if 'damage' in extra:
+            d = extra['damage']
+            alvo['damage'] = {'none': True} if d is None else dict(zip(('min', 'max', 'date', 'note'), d))
     for c, lista in AURA_DO_JOGO.items():
         dados[c]['moves'] += [{'acts': a, 'when': 'aura', 'label': 'Golpe do Awakening', 'before': t, 'after': 'Igual ao original', 'native': True} for a, t in lista]
     for c, (a, r, t) in REMOVIDOS.items():

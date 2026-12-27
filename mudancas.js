@@ -45,22 +45,25 @@ const LabMod = (() => {
   const chip = (kind, text, title) => el('span', { class: 'chip chip-' + kind, title }, text);
   /** Etiquetas curtas: uma do mod, uma do Awakening. */
   function chips(code, ids) {
-    const list = marks(code, ids), always = list.filter(mark => isChange(mark) && mark.when === 'sempre'), aura = list.filter(mark => mark.when === 'aura' && !mark.removed);
+    const list = marks(code, ids), always = list.filter(mark => isChange(mark) && !mark.tag && mark.when === 'sempre'), aura = list.filter(mark => mark.when === 'aura' && !mark.removed);
     const label = group => { const names = [...new Set(group.map(mark => mark.label))]; return names[0] + (names.length > 1 ? ' +' + (names.length - 1) : ''); };
     const tip = group => group.map(mark => mark.label + ': ' + mark.after).join('\n');
     const changed = aura.filter(isChange);
     return [
       always.length ? chip('mod', 'Mod · ' + label(always), tip(always)) : null,
+      ...list.filter(mark => mark.tag).map(mark => chip('mod', mark.tag, mark.after)),
       changed.length ? chip('aura', 'Awakening · ' + label(changed), tip(changed)) : aura.length ? chip('aura', 'Só no Awakening', 'Já existia no jogo original') : null,
       list.some(mark => mark.removed) ? chip('off', 'Fora do mod', tip(list.filter(mark => mark.removed))) : null,
     ].filter(Boolean);
   }
-  /** Dano do R1 no mod: só o que foi medido. */
+  /** Golpe que o mod trocou por outro, com nome e dano próprios. */
+  const swap = (code, ids) => marks(code, ids).find(mark => mark.name) ?? null;
+  /** Dano no mod (R1 ou golpe trocado): só o que foi medido. */
   function r1Damage({ damage }) {
     const pct = value => value.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 2 }) + '%';
     if (!damage) return { text: 'Não medido', short: true };
     if (damage.none) return { text: 'Sem dano', short: true };
     return { text: damage.min === damage.max ? pct(damage.max) : pct(damage.min).replace('%', '') + ' a ' + pct(damage.max), note: 'Medido no mod em ' + damage.date + '.' + (damage.note ? ' ' + damage.note : '') };
   }
-  return { load, el, r1Damage, profile, marks, isChange, kawarimi, kawarimiCount, table, auraTables, chips, chip, get source() { return data.source; }, get characters() { return data.characters; } };
+  return { load, el, r1Damage, swap, profile, marks, isChange, kawarimi, kawarimiCount, table, auraTables, chips, chip, get source() { return data.source; }, get characters() { return data.characters; } };
 })();

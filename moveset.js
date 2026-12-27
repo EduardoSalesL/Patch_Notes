@@ -306,7 +306,8 @@ function modSection(move, only) {
   if (!marks.length) return null;
   return el('section', { class: 'mv-sec' }, LabMod.table('Original × mod', marks.map(mark => [
     mark.label + (mark.when === 'aura' ? ' (Awakening)' : '') + (only == null && mark.stages.length < move.stages.length ? ', ' + stageList(mark.stages) : ''), mark.before, mark.native ? mark.before : mark.after])),
-  marks.some(LabMod.isChange) ? el('p', { class: 'muted', text: 'O dano desta página continua sendo o do jogo original, sem Awakening.' }) : null);
+  marks.find(mark => mark.damage?.date) ? el('p', { class: 'muted', text: 'Dano no mod: ' + LabMod.r1Damage(marks.find(mark => mark.damage)).text + '. ' + LabMod.r1Damage(marks.find(mark => mark.damage)).note }) : null,
+  marks.some(mark => mark.name) ? el('p', { class: 'muted', text: 'Os números abaixo são do golpe original.' }) : marks.some(LabMod.isChange) ? el('p', { class: 'muted', text: 'O dano desta página continua sendo o do jogo original, sem Awakening.' }) : null);
 }
 const kawarimiRow = (move, index, label) => {
   const change = LabMod.kawarimi(move.code, move.ids[index]);
@@ -314,14 +315,15 @@ const kawarimiRow = (move, index, label) => {
 };
 function moveRow(move, index) {
   const open = state.move?.key === move.key;
-  const breaks = breakStages(move), blocked = noKawarimiStages(move), grabs = throwStages(move), mod = LabMod.chips(move.code, move.ids);
+  const breaks = breakStages(move), blocked = noKawarimiStages(move), grabs = throwStages(move), mod = LabMod.chips(move.code, move.ids), swap = LabMod.swap(move.code, move.ids);
   return el('li', {}, el('button', { type: 'button', class: 'mv-row', 'data-move': move.code + ':' + move.key, 'aria-expanded': String(open), 'aria-controls': 'panel', onclick: () => open ? closePanel() : openMove(move) },
     el('span', { class: 'mv-index', text: index }),
-    el('span', { class: 'mv-row-main' }, el('span', { class: 'mv-name', text: moveTitle(move) }),
+    el('span', { class: 'mv-row-main' }, el('span', { class: 'mv-name', text: moveTitle(move) }), swap ? el('span', { class: 'mv-swap', text: 'No mod: ' + swap.name }) : null,
       el('span', { class: 'mv-row-command' }, commandView(move.command), moveNote(move) ? el('small', { text: moveNote(move) }) : null),
       breaks.length || blocked.length || grabs.length || mod.length ? el('span', { class: 'mv-chips' }, grabs.length ? throwChip(throwLabel(move)) : null, breaks.length ? breakChip(chipText('Quebra defesa', move, breaks)) : null,
         blocked.length ? kawarimiPair(kawarimiChip(chipText('Sem Kawarimi', move, blocked)), move, freedStages(move)) : null, mod) : null),
-    el('span', { class: 'mv-damage' }, el('small', { text: 'Dano' }), el('strong', { text: percent(moveUnits(move)) }), move.test?.charge ? el('small', { class: 'mv-charge', text: chargeText(move) }) : null),
+    swap ? el('span', { class: 'mv-damage' }, el('small', { text: 'Original' }), el('span', { class: 'mv-was', text: percent(moveUnits(move)) }), el('small', { text: 'Dano no mod' }), el('strong', { class: 'mv-now', text: LabMod.r1Damage(swap).text }))
+      : el('span', { class: 'mv-damage' }, el('small', { text: 'Dano' }), el('strong', { text: percent(moveUnits(move)) }), move.test?.charge ? el('small', { class: 'mv-charge', text: chargeText(move) }) : null),
     el('span', { class: 'mv-arrow', 'aria-hidden': 'true', text: '›' })));
 }
 
@@ -340,7 +342,7 @@ function renderPanel() {
   (state.view === 'golpes' ? $('#workspace') : $('main')).append(panel);
   panel.classList.toggle('is-drawer', state.view !== 'golpes');
   const character = byCode[move.code];
-  const many = move.stages.length > 1;
+  const many = move.stages.length > 1, swap = LabMod.swap(move.code, move.ids);
   const tabs = many ? [GROUPS[move.group] === 'Jutsu' ? 'Jutsu completo' : 'Combo completo', ...move.stages.map((_, index) => 'Golpe ' + (index + 1))] : null;
   const select = index => { state.tab = index; renderPanel(); $('#panel [aria-selected="true"]')?.focus(); };
   panel.replaceChildren(
@@ -350,6 +352,8 @@ function renderPanel() {
         el('p', { class: 'mv-original', text: [move.namePt && move.name !== move.namePt && !move.name.startsWith('(') ? move.name : null, move.nameJp].filter(Boolean).join(' · ') }),
         el('div', { class: 'mv-row-command' }, commandView(move.command), moveNote(move) ? el('small', { text: moveNote(move) }) : null)),
       el('button', { type: 'button', class: 'mv-close', 'aria-label': 'Fechar detalhes', onclick: closePanel, text: '×' }),
+      swap ? el('div', { class: 'mv-total mv-total-mod' }, el('strong', { text: LabMod.r1Damage(swap).text }), el('span', { text: 'no mod: ' + swap.name })) : '',
+      swap ? el('div', { class: 'mv-total mv-total-was' }, el('strong', { text: percent(moveUnits(move)) }), el('span', { text: 'de dano no jogo original' })) :
       el('div', { class: 'mv-total' }, el('strong', { text: percent(moveUnits(move)) }), el('span', { text: move.test?.charge ? 'de dano na vida, sem carga' : 'de dano na vida' })),
       move.test?.charge ? el('div', { class: 'mv-total mv-total-charge' }, el('strong', { text: percent(pctUnits(move.test.charge.total, move.test.charge.poison)) }), el('span', { text: 'com a carga completa' })) : '',
       ...testNotes(move).map(text => el('p', { class: 'mv-damage-note', text }))),
@@ -441,7 +445,7 @@ const COLUMNS = {
   move: { label: 'Golpe', value: moveTitle, cell: row => el('button', { type: 'button', class: 'mv-link', 'data-move': row.code + ':' + row.key, onclick: () => openRow(row) }, moveTitle(row), row.parent?.stages.length > 1 ? el('small', { text: 'golpe ' + (row.parent.ids.indexOf(row.ids[0]) + 1) + ' de ' + row.parent.stages.length }) : null) },
   command: { label: 'Comando', value: row => row.command, cell: row => el('span', { class: 'mv-row-command' }, commandView(row.command), row.group === 'aereo' ? el('small', { text: 'ar' }) : null) },
   group: { label: 'Tipo', value: row => GROUPS[row.group], cell: row => GROUPS[row.group] },
-  damage: { label: 'Dano', num: true, desc: true, value: moveUnits, cell: row => row.test?.charge ? [el('strong', { text: percent(moveUnits(row)) }), el('small', { class: 'mv-charge', text: chargeText(row) })] : el('strong', { text: percent(moveUnits(row)) }) },
+  damage: { label: 'Dano', num: true, desc: true, value: moveUnits, cell: row => LabMod.swap(row.code, row.ids) ? [el('strong', { text: percent(moveUnits(row)) }), el('small', { class: 'mv-charge mv-now', text: 'no mod: ' + LabMod.r1Damage(LabMod.swap(row.code, row.ids)).text.toLowerCase() })] : row.test?.charge ? [el('strong', { text: percent(moveUnits(row)) }), el('small', { class: 'mv-charge', text: chargeText(row) })] : el('strong', { text: percent(moveUnits(row)) }) },
   mod: { label: 'No mod', desc: true, value: row => LabMod.marks(row.code, row.ids).filter(LabMod.isChange).length, cell: row => { const chips = LabMod.chips(row.code, row.ids); return chips.length ? el('span', { class: 'mv-chips' }, chips) : el('span', { class: 'muted', text: row.ids.some(id => LabMod.kawarimi(row.code, id)) ? 'só o Kawarimi' : '—' }); } },
   breaks: { label: 'Quebra defesa', desc: true, value: row => breakStages(row).length ? 1 : 0, cell: row => breakStages(row).length ? breakChip(row.stages.length > 1 ? 'Sim, ' + stageList(breakStages(row)) : 'Sim') : el('span', { class: 'muted', text: '—' }) },
   noKaw: { label: 'Sem Kawarimi', desc: true, value: row => noKawarimiStages(row).length ? 1 : 0, cell: row => noKawarimiStages(row).length ? kawarimiPair(kawarimiChip(row.stages.length > 1 ? 'Sim, ' + stageList(noKawarimiStages(row)) : 'Sim'), row, freedStages(row)) : el('span', { class: 'muted', text: '—' }) },
