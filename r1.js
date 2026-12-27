@@ -21,6 +21,7 @@
     return el('article', { class: 'r1-item' + (r1 ? '' : ' is-none') }, el('img', { src: 'assets/portraits/' + person.code + '.png', alt: '', width: 56, height: 56, loading: 'lazy' }),
       el('div', {}, el('header', {}, el('h3', { text: person.name }), r1 ? chip(r1.review ? 'off' : 'aura', r1.review ? 'Em revisão' : r1.type) : null),
         el('p', { text: r1?.text ?? 'O R1 só liga o Awakening.' }), uses ? el('p', { class: 'r1-meta', text: uses }) : null,
+        r1 && !r1.review ? el('p', { class: 'r1-meta', text: 'Dano: ' + LabMod.r1Damage(r1).text.toLowerCase() }) : null,
         el('p', { class: 'r1-meta', text: (person.auras[0].free ? '' : 'Para ligar: ') + bar + (person.fee ? ' · ' + person.fee : '') }),
         el('p', { class: 'r1-links' }, from ? el('a', { href: `moveset.html?personagem=${from.code}&golpe=${from.act}`, text: 'Ver o golpe' + (from.code === person.code ? '' : ' de ' + names[from.code]) + ' →' }) : null,
           el('a', { href: 'moveset.html?personagem=' + person.code, text: 'O que mudou nele →' }))));

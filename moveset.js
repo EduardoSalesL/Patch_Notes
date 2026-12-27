@@ -246,7 +246,29 @@ function renderCharacter() {
     return el('section', { class: 'mv-group mv-group-' + group }, el('h3', { text: GROUPS[group] }),
       GROUP_NOTES[group] ? el('p', { class: 'muted', text: GROUP_NOTES[group] }) : null,
       el('ol', {}, list.map(move => moveRow(move, ++index))));
-  }).filter(Boolean));
+  }).filter(Boolean), ...r1Group(index + 1));
+}
+// O R1 com a aura ligada só existe no mod, então o dano dele não é o do jogo original.
+const R1_BUTTON = '<svg viewBox="0 0 34 22" class="shoulder"><rect x="1" y="2" width="32" height="18" rx="6"/><text x="17" y="15.5" text-anchor="middle">R1</text></svg>';
+function r1Group(index) {
+  const { r1 } = LabMod.profile(state.code);
+  if (!r1 || r1.review) return [];
+  const { move: own, original } = r1, damage = LabMod.r1Damage(r1);
+  const base = original && moves.find(move => move.code === original.code && move.key === original.key);
+  const units = base ? base.stages.slice(0, original.stages).reduce((total, _, at) => total + stageUnits(base, at), 0) : 0;
+  const button = el('span', { class: 'cmd', role: 'img', 'aria-label': 'Comando: R1' });
+  button.innerHTML = R1_BUTTON;
+  const owner = code => code === state.code ? '' : ' de ' + byCode[code].name + (byCode[code].form === 'Base' ? '' : ' LVL 2');
+  return [el('section', { class: 'mv-group mv-group-r1' }, el('h3', { text: 'R1 no Awakening' }), el('p', { class: 'muted', text: 'Só existe no mod.' }),
+    el('div', { class: 'mv-r1' }, el('span', { class: 'mv-index', text: index }),
+      el('div', { class: 'mv-row-main' }, el('span', { class: 'mv-name', text: r1.name ?? actionTitle(actions[own.code][own.act]) }),
+        el('span', { class: 'mv-row-command' }, button, el('small', { text: 'Com a aura ligada' + (r1.uses ? ' · ' + plural(r1.uses, 'uso', 'usos') + ' por aura' : '') })),
+        el('span', { class: 'mv-chips' }, LabMod.chip('aura', r1.type))),
+      el('span', { class: 'mv-damage' }, el('small', { text: r1.damage && !r1.damage.none ? 'Dano no mod' : 'Dano' }), el('strong', { class: damage.short ? 'is-text' : null, text: damage.text })),
+      el('div', { class: 'mv-r1-text' }, el('p', { text: r1.text }),
+        damage.note ? el('p', { class: 'muted', text: damage.note }) : null,
+        !r1.damage ? el('p', { class: 'muted', text: 'O dano no mod ainda não foi medido.' + (base ? ' No jogo original, o golpe' + owner(original.code) + ' tira ' + percent(units) + ', sem Awakening.' : '') }) : null,
+        own ? el('button', { type: 'button', class: 'mv-link', onclick: () => openAct(own.code, own.act) }, 'Ver o golpe' + owner(own.code) + ' →') : null)))];
 }
 // O que o mod mudou no personagem, com o valor original ao lado.
 const moveWith = (code, id) => moves.filter(move => move.code === code && move.ids.includes(id)).sort((a, b) => a.ids.length - b.ids.length)[0] ?? singleMove(code, id);

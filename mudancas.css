@@ -1,6 +1,6 @@
 /* Original × mod: etiquetas, tabelas comparativas e o bloco do personagem no Moveset. */
 :root { --mod: #7fe0a0; --aura: #ff9fb2; }
-.chip { display: inline-block; padding: 1px 8px; border-radius: 5px; background: #33353a; color: #e3e4e8; font-size: 12px; font-weight: 650; line-height: 19px; }
+:where(.chip) { display: inline-block; padding: 1px 8px; border-radius: 5px; background: #33353a; color: #e3e4e8; font-size: 12px; font-weight: 650; line-height: 19px; }
 .chip-mod { background: var(--mod); color: #08250f; }
 .chip-aura { background: var(--aura); color: #35060f; }
 .chip-off { background: #33353a; color: #b9bcc6; }

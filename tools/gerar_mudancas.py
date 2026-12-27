@@ -98,6 +98,26 @@ R1_GOLPE = {
     'ROC': ('ROV', 3), 'SSK': ('SSV', 30), 'SKN': ('SKV', 36), 'SCO': ('SCV', 3), 'SSW': ('ITW', 3), 'TYY': ('TYV', 33), 'NRT': ('NRV', 34),
     'SIW': ('SIW', 27), 'KRW': ('KRW', 27), 'KKW': ('KKW', 21), 'DDR': ('DDR', 30),
 }
+# Nome curto na lista de golpes. Quem não está aqui usa o nome do golpe de R1_GOLPE.
+R1_NOME = {
+    'ASW': 'Escudo contra projéteis', 'TMW': 'Escudo contra projéteis', 'CYB': 'Troca de postura', 'DDR': 'Dois pássaros', 'HAK': 'Pausa no rival', 'JRW': 'Item de fogo',
+    'KBW': 'Agulhas que paralisam', 'KHM': 'Item sorteado', 'TEN': 'Arremesso de item sorteado', 'TEW': 'Arremesso de item sorteado', 'INO': 'Limpar debuffs', 'SKR': 'Limpar debuffs',
+    'INW': 'Limpar debuffs', 'SKW': 'Limpar debuffs', 'SIK': 'Três balões com bombas', 'CHY': 'Limpar debuffs e chamar a TS Sakura', 'SZW': 'Agulhas que trocam as direções',
+    'GAW': 'Chuva de lanças de areia', 'KIW': 'Bônus em dobro', 'NRW': 'Clone do Taunt', 'TNW': 'Cura de 20%', 'FOU': 'Ida às costas do rival',
+}
+# Dano do R1 medido no mod, em % da vida do rival: (menor, maior, dia da medição, observação).
+# Fontes no Lab: DISCOVERY_PROPOSTA_AWAKENINGS.md, awakenings_pedidos_time_20261224.json e KABUTO_KIBA_PNACH_20261226.md.
+# O ataque na aura destes personagens não mudou depois da medição. Quem não está aqui nem em R1_SEM_DANO aparece como "não medido".
+R1_DANO = {
+    'DDR': (2.8, 11.2, '22/12', 'De perto, de 9,3% a 11,2%. De longe, 2,8%.'), 'SIK': (.6, 2.6, '22/12', 'Cada bomba tira 0,64%, e acertam de 1 a 4, conforme a distância.'),
+    'TYO': (12.5, 12.5, '22/12', None), 'SKN': (10.4, 10.4, '23/12', None), 'KDM': (8.9, 10.1, '24/12', None), 'KRW': (7, 9.1, '24/12', None), 'ROC': (12.5, 12.5, '24/12', 'Dano de cada counter que pega.'),
+    'GAR': (2.4, 3.9, '24/12', 'Acerta de 3 a 5 vezes. Na defesa, não tira vida.'), 'GAW': (3.6, 8.6, '24/12', 'Com o rival parado, de 7 a 12 acertos. Na defesa, de 2,9% a 3,2%.'),
+    'TYY': (6.4, 6.8, '24/12', None), 'TYW': (11.8, 13.75, '24/12', None), 'SCO': (3, 6, '26/12', 'Muda com o rival: 6,0% no Asuma e 3,0% na TS Temari.'),
+    'KBW': (7.3, 7.3, '26/12', None),
+}
+R1_SEM_DANO = 'ASW TMW CYB HAK INO SKR INW SKW SZW KIW TNW FOU'.split()
+# O mesmo golpe no jogo original, para quem ainda não tem medição no mod: (dono, sequência, quantos golpes dela o R1 faz).
+R1_ORIGINAL = {'JRB': ('JRV', '30-31', 2), 'KMM': ('KMV', '32-33', 1), 'HNB': ('NEJ', '3', 1), 'NRT': ('NRV', '34-35', 2), 'SSK': ('SSV', '30-31', 1), 'SSW': ('ITW', '3', 1), 'SIW': ('SIW', '27-29', 2)}
 # O golpe do R1 do PTS Kiba ainda está sendo refeito (Eduardo, 26/12/2026): fica fora do site.
 R1_EM_REVISAO = {'KIB': 'O golpe do R1 ainda está sendo ajustado e entra aqui quando ficar pronto.'}
 
@@ -309,6 +329,16 @@ def personagem(codigo, f):
         if codigo in R1_GOLPE:
             dono, act = R1_GOLPE[codigo]
             ficha['r1']['move'] = {'code': dono, 'act': act}
+        ficha['r1']['name'] = R1_NOME.get(codigo)
+        assert ficha['r1']['name'] or 'move' in ficha['r1'], codigo
+        if codigo in R1_SEM_DANO:
+            ficha['r1']['damage'] = {'none': True}
+        elif codigo in R1_DANO:
+            menor, maior, dia, nota = R1_DANO[codigo]
+            ficha['r1']['damage'] = {'min': menor, 'max': maior, 'date': dia, 'note': nota}
+        if codigo in R1_ORIGINAL:
+            dono, chave, golpes = R1_ORIGINAL[codigo]
+            ficha['r1']['original'] = {'code': dono, 'key': chave, 'stages': golpes}
     for linhas in f['tabelas']:
         for l in linhas:
             if l[0] in ('Golpes na aura', 'Com ou sem aura'):

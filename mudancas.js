@@ -55,5 +55,12 @@ const LabMod = (() => {
       list.some(mark => mark.removed) ? chip('off', 'Fora do mod', tip(list.filter(mark => mark.removed))) : null,
     ].filter(Boolean);
   }
-  return { load, el, profile, marks, isChange, kawarimi, kawarimiCount, table, auraTables, chips, chip, get source() { return data.source; }, get characters() { return data.characters; } };
+  /** Dano do R1 no mod: só o que foi medido. */
+  function r1Damage({ damage }) {
+    const pct = value => value.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 2 }) + '%';
+    if (!damage) return { text: 'Não medido', short: true };
+    if (damage.none) return { text: 'Sem dano', short: true };
+    return { text: damage.min === damage.max ? pct(damage.max) : pct(damage.min).replace('%', '') + ' a ' + pct(damage.max), note: 'Medido no mod em ' + damage.date + '.' + (damage.note ? ' ' + damage.note : '') };
+  }
+  return { load, el, r1Damage, profile, marks, isChange, kawarimi, kawarimiCount, table, auraTables, chips, chip, get source() { return data.source; }, get characters() { return data.characters; } };
 })();
