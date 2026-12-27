@@ -73,10 +73,13 @@ A_MAO = {
 }
 
 # Golpes trocados: nome novo e dano no mod, no formato de R1_DANO (None = sem dano). tag = etiqueta própria na lista.
-# Kawarimi no sono: Eduardo, 26/12/2026.
+# Dano do PTS Shikamaru e do Sakon/Ukon: awakenings_pedidos_time_20261224.json. Kawarimi no sono: Eduardo, 26/12/2026.
 TROCADOS = {
     ('KBW', 'Jutsu trocado'): {'name': 'Jutsu do sono', 'damage': None},
     ('KBW', 'Kawarimi no sono'): {'tag': 'Mod: Sem Kawarimi durante o sono'},
+    ('SKN', 'Jutsu trocado'): {'name': 'Portão Rashomon', 'damage': (12.5, 12.5, '24/12', None)},
+    ('SIK', 'Jutsu trocado'): {'name': 'Mergulho de Sombra Explosivo Aprimorado', 'damage': (10, 10, '24/12', None)},
+    ('SIK', 'Golpe trocado'): {'name': 'Mergulho de Sombra Explosivo, mais fraco', 'damage': (5.5, 5.9, '24/12', 'Dano de cada armadilha.')},
 }
 
 REMOVIDOS = {
