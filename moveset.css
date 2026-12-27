@@ -129,6 +129,19 @@
 .mv-mini th, .mv-mini td { padding: 8px; text-align: right; font-weight: 500; border-bottom: 1px solid var(--line); }
 .mv-mini th:first-child { text-align: left; }
 .mv-mini thead th { color: var(--muted); font-size: 13px; }
+/* Original e mod lado a lado; quebra a linha só quando não cabe. */
+.mv-kaw-pair { display: inline-flex; flex-wrap: wrap; gap: 4px; vertical-align: middle; }
+/* Na lista, as etiquetas usam a linha inteira para as duas caberem lado a lado. */
+.mv-row:has(.mv-kaw-pair) { row-gap: 6px; }
+.mv-row:has(.mv-kaw-pair) .mv-row-main { display: contents; }
+.mv-row:has(.mv-kaw-pair) .mv-index { grid-row: 1; }
+.mv-row:has(.mv-kaw-pair) .mv-name { grid-area: 1 / 2; }
+.mv-row:has(.mv-kaw-pair) .mv-row-command { grid-area: 2 / 2; }
+.mv-row:has(.mv-kaw-pair) .mv-damage { grid-area: 1 / 3 / 3; }
+.mv-row:has(.mv-kaw-pair) .mv-arrow { grid-area: 1 / 4 / 3; }
+.mv-row:has(.mv-kaw-pair) .mv-chips { grid-area: 3 / 2 / auto / -1; }
+.mv-mini .mv-kaw-pair .chip { margin-left: 0; }
+.mv-mini .mv-kaw-pair { margin-left: 8px; }
 .mv-mini .chip { margin-left: 8px; }
 .mv-mini td:last-child { width: 34%; font-weight: 700; }
 .mv-mini tfoot > tr > * { font-weight: 700; border: 0; }
