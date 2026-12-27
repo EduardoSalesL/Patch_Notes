@@ -54,14 +54,39 @@ const toMs = frames => frames == null ? null : Math.round(frames * 1000 / FPS);
 const speedText = (frames, minimum) => frames == null ? '—' : frames === 0 ? 'imediato' : (minimum ? 'a partir de ' : '') + toMs(frames) + ' ms';
 
 // Dano em unidades inteiras (10^-6 %) para a soma não acumular erro de arredondamento.
-function damageUnits(action, code) {
-  return Math.round((action.damage ?? 0) * 10000) * byCode[code].strength * (200 - Number($('#defense').value));
+// O dano medido no jogo já inclui o ataque do personagem; a defesa muda o valor em linha reta (200 - defesa).
+const targetDefense = () => 200 - Number($('#defense').value);
+function stageUnits(move, index) {
+  if (move.measured) return pctUnits(move.measured[index][1], index === move.stages.length - 1 ? move.test?.poison : 0);
+  return Math.round((move.stages[index].damage ?? 0) * 10000) * (move.group === 'jutsu' ? 100 : byCode[move.code].strength) * targetDefense();
 }
+const stageHits = (move, index) => move.measured ? move.measured[index][0] : move.stages[index].hits ?? 0;
+const moveHits = move => move.stages.reduce((total, _, index) => total + stageHits(move, index), 0);
+const hitsText = (move, index) => {
+  const landed = stageHits(move, index), stored = move.stages[index].hits;
+  return move.measured && move.stages[index].damage && stored != null && landed !== stored ? number(landed) + ' (' + number(stored) + ' gravados)' : number(landed);
+};
 const unitsToPercent = units => Math.floor((units + 5000) / 10000) / 100;
 function percent(units, digits = 2) {
   return unitsToPercent(units).toLocaleString('pt-BR', { minimumFractionDigits: digits, maximumFractionDigits: digits }) + '%';
 }
-const moveUnits = move => move.stages.reduce((total, action) => total + damageUnits(action, move.code), 0);
+const moveUnits = move => move.stages.reduce((total, _, index) => total + stageUnits(move, index), 0);
+// O veneno é uma parte fixa do dano: não muda com a defesa.
+const pctUnits = (value, poison = 0) => Math.round((value - poison) * 10000) * targetDefense() + Math.round(poison * 10000) * 100;
+// test: low (menor total visto), button ([aperta|segura|carrega|contra, total com poucos toques]), awakening, charge ({ total, breaks }) e breaks (quebra sem carga).
+const chargeText = move => move.test?.charge ? percent(pctUnits(move.test.charge.total, move.test.charge.poison)) + ' com a carga completa' : null;
+function testNotes(move) {
+  const test = move.test ?? {};
+  return [
+    move.measured ? null : 'Dano calculado pelo valor gravado: ' + (move.measured === null ? 'este golpe ainda não foi medido no jogo.' : 'esta ação não foi medida sozinha.'),
+    test.poison ? 'Inclui ' + number(test.poison) + '% de veneno, que tira vida aos poucos e ignora a defesa.' : null,
+    test.awakening ? 'Só sai com o awakening ativo, e foi medido assim.' : null,
+    test.charge ? 'Jutsu com carga: segure ○ para encher a barra. ' + (test.charge.breaks ? (test.breaks ? 'Quebra a defesa com ou sem carga.' : 'Carregado por completo, quebra a defesa.') : test.breaks ? 'Só quebra a defesa sem carga.' : 'Não quebrou a defesa nos testes, nem carregado.') : null,
+    test.button?.[0] === 'carrega' ? 'Golpe carregado: segure ○ e solte.' : test.button?.[0] === 'contra' ? 'Só acertou com o oponente atacando.' : test.button ? 'Dano ' + (test.button[0] === 'segura' ? 'segurando' : 'apertando') + ' ○ até o fim' + (test.button[1] ? '. Com poucos toques cai para ' + percent(pctUnits(test.button[1])) : '') + '.' : null,
+    test.separate ? 'No ar, cada parte acertou em um teste diferente, porque depende da altura do alvo.' : null,
+    test.low != null ? 'Nos testes foi de ' + percent(pctUnits(test.low, test.poison)) + ' a ' + percent(moveUnits(move)) + ', conforme a distância ou o sorteio do golpe.' : null,
+  ].filter(Boolean);
+}
 const hasFlag = (action, flag) => action.flags.includes(flag);
 const flagLabel = flag => FLAG_INFO[flag]?.[0] ?? flag;
 const moveTitle = move => move.namePt ?? move.name;
@@ -232,7 +257,7 @@ function moveRow(move, index) {
       el('span', { class: 'mv-row-command' }, commandView(move.command), moveNote(move) ? el('small', { text: moveNote(move) }) : null),
       breaks.length || blocked.length || grabs.length ? el('span', { class: 'mv-chips' }, grabs.length ? throwChip(throwLabel(move)) : null, breaks.length ? breakChip(chipText('Quebra defesa', move, breaks)) : null,
         blocked.length ? kawarimiChip(chipText('Sem Kawarimi', move, blocked)) : null) : null),
-    el('span', { class: 'mv-damage' }, el('small', { text: 'Dano' }), el('strong', { text: percent(moveUnits(move)) })),
+    el('span', { class: 'mv-damage' }, el('small', { text: 'Dano' }), el('strong', { text: percent(moveUnits(move)) }), move.test?.charge ? el('small', { class: 'mv-charge', text: chargeText(move) }) : null),
     el('span', { class: 'mv-arrow', 'aria-hidden': 'true', text: '›' })));
 }
 
@@ -261,7 +286,9 @@ function renderPanel() {
         el('p', { class: 'mv-original', text: [move.namePt && move.name !== move.namePt && !move.name.startsWith('(') ? move.name : null, move.nameJp].filter(Boolean).join(' · ') }),
         el('div', { class: 'mv-row-command' }, commandView(move.command), moveNote(move) ? el('small', { text: moveNote(move) }) : null)),
       el('button', { type: 'button', class: 'mv-close', 'aria-label': 'Fechar detalhes', onclick: closePanel, text: '×' }),
-      el('div', { class: 'mv-total' }, el('strong', { text: percent(moveUnits(move)) }), el('span', { text: 'de dano na vida' }))),
+      el('div', { class: 'mv-total' }, el('strong', { text: percent(moveUnits(move)) }), el('span', { text: move.test?.charge ? 'de dano na vida, sem carga' : 'de dano na vida' })),
+      move.test?.charge ? el('div', { class: 'mv-total mv-total-charge' }, el('strong', { text: percent(pctUnits(move.test.charge.total, move.test.charge.poison)) }), el('span', { text: 'com a carga completa' })) : '',
+      ...testNotes(move).map(text => el('p', { class: 'mv-damage-note', text }))),
     tabs ? el('div', { class: 'mv-tabs', role: 'tablist', 'aria-label': 'Partes do golpe' }, tabs.map((label, index) => el('button', {
       type: 'button', role: 'tab', id: 'tab-' + index, 'aria-controls': 'tab-body', 'aria-selected': String(index === state.tab), tabindex: index === state.tab ? 0 : -1, onclick: () => select(index),
       onkeydown: event => {
@@ -280,9 +307,9 @@ function openAnm(move, stage) {
   writeUrl(true); render(); scrollTo({ top: $('.mv-bar').offsetTop });
 }
 function comboDetails(move) {
-  const units = move.stages.map(action => damageUnits(action, move.code));
+  const units = move.stages.map((_, index) => stageUnits(move, index));
   const peak = Math.max(...units, 1);
-  const hits = move.stages.reduce((total, action) => total + (action.hits ?? 0), 0);
+  const hits = moveHits(move);
   const active = data.flags.filter(flag => move.stages.some(action => hasFlag(action, flag)));
   const known = FLAG_GROUPS.flatMap(([, flags]) => flags).filter(flag => active.includes(flag));
   const where = flag => stageList(move.stages.flatMap((action, index) => hasFlag(action, flag) ? [index + 1] : []));
@@ -294,7 +321,7 @@ function comboDetails(move) {
       el('thead', {}, el('tr', {}, ['Golpe', 'Hits', 'Por hit', 'Dano'].map(text => el('th', { scope: 'col', text })))),
       el('tbody', {}, move.stages.map((action, index) => el('tr', {},
         el('th', { scope: 'row' }, String(index + 1), isThrow(move, index) ? throwChip() : null, hasFlag(action, 'Break Defense') ? breakChip() : null, noKawarimi(move, index) ? kawarimiChip() : null),
-        el('td', { text: number(action.hits) }), el('td', { text: perHit(action, move.code) }),
+        el('td', { text: hitsText(move, index) }), el('td', { text: perHit(move, index) }),
         el('td', {}, percent(units[index]), el('i', { class: 'bar', style: 'width:' + units[index] / peak * 100 + '%' }))))),
       el('tfoot', {}, el('tr', {}, el('th', { scope: 'row', text: 'Total' }), el('td', { text: number(hits) }), el('td'), el('td', { text: percent(moveUnits(move)) }))))),
     section('Ritmo', facts([
@@ -306,7 +333,7 @@ function comboDetails(move) {
     move.unlisted ? el('p', { class: 'muted', text: 'Este golpe existe no Workshop, mas não está na lista de combos conferida do projeto.' }) : null,
   ].filter(Boolean);
 }
-const perHit = (action, code) => action.hits && action.damage ? percent(damageUnits(action, code) / action.hits) : '—';
+const perHit = (move, index) => stageHits(move, index) && stageUnits(move, index) ? percent(stageUnits(move, index) / stageHits(move, index)) : '—';
 const FREED_NOTE = 'Na regra atual do Lab este golpe deixou de ser impossível.';
 function kawarimiSection(move) {
   return section('Kawarimi (jogo original)', facts([
@@ -323,8 +350,8 @@ function stageDetails(move, index) {
     el('p', { class: 'mv-callout' }, el('strong', { text: actionTitle(action) }), el('span', { class: 'muted', text: 'ação #' + move.ids[index] }), isThrow(move, index) ? throwChip(throwName(move)) : null, hasFlag(action, 'Break Defense') ? breakChip() : null, noKawarimi(move, index) ? kawarimiChip() : null,
       isThrow(move, index) ? el('span', { text: throwInfo(move, index) }) : null),
     section('Dano', facts([
-      ['Dano do golpe', percent(damageUnits(action, move.code))], ['Hits', number(action.hits)], ['Dano por hit', perHit(action, move.code)],
-      ['Valor gravado no golpe', number(action.damage * 100, 3) + '%', 'Antes do ataque do personagem e da defesa do alvo.']])),
+      ['Dano do golpe', percent(stageUnits(move, index))], ['Hits que acertam', hitsText(move, index)], ['Dano por hit', perHit(move, index), 'Média, quando os hits têm danos diferentes.'],
+      ['Valor gravado no golpe', number(action.damage * 100, 3) + '%', 'É o que o Modding Workshop mostra. Objetos, explosões e jutsus usam outro valor no jogo.']])),
     section('Acerto', facts([
       ['Primeiro acerto', action.first == null ? '—' : speedText(action.first, action.minimum) + ' (' + plural(action.first, 'quadro', 'quadros') + ')'],
       action.active != null ? ['Caixa ativa', plural(action.active, 'quadro', 'quadros')] : null,
@@ -349,15 +376,15 @@ const COLUMNS = {
   move: { label: 'Golpe', value: moveTitle, cell: row => el('button', { type: 'button', class: 'mv-link', 'data-move': row.code + ':' + row.key, onclick: () => openRow(row) }, moveTitle(row), row.parent?.stages.length > 1 ? el('small', { text: 'golpe ' + (row.parent.ids.indexOf(row.ids[0]) + 1) + ' de ' + row.parent.stages.length }) : null) },
   command: { label: 'Comando', value: row => row.command, cell: row => el('span', { class: 'mv-row-command' }, commandView(row.command), row.group === 'aereo' ? el('small', { text: 'ar' }) : null) },
   group: { label: 'Tipo', value: row => GROUPS[row.group], cell: row => GROUPS[row.group] },
-  damage: { label: 'Dano', num: true, desc: true, value: moveUnits, cell: row => el('strong', { text: percent(moveUnits(row)) }) },
+  damage: { label: 'Dano', num: true, desc: true, value: moveUnits, cell: row => row.test?.charge ? [el('strong', { text: percent(moveUnits(row)) }), el('small', { class: 'mv-charge', text: chargeText(row) })] : el('strong', { text: percent(moveUnits(row)) }) },
   breaks: { label: 'Quebra defesa', desc: true, value: row => breakStages(row).length ? 1 : 0, cell: row => breakStages(row).length ? breakChip(row.stages.length > 1 ? 'Sim, ' + stageList(breakStages(row)) : 'Sim') : el('span', { class: 'muted', text: '—' }) },
   noKaw: { label: 'Sem Kawarimi', desc: true, value: row => noKawarimiStages(row).length ? 1 : 0, cell: row => noKawarimiStages(row).length ? kawarimiChip(row.stages.length > 1 ? 'Sim, ' + stageList(noKawarimiStages(row)) : 'Sim') : el('span', { class: 'muted', text: '—' }) },
   throws: { label: 'Throw', desc: true, value: row => throwStages(row).length ? 1 : 0, cell: row => throwStages(row).length ? throwChip(throwStages(row)[0] > 1 ? 'Sim, ' + stageList(throwStages(row)) : 'Sim') : el('span', { class: 'muted', text: '—' }) },
-  perHit: { label: 'Por hit', num: true, desc: true, only: 'act', value: row => row.stages[0].hits ? moveUnits(row) / row.stages[0].hits : null, cell: row => perHit(row.stages[0], row.code) },
+  perHit: { label: 'Por hit', num: true, desc: true, only: 'act', value: row => stageHits(row, 0) ? moveUnits(row) / stageHits(row, 0) : null, cell: row => perHit(row, 0) },
   first: { label: '1º acerto', num: true, value: row => row.first, cell: row => speedText(row.first, row.stages[0].minimum) },
   active: { label: 'Ativo', num: true, desc: true, only: 'act', value: row => row.stages[0].active, cell: row => row.stages[0].active == null ? '—' : toMs(row.stages[0].active) + ' ms' },
   stages: { label: 'Golpes', num: true, desc: true, only: 'seq', value: row => row.stages.length, cell: row => row.stages.length },
-  hits: { label: 'Hits', num: true, desc: true, value: row => row.stages.reduce((total, action) => total + (action.hits ?? 0), 0), cell: row => number(COLUMNS.hits.value(row)) },
+  hits: { label: 'Hits', num: true, desc: true, value: moveHits, cell: row => number(moveHits(row)) },
   kawarimi: { label: 'Kawarimi', value: row => row.kawarimi.map(rule => data.kawarimi[rule]).join(), cell: kawarimiCell },
   contacts: { label: 'Contatos', num: true, desc: true, only: 'seq', value: row => row.contacts, cell: row => number(row.contacts) },
   window: { label: 'Janela', num: true, only: 'seq', value: row => row.window, cell: row => row.window == null ? '—' : number(row.window) + ' ms' },
@@ -464,7 +491,7 @@ async function renderAnm() {
   const frame = value => number(value, 1);
   area.replaceChildren(
     move.ids.length > 1 ? el('ol', { class: 'mv-steps' }, move.ids.map((step, index) => el('li', {}, el('button', { type: 'button', 'aria-pressed': String(index === state.stage), onclick: () => again({ stage: index, anm: 0 }) },
-      el('small', { text: 'Golpe ' + (index + 1) }), el('strong', { text: percent(damageUnits(move.stages[index], move.code)) }))))) : '',
+      el('small', { text: 'Golpe ' + (index + 1) }), el('strong', { text: percent(stageUnits(move, index)) }))))) : '',
     el('div', { class: 'mv-anm-head' }, el('h2', { text: actionTitle(action) }), el('span', { class: 'muted', text: 'ação #' + id }), hasFlag(action, 'Break Defense') ? breakChip() : null, noKawarimi(move, state.stage) ? kawarimiChip() : null, isThrow(move, state.stage) ? throwChip(throwName(move)) : null),
     ...(clips.length ? [
       el('p', { text: 'O golpe toca ' + plural(clips.length, 'animação', 'animações em sequência') + ', com ' + frame(fixed) + ' quadros' + (changing ? ' fixos e ' + plural(changing, 'trecho', 'trechos') + ' de duração variável. ' : ' no total (' + number(fixed / FPS) + ' s). ') + (action.first == null ? 'Nenhuma delas tem caixa de acerto própria.' : 'O primeiro acerto fica ativo ' + (action.first ? 'depois de ' + (action.minimum ? 'pelo menos ' : '') + plural(action.first, 'quadro', 'quadros') : 'logo no primeiro quadro') + '.') }),
@@ -526,8 +553,8 @@ async function start() {
     actions[code] = Object.fromEntries(Object.entries(list).map(([id, [name, namePt, command, damage, hits, chakraCost, flags, first, active, reaction, knockback, direction, hitStop, hitInterval, kawarimi, condition, guard, minimum]]) =>
       [id, { name, namePt, command, damage, hits, chakra: chakraCost, flags: flags.map(flag => data.flags[flag]), first, active, reaction: text(reaction), knockback, direction, hitStop, hitInterval, kawarimi, condition: text(condition), guard: text(guard), minimum }]));
   }
-  moves = data.moves.map(([code, group, namePt, name, command, ids, first, kawarimi, contacts, window, nameJp, unlisted]) =>
-    ({ code, group, namePt, name, command, ids, key: ids.join('-'), first, kawarimi, contacts, window, nameJp, unlisted, stages: ids.map(id => actions[code][id]) }));
+  moves = data.moves.map(([code, group, namePt, name, command, ids, first, kawarimi, contacts, window, nameJp, unlisted, measured, test]) =>
+    ({ code, group, namePt, name, command, ids, key: ids.join('-'), first, kawarimi, contacts, window, nameJp, unlisted, measured, test, stages: ids.map(id => actions[code][id]) }));
   // As etapas iniciais só têm o nome em inglês; quando é o mesmo golpe, usam o nome em português da sequência.
   for (const move of moves) for (const action of move.stages) if (action.name === move.name) action.namePt ??= move.namePt;
   const seen = new Set();
@@ -535,7 +562,7 @@ async function start() {
     move.ids.forEach((id, index) => {
       if (seen.has(move.code + id)) return;
       seen.add(move.code + id);
-      individual.push({ ...singleMove(move.code, id), group: move.group, nameJp: null, command: move.stages[index].command + (move.group === 'aereo' ? ' (ar)' : ''), kawarimi: [move.kawarimi[index]], parent: move });
+      individual.push({ ...singleMove(move.code, id), group: move.group, nameJp: null, command: move.stages[index].command + (move.group === 'aereo' ? ' (ar)' : ''), kawarimi: [move.kawarimi[index]], measured: move.measured && [move.measured[index]], test: move.stages.length > 1 ? move.test?.awakening ? { awakening: true } : null : move.test, parent: move });
     });
   }
   for (const code of Object.keys(actions)) for (const [id, action] of Object.entries(actions[code])) if (action.condition === 'Extra-Hit' && !seen.has(code + id)) individual.push(singleMove(code, Number(id)));

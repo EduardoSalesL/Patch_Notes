@@ -2,6 +2,7 @@
 
 Fontes:
 - data/movesets/*.json deste site (Workshop PAL): dano, hits, flags e parâmetros de cada golpe;
+- data/danos-medidos.json: hits que acertam e dano real de cada sequência, medidos no modo treino;
 - base gold/silver do NarutimateAccel2Lab (branch dados/base-sql-notebook, a mesma origem de
   dados_combos_personagens.csv): sequências, comandos, Kawarimi, nomes em português e quadros.
 
@@ -165,6 +166,11 @@ def main():
         return l[0], ordem_grupo.index(l[1]), not l[4].startswith('←') if l[1] == 'aereo' else 0, ordem_dir.get(d[-1], 9) if d else 9, l[5]
     linhas.sort(key=ordem)
 
+    # dano medido no jogo: [[hits, % da vida contra defesa 100] por golpe] e as observações do teste (campo fields)
+    medidos = json.loads((SITE / 'data' / 'danos-medidos.json').read_text('utf-8'))['moves']
+    for l in linhas:
+        l += [None] * (12 - len(l)) + (medidos.get(l[0], {}).get('-'.join(map(str, l[5]))) or [None, None])
+
     # golpes impossíveis no jogo original que a regra atual do Lab liberou (estudo do Kawarimi)
     liberados = {}
     for g in json.loads((SITE / 'data' / 'kawarimi-estudo.json').read_text('utf-8'))['golpes']:
@@ -182,7 +188,7 @@ def main():
     gravar('golpes.json', dict(
         schema='naruto-lab.golpes', source='Workshop PAL · base gold 61c72b1 (NarutimateAccel2Lab)',
         characters=personagens, flags=flags, texts=textos, kawarimi=REGRAS, kawarimi_freed=liberados, throws=arremessos,
-        move_fields=['code', 'group', 'name_pt', 'name', 'command', 'actions', 'first_hit_frames', 'kawarimi', 'contacts', 'window_ms', 'name_jp', 'unlisted'],
+        move_fields=['code', 'group', 'name_pt', 'name', 'command', 'actions', 'first_hit_frames', 'kawarimi', 'contacts', 'window_ms', 'name_jp', 'unlisted', 'measured', 'test'],
         action_fields=['name', 'name_pt', 'command', 'damage', 'hits', 'chakra', 'flags', 'first_hit_frames', 'active_frames',
                        'hit_reaction', 'knockback', 'knockback_direction', 'hit_stop', 'hit_interval', 'kawarimi', 'condition', 'guard_reaction', 'first_hit_is_minimum'],
         moves=linhas, actions=saida_acoes))
