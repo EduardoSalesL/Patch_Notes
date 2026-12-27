@@ -103,5 +103,3 @@
  .kw-table td,.kw-table th{padding-right:8px;font-size:13px}
  .kw-bar{grid-template-columns:92px minmax(0,1fr);gap:8px}
 }
-.kw-o{display:inline-block;width:.78em;height:.78em;border:.13em solid currentColor;border-radius:50%;margin-inline:.09em;vertical-align:-.04em;font-size:inherit;overflow:hidden;text-indent:2em;white-space:nowrap}
-.kw-a{font-family:"Segoe UI Symbol",Arial,sans-serif;font-weight:700}

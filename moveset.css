@@ -72,9 +72,6 @@
 .mv-r1 .mv-damage { white-space: nowrap; }
 .mv-damage strong.is-text { font-size: 17px; color: var(--muted); }
 .mv-r1-text { grid-column: 2 / -1; display: grid; gap: 6px; justify-items: start; }
-.cmd .shoulder { width: 34px; height: 22px; }
-.shoulder rect { fill: #33353a; stroke: #6b6e78; }
-.shoulder text { fill: #fff; font: 700 11px Inter, sans-serif; }
 .mv-row:hover { background: var(--panel); }
 .mv-row[aria-expanded=true] { background: #3a251b; box-shadow: inset 3px 0 var(--accent); }
 .mv-index { color: var(--accent); font-size: 13px; font-weight: 700; align-self: start; padding-top: 2px; }
@@ -88,14 +85,6 @@
 .mv-arrow { color: var(--accent); font-size: 24px; line-height: 1; transition: transform .16s; }
 .mv-row[aria-expanded=true] .mv-arrow { transform: translateX(3px); }
 
-.cmd { display: inline-flex; align-items: center; gap: 3px; }
-.cmd svg { width: 21px; height: 21px; flex: none; }
-.cmd b { color: #c3c5ce; padding: 0 2px; }
-.pad path { fill: #565a64; }
-.pad .on { fill: #ff3b30; }
-.face .base { fill: #32353c; stroke: #6a6e79; stroke-width: 1; }
-.face :not(.base) { fill: none; stroke-width: 2; stroke: #ff6a5e; }
-.f1 :not(.base) { stroke: #43d6a2; } .f2 :not(.base) { stroke: #f29bda; } .f3 :not(.base) { stroke: #8dbbff; }
 .chip { display: inline-block; padding: 1px 8px; border-radius: 5px; background: #33353a; color: #e3e4e8; font-size: 12px; font-weight: 650; line-height: 19px; white-space: nowrap; }
 .chip-break { background: var(--break); color: #241a02; }
 .chip-kaw { background: var(--kaw); color: #1a1033; }
@@ -267,3 +256,4 @@
   #table .mv-who img { display: none; }
   #table td:first-child .mv-who { white-space: normal; max-width: 108px; gap: 3px; flex-wrap: wrap; }
 }
+.mv-table :is(.pad, .mv-row-command) { flex-wrap: nowrap; }

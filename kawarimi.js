@@ -1,7 +1,6 @@
 (() => {
   const $ = id => document.getElementById(id);
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const cmd = v => esc(v).replace(/○/g, '<span class="kw-o">○</span>').replace(/[←↑→↓]/g, '<span class="kw-a">$&</span>');
   const pct = (v, d = 1) => v.toLocaleString('pt-BR', {minimumFractionDigits: d, maximumFractionDigits: d}) + '%';
 
   /* Simulador: 1 − (1 − chance por contato)^contatos, como no estudo da janela. */
@@ -17,7 +16,7 @@
   const MOMENTS = ['2 antes', '1 antes', 'contato', '1 depois', '2 depois'];
   let rule = 'n';
   $('types').innerHTML = Object.entries(RULES).map(([k, r]) => `<label><input type="radio" name="rule" value="${k}"${k === rule ? ' checked' : ''}><span>${r.name}</span></label>`).join('');
-  $('presets').innerHTML = PRESETS.map(([name], i) => `<button type="button" data-i="${i}">${cmd(name)}</button>`).join('');
+  $('presets').innerHTML = PRESETS.map(([name], i) => `<button type="button" data-i="${i}">${esc(name)}</button>`).join('');
   function simulate() {
     const r = RULES[rule], hits = Number($('hits').value);
     $('hits-out').textContent = hits;
@@ -53,7 +52,7 @@
 
     const krw = golpes.filter(r => r.c === 'KRW' && /^○○○ [←↑→↓]/.test(r.g || ''));
     const max = Math.max(...krw.map(r => r.s1));
-    $('krw').innerHTML = krw.map(r => `<div class="kw-bar"><span>${cmd(r.g)}</span><div>${[['was', r.s0], ['now', r.s1]].map(([c, v]) => `<div class="${c}"><i style="width:${(82 * v / max).toFixed(1)}%"></i>${pct(v)}</div>`).join('')}</div></div>`).join('');
+    $('krw').innerHTML = krw.map(r => `<div class="kw-bar"><span>${esc(r.g)}</span><div>${[['was', r.s0], ['now', r.s1]].map(([c, v]) => `<div class="${c}"><i style="width:${(82 * v / max).toFixed(1)}%"></i>${pct(v)}</div>`).join('')}</div></div>`).join('');
 
     const both = golpes.filter(r => !same(r) && delta(r) != null);
     const up = both.filter(r => delta(r) > 0).length, down = both.filter(r => delta(r) < 0).length;
@@ -78,7 +77,7 @@
       if (r.s1 == null) return `<small>original ${pct(r.s0)}</small><small>atual sem conta</small>`;
       return `<b>${pct(r.s1)}</b><small>${r.s0 == null ? 'original sem conta' : same(r) ? 'sem mudança' : 'antes ' + pct(r.s0)}</small>`;
     };
-    const row = r => `<details class="kw-move"><summary><img class="avatar" src="assets/portraits/${esc(r.c)}.png" alt="" width="46" height="46" loading="lazy"><span class="kw-name"><strong>${esc(r.p)}</strong><small>${cmd(move(r))}</small></span><span class="kw-rules">${r.n.map(tag).join('')}</span><span class="kw-dmg">${damage(r)}</span></summary><div class="kw-body"><table class="kw-table"><thead><tr><th>Parte</th><th>Ação</th><th>Original</th><th>Regra atual</th></tr></thead><tbody>${r.a.map((a, i) => `<tr><td>${i + 1}ª</td><td>ACT ${a}</td><td>${esc(regras[r.b[i]])}</td><td${r.b[i] !== r.n[i] ? ' class="changed"' : ''}>${esc(regras[r.n[i]])}</td></tr>`).join('')}</tbody></table>${r.d != null ? `<p>Dano no papel: ${pct(r.d)} da vida</p>` : ''}${r.k != null ? `<p>Contatos medidos no jogo original: ${r.k}</p>` : ''}</div></details>`;
+    const row = r => `<details class="kw-move"><summary><img class="avatar" src="assets/portraits/${esc(r.c)}.png" alt="" width="46" height="46" loading="lazy"><span class="kw-name"><strong>${esc(r.p)}</strong><small>${esc(move(r))}</small></span><span class="kw-rules">${r.n.map(tag).join('')}</span><span class="kw-dmg">${damage(r)}</span></summary><div class="kw-body"><table class="kw-table"><thead><tr><th>Parte</th><th>Ação</th><th>Original</th><th>Regra atual</th></tr></thead><tbody>${r.a.map((a, i) => `<tr><td>${i + 1}ª</td><td>ACT ${a}</td><td>${esc(regras[r.b[i]])}</td><td${r.b[i] !== r.n[i] ? ' class="changed"' : ''}>${esc(regras[r.n[i]])}</td></tr>`).join('')}</tbody></table>${r.d != null ? `<p>Dano no papel: ${pct(r.d)} da vida</p>` : ''}${r.k != null ? `<p>Contatos medidos no jogo original: ${r.k}</p>` : ''}</div></details>`;
 
     let list = [], shown = 0;
     function next() {

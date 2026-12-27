@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="kawarimi.css">
 <script src="site.js" defer></script>
+<script src="controle.js" defer></script>
 <script src="kawarimi.js" defer></script>
 </head>
 <body id="top">
@@ -36,12 +37,12 @@
       <div class="kw-presets"><span>Exemplos do jogo original</span><div id="presets"></div></div>
     </div>
     <div class="kw-result">
-      <h3 id="strip-title">Quando apertar L2 ou R2</h3>
+      <h3 id="strip-title" data-pad>Quando apertar L2 ou R2</h3>
       <ol class="kw-strip" id="strip"></ol>
       <p class="kw-explain" id="explain"></p>
       <dl class="kw-odds" aria-live="polite">
         <div><dt>Quem acerta o tempo de todos os contatos escapa</dt><dd id="odd-perfect"></dd></div>
-        <div><dt>Quem amassa L2 e R2 escapa</dt><dd id="odd-mash"></dd></div>
+        <div><dt data-pad>Quem amassa L2 e R2 escapa</dt><dd id="odd-mash"></dd></div>
       </dl>
       <p class="kw-fine">Chance de escapar em pelo menos um contato. É conta do estudo, com contatos independentes. “Amassar” é apertar um botão novo a cada 3 leituras do controle, ou 10 por segundo.</p>
     </div>
@@ -63,9 +64,9 @@
     <div class="extended">
       <p>O adversário apertou o botão na leitura exata do contato, e o teste guardou o valor aleatório daquele momento.</p>
       <table class="kw-table"><thead><tr><th>Golpe</th><th>Regra</th><th>Esperado</th><th>Escapou</th></tr></thead><tbody>
-      <tr><td>Haku <span class="kw-o">○</span></td><td>1 em 3</td><td>33%</td><td>25 de 60 (42%)</td></tr>
-      <tr><td>TS Temari <span class="kw-a">→</span>+<span class="kw-o">○</span>, só no 1º contato</td><td>1 em 5</td><td>20%</td><td>9 de 60 (15%)</td></tr>
-      <tr><td>TS Temari <span class="kw-a">→</span>+<span class="kw-o">○</span>, nos 5 contatos</td><td>1 em 5</td><td>67%</td><td>38 de 60 (63%)</td></tr></tbody></table>
+      <tr><td>Haku ○</td><td>1 em 3</td><td>33%</td><td>25 de 60 (42%)</td></tr>
+      <tr><td>TS Temari →+○, só no 1º contato</td><td>1 em 5</td><td>20%</td><td>9 de 60 (15%)</td></tr>
+      <tr><td>TS Temari →+○, nos 5 contatos</td><td>1 em 5</td><td>67%</td><td>38 de 60 (63%)</td></tr></tbody></table>
       <p>O valor da memória explicou o primeiro contato nos 180 testes acima. Depois, explicou 270 de 270 resultados na Kurenai e 180 de 180 na Anko.</p>
     </div></details>
   <details class="entry"><summary><span><strong>Apertar cedo, segurar ou amassar</strong><span class="brief">Um aperto novo vale. Segurar a defesa por cerca de meio segundo bloqueia o Kawarimi.</span></span></summary>
@@ -73,7 +74,7 @@
       <li>Uma leitura cedo demais, no golpe normal, vira defesa. Isso ainda protege, menos contra agarrão ou quebra de defesa.</li>
       <li>Com a defesa segurada por 15 leituras, o Kawarimi saiu em 5 de 5 testes. Com 16 e 17, não saiu em nenhum dos 2.</li>
       <li>É preciso ter pelo menos 1 de Chakra.</li>
-      <li>Amassando, o adversário escapou do <span class="kw-a">↑</span>+<span class="kw-o">○</span> do PTS Naruto em 15 de 45 testes (33%), igual à conta.</li>
+      <li>Amassando, o adversário escapou do ↑+○ do PTS Naruto em 15 de 45 testes (33%), igual à conta.</li>
       <li>A duração do golpe não aumenta a janela. O número de contatos aumenta as chances.</li>
     </ul></div></details>
 </section>
@@ -89,8 +90,8 @@
   <p class="kw-fine">Os valores do gráfico são conta. No teste em treino, com o botão em ritmo fixo, o 1 em 3 no meio também aumentou o dano médio: de 1,2 para 2,7%, de 1,2 para 3,2%, de 4,6 para 5,5% e de 3,0 para 3,7%. Nesse teste, o ponto de partida já tinha as janelas 2x trocadas por normais.</p>
   <div class="site-note"><strong>A mudança não favorece todo golpe.</strong> <span id="balance"></span></div>
   <details class="entry"><summary><span><strong>Por que o primeiro golpe pesa tanto</strong><span class="brief">Escapar no primeiro contato cancela o resto do combo.</span></span></summary>
-    <div class="extended"><p>Nos combos que começam com <span class="kw-o">○</span><span class="kw-o">○</span>, o dano no papel fica perto de 11%. Contra quem amassa, a conta do estudo dá em média:</p>
-    <table class="kw-table"><thead><tr><th>Primeiro <span class="kw-o">○</span></th><th>Dano que passa</th></tr></thead><tbody><tr><td>Janela 2x</td><td>1,4%</td></tr><tr><td>Normal</td><td>4,1%</td></tr><tr><td>1 em 3</td><td>4,7%</td></tr></tbody></table>
+    <div class="extended"><p>Nos combos que começam com ○○, o dano no papel fica perto de 11%. Contra quem amassa, a conta do estudo dá em média:</p>
+    <table class="kw-table"><thead><tr><th>Primeiro ○</th><th>Dano que passa</th></tr></thead><tbody><tr><td>Janela 2x</td><td>1,4%</td></tr><tr><td>Normal</td><td>4,1%</td></tr><tr><td>1 em 3</td><td>4,7%</td></tr></tbody></table>
     <p>Dos 73 combos com mais de 8 contatos, 4% chegam ao fim.</p></div></details>
   <details class="entry"><summary><span><strong>Como a regra chegou à versão atual</strong><span class="brief">Começou na Kurenai e na Anko e hoje cobre 74 personagens e formas.</span></span></summary>
     <div class="extended"><ul>
@@ -109,7 +110,7 @@
       <li>Os sorteios de 1 em 3 e 1 em 5, previstos pelo valor da memória.</li>
       <li>As mudanças da Kurenai e da Anko, em treino.</li>
       <li>Os 653 valores da regra atual, carregados na luta em 74 personagens e formas (Marcus, 22/12).</li>
-      <li>No 2º <span class="kw-o">○</span> do Itachi, o rival escapou 12 de 23 vezes no normal e 5 de 51 em 1 em 3. O teste mostra a direção, não a chance exata (Marcus).</li>
+      <li>No 2º ○ do Itachi, o rival escapou 12 de 23 vezes no normal e 5 de 51 em 1 em 3. O teste mostra a direção, não a chance exata (Marcus).</li>
     </ul></div>
     <div><h3>Conta ou hipótese</h3><ul>
       <li>O dano que passa em cada combo é conta sobre os contatos medidos.</li>

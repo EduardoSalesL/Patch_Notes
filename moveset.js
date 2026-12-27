@@ -99,18 +99,9 @@ function actionTitle(action) {
 }
 
 // ---------- comandos
-const ARMS = { '↑': 'M8 1h6v7l-3 3-3-3z', '→': 'M21 8v6h-7l-3-3 3-3z', '↓': 'M8 21h6v-7l-3-3-3 3z', '←': 'M1 8v6h7l3-3-3-3z' };
-const FACES = { '○': '<circle cx="11" cy="11" r="4.6"/>', '△': '<path d="M11 6.2l5 8.6H6z"/>', '□': '<path d="M7 7h8v8H7z"/>', '×': '<path d="M7 7l8 8M15 7l-8 8"/>' };
-const WORDS = { '↑': 'cima', '→': 'frente', '↓': 'baixo', '←': 'trás', '○': 'círculo', '△': 'triângulo', '□': 'quadrado', '×': 'xis', '+': 'mais' };
 function commandView(command) {
   const keys = command.replace(/ \(.*\)/, '');
-  const view = el('span', { class: 'cmd', role: 'img', 'aria-label': 'Comando: ' + ([...keys].map(key => WORDS[key]).filter(Boolean).join(' ') || 'sem comando') });
-  if (!keys) return el('span', { class: 'muted', text: 'Sem comando' });
-  view.innerHTML = [...keys].map(key => ARMS[key]
-    ? '<svg viewBox="0 0 22 22" class="pad">' + Object.entries(ARMS).map(([arm, path]) => `<path d="${path}"${arm === key ? ' class="on"' : ''}/>`).join('') + '</svg>'
-    : FACES[key] ? `<svg viewBox="0 0 22 22" class="face f${Object.keys(FACES).indexOf(key)}"><circle class="base" cx="11" cy="11" r="10"/>${FACES[key]}</svg>`
-      : key === '+' ? '<b>+</b>' : '').join('');
-  return view;
+  return keys ? LabPad.view(keys) : el('span', { class: 'muted', text: 'Sem comando' });
 }
 function moveNote(move) {
   if (move.group === 'jutsu') return 'Consome chakra' + (chakra(move) ? ' (' + number(chakra(move)) + ')' : '');
@@ -249,20 +240,17 @@ function renderCharacter() {
   }).filter(Boolean), ...r1Group(index + 1));
 }
 // O R1 com a aura ligada só existe no mod, então o dano dele não é o do jogo original.
-const R1_BUTTON = '<svg viewBox="0 0 34 22" class="shoulder"><rect x="1" y="2" width="32" height="18" rx="6"/><text x="17" y="15.5" text-anchor="middle">R1</text></svg>';
 function r1Group(index) {
   const { r1 } = LabMod.profile(state.code);
   if (!r1 || r1.review) return [];
   const { move: own, original } = r1, damage = LabMod.r1Damage(r1);
   const base = original && moves.find(move => move.code === original.code && move.key === original.key);
   const units = base ? base.stages.slice(0, original.stages).reduce((total, _, at) => total + stageUnits(base, at), 0) : 0;
-  const button = el('span', { class: 'cmd', role: 'img', 'aria-label': 'Comando: R1' });
-  button.innerHTML = R1_BUTTON;
   const owner = code => code === state.code ? '' : ' de ' + byCode[code].name + (byCode[code].form === 'Base' ? '' : ' LVL 2');
   return [el('section', { class: 'mv-group mv-group-r1' }, el('h3', { text: 'R1 no Awakening' }), el('p', { class: 'muted', text: 'Só existe no mod.' }),
     el('div', { class: 'mv-r1' }, el('span', { class: 'mv-index', text: index }),
       el('div', { class: 'mv-row-main' }, el('span', { class: 'mv-name', text: r1.name ?? actionTitle(actions[own.code][own.act]) }),
-        el('span', { class: 'mv-row-command' }, button, el('small', { text: 'Com a aura ligada' + (r1.uses ? ' · ' + plural(r1.uses, 'uso', 'usos') + ' por aura' : '') })),
+        el('span', { class: 'mv-row-command' }, LabPad.view('R1'), el('small', { text: 'Com a aura ligada' + (r1.uses ? ' · ' + plural(r1.uses, 'uso', 'usos') + ' por aura' : '') })),
         el('span', { class: 'mv-chips' }, LabMod.chip('aura', r1.type))),
       el('span', { class: 'mv-damage' }, el('small', { text: r1.damage && !r1.damage.none ? 'Dano no mod' : 'Dano' }), el('strong', { class: damage.short ? 'is-text' : null, text: damage.text })),
       el('div', { class: 'mv-r1-text' }, el('p', { text: r1.text }),

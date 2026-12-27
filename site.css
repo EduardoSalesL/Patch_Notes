@@ -292,3 +292,11 @@ body .site-intro p,.site-panel>p,.rules p,.site-note,.lab-aura-summary>p{margin:
  .cover-version{max-width:164px}.cover-version span:first-of-type{display:none}.cover-version .short-date{display:inline}
 }
 @media(min-width:1100px){.speed{mask-image:linear-gradient(to right,transparent,black 12% 86%,transparent)}}
+
+/* botões do controle (controle.js) */
+.pad{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 7px;vertical-align:middle;--key:28px}
+.pad>span{display:inline-flex;align-items:center;gap:3px}
+.pad img{display:block;flex:none;max-width:none;border-radius:0;background:none;width:var(--key);height:var(--key)}
+.pad b{color:var(--muted);font-size:.85em;font-weight:600}
+.pad-text{--key:1.6em;gap:2px 3px;margin:-.2em .12em;vertical-align:-.42em}
+.pad-text>span{gap:1px}

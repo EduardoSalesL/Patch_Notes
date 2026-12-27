@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="itens.css">
 <link rel="icon" href="assets/mark.svg">
 <script src="site.js" defer></script>
+<script src="controle.js" defer></script>
 </head>
 <body id="top">
 <header class="site-header"></header>
@@ -33,7 +34,7 @@
   <p id="status" class="mv-status" role="status">Carregando itens…</p>
 
   <section id="view-itens" hidden aria-label="Itens da fase">
-    <p class="it-how"><span class="it-keys"><img src="assets/botoes/l1.png" alt="L1" width="60" height="34"> + <img src="assets/botoes/quadrado.png" alt="□" width="48" height="48"></span><span>usa o item guardado. Cabem 3 tipos, com até 9 unidades de cada. Os outros fazem efeito assim que você pega.</span></p>
+    <p class="it-how"><span class="it-keys" data-pad>L1+□</span><span>usa o item guardado. Cabem 3 tipos, com até 9 unidades de cada. Os outros fazem efeito assim que você pega.</span></p>
     <div id="groups" class="mv-groups"></div>
   </section>
 
@@ -58,7 +59,7 @@
   </section>
 
   <section id="view-quadrado" hidden aria-label="Projétil do botão □ por personagem">
-    <p class="it-how"><span class="it-keys"><img src="assets/botoes/quadrado.png" alt="□" width="48" height="48"></span><span>arremessa o projétil do personagem, sem limite de uso. Cada projétil acerta uma vez, e correndo a maioria joga um a mais.</span></p>
+    <p class="it-how"><span class="it-keys" data-pad>□</span><span>arremessa o projétil do personagem, sem limite de uso. Cada projétil acerta uma vez, e correndo a maioria joga um a mais.</span></p>
     <div class="mv-presets" id="q-presets" role="group" aria-label="Personagens mostrados"></div>
     <div class="mv-filters it-filters"><label>Buscar<input id="q-search" type="search" placeholder="Personagem, código ou projétil" autocomplete="off"></label></div>
     <p id="q-count" class="mv-status" role="status"></p>

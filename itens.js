@@ -127,7 +127,7 @@ function sections(item) {
     hits.length ? section('Dano', facts(hits)) : null,
     item.efeitos.length ? section('Efeitos', facts(item.efeitos.map(effect => [el('strong', { class: effects[effect.id].bom ? 'it-good' : 'it-bad', text: effects[effect.id].nome }), seconds(ticksOf(item, effect)), effectNote(item, effect)]))) : null,
     item.resultados ? section('Resultados do sorteio', facts(item.resultados.map(([chance, text]) => [text, chance + '%']))) : null,
-    section('Uso', facts([['Como usar', item.uso === 'bolsa' ? el('span', { class: 'it-keys' }, el('img', { src: 'assets/botoes/l1.png', alt: 'L1', width: 30, height: 17 }), '+', el('img', { src: 'assets/botoes/quadrado.png', alt: '□', width: 24, height: 24 })) : 'Ao pegar'],
+    section('Uso', facts([['Como usar', item.uso === 'bolsa' ? LabPad.view('L1+□') : 'Ao pegar'],
       ['Drop rate no jogo base', item.drop ? life(item.drop) : 'Não sai no sorteio', item.drop ? oneIn(item.drop).replace('em', 'em cada') + (item.personagens ? ' itens do cenário, ' + (swap ? 'pela bolsa ou pelo item trocado' : 'só pela bolsa') : ' itens do cenário') : null],
       swap ? ['Aparece no lugar de', swap.nome, 'Ao pegar esse item, o personagem recebe o especial'] : null, ['ID no jogo', item.id]].filter(Boolean)),
       item.detalhes.length ? el('ul', { class: 'it-details' }, item.detalhes.map(text => el('li', { text }))) : null),
