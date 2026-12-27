@@ -7,6 +7,7 @@
   <title>Moveset · Naruto Lab</title>
   <link rel="stylesheet" href="site.css">
   <link rel="stylesheet" href="moveset.css">
+  <link rel="stylesheet" href="mudancas.css">
 <link rel="icon" href="assets/mark.svg">
 <script src="site.js" defer></script>
 <link rel="stylesheet" href="profiles.css">
@@ -15,7 +16,7 @@
 <header class="site-header"></header>
 
 <main class="mv">
-  <div class="site-intro"><h1>Moveset</h1><p>Combos, Jutsus e dano dos 74 personagens e formas. Clique em um golpe para ver os detalhes.</p></div>
+  <div class="site-intro"><h1>Moveset</h1><p>Combos, Jutsus e dano dos 74 personagens e formas. Clique em um golpe para ver os detalhes. O dano é o do jogo original; as etiquetas mostram o que o mod mudou.</p></div>
 
   <div class="mv-bar">
     <nav class="mv-views" aria-label="Telas do moveset">
@@ -35,6 +36,7 @@
       <div id="roster" class="mv-portraits" role="group" aria-label="Personagens"></div>
     </div>
     <div id="hero" class="mv-hero"></div>
+    <div id="mod"></div>
     <div id="workspace" class="mv-workspace">
       <div id="groups" class="mv-groups"></div>
     </div>
@@ -49,7 +51,7 @@
       <label>Forma<select id="f-form"><option value="">Todas</option><option>Base</option><option>LVL 2</option></select></label>
       <label>Tipo<select id="f-group"><option value="">Todos</option></select></label>
       <label>Kawarimi<select id="f-kaw"><option value="">Todas as regras</option></select></label>
-      <div class="mv-checks"><label class="mv-check"><input id="f-break" type="checkbox"> Só quebra defesa</label><label class="mv-check"><input id="f-nokaw" type="checkbox"> Só sem Kawarimi</label><label class="mv-check"><input id="f-throw" type="checkbox"> Só Throw</label></div>
+      <div class="mv-checks"><label class="mv-check"><input id="f-break" type="checkbox"> Só quebra defesa</label><label class="mv-check"><input id="f-nokaw" type="checkbox"> Só sem Kawarimi</label><label class="mv-check"><input id="f-throw" type="checkbox"> Só Throw</label><label class="mv-check"><input id="f-mod" type="checkbox"> Só modificados no mod</label><label class="mv-check"><input id="f-aura" type="checkbox"> Só com efeito no Awakening</label></div>
       <button type="button" id="f-clear" class="secondary">Limpar</button>
     </div>
     <p id="table-status" class="mv-status" role="status"></p>
@@ -61,6 +63,7 @@
         <div><dt>1º acerto</dt><dd>Tempo entre o início do golpe e a primeira caixa de acerto ativa. Quanto menor, mais rápido. Fica vazio quando o golpe não tem caixa própria, como em projéteis.</dd></div>
         <div><dt>Sem Kawarimi</dt><dd>Golpes que o Kawarimi não evita em nenhum momento, pela regra do jogo original. Janela curta e sorteio não contam, porque ainda podem ser evitados.</dd></div>
         <div><dt>Throw</dt><dd>Golpes que agarram o oponente (arremesso), pelo campo de Throw do jogo. O painel de cada golpe diz se ele pega quem está defendendo.</dd></div>
+        <div><dt>No mod</dt><dd>O que mudou neste golpe em relação ao jogo original. A etiqueta verde vale sempre; a rosa, só com o Awakening ligado. O painel do golpe mostra o original e o mod lado a lado, com o Kawarimi.</dd></div>
         <div><dt>Contatos</dt><dd>Quantas vezes a sequência encostou no alvo parado, na medição em jogo. Cada contato é uma nova chance de Kawarimi.</dd></div>
         <div><dt>Janela</dt><dd>Tempo somado em que apertar L2 ou R2 serve para o Kawarimi. Vazio quer dizer não medido.</dd></div>
       </dl>
@@ -79,6 +82,7 @@
   <aside id="panel" class="mv-panel" hidden aria-labelledby="panel-title" tabindex="-1"></aside>
 </main>
 <script src="roster.js" defer></script>
+<script src="mudancas.js" defer></script>
 <script src="moveset.js" defer></script>
 </body>
 </html>

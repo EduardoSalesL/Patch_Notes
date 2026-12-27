@@ -101,17 +101,18 @@ summary{cursor:pointer;color:var(--teal)}
 <script src="site.js" defer></script>
 <link rel="stylesheet" href="moveset.css">
 <link rel="stylesheet" href="profiles.css">
+<link rel="stylesheet" href="mudancas.css">
 </head>
 <body id="top">
 <header class="site-header"></header>
 <main>
-<div class="site-intro"><h1>Awakening</h1><p>Escolha um personagem para consultar o custo, a duração e os efeitos da aura na regra de 19/12.</p></div><span id="recordCount" hidden></span>
+<div class="site-intro"><h1>Awakening</h1><p>Escolha um personagem para comparar a aura do jogo original com a do mod: custo, duração, atributos e R1.</p></div><span id="recordCount" hidden></span>
 <section class="mv-roster" aria-label="Selecionar personagem">
   <div class="mv-tools"><div class="mv-field"><input id="profileSearch" type="search" placeholder="Buscar nome, código ou ID" aria-label="Buscar personagem" autocomplete="off"></div></div>
   <div id="roster" class="mv-portraits" role="group" aria-label="Personagens"></div>
   <select id="profileSelect" hidden></select>
 </section>
-<section class="lab-aura-summary" id="current-awakening" aria-live="polite"><h2>Regra geral atual · 19/12/2026</h2><p>Carregando custos e duração...</p></section><div class="site-note"><strong>Jogo original</strong> · As tabelas abaixo mostram os valores do ELF japonês antes dos ajustes do patch.</div><nav class="tabs" role="tablist" aria-label="Visualização">
+<section class="lab-aura-summary" id="current-awakening" aria-live="polite"><h2>Original × mod · 26/12/2026</h2><p>Carregando custos e duração...</p></section><div class="site-note"><strong>Jogo original</strong> · As tabelas abaixo mostram os valores do ELF japonês antes dos ajustes do patch.</div><nav class="tabs" role="tablist" aria-label="Visualização">
   <button class="tab" role="tab" id="tab-calc" aria-selected="true" aria-controls="calcView">Comparar atributos</button>
   <button class="tab" role="tab" id="tab-tech" aria-selected="false" aria-controls="techView">Dados técnicos</button>
 </nav>
@@ -185,6 +186,7 @@ document.dispatchEvent(new Event('lab-awakening-ready'));
     console.error('Falha no catálogo de Awakening:',error);
   });
 </script>
+<script src="mudancas.js"></script>
 <script src="awakening-current.js"></script>
 </body>
 </html>

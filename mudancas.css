@@ -1,0 +1,43 @@
+/* Original × mod: etiquetas, tabelas comparativas e o bloco do personagem no Moveset. */
+:root { --mod: #7fe0a0; --aura: #ff9fb2; }
+.chip { display: inline-block; padding: 1px 8px; border-radius: 5px; background: #33353a; color: #e3e4e8; font-size: 12px; font-weight: 650; line-height: 19px; }
+.chip-mod { background: var(--mod); color: #08250f; }
+.chip-aura { background: var(--aura); color: #35060f; }
+.chip-off { background: #33353a; color: #b9bcc6; }
+.mod-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.mod-table caption { text-align: left; font: 700 20px/1.2 Barlow, sans-serif; padding-bottom: 8px; }
+.mod-table th, .mod-table td { padding: 7px 8px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); overflow-wrap: break-word; }
+.mod-table thead th { color: var(--muted); font-size: 13px; font-weight: 600; }
+.mod-table tbody th { font-weight: 500; color: #cfd1d8; width: 36%; }
+.mod-table .mod-old { color: var(--muted); width: 32%; }
+.mod-table .mod-new { color: var(--mod); font-weight: 650; }
+.mod-table tbody td:last-child:not(.mod-new) { color: var(--muted); }
+
+.mod-box { margin: 0 0 28px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+.mod-box > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 14px 18px; cursor: pointer; list-style: none; }
+.mod-box > summary::-webkit-details-marker { display: none; }
+.mod-box > summary::before { content: '›'; color: var(--accent); font-size: 24px; line-height: 1; transition: transform .16s; }
+.mod-box[open] > summary::before { transform: rotate(90deg); }
+.mod-box > summary h3 { font: 700 23px/1.1 Barlow, sans-serif; }
+.mod-box > summary span { color: var(--muted); font-size: 14px; }
+.mod-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 32px; padding: 6px 18px 20px; align-items: start; }
+.mod-body > div { display: grid; gap: 22px; min-width: 0; }
+.mod-body h4 { font: 700 20px/1.2 Barlow, sans-serif; margin: 0 0 8px; }
+.mod-r1 { border-left: 3px solid var(--aura); padding-left: 14px; }
+.mod-r1 p + p { margin-top: 6px; }
+.mod-r1 .muted { font-size: 14px; }
+.mod-list { list-style: none; margin: 0; padding: 0; }
+.mod-list li { border-bottom: 1px solid var(--line); }
+.mod-list button { width: 100%; display: grid; gap: 5px; padding: 10px 6px; text-align: left; background: none; border: 0; }
+.mod-list button:hover { background: var(--panel-soft); }
+.mod-list .mod-head { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 10px; }
+.mod-list .mod-was { color: var(--muted); font-size: 14px; }
+.mod-list .mod-now { color: var(--mod); font-size: 14px; font-weight: 600; }
+.mod-more summary { cursor: pointer; padding: 8px 0; font-weight: 600; }
+.mod-more li { margin: 6px 0; }
+.mod-more ul { margin: 0; padding-left: 20px; color: #cfd1d8; }
+.is-open .mod-table { font-size: 14px; }
+@media (max-width: 900px) { .mod-body { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 455px) { .mod-body { padding-inline: 12px; } .mod-table th, .mod-table td { padding-inline: 5px; } .mod-table { font-size: 14px; } }
+.mod-kaw-old { display: block; color: var(--muted); font-weight: 500; }
+.mod-kaw-new { display: block; color: var(--mod); }

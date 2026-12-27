@@ -134,7 +134,6 @@ const throwInfo = (move, index) => move.group === 'aereo' ? 'Só completa com o 
   : hasFlag(move.stages[index], 'Unk 4') ? 'Pega também quem está defendendo.' : 'A defesa segura: a ação não tem a Unk 4.';
 // Quando só parte da sequência tem a marca, a tag diz quais golpes.
 const chipText = (label, move, list) => list.length < move.stages.length ? label + ': ' + stageList(list) : label;
-const freedNow = (move, index) => noKawarimi(move, index) && data.kawarimi_freed[move.code]?.includes(move.ids[index]);
 const unreadObject = (move, index) => hasFlag(move.stages[index], 'Unkawarimable') && data.kawarimi[move.kawarimi[index]].startsWith('objeto');
 const flagInfo = (move, flag, indexes) => flag === 'Unkawarimable' && indexes.every(index => unreadObject(move, index))
   ? 'Marcada na ação, mas quem acerta é um objeto com regra ainda não lida.' : FLAG_INFO[flag]?.[1];
@@ -239,6 +238,7 @@ function renderCharacter() {
       highlight('Sem Kawarimi', String(unavoidable.length), unavoidable.length ? 'Ver na tabela' : 'Nenhum golpe', unavoidable.length ? () => {
         resetFilters(); $('#f-char').value = state.code; $('#f-nokaw').checked = true; setView('tabela');
       } : null)));
+  renderMod();
   let index = 0;
   $('#groups').replaceChildren(...['combo', 'simples', 'aereo', 'outros', 'jutsu'].map(group => {
     const list = own.filter(move => move.group === group);
@@ -248,15 +248,61 @@ function renderCharacter() {
       el('ol', {}, list.map(move => moveRow(move, ++index))));
   }).filter(Boolean));
 }
+// O que o mod mudou no personagem, com o valor original ao lado.
+const moveWith = (code, id) => moves.filter(move => move.code === code && move.ids.includes(id)).sort((a, b) => a.ids.length - b.ids.length)[0] ?? singleMove(code, id);
+const openAct = (code, id) => {
+  const move = moveWith(code, id);
+  openMove(move, move.stages.length > 1 ? move.ids.indexOf(id) + 1 : 0);
+  if (matchMedia('(max-width: 900px)').matches) $('#panel').scrollIntoView({ block: 'start' });
+};
+let modOpen = matchMedia('(min-width: 901px)').matches;
+function renderMod() {
+  const code = state.code, mod = LabMod.profile(code), changed = mod.moves.filter(LabMod.isChange), kaw = LabMod.kawarimiCount(code);
+  const commands = mark => {
+    const seen = new Map();
+    for (const id of mark.acts) { const move = moveWith(code, id), command = actions[code][id].command, air = move.group === 'aereo'; if (command) seen.set(command + air, el('span', { class: 'mv-row-command' }, commandView(command), air ? el('small', { text: 'no ar' }) : null)); }
+    const list = [...seen.values()];
+    return list.length > 6 ? [el('span', { text: 'Vários golpes' })] : list;
+  };
+  const list = (title, marks) => marks.length ? el('div', {}, el('h4', { text: title }), el('ul', { class: 'mod-list' }, marks.map(mark => el('li', {}, el('button', { type: 'button', onclick: () => openAct(code, mark.acts[0]) },
+    el('span', { class: 'mod-head' }, el('strong', { text: mark.label }), commands(mark)),
+    el('span', { class: 'mod-was', text: 'Original: ' + mark.before }), el('span', { class: 'mod-now', text: 'Mod: ' + mark.after })))))) : null;
+  const r1 = mod.r1, notes = mod.effects.filter(item => item.group !== 'Vida' && item.group !== 'Chakra');
+  const own = r1?.move;
+  $('#mod').replaceChildren(el('details', { class: 'mod-box', open: modOpen, ontoggle: event => { modOpen = event.target.open; } },
+    el('summary', {}, el('h3', { text: 'O que mudou no mod' }), el('span', { text: [changed.length ? plural(changed.length, 'mudança em golpes', 'mudanças em golpes') : 'nenhum golpe trocado', kaw ? 'Kawarimi em ' + plural(kaw, 'ação', 'ações') : null, mod.auras.length ? null : 'não usa a barra de Awakening'].filter(Boolean).join(' · ') })),
+    el('div', { class: 'mod-body' },
+      el('div', {}, LabMod.auraTables(code), mod.base.length ? LabMod.table('Outras mudanças', mod.base) : null, !mod.auras.length && !mod.base.length ? el('p', { class: 'muted', text: 'Os valores gerais deste personagem são os do jogo original.' }) : null),
+      el('div', {},
+        r1 ? el('div', { class: 'mod-r1' }, el('h4', { text: 'R1 durante o Awakening' }), el('p', { text: r1.text }),
+          r1.uses ? el('p', { class: 'muted', text: plural(r1.uses, 'uso', 'usos') + ' por aura' + (r1.spend ? r1.spend === 'nada' ? ', sem gastar a barra' : ' · cada uso gasta ' + r1.spend : '') }) : null,
+          own ? el('p', {}, el('button', { type: 'button', class: 'mv-link', onclick: () => openAct(own.code, own.act) }, 'Ver o golpe' + (own.code === code ? '' : ' em ' + byCode[own.code].name + (byCode[own.code].form === 'Base' ? '' : ' LVL 2')) + ' →')) : null,
+          el('p', {}, el('a', { href: 'r1.html?personagem=' + code, text: 'Como funciona o R1 →' }))) : null,
+        list('Golpes que mudaram', changed.filter(mark => mark.when === 'sempre')), list('Golpes que mudam no Awakening', changed.filter(mark => mark.when === 'aura')),
+        kaw ? el('p', { class: 'muted', text: 'O Kawarimi mudou em ' + plural(kaw, 'ação', 'ações') + '. Abra cada golpe para ver a regra original e a do mod.' }) : null,
+        notes.length ? el('details', { class: 'mod-more' }, el('summary', { text: 'Explicação completa' }), el('ul', {}, notes.map(item => el('li', { text: (item.level ? item.level + ': ' : '') + item.text })))) : null))));
+}
+// No painel: cada mudança do golpe, original e mod.
+function modSection(move, only) {
+  const marks = LabMod.marks(move.code, only == null ? move.ids : [move.ids[only]]);
+  if (!marks.length) return null;
+  return el('section', { class: 'mv-sec' }, LabMod.table('Original × mod', marks.map(mark => [
+    mark.label + (mark.when === 'aura' ? ' (Awakening)' : '') + (only == null && mark.stages.length < move.stages.length ? ', ' + stageList(mark.stages) : ''), mark.before, mark.native ? mark.before : mark.after])),
+  marks.some(LabMod.isChange) ? el('p', { class: 'muted', text: 'O dano desta página continua sendo o do jogo original, sem Awakening.' }) : null);
+}
+const kawarimiRow = (move, index, label) => {
+  const change = LabMod.kawarimi(move.code, move.ids[index]);
+  return [label, change ? [el('span', { class: 'mod-kaw-old', text: change[0] }), el('span', { class: 'mod-kaw-new', text: 'mod: ' + change[1] })] : data.kawarimi[move.kawarimi[index]]];
+};
 function moveRow(move, index) {
   const open = state.move?.key === move.key;
-  const breaks = breakStages(move), blocked = noKawarimiStages(move), grabs = throwStages(move);
+  const breaks = breakStages(move), blocked = noKawarimiStages(move), grabs = throwStages(move), mod = LabMod.chips(move.code, move.ids);
   return el('li', {}, el('button', { type: 'button', class: 'mv-row', 'data-move': move.code + ':' + move.key, 'aria-expanded': String(open), 'aria-controls': 'panel', onclick: () => open ? closePanel() : openMove(move) },
     el('span', { class: 'mv-index', text: index }),
     el('span', { class: 'mv-row-main' }, el('span', { class: 'mv-name', text: moveTitle(move) }),
       el('span', { class: 'mv-row-command' }, commandView(move.command), moveNote(move) ? el('small', { text: moveNote(move) }) : null),
-      breaks.length || blocked.length || grabs.length ? el('span', { class: 'mv-chips' }, grabs.length ? throwChip(throwLabel(move)) : null, breaks.length ? breakChip(chipText('Quebra defesa', move, breaks)) : null,
-        blocked.length ? kawarimiChip(chipText('Sem Kawarimi', move, blocked)) : null) : null),
+      breaks.length || blocked.length || grabs.length || mod.length ? el('span', { class: 'mv-chips' }, grabs.length ? throwChip(throwLabel(move)) : null, breaks.length ? breakChip(chipText('Quebra defesa', move, breaks)) : null,
+        blocked.length ? kawarimiChip(chipText('Sem Kawarimi', move, blocked)) : null, mod) : null),
     el('span', { class: 'mv-damage' }, el('small', { text: 'Dano' }), el('strong', { text: percent(moveUnits(move)) }), move.test?.charge ? el('small', { class: 'mv-charge', text: chargeText(move) }) : null),
     el('span', { class: 'mv-arrow', 'aria-hidden': 'true', text: '›' })));
 }
@@ -317,6 +363,7 @@ function comboDetails(move) {
     throwStages(move).length ? el('p', { class: 'mv-callout' }, throwChip(throwName(move)), ' no ' + stageList(throwStages(move)) + ' da sequência. ' + throwInfo(move, throwStages(move)[0] - 1)) : null,
     breakStages(move).length ? el('p', { class: 'mv-callout' }, breakChip(), ' no ' + stageList(breakStages(move)) + ' da sequência.') : null,
     noKawarimiStages(move).length ? el('p', { class: 'mv-callout' }, kawarimiChip(), ' no ' + stageList(noKawarimiStages(move)) + ' da sequência.') : null,
+    modSection(move),
     section('Dano por golpe', el('table', { class: 'mv-mini' },
       el('thead', {}, el('tr', {}, ['Golpe', 'Hits', 'Por hit', 'Dano'].map(text => el('th', { scope: 'col', text })))),
       el('tbody', {}, move.stages.map((action, index) => el('tr', {},
@@ -334,10 +381,9 @@ function comboDetails(move) {
   ].filter(Boolean);
 }
 const perHit = (move, index) => stageHits(move, index) && stageUnits(move, index) ? percent(stageUnits(move, index) / stageHits(move, index)) : '—';
-const FREED_NOTE = 'Na regra atual do Lab este golpe deixou de ser impossível.';
 function kawarimiSection(move) {
-  return section('Kawarimi (jogo original)', facts([
-    ...move.kawarimi.map((rule, index) => [move.stages.length > 1 ? 'Golpe ' + (index + 1) : 'Regra', data.kawarimi[rule], freedNow(move, index) ? FREED_NOTE : null]),
+  return section('Kawarimi', facts([
+    ...move.kawarimi.map((_, index) => kawarimiRow(move, index, move.stages.length > 1 ? 'Golpe ' + (index + 1) : 'Regra')),
     move.contacts != null ? ['Contatos medidos', number(move.contacts), 'Cada contato é uma nova chance de Kawarimi.'] : null,
     move.window != null ? ['Janela somada', number(move.window) + ' ms'] : null]),
   el('p', {}, el('a', { href: 'kawarimi.html', text: 'Entender a chance de Kawarimi →' })));
@@ -349,6 +395,7 @@ function stageDetails(move, index) {
   return [
     el('p', { class: 'mv-callout' }, el('strong', { text: actionTitle(action) }), el('span', { class: 'muted', text: 'ação #' + move.ids[index] }), isThrow(move, index) ? throwChip(throwName(move)) : null, hasFlag(action, 'Break Defense') ? breakChip() : null, noKawarimi(move, index) ? kawarimiChip() : null,
       isThrow(move, index) ? el('span', { text: throwInfo(move, index) }) : null),
+    modSection(move, index),
     section('Dano', facts([
       ['Dano do golpe', percent(stageUnits(move, index))], ['Hits que acertam', hitsText(move, index)], ['Dano por hit', perHit(move, index), 'Média, quando os hits têm danos diferentes.'],
       ['Valor gravado no golpe', number(action.damage * 100, 3) + '%', 'É o que o Modding Workshop mostra. Objetos, explosões e jutsus usam outro valor no jogo.']])),
@@ -360,7 +407,7 @@ function stageDetails(move, index) {
       action.chakra ? ['Chakra', number(action.chakra)] : null])),
     section('Reação do oponente', facts([
       ['Ao ser atingido', action.reaction ?? '—'], ['Ao defender', action.guard ?? '—'], ['Knockback', number(action.knockback)], ['Direção do knockback', number(action.direction)]])),
-    section('Kawarimi (jogo original)', facts([['Regra', data.kawarimi[move.kawarimi[index]], freedNow(move, index) ? FREED_NOTE : null]])),
+    section('Kawarimi', facts([kawarimiRow(move, index, 'Regra')])),
     section('Attack Flags', ...active.map(([title, flags]) => el('div', { class: 'mv-gems' }, el('h5', { text: title }),
       el('ul', {}, flags.map(flag => el('li', { class: flag === 'Break Defense' ? 'is-break' : flag === 'Unkawarimable' && !unreadObject(move, index) ? 'is-kaw' : null }, el('strong', { text: flagLabel(flag) }), el('small', { text: flagInfo(move, flag, [index]) ?? flag })))))),
     unknown.length ? el('p', { class: 'muted', text: 'Marcadas sem significado conhecido: ' + unknown.join(', ') + '.' + (unknown.includes('Unk 4') ? ' No Throw, a Unk 4 é o que pega quem está defendendo.' : '') }) : null,
@@ -377,6 +424,7 @@ const COLUMNS = {
   command: { label: 'Comando', value: row => row.command, cell: row => el('span', { class: 'mv-row-command' }, commandView(row.command), row.group === 'aereo' ? el('small', { text: 'ar' }) : null) },
   group: { label: 'Tipo', value: row => GROUPS[row.group], cell: row => GROUPS[row.group] },
   damage: { label: 'Dano', num: true, desc: true, value: moveUnits, cell: row => row.test?.charge ? [el('strong', { text: percent(moveUnits(row)) }), el('small', { class: 'mv-charge', text: chargeText(row) })] : el('strong', { text: percent(moveUnits(row)) }) },
+  mod: { label: 'No mod', desc: true, value: row => LabMod.marks(row.code, row.ids).filter(LabMod.isChange).length, cell: row => { const chips = LabMod.chips(row.code, row.ids); return chips.length ? el('span', { class: 'mv-chips' }, chips) : el('span', { class: 'muted', text: row.ids.some(id => LabMod.kawarimi(row.code, id)) ? 'só o Kawarimi' : '—' }); } },
   breaks: { label: 'Quebra defesa', desc: true, value: row => breakStages(row).length ? 1 : 0, cell: row => breakStages(row).length ? breakChip(row.stages.length > 1 ? 'Sim, ' + stageList(breakStages(row)) : 'Sim') : el('span', { class: 'muted', text: '—' }) },
   noKaw: { label: 'Sem Kawarimi', desc: true, value: row => noKawarimiStages(row).length ? 1 : 0, cell: row => noKawarimiStages(row).length ? kawarimiChip(row.stages.length > 1 ? 'Sim, ' + stageList(noKawarimiStages(row)) : 'Sim') : el('span', { class: 'muted', text: '—' }) },
   throws: { label: 'Throw', desc: true, value: row => throwStages(row).length ? 1 : 0, cell: row => throwStages(row).length ? throwChip(throwStages(row)[0] > 1 ? 'Sim, ' + stageList(throwStages(row)) : 'Sim') : el('span', { class: 'muted', text: '—' }) },
@@ -399,6 +447,7 @@ const PRESETS = [
   ['Quebram defesa', () => { $('#f-break').checked = true; sortBy('damage', true); }],
   ['Sem Kawarimi', () => { $('#f-nokaw').checked = true; sortBy('damage', true); }],
   ['Throws', () => { $('#f-throw').checked = true; sortBy('damage', true); }],
+  ['Modificados no mod', () => { $('#f-mod').checked = true; sortBy('name', false); }],
   ['Combo de chão mais forte', () => { $('#f-group').value = 'combo'; sortBy('damage', true); }],
   ['Menor janela de Kawarimi', () => sortBy('window', false)],
 ];
@@ -411,7 +460,7 @@ function sortBy(key, desc) { state.sort = key; state.desc = desc; state.limit = 
 function resetFilters() {
   $('#f-mode').value = 'seq';
   for (const id of ['#f-text', '#f-char', '#f-form', '#f-group', '#f-kaw']) $(id).value = '';
-  $('#f-break').checked = $('#f-nokaw').checked = $('#f-throw').checked = false;
+  $('#f-break').checked = $('#f-nokaw').checked = $('#f-throw').checked = $('#f-mod').checked = $('#f-aura').checked = false;
   Object.assign(state, { sort: 'damage', desc: true, limit: 100 });
 }
 function renderTable() {
@@ -423,6 +472,7 @@ function renderTable() {
   const source = mode === 'seq' ? moves : individual;
   const rows = source.filter(row => (!code || row.code === code) && (!form || character(row).form === form) && (!group || row.group === group)
     && (!kaw || row.kawarimi.includes(Number(kaw))) && (!$('#f-break').checked || breakStages(row).length) && (!$('#f-nokaw').checked || noKawarimiStages(row).length) && (!$('#f-throw').checked || throwStages(row).length)
+    && (!$('#f-mod').checked || LabMod.marks(row.code, row.ids).some(LabMod.isChange)) && (!$('#f-aura').checked || LabMod.marks(row.code, row.ids).some(mark => mark.when === 'aura'))
     && words.every(word => (row.search ??= plain([character(row).name, row.code, row.namePt, row.name, row.nameJp, row.command].join(' '))).includes(word)));
   const { value } = COLUMNS[state.sort];
   const keyed = rows.map(row => [value(row), row]);
@@ -546,7 +596,7 @@ function clipDetails(clip, index) {
 
 // ---------- início
 async function start() {
-  data = await readJSON('data/golpes.json');
+  [data] = await Promise.all([readJSON('data/golpes.json'), LabMod.load()]);
   byCode = Object.fromEntries(data.characters.map(item => [item.code, item]));
   const text = index => index < 0 ? null : data.texts[index];
   for (const [code, list] of Object.entries(data.actions)) {

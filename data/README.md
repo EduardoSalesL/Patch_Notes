@@ -1,4 +1,4 @@
-# Catálogos de 18 e 19 de dezembro de 2026
+# Catálogos de 18 a 26 de dezembro de 2026
 
 A publicação compara os fechamentos da main de NarutimateAccel2Lab, no horário de Brasília.
 
@@ -6,11 +6,12 @@ A publicação compara os fechamentos da main de NarutimateAccel2Lab, no horári
 |---|---|---:|---:|---|
 | 18/12 | e80388a | 9.371 | 21 | 2abdadf5fb456efd63119a8af9ff13167c4112cda2993b715f2e9a0cd6a5979d |
 | 19/12 | f22f0b1 | 10.206 | 21 | b2d13f3554360c718a348b5898980a23f140db773344cc16ce47a06ff40e923e |
+| 26/12 | 17308b3 | 21.080 | 31 | 3c56d9389511d6953602d3a071e17a6a33b12169befd6d2dc99e728bc4b923ee |
 
-A versão de 19/12 aguarda teste conjunto. Medições de uma entrega ou de uma versão intermediária têm alcance limitado.
+A versão de 26/12 aguarda teste conjunto. Medições de uma entrega ou de uma versão intermediária têm alcance limitado.
 
-- `patch-notes-01.json` reúne as notas por dia, as diferenças de custo entre fechamentos, as regras vigentes e as mudanças por personagem. Os seis custos de 18/12 usam a versão anterior a 90ed22a como referência. Os 36 de 19/12 incluem a rodada final de 29.
-- `awakening-current.json` e `personagens.json` usam o gerador `barra_awakening/gerar.py`. Há 62 personagens base e 12 transformações. TS Hinata pode ativar com 145 ou 195 pontos. Chiyo alterna livremente. As propriedades combinam o inventário anterior e as revisões registradas em DISCOVERY_PROPOSTA_AWAKENINGS e DISCOVERY_BARRA_AWAKENING.
+- `patch-notes-01.json` reúne as notas por dia, as diferenças de custo entre fechamentos, as regras vigentes e as mudanças por personagem. Os seis custos de 18/12 usam a versão anterior a 90ed22a como referência. Os 36 de 19/12 incluem a rodada final de 29. O grupo `26` reúne o que entrou de 20 a 26/12.
+- `mudancas-mod.json` traz, para cada personagem, a aura original e a do mod, a ação do R1, os golpes alterados (com o número da ação) e o Kawarimi original e atual. Sai de `python tools/gerar_mudancas.py <pasta do NarutimateAccel2Lab>`, que lê AWAKENINGS_ATUAL.md, `kawarimi_proposta2/mudancas.json` e CARGA_CHAKRA_PNACH_20261226.md. O que nas fichas só existe em frase está nas tabelas do início do script. Alimenta `moveset.html`, `r1.html` e `awakening.html`. O mesmo script atualiza `kawarimi-current.json`, o campo `awakening` de `personagens.json` e a lista por personagem de `patch-notes-01.json`; as novidades e a regra geral são escritas à mão. Em `moves`, `native` é o golpe que já trocava com a aura no jogo original e `removed`, o que saiu do mod. O R1 do PTS Kiba fica como "em revisão" até a equipe fechar o golpe (`R1_EM_REVISAO` no script).
 - `kawarimi-current.json` reúne 651 pares de personagem e ação de `kawarimi_proposta2/mudancas.json`. Das 642 mudanças de janela ou sorteio e 11 liberações, duas ações recebem ambas as mudanças (DDR 44 e TOV 29).
 - O catálogo original do ELF japonês, os 198 Ougis e os 74 movesets do Workshop PAL permanecem separados da regra geral. As imagens são os retratos do próprio site.
 - Os dados de itens, efeitos, especiais BTL, projéteis e vínculos por personagem mantêm a referência a a179bf62. Os campos pendentes são desconhecidos.
