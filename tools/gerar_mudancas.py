@@ -5,7 +5,8 @@ Uso: python tools/gerar_mudancas.py <pasta do NarutimateAccel2Lab>
 Fontes, na pasta do Lab:
 - docs/validation/AWAKENINGS_ATUAL.md: aura, R1 e golpes, com o valor da regra e o do jogo original;
 - tools/simulador/regras_experimentais/kawarimi_proposta2/mudancas.json: Kawarimi por ação;
-- docs/validation/CARGA_CHAKRA_PNACH_20261226.md: carga de Chakra original.
+- docs/validation/CARGA_CHAKRA_PNACH_20261226.md: carga de Chakra original;
+- docs/validation/SUGESTOES_ALAN_APLICADAS_20261227.md e ajustes_golpes/gerar.py: tempo, dano, queda e □ dos golpes (tabelas DANO, DANO_LAB, TEMPO e A_MAO).
 O que só existe em frase nas fichas está nas tabelas abaixo (AURA_DO_JOGO, A_MAO e R1_TIPO).
 O script também atualiza kawarimi-current.json, personagens.json (awakening)
 e a lista de personagens de patch-notes-01.json. Os outros textos do Patch Notes são escritos à mão.
@@ -26,6 +27,7 @@ ler = lambda p: json.loads(p.read_text(encoding='utf-8'))
 golpes = ler(SITE / 'data/golpes.json')
 CHAKRA = golpes['action_fields'].index('chakra')
 HITS = golpes['action_fields'].index('hits')
+DANO_GRAVADO = golpes['action_fields'].index('damage')
 acoes = {c: {int(i): a for i, a in lista.items()} for c, lista in golpes['actions'].items()}
 nomes = {c['code']: c['name'] for c in golpes['characters']}
 
@@ -61,16 +63,70 @@ A_MAO = {
     'SIW': [([29], 'sempre', 'Projétil trocado', 'Solta kunais', 'Solta 2 balões')],
     'SAI': [([38], 'aura', 'Mais projéteis', 'Solta 6 projéteis', 'Solta 12 projéteis'),
             ([32, 33], 'aura', 'Solta tinta', 'Sem tinta', 'A tinta dele sai junto com o golpe')],
-    'YMT': [([33, 34], 'aura', 'Segue o clone', 'Só o clone avança', 'Ele vai até onde o clone acertou')],
     'NRW': [([34, 35], 'aura', 'Leva até o rival', 'Ele fica no lugar', 'A shuriken carregada (segurar ○) leva ele para perto do rival quando acerta')],
-    'KBW': [([0, 1], 'sempre', 'Deixa o rival lento', 'Só dano', 'O acerto deixa o rival lento'),
-            ([2, 3], 'sempre', 'Jutsu trocado', 'Jutsu das Almas Mortas, com dano', 'Jutsu do sono, do Hero 3: as penas fazem o rival dormir uns 5 s, sem dano'),
+    'KBW': [([0, 1], 'sempre', 'Deixa o rival lento', 'Só dano', 'O acerto deixa o rival lento por 20 s'),
+            ([2, 3], 'sempre', 'Jutsu trocado', 'Jutsu das Almas Mortas, com dano', 'Jutsu do sono, do Hero 3: as penas fazem o rival dormir 6,7 s, sem dano. Pega na defesa, e bater não acorda'),
             ([2, 3], 'sempre', 'Kawarimi no sono', 'O jutsu trocado não fazia dormir', 'O rival não consegue usar Kawarimi enquanto dorme')],
     'HNB': [([30, 31], 'sempre', 'Dá para cancelar', 'A animação vai até o fim', 'Cancela com kunai ou back dash até o fim da animação')],
     'SSK': [([24], 'sempre', 'Dá para cancelar', 'A animação vai até o fim', 'Cancela com back dash depois de acertar')],
     'INW': [([2, 3], 'aura', 'Envenena', 'Sem veneno', 'Envenena por 10 s, no acerto e na defesa')],
     'SKN': [([2, 3], 'sempre', 'Jutsu trocado', 'Formação Mágica de Aniquilação', 'Portão do LVL 2 (Rashomon)')],
 }
+
+# Lista de 27/12/2026. Dano: (ações, novo ÷ original da tabela do golpe). Só entra aqui o golpe em que essa conta, sobre o dano
+# medido em danos-medidos.json, confere com o que o Lab mediu no mod; o site soma a sequência com ela.
+DANO = {
+    'ASW': [([29, 39], 2.95 / 1.5), ([34], 4.29 / 3)], 'KRW': [([34, 42], 5.79 / 5)], 'GAW': [([35], 5.79 / 5)],
+    'CYB': [([34, 35], 11 / 9), ([37, 43, 61], 1.1)], 'ITW': [([24, 25, 26, 27], .69)],
+    'CHY': [([39], 4.4 / 1.5), ([29, 30], 1.31), ([36, 41], 1.1)], 'ORW': [([31, 32, 33], .813)],
+    'SKR': [([28, 30, 32, 29, 31, 33], 1.39), ([35], 1.326)], 'DDR': [([26], .825)], 'KNW': [([37], 4 / 6)],
+}
+# Dano medido pelo Lab nas duas versões, quando a conta acima não serve: (ações, antes, depois).
+DANO_LAB = {
+    'GUW': [([3], '12,5%', '10,0%')], 'KIW': [([33], '3,3%', '4,4%')], 'NRT': [([33, 34], '2,8% no total', '4,7% no total, até 5,0%')],
+    'SAI': [([30, 31], '3,6% no total', '5,0% no total'), ([32], '3,4%', '4,5%'), ([28, 38], '1,5%', '2,9% com as seis gotas de tinta (calculado)')],
+    'CYB': [([40, 41], '5,4% no total', '7,2% no total, mais a batida no chão'), ([3], 'Cada agulha tira 0,5%', 'Cada agulha tira 0,66%')],
+    'CHY': [([37], '1,5%', '2,9%'), ([38], '3,0%', '5,0%'), ([3], 'Cada agulha tira 0,5%', 'Cada agulha tira 0,66%')],
+    'TNW': [([44], '3,0%, mais a batida no chão', '5,3%, mais a batida no chão')], 'SZW': [([31], '2,9%', '4,5%, de perto e de longe')],
+    'TMW': [([37, 39], '9,7% no total', '5,0% no total, com a batida no chão')],
+}
+# Tempo do começo do golpe até acertar, em segundos: (ações, quando, antes, depois).
+TEMPO = {
+    'SIW': [([21], 'sempre', '0,13', '0,17')], 'INW': [([3], 'sempre', '1,03', '0,83')],
+    'KIW': [([21], 'sempre', '0,23', '0,20'), ([30], 'sempre', '0,57', '0,47'), ([28], 'sempre', '0,47', '0,37')],
+    'SNW': [([29], 'sempre', '0,37', '0,30'), ([24], 'sempre', '0,77', '0,67'), ([31], 'sempre', '0,57', '0,30')],
+    'KRW': [([28], 'sempre', '0,40', '0,30')], 'TMW': [([21], 'sempre', '0,17', '0,20'), ([0], 'sempre', '0,23', '0,27')],
+    'CYB': [([34], 'sempre', '0,30', '0,27'), ([35], 'sempre', '0,37', '0,30'), ([54], 'aura', '0,23', '0,20'), ([57], 'aura', '0,27', '0,23')],
+    'ITW': [([28], 'sempre', '0,17', '0,20')], 'KSW': [([21], 'sempre', '0,27', '0,23'), ([27, 31], 'sempre', '0,40', '0,33'), ([29], 'sempre', '0,50', '0,43')],
+    'DDR': [([30], 'sempre', '0,37', '0,30'), ([0], 'sempre', '0,50', '0,40')], 'CHY': [([31], 'sempre', '0,37', '0,30'), ([0], 'sempre', '0,57', '0,47')],
+    'SCO': [([21], 'sempre', '0,17', '0,20')], 'JRW': [([31], 'sempre', '0,47', '0,37'), ([28], 'sempre', '0,30', '0,23')],
+    'TNW': [([44], 'sempre', '0,47', '0,37'), ([21], 'sempre', '0,30', '0,23')], 'YMT': [([21], 'sempre', '0,23', '0,20')],
+    'SZW': [([35], 'sempre', '0,30', '0,23'), ([3], 'sempre', '0,73', '0,60'), ([27], 'sempre', '0,73', '0,57')],
+    'ORW': [([28], 'sempre', '0,37', '0,33'), ([0], 'sempre', '0,50', '0,40')], 'KBW': [([28, 32], 'sempre', '0,23', '0,20'), ([30], 'sempre', '0,40', '0,33')],
+}
+SEM_Q, COM_Q = 'O □ não corta o golpe', 'O □ corta o golpe de 0,17 s depois do impacto até o fim, acertando ou não'
+Q = lambda lista, antes=SEM_Q, depois=COM_Q: (lista, 'sempre', 'Cancela com □', antes, depois)
+DERRUBA = lambda lista, quando='sempre': (lista, quando, 'Derruba', 'O rival não cai', 'O golpe derruba o rival')
+for _c, _lista in {
+    'ASW': [Q([34, 37])], 'DDR': [Q([29, 33, 34])], 'SNW': [Q([28, 36]), ([29], 'sempre', 'Alcança mais longe', 'Alcance normal', 'Os insetos chegam 1,5 vez mais longe')], 'SKR': [Q([32, 33]), ([2], 'sempre', 'Sai mais rápido', 'Velocidade normal', '25% mais rápido')],
+    'SSK': [Q([32, 33]), DERRUBA([29])],
+    'KSW': [Q([3], depois='O □ corta de 1,43 s até o fim, em 2,87 s')], 'ORW': [Q([3], depois='O □ corta de 0,87 s até o fim, em 2,67 s'), ([21], 'sempre', 'Sai mais rápido', 'Velocidade normal', 'Acerta em 0,27 s, 25% mais rápido'),
+            ([31, 32, 33], 'sempre', 'Queda', 'O rival quica em todo golpe', 'Só o último derruba e quica. O 1º levanta o rival, que não consegue defender antes do 2º')],
+    'HNW': [Q([3], 'O □ só corta no começo', 'O □ corta também de 1,37 s até o fim, em 2,77 s'), ([39], 'sempre', 'Empurra menos na defesa', 'Empurra longe quem defende', 'Os dois ficam bem perto depois da defesa')],
+    'JRW': [Q([31], depois='O □ corta de 0,53 s em diante')], 'ITW': [Q([32], 'O □ corta do começo até 0,57 s', 'O □ só corta de 0,33 a 0,57 s')],
+    'SIW': [Q([31], 'O □ corta o golpe', 'O □ não corta mais o golpe'), Q([32], 'O □ corta o golpe', 'O □ só corta de 0,83 s até o fim, em 1,00 s')],
+    'GUW': [([21], 'sempre', 'Não emenda nele mesmo', 'O 1º ○ emendava em outro 1º ○', 'O rival tem 0,07 s para defender entre um 1º ○ e outro. ○○ e ○○○ continuam emendando')],
+    'KRW': [DERRUBA([39, 44]), ([31, 32], 'sempre', 'Alcança mais longe', 'O clone acerta duas vezes até 220 de distância', 'O clone acerta duas vezes até 300 de distância'),
+            ([3], 'sempre', 'Não pega quem levanta', 'Saía com o rival no chão e pegava quando ele levantava', 'Não sai com o rival deitado ou levantando: vira o ○ comum, sem gastar Chakra')],
+    'GAW': [([28], 'sempre', 'Alcança mais longe', 'Até 500 de distância', 'Até 625 de distância, 25% a mais')],
+    'KIW': [([30], 'aura', 'Sai mais rápido', 'Acerta em 0,57 s sem a aura', 'Acerta em 0,30 s')],
+    'CYB': [DERRUBA([57], 'aura')], 'CHY': [([31], 'sempre', 'Vantagem na defesa', 'Sobra 0,17 s quando quebra a defesa', 'Sobra 0,40 s quando quebra a defesa'), ([32], 'sempre', 'Queda', 'O rival não quica', 'O rival quica')],
+    'SCO': [([28], 'sempre', 'Não derruba mais', 'O golpe derruba o rival', 'Só o ↓○○ derruba')], 'KBW': [DERRUBA([33])],
+    'TNW': [([39], 'aura', 'Sai mais rápido', 'Velocidade normal', '25% mais rápido depois que agarra')],
+    'SZW': [DERRUBA([32]), ([29], 'sempre', 'Envenena', 'Sem veneno', 'As agulhas do ○ carregado envenenam por 0,5 s'), ([3], 'sempre', 'Veneno mais curto', 'Veneno normal', 'O veneno dura 33% menos')],
+    'SAI': [([33], 'sempre', 'Tinta mais forte', 'Cada gota tira 0,25%', 'Cada gota tira 0,48%')],
+}.items():
+    A_MAO.setdefault(_c, []).extend(_lista)
 
 # Golpes trocados: nome novo e dano no mod, no formato de R1_DANO (None = sem dano). tag = etiqueta própria na lista.
 # Dano do PTS Shikamaru e do Sakon/Ukon: awakenings_pedidos_time_20261224.json. Kawarimi no sono: Eduardo, 26/12/2026.
@@ -92,10 +148,11 @@ REMOVIDOS = {
 R1_TIPO = {
     'Golpe emprestado': 'JRB KDM KMM TYO TYW GAR HNB SSK SKN SCO SSW TYY NRT',
     'Counter': 'ROC SIW',
-    'Projétil ou item': 'DDR JRW SIK TEN TEW KHM',
+    'Projétil ou item': 'ASW DDR SAI SIK SNW TEN TEW KHM',
+    'Golpe próprio': 'JRW',
     'Atrapalha o rival': 'HAK KBW SZW',
-    'Teleporte': 'FOU KRW',
-    'Escudo': 'ASW TMW',
+    'Teleporte': 'FOU KRW YMT',
+    'Escudo': 'TMW',
     'Cura e limpeza': 'SKR SKW INO INW TNW',
     'Ajudante ou área': 'CHY NRW GAW',
     'Reforço': 'KIW',
@@ -107,13 +164,13 @@ TIPO = {c: t for t, lista in R1_TIPO.items() for c in lista.split()}
 R1_GOLPE = {
     'JRB': ('JRV', 31), 'KDM': ('KDV', 3), 'KMM': ('KMV', 32), 'TYO': ('TOV', 3), 'TYW': ('TOV', 3), 'GAR': ('GAV', 31), 'HNB': ('NEJ', 3),
     'ROC': ('ROV', 3), 'SSK': ('SSV', 30), 'SKN': ('SKV', 36), 'SCO': ('SCV', 3), 'SSW': ('ITW', 3), 'TYY': ('TYV', 33), 'NRT': ('NRV', 34),
-    'SIW': ('SIW', 27), 'KRW': ('KRW', 27), 'KKW': ('KKW', 21), 'DDR': ('DDR', 30),
+    'SIW': ('SIW', 27), 'KRW': ('KRW', 27), 'KKW': ('KKW', 21), 'DDR': ('DDR', 30), 'JRW': ('JRW', 27), 'SZW': ('SZW', 27), 'YMT': ('YMT', 33),
 }
 # Nome curto na lista de golpes. Quem não está aqui usa o nome do golpe de R1_GOLPE.
 R1_NOME = {
-    'ASW': 'Escudo contra projéteis', 'TMW': 'Escudo contra projéteis', 'CYB': 'Troca de postura', 'DDR': 'Dois pássaros', 'HAK': 'Pausa no rival', 'JRW': 'Item de fogo',
+    'ASW': 'Item especial dele', 'SAI': 'Ratos, pássaros e tinta', 'SNW': 'Insetos que tiram Chakra', 'YMT': 'Clone com teleporte', 'TMW': 'Escudo contra projéteis', 'CYB': 'Troca de postura', 'DDR': 'Dois pássaros', 'HAK': 'Pausa no rival',
     'KBW': 'Agulhas que paralisam', 'KHM': 'Item sorteado', 'TEN': 'Arremesso de item sorteado', 'TEW': 'Arremesso de item sorteado', 'INO': 'Limpar debuffs', 'SKR': 'Limpar debuffs',
-    'INW': 'Limpar debuffs', 'SKW': 'Limpar debuffs', 'SIK': 'Três balões com bombas', 'CHY': 'Limpar debuffs e chamar a TS Sakura', 'SZW': 'Agulhas que trocam as direções',
+    'INW': 'Limpar debuffs', 'SKW': 'Limpar debuffs', 'SIK': 'Três balões com bombas', 'CHY': 'Limpar debuffs e chamar a TS Sakura',
     'GAW': 'Chuva de lanças de areia', 'KIW': 'Bônus em dobro', 'NRW': 'Clone do Taunt', 'TNW': 'Cura de 20%', 'FOU': 'Ida às costas do rival',
 }
 # Dano do R1 medido no mod, em % da vida do rival: (menor, maior, dia da medição, observação).
@@ -122,13 +179,16 @@ R1_NOME = {
 R1_DANO = {
     'DDR': (2.8, 11.2, '22/12', 'De perto, de 9,3% a 11,2%. De longe, 2,8%.'), 'SIK': (.6, 2.6, '22/12', 'Cada bomba tira 0,64%, e acertam de 1 a 4, conforme a distância.'),
     'TYO': (12.5, 12.5, '22/12', None), 'SKN': (10.4, 10.4, '23/12', None), 'KDM': (8.9, 10.1, '24/12', None), 'KRW': (7, 9.1, '24/12', None), 'ROC': (12.5, 12.5, '24/12', 'Dano de cada counter que pega.'),
-    'GAR': (2.4, 3.9, '24/12', 'Acerta de 3 a 5 vezes. Na defesa, não tira vida.'), 'GAW': (3.6, 8.6, '24/12', 'Com o rival parado, de 7 a 12 acertos. Na defesa, de 2,9% a 3,2%.'),
+    'GAR': (2.4, 3.9, '24/12', 'Acerta de 3 a 5 vezes. Na defesa, não tira vida.'), 'GAW': (9, 10, '27/12', 'Dano de cada chuva.'),
     'TYY': (6.4, 6.8, '24/12', None), 'TYW': (11.8, 13.75, '24/12', None), 'SCO': (3, 6, '26/12', 'Muda com o rival: 6,0% no Asuma e 3,0% na TS Temari.'),
-    'KBW': (7.3, 7.3, '26/12', None),
+    'KBW': (5.2, 11.5, '26/12', 'No meio da tela, 5,2%. No canto, até 11,5%.'), 'ASW': (5, 5, '27/12', 'Tira o mesmo de quem defende.'), 'JRW': (7.2, 7.2, '27/12', 'Na defesa, não tira vida.'),
+    'SAI': (2.8, 2.8, '27/12', 'Na defesa, 1,9%.'), 'SZW': (5, 5, '27/12', 'Na defesa, 2,5%. Este valor ainda precisa ser confirmado.'),
 }
-R1_SEM_DANO = 'ASW TMW CYB HAK INO SKR INW SKW SZW KIW TNW FOU'.split()
+# O que o registro mediu e a ficha não diz.
+R1_EXTRA = {'SNW': 'Acerta também quem defende e tira 3,1 pontos de Chakra em 5 s.', 'JRW': 'Cada golpe leva 1,7 s.'}
+R1_SEM_DANO = 'TMW CYB HAK INO SKR INW SKW KIW TNW FOU'.split()
 # O mesmo golpe no jogo original, para quem ainda não tem medição no mod: (dono, sequência, quantos golpes dela o R1 faz).
-R1_ORIGINAL = {'JRB': ('JRV', '30-31', 2), 'KMM': ('KMV', '32-33', 1), 'HNB': ('NEJ', '3', 1), 'NRT': ('NRV', '34-35', 2), 'SSK': ('SSV', '30-31', 1), 'SSW': ('ITW', '3', 1), 'SIW': ('SIW', '27-29', 2)}
+R1_ORIGINAL = {'JRB': ('JRV', '30-31', 2), 'KMM': ('KMV', '32-33', 1), 'HNB': ('NEJ', '3', 1), 'NRT': ('NRV', '34-35', 2), 'SSK': ('SSV', '30-31', 1), 'SSW': ('ITW', '3', 1), 'SIW': ('SIW', '27-29', 2), 'YMT': ('YMT', '33-34', 1)}
 # O golpe do R1 do PTS Kiba ainda está sendo refeito (Eduardo, 26/12/2026): fica fora do site.
 R1_EM_REVISAO = {'KIB': 'O golpe do R1 ainda está sendo ajustado e entra aqui quando ficar pronto.'}
 
@@ -181,7 +241,7 @@ def atributos(aura):
             a, d = antes.split(',')[0] + ',' + antes.split(',')[1] if ',' in antes else antes, depois.split(', só')[0]
         elif nome in ('Escudo em volta do corpo', 'Repele projéteis', 'Chakra tirado do rival por golpe', 'Câmera lenta', 'Veneno em cada golpe'):
             if nome == 'Veneno em cada golpe':
-                a, d = 'envenena', 'envenena'
+                a, d = 'envenena por 2 s', 'envenena por 1 s'
             else:
                 a, d = (depois if antes == 'igual' else antes), depois
         else:
@@ -220,6 +280,8 @@ def golpe(codigo, grupo, prop, texto):
     quando = 'aura' if grupo == 'Golpes na aura' else 'sempre'
     ids = acts(texto)
     um = lambda rotulo, antes, depois, lista=None: [{'acts': ids if lista is None else lista, 'when': quando, 'label': rotulo, 'before': antes, 'after': depois}]
+    if prop == 'Quebra a defesa' and codigo == 'SCH':
+        return [{'acts': ids, 'when': 'sempre', 'label': 'Quebra só na aura', 'before': 'Quebra a defesa sempre', 'after': 'Só quebra a defesa com o Awakening ligado'}]
     if prop == 'Quebra a defesa':
         return um(prop, 'Não quebra a defesa', prop)
     if prop == 'Agarra também quem defende':
@@ -335,7 +397,7 @@ def personagem(codigo, f):
     elif r1 != 'Não tem.':
         t = {l[1]: l[2] for l in f['tabelas'][0] if l[0] == 'R1'}
         curto = re.sub(r' (Até \d+ usos por aura; cada um gasta .+?\)\.|\d+ usos por aura, sem gastar a barra\.|1 uso, que gasta a aura toda\.)', '', r1)
-        ficha['r1'] = {'text': limpar(curto), 'uses': int(t['Usos por aura']) if 'Usos por aura' in t else None,
+        ficha['r1'] = {'text': limpar(curto) + (' ' + R1_EXTRA[codigo] if codigo in R1_EXTRA else ''), 'uses': int(t['Usos por aura']) if 'Usos por aura' in t else None,
                        'spend': t.get('Cada uso gasta', '').replace('até ', '') or None, 'type': TIPO[codigo], 'review': False}
         if codigo in R1_GOLPE:
             dono, act = R1_GOLPE[codigo]
@@ -357,6 +419,27 @@ def personagem(codigo, f):
     return ficha
 
 
+def ajustes(dados):
+    """Tempo e dano da lista de 27/12."""
+    num = lambda t: float(t.replace(',', '.'))
+    for c, lista in TEMPO.items():
+        dados[c]['moves'] += [{'acts': a, 'when': q, 'label': 'Sai mais rápido' if num(y) < num(x) else 'Sai mais devagar', 'before': f'Acerta em {x} s', 'after': f'Acerta em {y} s'} for a, q, x, y in lista]
+    medidos = ler(SITE / 'data/danos-medidos.json')['moves']
+    pc = lambda v: f'{int(v * 100 + .5 + 1e-6) / 100:.2f}%'.replace('.', ',')  # arredonda como o site
+    for c, lista in DANO.items():
+        dados[c]['scale'] = {}
+        for ids, fator in lista:
+            grupos = {}
+            for i in ids:
+                dados[c]['scale'][i] = round(fator, 4)
+                valores = [m[0][chave.split('-').index(str(i))][1] for chave, m in sorted(medidos[c].items(), key=lambda x: len(x[0])) if str(i) in chave.split('-')]
+                antes = valores[0] if valores else acoes[c][i][DANO_GRAVADO] * 100
+                grupos.setdefault((pc(antes) + ' neste golpe', pc(antes * fator)), []).append(i)
+            dados[c]['moves'] += [{'acts': a, 'when': 'sempre', 'label': 'Dano', 'before': x, 'after': y} for (x, y), a in grupos.items()]
+    for c, lista in DANO_LAB.items():
+        dados[c]['moves'] += [{'acts': a, 'when': 'sempre', 'label': 'Dano', 'before': x, 'after': y, 'lab': True} for a, x, y in lista]
+
+
 def main():
     fonte, fichas = ler_fichas()
     dados = {c: personagem(c, f) for c, f in fichas.items()}
@@ -365,6 +448,7 @@ def main():
     dados['SKV']['moves'] += golpe('SKV', 'Com ou sem aura', 'Dano do golpe que ativa o counter ↑○', '')
     for c, lista in A_MAO.items():
         dados[c]['moves'] += [{'acts': a, 'when': q, 'label': r, 'before': x, 'after': y} for a, q, r, x, y in lista if r]
+    ajustes(dados)
     for (c, rotulo), extra in TROCADOS.items():
         alvo, = [m for m in dados[c]['moves'] if m['label'] == rotulo]
         alvo.update({k: v for k, v in extra.items() if k != 'damage'})
@@ -400,11 +484,15 @@ def main():
         kaw[m['codigo']][m['acao']] = ['impossível', atual[1]]
         comandos.setdefault((m['codigo'], m['acao']), m['golpes'])
 
+    kaw['KNW'][3] = ['impossível', 'normal']  # ajustes_golpes, 27/12
+    comandos['KNW', 3] = ['↓↓○']
+
     for c, d in dados.items():
         for m in d['moves']:
             faltam = [i for i in m['acts'] if i not in acoes[c]]
             assert not faltam, (c, m['label'], faltam)
             m['acts'] = sorted(m['acts'])
+        d['moves'].sort(key=lambda m: m['label'] != 'Dano')  # o dano vem primeiro nas etiquetas
         for r in [d.get('r1') or {}]:
             if 'move' in r:
                 assert r['move']['act'] in acoes[r['move']['code']], (c, r)
@@ -431,7 +519,7 @@ def comando(codigo, lista):
 
 
 def lista_patch(codigo, d, kaw):
-    estado = 'Na regra geral de 26/12. Medido em build isolada; falta o teste em partida.'
+    estado = 'Na regra geral de 27/12. Medido em build isolada; falta o teste em partida.'
     linhas = []
     por = lambda rotulo, antes, depois, nota=None: linhas.append({'label': rotulo, 'before': antes, 'after': depois, 'status': estado, **({'note': nota} if nota else {})})
     for a in d['auras']:
@@ -477,11 +565,13 @@ def atualizar(fonte, dados, kaw, comandos):
     for c in sorted(kaw):
         for act, (antes, depois) in sorted(kaw[c].items()):
             r = velhos.get((c, act)) or {'code': c, 'character': nomes[c], 'act': act, 'reason': '', 'command': ' · '.join(comandos[c, act]), 'status': 'Configurado; teste em jogo pendente'}
+            if (c, act) == ('KNW', 3):
+                r = {**r, 'reason': 'Kawarimi liberado em 27/12', 'after': depois}
             if r.get('after') != depois:
                 r = {**r, 'reason': 'ajuste pedido no teste de 22/12'}
             registros.append({**r, 'before': antes, 'after': depois})
     catalogo['records'] = registros
-    catalogo['source'] = f'Planilha de 18/12/2026, com o ajuste de 22/12 · conferida na main {fonte["commit"]}'
+    catalogo['source'] = f'Planilha de 18/12/2026, com os ajustes de 22 e 27/12 · conferida na main {fonte["commit"]}'
     grava(SITE / 'data/kawarimi-current.json', catalogo, compacto=True)
     print('kawarimi:', len(registros), 'ações; mudaram:', [(r['code'], r['act']) for r in registros if r['reason'].startswith('ajuste pedido')])
 

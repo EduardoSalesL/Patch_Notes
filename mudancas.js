@@ -58,6 +58,8 @@ const LabMod = (() => {
   }
   /** Golpe que o mod trocou por outro, com nome e dano próprios. */
   const swap = (code, ids) => marks(code, ids).find(mark => mark.name) ?? null;
+  /** Quanto o mod multiplica o dano original da ação (1 = igual). */
+  const scale = (code, id) => profile(code).scale?.[id] ?? 1;
   /** Dano no mod (R1 ou golpe trocado): só o que foi medido. */
   function r1Damage({ damage }) {
     const pct = value => value.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 2 }) + '%';
@@ -65,5 +67,5 @@ const LabMod = (() => {
     if (damage.none) return { text: 'Sem dano', short: true };
     return { text: damage.min === damage.max ? pct(damage.max) : pct(damage.min).replace('%', '') + ' a ' + pct(damage.max), note: 'Medido no mod em ' + damage.date + '.' + (damage.note ? ' ' + damage.note : '') };
   }
-  return { load, el, r1Damage, swap, profile, marks, isChange, kawarimi, kawarimiCount, table, auraTables, chips, chip, get source() { return data.source; }, get characters() { return data.characters; } };
+  return { load, el, r1Damage, swap, scale, profile, marks, isChange, kawarimi, kawarimiCount, table, auraTables, chips, chip, get source() { return data.source; }, get characters() { return data.characters; } };
 })();

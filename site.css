@@ -157,7 +157,7 @@ body>.site-header{position:relative;z-index:20;border-bottom:1px solid #ffffff12
  .chapters a{height:46px;font-size:13px;letter-spacing:-.025em}
  .patch-layout{margin-top:24px}
  .feed-head h2{font-size:27px}
- .feed-head{margin-bottom:14px}
+ .feed-head{margin-bottom:14px;flex-wrap:wrap}
  .dates a{font-size:13px;padding:6px 10px}
  .entry>summary{gap:10px;padding:18px 0}
  .entry:has(.glyph){--pad:0px}
