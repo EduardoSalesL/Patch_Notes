@@ -44,8 +44,8 @@
         },
         {
           "etapa": "Dano do ○○ ←+○ no Awakening",
-          "estado": "andamento",
-          "texto": "Cai de 11,1% para 7,8% sem o aumento de ataque. Falta decidir se recupera."
+          "estado": "pronto",
+          "texto": "Recuperado para 9,7%, igual ao combo sem Awakening."
         },
         {
           "etapa": "Defesa entre dois golpes do combo",
