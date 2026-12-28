@@ -7,6 +7,7 @@ const LabRegra = (() => {
   const GROUPS = [['combo', 'Combos'], ['simples', 'Golpes simples'], ['aereo', 'Golpes aéreos'], ['jutsu', 'Jutsus'], ['outros', 'Outros golpes']];
   // Mudanças de golpe que mexem no dano que ele tira.
   const DAMAGE = new Set(['Dano', 'Dano na defesa', 'Tinta mais forte', 'Golpe trocado', 'Jutsu trocado', 'Acerta menos vezes']);
+  const CHARGE = 'Carrega mais rápido';
   const BASE_AURA = 'Quantos Awakenings', BASE_DAMAGE = 'Dano da kunai comum';
   let extra = {};
   const plural = (count, one, many) => count + ' ' + (count === 1 ? one : many);
@@ -148,7 +149,7 @@ const LabRegra = (() => {
     const found = analyze(golpes, code), mod = LabMod.profile(code), hit = found.moves.filter(move => found.marks.some(mark => hits(mark, move))).length;
     const names = [...new Set(found.marks.map(mark => /^R1/.test(mark.label) ? mark.label : mark.label[0].toLowerCase() + mark.label.slice(1)))];
     return { hit, total: found.moves.length, count: found.marks.length, kawarimi: LabMod.kawarimiCount(code), names,
-      damage: found.marks.some(mark => DAMAGE.has(mark.label)) || mod.base.some(row => row[0] === BASE_DAMAGE), awakening: auraChanged(code), r1: Boolean(mod.r1), attributes: Boolean(attributes(code)) };
+      damage: found.marks.some(mark => DAMAGE.has(mark.label)) || mod.base.some(row => row[0] === BASE_DAMAGE), charge: found.marks.some(mark => mark.label === CHARGE), awakening: auraChanged(code), r1: Boolean(mod.r1), attributes: Boolean(attributes(code)) };
   }
   return { load, view, summary, analyze, outside, plural };
 })();

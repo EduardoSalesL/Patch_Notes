@@ -20,10 +20,11 @@
     el('img', { src: 'assets/portraits/' + person.code + '.png', alt: '', width: 64, height: 64, loading: 'lazy' }),
     el('span', {}, el('strong', { text: person.title }), 
       person.count ? el('span', { class: 'chip chip-mod', text: `${person.hit} de ${person.total} golpes` }) : null,
+      person.charge ? el('span', { class: 'chip chip-mod', text: 'Carregamento' }) : null,
       person.r1 ? el('span', { class: 'chip chip-aura', text: 'R1 novo' }) : null, person.awakening ? el('span', { class: 'chip chip-aura', text: 'Awakening' }) : null,
       el('small', { text: text(person) })));
   const $ = id => document.getElementById(id);
-  const SHOW = { moves: person => person.count, damage: person => person.damage, awakening: person => person.awakening, r1: person => person.r1, attributes: person => person.attributes, same: person => !person.count };
+  const SHOW = { moves: person => person.count, damage: person => person.damage, charge: person => person.charge, awakening: person => person.awakening, r1: person => person.r1, attributes: person => person.attributes, same: person => !person.count };
   function render() {
     const words = plain($('rg-search').value).split(/\s+/).filter(Boolean), show = $('rg-show').value;
     const found = people.filter(person => (!show || SHOW[show](person)) && words.every(word => plain([person.title, person.code, ...person.names].join(' ')).includes(word)));

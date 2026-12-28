@@ -172,6 +172,12 @@ for _c, _lista in {
 }.items():
     A_MAO.setdefault(_c, []).extend(_lista)
 
+# A barra de segurar ○ usa a mesma rotina nestes jutsus também. Tempos calculados pela tabela de cada jutsu, sem medir no jogo.
+for _acao, _antes, _depois, _codigos in [(3, '1,03', '0,77', 'NRT NRV JRW NEW'), (1, '1,03', '0,77', 'HKG'), (3, '1,13', '0,87', 'SSV ASW GAV'),
+                                         (3, '1,27', '0,93', 'DDR'), (3, '1,50', '1,13', 'KDV'), (3, '2,03', '1,50', 'NWV')]:
+    for _c in _codigos.split():
+        A_MAO.setdefault(_c, []).append(([_acao], *CARGA(f'cerca de {_antes}', f'cerca de {_depois}')[1:4], f'A barra de segurar ○ enche em cerca de {_depois} s (calculado)'))
+
 # Golpes trocados: nome novo e dano no mod, no formato de R1_DANO (None = sem dano). tag = etiqueta própria na lista.
 # Dano do PTS Shikamaru e do Sakon/Ukon: awakenings_pedidos_time_20261224.json. Kawarimi no sono: Eduardo, 26/12/2026.
 TROCADOS = {
