@@ -1,0 +1,1372 @@
+{
+ "personagem": "Zabuza",
+ "codigo": "ZBZ",
+ "atualizado": "2026-12-28",
+ "aviso": "Antes é o jogo original, sem mod. Depois é a regra geral de 28/12, que está em fase de testes. Diferença de 1 quadro nos tempos é margem da medida.",
+ "secoes": [
+  {
+   "id": "combos",
+   "titulo": "Combos",
+   "texto": "Os golpes e o dano são os mesmos. O que mudou foi a velocidade do 2º e do 3º ○. Medidas feitas contra o TS Naruto, a 30 quadros por segundo.",
+   "golpes": [
+    {
+     "id": "24",
+     "nome": "Espada Escava-Ossos",
+     "comando": "○○○ ↑+○",
+     "acoes": [
+      21,
+      22,
+      23,
+      24
+     ],
+     "video": "zabuza-24.mp4",
+     "capa": "zabuza-24.jpg",
+     "mudou": true,
+     "resumo": "O último golpe começa cerca de 230 ms antes, com o mesmo dano.",
+     "medidas": [
+      {
+       "rotulo": "Primeiro acerto",
+       "antes": "167 ms (5 quadros)",
+       "depois": "167 ms (5 quadros)"
+      },
+      {
+       "rotulo": "Começo do último golpe",
+       "antes": "1700 ms (51 quadros)",
+       "depois": "1467 ms (44 quadros)"
+      },
+      {
+       "rotulo": "Acertos",
+       "antes": "6",
+       "depois": "6"
+      },
+      {
+       "rotulo": "Dano total",
+       "antes": "14,3%",
+       "depois": "14,3%"
+      },
+      {
+       "rotulo": "Zabuza sai do golpe",
+       "antes": "2800 ms (84 quadros), no golpe extra",
+       "depois": "3400 ms (102 quadros)",
+       "pior": true
+      }
+     ],
+     "melhorias": [
+      "O 2º ○ acerta em 433 ms do próprio golpe, antes 533 ms. O 3º ○ acerta em 433 ms, antes 500 ms.",
+      "No jogo original, este final abriu a disputa do golpe extra em todos os testes. A regra geral desligou essa disputa.",
+      "Contra TS Naruto, PTS Rock Lee e PTS Tenten, vai até o fim com o rival andando para trás ou jogando shuriken. No original também ia."
+     ],
+     "limites": [
+      "Não prende quem aperta a defesa sem parar entre os golpes: foi até o fim em 10 de 15 testes no Antes e em 7 de 15 no Depois, com os três rivais."
+     ]
+    },
+    {
+     "id": "25",
+     "nome": "Corte Vira-Costas",
+     "comando": "○○○ →+○",
+     "acoes": [
+      21,
+      22,
+      23,
+      25
+     ],
+     "video": "zabuza-25.mp4",
+     "capa": "zabuza-25.jpg",
+     "mudou": true,
+     "resumo": "O último golpe começa mais cedo e Zabuza também fica livre antes.",
+     "medidas": [
+      {
+       "rotulo": "Primeiro acerto",
+       "antes": "167 ms (5 quadros)",
+       "depois": "167 ms (5 quadros)"
+      },
+      {
+       "rotulo": "Começo do último golpe",
+       "antes": "1700 ms (51 quadros)",
+       "depois": "1467 ms (44 quadros)"
+      },
+      {
+       "rotulo": "Acertos",
+       "antes": "6",
+       "depois": "6"
+      },
+      {
+       "rotulo": "Dano total",
+       "antes": "16,5%",
+       "depois": "16,5%"
+      },
+      {
+       "rotulo": "Zabuza livre de novo",
+       "antes": "3267 ms (98 quadros)",
+       "depois": "3033 ms (91 quadros)"
+      }
+     ],
+     "melhorias": [
+      "O 2º ○ acerta em 433 ms do próprio golpe, antes 533 ms. O 3º ○ acerta em 433 ms, antes 500 ms.",
+      "Contra TS Naruto, PTS Rock Lee e PTS Tenten, vai até o fim com o rival andando para trás ou jogando shuriken. No original também ia."
+     ],
+     "limites": [
+      "Não prende quem aperta a defesa sem parar entre os golpes: foi até o fim em 11 de 15 testes no Antes e em 4 de 15 no Depois, com os três rivais."
+     ]
+    },
+    {
+     "id": "26",
+     "nome": "Corte Dispersante",
+     "comando": "○○○ ↓+○",
+     "acoes": [
+      21,
+      22,
+      23,
+      26
+     ],
+     "video": "zabuza-26.mp4",
+     "capa": "zabuza-26.jpg",
+     "mudou": true,
+     "resumo": "O último golpe começa mais cedo e Zabuza também fica livre antes.",
+     "medidas": [
+      {
+       "rotulo": "Primeiro acerto",
+       "antes": "167 ms (5 quadros)",
+       "depois": "167 ms (5 quadros)"
+      },
+      {
+       "rotulo": "Começo do último golpe",
+       "antes": "1700 ms (51 quadros)",
+       "depois": "1467 ms (44 quadros)"
+      },
+      {
+       "rotulo": "Acertos",
+       "antes": "6",
+       "depois": "6"
+      },
+      {
+       "rotulo": "Dano total",
+       "antes": "14,3%",
+       "depois": "14,3%"
+      },
+      {
+       "rotulo": "Zabuza livre de novo",
+       "antes": "3533 ms (106 quadros)",
+       "depois": "3300 ms (99 quadros)"
+      }
+     ],
+     "melhorias": [
+      "O 2º ○ acerta em 433 ms do próprio golpe, antes 533 ms. O 3º ○ acerta em 433 ms, antes 500 ms.",
+      "Contra TS Naruto, PTS Rock Lee e PTS Tenten, vai até o fim com o rival andando para trás ou jogando shuriken. No original também ia."
+     ],
+     "limites": [
+      "Não prende quem aperta a defesa sem parar entre os golpes: foi até o fim em 9 de 15 testes no Antes e em 8 de 15 no Depois, com os três rivais."
+     ]
+    },
+    {
+     "id": "27",
+     "nome": "Espada Voadora Giratória",
+     "comando": "○○○ ←+○",
+     "acoes": [
+      21,
+      22,
+      23,
+      27
+     ],
+     "video": "zabuza-27.mp4",
+     "capa": "zabuza-27.jpg",
+     "mudou": true,
+     "resumo": "A espada voadora sai mais cedo, com o mesmo dano.",
+     "medidas": [
+      {
+       "rotulo": "Primeiro acerto",
+       "antes": "167 ms (5 quadros)",
+       "depois": "167 ms (5 quadros)"
+      },
+      {
+       "rotulo": "Começo do último golpe",
+       "antes": "1700 ms (51 quadros)",
+       "depois": "1467 ms (44 quadros)"
+      },
+      {
+       "rotulo": "Acertos",
+       "antes": "12",
+       "depois": "12"
+      },
+      {
+       "rotulo": "Dano total",
+       "antes": "14,3%",
+       "depois": "14,3%"
+      },
+      {
+       "rotulo": "Zabuza livre de novo",
+       "antes": "3600 ms (108 quadros)",
+       "depois": "3367 ms (101 quadros)"
+      }
+     ],
+     "melhorias": [
+      "O 2º ○ acerta em 433 ms do próprio golpe, antes 533 ms. O 3º ○ acerta em 433 ms, antes 500 ms.",
+      "Contra TS Naruto, PTS Rock Lee e PTS Tenten, vai até o fim com o rival andando para trás ou jogando shuriken. No original também ia."
+     ],
+     "limites": [
+      "Não prende quem aperta a defesa sem parar entre os golpes: foi até o fim em 9 de 15 testes no Antes e em 8 de 15 no Depois, com os três rivais."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "simples",
+   "titulo": "Golpes simples",
+   "texto": "São dois golpes seguidos com uma direção, e o agarrão. Só o ↑+○○ e o ↓+○○ ficaram mais rápidos.",
+   "golpes": [
+    {
+     "id": "28",
+     "nome": "Corte Onda Feroz",
+     "comando": "↑+○○",
+     "acoes": [
+      28,
+      29
+     ],
+     "video": "zabuza-28.mp4",
+     "capa": "zabuza-28.jpg",
+     "mudou": true,
+     "resumo": "Os dois golpes saem um pouco antes, com o mesmo dano.",
+     "medidas": [
+      {
+       "rotulo": "Primeiro acerto",
+       "antes": "300 ms (9 quadros)",
+       "depois": "267 ms (8 quadros)"
+      },
+      {
+       "rotulo": "Começo do segundo golpe",
+       "antes": "567 ms (17 quadros)",
+       "depois": "467 ms (14 quadros)"
+      },
+      {
+       "rotulo": "Acertos",
+       "antes": "3",
+       "depois": "3"
+      },
+      {
+       "rotulo": "Dano total",
+       "antes": "4,3%",
+       "depois": "4,3%"
+      },
+      {
+       "rotulo": "Zabuza livre de novo",
+       "antes": "1733 ms (52 quadros)",
+       "depois": "1667 ms (50 quadros)"
+      }
+     ],
+     "melhorias": [
+      "Contra TS Naruto, PTS Rock Lee e PTS Tenten, vai até o fim com o rival andando para trás ou jogando shuriken. No original também ia."
+     ],
+     "limites": [
+      "Não prende quem aperta a defesa sem parar entre os golpes: foi até o fim em 7 de 15 testes no Antes e em 10 de 15 no Depois, com os três rivais."
+     ]
+    },
+    {
+     "id": "32",
+     "nome": "Chute Cauda de Dragão",
+     "comando": "→+○○",
+     "acoes": [
+      32,
+      33
+     ],
+     "video": "zabuza-32.mp4",
+     "capa": "zabuza-32.jpg",
+     "mudou": false,
+     "resumo": "Igual ao jogo original.",
+     "medidas": [
+      {
+       "rotulo": "Primeiro acerto",
+       "antes": "267 ms (8 quadros)",
+       "depois": "267 ms (8 quadros)"
+      },
+      {
+       "rotulo": "Começo do segundo golpe",
+       "antes": "400 ms (12 quadros)",
+       "depois": "400 ms (12 quadros)"
+      },
+      {
+       "rotulo": "Acertos",
+       "antes": "4",
+       "depois": "4"
+      },
+      {
+       "rotulo": "Dano total",
+       "antes": "6,4%",
+       "depois": "6,4%"
+      },
+      {
+       "rotulo": "Zabuza livre de novo",
+       "antes": "2000 ms (60 quadros)",
+       "depois": "1967 ms (59 quadros)"
+      }
+     ],
+     "melhorias": [
+      "Contra TS Naruto, PTS Rock Lee e PTS Tenten, vai até o fim com o rival andando para trás ou jogando shuriken. No original também ia."
+     ],
+     "limites": [
+      "Não prende quem aperta a defesa sem parar entre os golpes: foi até o fim em 11 de 15 testes no Antes e em 12 de 15 no Depois, com os três rivais."
+     ]
+    },
+    {
+     "id": "30",
+     "nome": "Golpe de Braço-Chicote",
+     "comando": "↓+○○",
+     "acoes": [
+      30,
+      31
+     ],
+     "video": "zabuza-30.mp4",
+     "capa": "zabuza-30.jpg",
+     "mudou": true,
+     "resumo": "O primeiro golpe acerta antes, com o mesmo dano.",
+     "medidas": [
+      {
+       "rotulo": "Primeiro acerto",
+       "antes": "367 ms (11 quadros)",
+       "depois": "300 ms (9 quadros)"
+      },
+      {
+       "rotulo": "Começo do segundo golpe",
+       "antes": "533 ms (16 quadros)",
+       "depois": "467 ms (14 quadros)"
+      },
+      {
+       "rotulo": "Acertos",
+       "antes": "3",
+       "depois": "3"
+      },
+      {
+       "rotulo": "Dano total",
+       "antes": "8,6%",
+       "depois": "8,6%"
+      },
+      {
+       "rotulo": "Zabuza livre de novo",
+       "antes": "2000 ms (60 quadros)",
+       "depois": "1900 ms (57 quadros)"
+      }
+     ],
+     "melhorias": [
+      "Contra TS Naruto, PTS Rock Lee e PTS Tenten, vai até o fim com o rival andando para trás ou jogando shuriken. No original também ia."
+     ],
+     "limites": [
+      "Não prende quem aperta a defesa sem parar entre os golpes: foi até o fim em 12 de 15 testes no Antes e em 9 de 15 no Depois, com os três rivais."
+     ]
+    },
+    {
+     "id": "34",
+     "nome": "Agarrar e Jogar Fora",
+     "comando": "←+○ (chão)",
+     "acoes": [
+      34,
+      35
+     ],
+     "video": "zabuza-34.mp4",
+     "capa": "zabuza-34.jpg",
+     "mudou": false,
+     "resumo": "Igual ao jogo original.",
+     "medidas": [
+      {
+       "rotulo": "Primeiro acerto",
+       "antes": "633 ms (19 quadros)",
+       "depois": "600 ms (18 quadros)"
+      },
+      {
+       "rotulo": "Acertos",
+       "antes": "1",
+       "depois": "1"
+      },
+      {
+       "rotulo": "Dano total",
+       "antes": "7,2%",
+       "depois": "7,2%"
+      },
+      {
+       "rotulo": "Zabuza livre de novo",
+       "antes": "1133 ms (34 quadros)",
+       "depois": "1100 ms (33 quadros)"
+      }
+     ],
+     "melhorias": [],
+     "limites": []
+    }
+   ]
+  },
+  {
+   "id": "aereos",
+   "titulo": "Golpes aéreos",
+   "texto": "Medidos com o rival pulando junto. A velocidade e o dano são os mesmos do jogo original.",
+   "golpes": [
+    {
+     "id": "43",
+     "nome": "Combo Oculto na Névoa",
+     "comando": "○○○ (ar)",
+     "acoes": [
+      43,
+      44,
+      45
+     ],
+     "video": "zabuza-43.mp4",
+     "capa": "zabuza-43.jpg",
+     "mudou": false,
+     "resumo": "Igual ao jogo original.",
+     "medidas": [
+      {
+       "rotulo": "Primeiro acerto",
+       "antes": "233 ms (7 quadros)",
+       "depois": "233 ms (7 quadros)"
+      },
+      {
+       "rotulo": "Começo do último golpe",
+       "antes": "800 ms (24 quadros)",
+       "depois": "767 ms (23 quadros)"
+      },
+      {
+       "rotulo": "Acertos",
+       "antes": "4",
+       "depois": "4"
+      },
+      {
+       "rotulo": "Dano total",
+       "antes": "15,8%",
+       "depois": "15,8%"
+      },
+      {
+       "rotulo": "Zabuza livre de novo",
+       "antes": "2133 ms (64 quadros)",
+       "depois": "2133 ms (64 quadros)"
+      }
+     ],
+     "melhorias": [],
+     "limites": []
+    },
+    {
+     "id": "36",
+     "nome": "Combo da Névoa",
+     "comando": "↑+○○○ (ar)",
+     "acoes": [
+      36,
+      37,
+      38
+     ],
+     "video": "zabuza-36.mp4",
+     "capa": "zabuza-36.jpg",
+     "mudou": true,
+     "resumo": "A velocidade e o dano são iguais. O que mudou foi o golpe extra.",
+     "medidas": [
+      {
+       "rotulo": "Primeiro acerto",
+       "antes": "167 ms (5 quadros)",
+       "depois": "167 ms (5 quadros)"
+      },
+      {
+       "rotulo": "Começo do último golpe",
+       "antes": "1033 ms (31 quadros)",
+       "depois": "1033 ms (31 quadros)"
+      },
+      {
+       "rotulo": "Acertos",
+       "antes": "5",
+       "depois": "5"
+      },
+      {
+       "rotulo": "Dano total",
+       "antes": "13,6%",
+       "depois": "13,6%"
+      },
+      {
+       "rotulo": "Zabuza sai do golpe",
+       "antes": "1967 ms (59 quadros), no golpe extra",
+       "depois": "2300 ms (69 quadros)",
+       "pior": true
+      }
+     ],
+     "melhorias": [
+      "No jogo original, este final abriu a disputa do golpe extra em todos os testes. A regra geral desligou essa disputa."
+     ],
+     "limites": []
+    },
+    {
+     "id": "39",
+     "nome": "Perfura-Crânio",
+     "comando": "↓+○○ (ar)",
+     "acoes": [
+      39,
+      40
+     ],
+     "video": "zabuza-39.mp4",
+     "capa": "zabuza-39.jpg",
+     "mudou": true,
+     "resumo": "A velocidade e o dano são iguais. A novidade é o □ no 1º golpe.",
+     "medidas": [
+      {
+       "rotulo": "Primeiro acerto",
+       "antes": "333 ms (10 quadros)",
+       "depois": "333 ms (10 quadros)"
+      },
+      {
+       "rotulo": "Começo do segundo golpe",
+       "antes": "467 ms (14 quadros)",
+       "depois": "467 ms (14 quadros)"
+      },
+      {
+       "rotulo": "Acertos",
+       "antes": "7",
+       "depois": "7"
+      },
+      {
+       "rotulo": "Dano total",
+       "antes": "10,8%",
+       "depois": "10,8%"
+      },
+      {
+       "rotulo": "Zabuza livre de novo",
+       "antes": "2600 ms (78 quadros)",
+       "depois": "2567 ms (77 quadros)"
+      }
+     ],
+     "melhorias": [
+      "O □ corta o 1º golpe ainda no ar. Veja em Cancelamento."
+     ],
+     "limites": []
+    },
+    {
+     "id": "41",
+     "nome": "Cortar e Descartar",
+     "comando": "←+○ (ar)",
+     "acoes": [
+      41,
+      42
+     ],
+     "video": "zabuza-41.mp4",
+     "capa": "zabuza-41.jpg",
+     "mudou": false,
+     "resumo": "Igual ao jogo original.",
+     "medidas": [
+      {
+       "rotulo": "Primeiro acerto",
+       "antes": "833 ms (25 quadros)",
+       "depois": "833 ms (25 quadros)"
+      },
+      {
+       "rotulo": "Acertos",
+       "antes": "1",
+       "depois": "1"
+      },
+      {
+       "rotulo": "Dano total",
+       "antes": "9,3%",
+       "depois": "9,3%"
+      },
+      {
+       "rotulo": "Zabuza livre de novo",
+       "antes": "1467 ms (44 quadros)",
+       "depois": "1467 ms (44 quadros)"
+      }
+     ],
+     "melhorias": [],
+     "limites": []
+    }
+   ]
+  },
+  {
+   "id": "jutsus",
+   "titulo": "Jutsus",
+   "texto": "O dano é o mesmo. Os dois jutsus começam mais rápido.",
+   "golpes": [
+    {
+     "id": "jutsu-dragao",
+     "nome": "Estilo Água: Jutsu Dragão de Água",
+     "comando": "↓↓+○",
+     "acoes": [
+      1
+     ],
+     "video": "zabuza-jutsu-dragao.mp4",
+     "capa": "zabuza-jutsu-dragao.jpg",
+     "mudou": true,
+     "resumo": "O dragão sai antes e Zabuza fica livre antes.",
+     "medidas": [
+      {
+       "rotulo": "Primeiro acerto",
+       "antes": "733 ms (22 quadros)",
+       "depois": "600 ms (18 quadros)"
+      },
+      {
+       "rotulo": "Acertos",
+       "antes": "5",
+       "depois": "5"
+      },
+      {
+       "rotulo": "Dano total",
+       "antes": "11,4%",
+       "depois": "11,4%"
+      },
+      {
+       "rotulo": "Zabuza livre de novo",
+       "antes": "2000 ms (60 quadros)",
+       "depois": "1633 ms (49 quadros)"
+      }
+     ],
+     "melhorias": [
+      "O □ agora corta a recuperação sem parar o dragão. Veja em Cancelamento."
+     ],
+     "limites": [
+      "Se o rival usar Kawarimi, Zabuza ainda fica preso no golpe, a não ser que use o □."
+     ]
+    },
+    {
+     "id": "jutsu-demonio",
+     "nome": "O Demônio Chega",
+     "comando": "↑↑+○",
+     "acoes": [
+      2,
+      3
+     ],
+     "video": "zabuza-jutsu-demonio.mp4",
+     "capa": "zabuza-jutsu-demonio.jpg",
+     "mudou": true,
+     "resumo": "A corrida começa antes, com o mesmo dano.",
+     "medidas": [
+      {
+       "rotulo": "Começo da cena",
+       "antes": "567 ms (17 quadros)",
+       "depois": "467 ms (14 quadros)"
+      },
+      {
+       "rotulo": "Dano total",
+       "antes": "13,8%",
+       "depois": "13,8%"
+      },
+      {
+       "rotulo": "Zabuza livre de novo",
+       "antes": "5300 ms (159 quadros)",
+       "depois": "5200 ms (156 quadros)"
+      }
+     ],
+     "melhorias": [],
+     "limites": []
+    }
+   ]
+  },
+  {
+   "id": "cancelamento",
+   "titulo": "Cancelamento com □",
+   "texto": "O □ joga uma shuriken e corta o golpe. No jogo original isso só funciona no comecinho do jutsu ou quando Zabuza já está no chão.",
+   "golpes": [
+    {
+     "id": "cancela-ar",
+     "nome": "Shuriken no meio do golpe aéreo",
+     "comando": "↓+○ (ar) e □",
+     "acoes": [
+      39
+     ],
+     "video": "zabuza-cancela-ar.mp4",
+     "capa": "zabuza-cancela-ar.jpg",
+     "mudou": true,
+     "resumo": "A shuriken sai ainda no ar, antes de Zabuza cair.",
+     "medidas": [
+      {
+       "rotulo": "Shuriken sai",
+       "antes": "700 ms (21 quadros)",
+       "depois": "533 ms (16 quadros)"
+      },
+      {
+       "rotulo": "Shuriken acerta",
+       "antes": "1000 ms (30 quadros)",
+       "depois": "767 ms (23 quadros)"
+      }
+     ],
+     "melhorias": [
+      "O golpe não precisa acertar para ser cortado."
+     ],
+     "limites": [
+      "No 2º golpe do ↓+○○ não houve diferença: contra o Kawarimi, a shuriken saiu no mesmo tempo nas duas versões."
+     ]
+    },
+    {
+     "id": "cancela-dragao",
+     "nome": "Shuriken no Dragão de Água",
+     "comando": "↓↓+○ e □",
+     "acoes": [
+      1
+     ],
+     "video": "zabuza-cancela-dragao.mp4",
+     "capa": "zabuza-cancela-dragao.jpg",
+     "mudou": true,
+     "resumo": "Zabuza se solta antes e o dragão continua até o fim.",
+     "medidas": [
+      {
+       "rotulo": "Shuriken sai",
+       "antes": "não sai",
+       "depois": "767 ms (23 quadros)"
+      },
+      {
+       "rotulo": "Dano total",
+       "antes": "11,4%",
+       "depois": "11,4%"
+      },
+      {
+       "rotulo": "Zabuza livre de novo",
+       "antes": "2000 ms (60 quadros)",
+       "depois": "1400 ms (42 quadros)"
+      }
+     ],
+     "melhorias": [
+      "O dano do dragão não diminui."
+     ],
+     "limites": [
+      "Se apertar □ logo no começo, o dragão não sai, como no original."
+     ]
+    },
+    {
+     "id": "cancela-kawarimi",
+     "nome": "Dragão de Água contra Kawarimi",
+     "comando": "↓↓+○ e □",
+     "acoes": [
+      1
+     ],
+     "video": "zabuza-cancela-kawarimi.mp4",
+     "capa": "zabuza-cancela-kawarimi.jpg",
+     "mudou": true,
+     "resumo": "Com o □, Zabuza se solta a tempo de defender o contra-ataque.",
+     "medidas": [
+      {
+       "rotulo": "Zabuza livre sem o □",
+       "antes": "2533 ms (76 quadros)",
+       "depois": "2200 ms (66 quadros)"
+      },
+      {
+       "rotulo": "Zabuza livre com o □",
+       "antes": "não corta",
+       "depois": "1500 ms (45 quadros)"
+      },
+      {
+       "rotulo": "Contra-ataque do rival",
+       "antes": "acerta",
+       "depois": "defendido"
+      }
+     ],
+     "melhorias": [
+      "Testado com o rival usando Kawarimi e atacando com ○○○."
+     ],
+     "limites": [
+      "Se o rival atacar assim que sai do Kawarimi, ainda acerta Zabuza durante a shuriken."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "awakening-combos",
+   "titulo": "Combos com Awakening",
+   "texto": "Nas duas versões o Awakening dobra o dano dos golpes e deixa Zabuza mais rápido. Na regra geral ele fica quase invisível parado, mas aparece durante os golpes.",
+   "golpes": [
+    {
+     "id": "24",
+     "nome": "Espada Escava-Ossos",
+     "comando": "○○○ ↑+○",
+     "acoes": [
+      21,
+      22,
+      23,
+      24
+     ],
+     "video": "zabuza-24-awakening.mp4",
+     "capa": "zabuza-24-awakening.jpg",
+     "mudou": true,
+     "resumo": "Mais rápido que o Awakening original, mas com um pouco menos de dano.",
+     "medidas": [
+      {
+       "rotulo": "Primeiro acerto",
+       "antes": "167 ms (5 quadros)",
+       "depois": "167 ms (5 quadros)"
+      },
+      {
+       "rotulo": "Começo do último golpe",
+       "antes": "1467 ms (44 quadros)",
+       "depois": "1167 ms (35 quadros)"
+      },
+      {
+       "rotulo": "Acertos",
+       "antes": "6",
+       "depois": "5",
+       "pior": true
+      },
+      {
+       "rotulo": "Dano total",
+       "antes": "28,6%",
+       "depois": "25,7%",
+       "pior": true
+      },
+      {
+       "rotulo": "Zabuza sai do golpe",
+       "antes": "2433 ms (73 quadros), no golpe extra",
+       "depois": "2767 ms (83 quadros)",
+       "pior": true
+      }
+     ],
+     "melhorias": [
+      "O último golpe começa 300 ms antes.",
+      "No jogo original, este final abriu a disputa do golpe extra em todos os testes. A regra geral desligou essa disputa."
+     ],
+     "limites": [
+      "O 2º ○ acerta uma vez só; no original eram duas. Por isso o combo tem 1 acerto e 2,9% de dano a menos."
+     ]
+    },
+    {
+     "id": "25",
+     "nome": "Corte Vira-Costas",
+     "comando": "○○○ →+○",
+     "acoes": [
+      21,
+      22,
+      23,
+      25
+     ],
+     "video": "zabuza-25-awakening.mp4",
+     "capa": "zabuza-25-awakening.jpg",
+     "mudou": true,
+     "resumo": "Mais rápido que o Awakening original, mas com um pouco menos de dano.",
+     "medidas": [
+      {
+       "rotulo": "Primeiro acerto",
+       "antes": "167 ms (5 quadros)",
+       "depois": "133 ms (4 quadros)"
+      },
+      {
+       "rotulo": "Começo do último golpe",
+       "antes": "1467 ms (44 quadros)",
+       "depois": "1167 ms (35 quadros)"
+      },
+      {
+       "rotulo": "Acertos",
+       "antes": "6",
+       "depois": "5",
+       "pior": true
+      },
+      {
+       "rotulo": "Dano total",
+       "antes": "30,8%",
+       "depois": "27,9%",
+       "pior": true
+      },
+      {
+       "rotulo": "Zabuza livre de novo",
+       "antes": "2767 ms (83 quadros)",
+       "depois": "2467 ms (74 quadros)"
+      }
+     ],
+     "melhorias": [
+      "O último golpe começa 300 ms antes."
+     ],
+     "limites": [
+      "O 2º ○ acerta uma vez só; no original eram duas. Por isso o combo tem 1 acerto e 2,9% de dano a menos."
+     ]
+    },
+    {
+     "id": "26",
+     "nome": "Corte Dispersante",
+     "comando": "○○○ ↓+○",
+     "acoes": [
+      21,
+      22,
+      23,
+      26
+     ],
+     "video": "zabuza-26-awakening.mp4",
+     "capa": "zabuza-26-awakening.jpg",
+     "mudou": true,
+     "resumo": "Mais rápido que o Awakening original, mas com um pouco menos de dano.",
+     "medidas": [
+      {
+       "rotulo": "Primeiro acerto",
+       "antes": "167 ms (5 quadros)",
+       "depois": "133 ms (4 quadros)"
+      },
+      {
+       "rotulo": "Começo do último golpe",
+       "antes": "1467 ms (44 quadros)",
+       "depois": "1167 ms (35 quadros)"
+      },
+      {
+       "rotulo": "Acertos",
+       "antes": "6",
+       "depois": "5",
+       "pior": true
+      },
+      {
+       "rotulo": "Dano total",
+       "antes": "28,6%",
+       "depois": "25,7%",
+       "pior": true
+      },
+      {
+       "rotulo": "Zabuza livre de novo",
+       "antes": "3067 ms (92 quadros)",
+       "depois": "2767 ms (83 quadros)"
+      }
+     ],
+     "melhorias": [
+      "O último golpe começa 300 ms antes."
+     ],
+     "limites": [
+      "O 2º ○ acerta uma vez só; no original eram duas. Por isso o combo tem 1 acerto e 2,9% de dano a menos."
+     ]
+    },
+    {
+     "id": "27",
+     "nome": "Espada Voadora Giratória",
+     "comando": "○○○ ←+○",
+     "acoes": [
+      21,
+      22,
+      23,
+      27
+     ],
+     "video": "zabuza-27-awakening.mp4",
+     "capa": "zabuza-27-awakening.jpg",
+     "mudou": true,
+     "resumo": "Mais rápido que o Awakening original, mas com um pouco menos de dano.",
+     "medidas": [
+      {
+       "rotulo": "Primeiro acerto",
+       "antes": "167 ms (5 quadros)",
+       "depois": "133 ms (4 quadros)"
+      },
+      {
+       "rotulo": "Começo do último golpe",
+       "antes": "1467 ms (44 quadros)",
+       "depois": "1167 ms (35 quadros)"
+      },
+      {
+       "rotulo": "Acertos",
+       "antes": "12",
+       "depois": "11",
+       "pior": true
+      },
+      {
+       "rotulo": "Dano total",
+       "antes": "28,6%",
+       "depois": "25,7%",
+       "pior": true
+      },
+      {
+       "rotulo": "Zabuza livre de novo",
+       "antes": "3033 ms (91 quadros)",
+       "depois": "2733 ms (82 quadros)"
+      }
+     ],
+     "melhorias": [
+      "O último golpe começa 300 ms antes."
+     ],
+     "limites": [
+      "O 2º ○ acerta uma vez só; no original eram duas. Por isso o combo tem 1 acerto e 2,9% de dano a menos."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "awakening-simples",
+   "titulo": "Golpes simples com Awakening",
+   "texto": "Com o Awakening, as duas versões ficaram quase iguais.",
+   "golpes": [
+    {
+     "id": "28",
+     "nome": "Corte Onda Feroz",
+     "comando": "↑+○○",
+     "acoes": [
+      28,
+      29
+     ],
+     "video": "zabuza-28-awakening.mp4",
+     "capa": "zabuza-28-awakening.jpg",
+     "mudou": true,
+     "resumo": "Quase igual: a diferença é de 1 ou 2 quadros.",
+     "medidas": [
+      {
+       "rotulo": "Primeiro acerto",
+       "antes": "267 ms (8 quadros)",
+       "depois": "233 ms (7 quadros)"
+      },
+      {
+       "rotulo": "Começo do segundo golpe",
+       "antes": "500 ms (15 quadros)",
+       "depois": "467 ms (14 quadros)"
+      },
+      {
+       "rotulo": "Acertos",
+       "antes": "3",
+       "depois": "3"
+      },
+      {
+       "rotulo": "Dano total",
+       "antes": "8,6%",
+       "depois": "8,6%"
+      },
+      {
+       "rotulo": "Zabuza livre de novo",
+       "antes": "1467 ms (44 quadros)",
+       "depois": "1433 ms (43 quadros)"
+      }
+     ],
+     "melhorias": [],
+     "limites": []
+    },
+    {
+     "id": "32",
+     "nome": "Chute Cauda de Dragão",
+     "comando": "→+○○",
+     "acoes": [
+      32,
+      33
+     ],
+     "video": "zabuza-32-awakening.mp4",
+     "capa": "zabuza-32-awakening.jpg",
+     "mudou": false,
+     "resumo": "Igual ao Awakening do jogo original.",
+     "medidas": [
+      {
+       "rotulo": "Primeiro acerto",
+       "antes": "233 ms (7 quadros)",
+       "depois": "233 ms (7 quadros)"
+      },
+      {
+       "rotulo": "Começo do segundo golpe",
+       "antes": "300 ms (9 quadros)",
+       "depois": "300 ms (9 quadros)"
+      },
+      {
+       "rotulo": "Acertos",
+       "antes": "3",
+       "depois": "3"
+      },
+      {
+       "rotulo": "Dano total",
+       "antes": "10,7%",
+       "depois": "10,7%"
+      },
+      {
+       "rotulo": "Zabuza livre de novo",
+       "antes": "1667 ms (50 quadros)",
+       "depois": "1667 ms (50 quadros)"
+      }
+     ],
+     "melhorias": [],
+     "limites": []
+    },
+    {
+     "id": "30",
+     "nome": "Golpe de Braço-Chicote",
+     "comando": "↓+○○",
+     "acoes": [
+      30,
+      31
+     ],
+     "video": "zabuza-30-awakening.mp4",
+     "capa": "zabuza-30-awakening.jpg",
+     "mudou": true,
+     "resumo": "Quase igual: a diferença é de 1 ou 2 quadros.",
+     "medidas": [
+      {
+       "rotulo": "Primeiro acerto",
+       "antes": "300 ms (9 quadros)",
+       "depois": "267 ms (8 quadros)"
+      },
+      {
+       "rotulo": "Começo do segundo golpe",
+       "antes": "467 ms (14 quadros)",
+       "depois": "400 ms (12 quadros)"
+      },
+      {
+       "rotulo": "Acertos",
+       "antes": "3",
+       "depois": "3"
+      },
+      {
+       "rotulo": "Dano total",
+       "antes": "15,1%",
+       "depois": "15,1%"
+      },
+      {
+       "rotulo": "Zabuza livre de novo",
+       "antes": "1733 ms (52 quadros)",
+       "depois": "1633 ms (49 quadros)"
+      }
+     ],
+     "melhorias": [],
+     "limites": []
+    },
+    {
+     "id": "34",
+     "nome": "Agarrar e Jogar Fora",
+     "comando": "←+○ (chão)",
+     "acoes": [
+      34,
+      35
+     ],
+     "video": "zabuza-34-awakening.mp4",
+     "capa": "zabuza-34-awakening.jpg",
+     "mudou": false,
+     "resumo": "Igual ao Awakening do jogo original.",
+     "medidas": [
+      {
+       "rotulo": "Primeiro acerto",
+       "antes": "533 ms (16 quadros)",
+       "depois": "533 ms (16 quadros)"
+      },
+      {
+       "rotulo": "Acertos",
+       "antes": "1",
+       "depois": "1"
+      },
+      {
+       "rotulo": "Dano total",
+       "antes": "14,3%",
+       "depois": "14,3%"
+      },
+      {
+       "rotulo": "Zabuza livre de novo",
+       "antes": "933 ms (28 quadros)",
+       "depois": "933 ms (28 quadros)"
+      }
+     ],
+     "melhorias": [],
+     "limites": []
+    }
+   ]
+  },
+  {
+   "id": "awakening-aereos",
+   "titulo": "Golpes aéreos com Awakening",
+   "texto": "Com o Awakening, a velocidade e o dano são os mesmos nas duas versões.",
+   "golpes": [
+    {
+     "id": "43",
+     "nome": "Combo Oculto na Névoa",
+     "comando": "○○○ (ar)",
+     "acoes": [
+      43,
+      44,
+      45
+     ],
+     "video": "zabuza-43-awakening.mp4",
+     "capa": "zabuza-43-awakening.jpg",
+     "mudou": false,
+     "resumo": "Igual ao Awakening do jogo original.",
+     "medidas": [
+      {
+       "rotulo": "Primeiro acerto",
+       "antes": "267 ms (8 quadros)",
+       "depois": "267 ms (8 quadros)"
+      },
+      {
+       "rotulo": "Começo do último golpe",
+       "antes": "733 ms (22 quadros)",
+       "depois": "700 ms (21 quadros)"
+      },
+      {
+       "rotulo": "Acertos",
+       "antes": "4",
+       "depois": "4"
+      },
+      {
+       "rotulo": "Dano total",
+       "antes": "29,4%",
+       "depois": "29,4%"
+      },
+      {
+       "rotulo": "Zabuza livre de novo",
+       "antes": "1900 ms (57 quadros)",
+       "depois": "1900 ms (57 quadros)"
+      }
+     ],
+     "melhorias": [],
+     "limites": []
+    },
+    {
+     "id": "36",
+     "nome": "Combo da Névoa",
+     "comando": "↑+○○○ (ar)",
+     "acoes": [
+      36,
+      37,
+      38
+     ],
+     "video": "zabuza-36-awakening.mp4",
+     "capa": "zabuza-36-awakening.jpg",
+     "mudou": false,
+     "resumo": "Igual ao Awakening do jogo original.",
+     "medidas": [
+      {
+       "rotulo": "Primeiro acerto",
+       "antes": "167 ms (5 quadros)",
+       "depois": "167 ms (5 quadros)"
+      },
+      {
+       "rotulo": "Começo do último golpe",
+       "antes": "933 ms (28 quadros)",
+       "depois": "933 ms (28 quadros)"
+      },
+      {
+       "rotulo": "Acertos",
+       "antes": "5",
+       "depois": "5"
+      },
+      {
+       "rotulo": "Dano total",
+       "antes": "27,2%",
+       "depois": "27,2%"
+      },
+      {
+       "rotulo": "Zabuza livre de novo",
+       "antes": "2233 ms (67 quadros)",
+       "depois": "2233 ms (67 quadros)"
+      }
+     ],
+     "melhorias": [],
+     "limites": [
+      "O último acerto às vezes não pega, nas duas versões. Nesses casos o dano foi de 20,0%."
+     ]
+    },
+    {
+     "id": "39",
+     "nome": "Perfura-Crânio",
+     "comando": "↓+○○ (ar)",
+     "acoes": [
+      39,
+      40
+     ],
+     "video": "zabuza-39-awakening.mp4",
+     "capa": "zabuza-39-awakening.jpg",
+     "mudou": false,
+     "resumo": "Igual ao Awakening do jogo original.",
+     "medidas": [
+      {
+       "rotulo": "Primeiro acerto",
+       "antes": "300 ms (9 quadros)",
+       "depois": "300 ms (9 quadros)"
+      },
+      {
+       "rotulo": "Começo do segundo golpe",
+       "antes": "400 ms (12 quadros)",
+       "depois": "400 ms (12 quadros)"
+      },
+      {
+       "rotulo": "Acertos",
+       "antes": "6",
+       "depois": "6"
+      },
+      {
+       "rotulo": "Dano total",
+       "antes": "17,0%",
+       "depois": "17,0%"
+      },
+      {
+       "rotulo": "Zabuza livre de novo",
+       "antes": "2200 ms (66 quadros)",
+       "depois": "2200 ms (66 quadros)"
+      }
+     ],
+     "melhorias": [],
+     "limites": [
+      "O □ no meio do golpe foi testado só sem o Awakening."
+     ]
+    },
+    {
+     "id": "41",
+     "nome": "Cortar e Descartar",
+     "comando": "←+○ (ar)",
+     "acoes": [
+      41,
+      42
+     ],
+     "video": "zabuza-41-awakening.mp4",
+     "capa": "zabuza-41-awakening.jpg",
+     "mudou": false,
+     "resumo": "Igual ao Awakening do jogo original.",
+     "medidas": [
+      {
+       "rotulo": "Primeiro acerto",
+       "antes": "700 ms (21 quadros)",
+       "depois": "700 ms (21 quadros)"
+      },
+      {
+       "rotulo": "Acertos",
+       "antes": "1",
+       "depois": "1"
+      },
+      {
+       "rotulo": "Dano total",
+       "antes": "16,5%",
+       "depois": "16,5%"
+      },
+      {
+       "rotulo": "Zabuza livre de novo",
+       "antes": "1233 ms (37 quadros)",
+       "depois": "1233 ms (37 quadros)"
+      }
+     ],
+     "melhorias": [],
+     "limites": []
+    }
+   ]
+  },
+  {
+   "id": "r1",
+   "titulo": "R1 no Awakening",
+   "texto": "O R1 no Awakening existe só na regra geral. É a Espada Voadora Giratória do combo, usada direto, sem precisar do ○○○.",
+   "golpes": [
+    {
+     "id": "r1",
+     "nome": "Espada Voadora Giratória",
+     "comando": "R1",
+     "acoes": [
+      27
+     ],
+     "video": "zabuza-r1.mp4",
+     "capa": "zabuza-r1.jpg",
+     "mudou": true,
+     "resumo": "Pega de perto e de longe, e tira 14,3% sozinho.",
+     "medidas": [
+      {
+       "rotulo": "Primeiro acerto de perto",
+       "antes": "Não existe",
+       "depois": "300 ms (9 quadros)"
+      },
+      {
+       "rotulo": "Acertos",
+       "antes": "Não existe",
+       "depois": "8"
+      },
+      {
+       "rotulo": "Dano sozinho",
+       "antes": "Não existe",
+       "depois": "14,3%"
+      },
+      {
+       "rotulo": "Dano com ○○○ antes",
+       "antes": "Não existe",
+       "depois": "21,4%"
+      },
+      {
+       "rotulo": "Dano na defesa",
+       "antes": "Não existe",
+       "depois": "3,6%"
+      },
+      {
+       "rotulo": "Zabuza livre de novo",
+       "antes": "Não existe",
+       "depois": "733 ms (22 quadros)"
+      }
+     ],
+     "melhorias": [
+      "Acertou nas três distâncias testadas: perto, média e longe.",
+      "Entra depois de ○ e depois de ○○○."
+     ],
+     "limites": [
+      "Nada emendou depois do R1, que joga o rival longe. Foram testados ○○○, ↓+○○, corrida com ○, pulo com ○, shuriken, jutsu e outro R1.",
+      "Não quebra a defesa. Se o rival defender, Zabuza fica preso até 1567 ms (47 quadros), e o rival se solta antes, em 1133 ms (34 quadros)."
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -4,7 +4,7 @@
       "codigo": "KSW",
       "nome": "Kisame",
       "arquivo": "kisame.json",
-      "situacao": "Em teste",
+      "situacao": "Proposta",
       "resumo": "Golpes mais rápidos até o acerto, com menos hits e dano parecido, cancelamento com □ contra o Kawarimi e um R1 novo no Awakening.",
       "roadmap": [
         {
@@ -63,6 +63,13 @@
           "texto": "A equipe decide o que entra."
         }
       ]
+    },
+    {
+      "codigo": "ZBZ",
+      "nome": "Zabuza",
+      "arquivo": "zabuza.json",
+      "situacao": "Regra geral",
+      "resumo": "Combos e jutsus mais rápidos com o mesmo dano, □ no Dragão de Água e R1 no Awakening. Antes é o jogo original."
     }
   ]
 }

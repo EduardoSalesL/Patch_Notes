@@ -6,7 +6,7 @@
 .sg-people { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: 16px; }
 .sg-person { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 18px; align-items: center; padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--site-text); }
 .sg-person:hover { border-color: var(--accent); }
-.sg-person img, .rm-person img, .sg-hero img { object-fit: cover; object-position: 50% 14%; border-radius: 8px; background: var(--panel-soft); }
+.sg-person img, .rm-person img, .sg-hero > img { object-fit: cover; object-position: 50% 14%; border-radius: 8px; background: var(--panel-soft); }
 .sg-person > span { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
 .sg-person strong { font: 700 28px/1 Barlow, sans-serif; }
 .sg-person small { flex-basis: 100%; font-size: 14px; }
@@ -27,6 +27,7 @@
 .sg-novideo { display: grid; place-items: center; background: var(--panel); color: var(--muted); }
 .sg-info { display: grid; gap: 16px; }
 .sg-table { font-size: 14px; }
+.sg-page .mod-table .sg-worse { color: var(--accent); font-weight: 650; }
 .sg-info h4 { margin: 0 0 6px; font-size: 15px; }
 .sg-info ul { margin: 0; padding-left: 1.1em; color: #d6d8df; }
 .sg-info li + li { margin-top: 5px; }
@@ -54,7 +55,7 @@
 }
 @media (max-width: 560px) {
   .sg-hero { align-items: flex-start; gap: 14px; }
-  .sg-hero img { width: 72px; height: 72px; }
+  .sg-hero > img { width: 72px; height: 72px; }
   .sg-tested { grid-template-columns: minmax(0, 1fr); }
   .sg-tested dd { padding-top: 0; border: 0; }
 }

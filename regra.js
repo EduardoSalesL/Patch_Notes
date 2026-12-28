@@ -8,12 +8,10 @@ const LabRegra = (() => {
   const stages = list => (list.length > 1 ? 'golpes ' : 'golpe ') + list.join(' e ').replace(/ e (?=.* e )/g, ', ');
   const changes = code => LabMod.profile(code).moves.filter(LabMod.isChange);
 
-  // A regra geral voltou estes jutsus à ordem original, e golpes.json ainda traz os comandos trocados no Zabuza. Falta conferir os outros.
-  const SWAPPED = ['ROC', 'SKR', 'ZBZ', 'KNK', 'TMR'];
   function movesOf(golpes, code) {
     const at = name => golpes.move_fields.indexOf(name);
     return golpes.moves.filter(row => row[at('code')] === code)
-      .map(row => ({ group: row[at('group')], name: row[at('name_pt')] ?? row[at('name')], command: row[at('group')] === 'jutsu' && SWAPPED.includes(code) ? null : row[at('command')], ids: row[at('actions')] }));
+      .map(row => ({ group: row[at('group')], name: row[at('name_pt')] ?? row[at('name')], command: row[at('command')], ids: row[at('actions')] }));
   }
   /** Separa as mudanças: as que valem para o personagem todo, para um grupo inteiro ou para golpes específicos. */
   function analyze(golpes, code) {

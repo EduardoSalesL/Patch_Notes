@@ -61,6 +61,16 @@ def comando_pal(texto):
     return re.sub(r'(?<=[○])([↑↓←→])', r' \1', re.sub(r'([↑↓←→])(?=○)', r'\1+', t)) if t else ''
 
 
+# O Workshop traz estes jutsus com o comando invertido. Conferido no jogo (SLPS-25837), com um save novo, em 28/12/2026.
+JUTSU_INVERTIDO = {'ROC', 'SKR', 'ZBZ', 'KNK', 'TMR'}
+
+
+def corrigir_jutsu(cod, comando):
+    if cod in JUTSU_INVERTIDO and comando and comando.startswith(('↑↑', '↓↓')):
+        return ('↓↓' if comando.startswith('↑↑') else '↑↑') + comando[2:]
+    return comando
+
+
 def grupo(comando, acoes):
     if comando.startswith(('↑↑', '↓↓')):
         return 'jutsu'
@@ -131,7 +141,7 @@ def main():
             if g and (bool(g['quebra_defesa']) != a['flags']['Break Defense'] or abs(numero(p['Damage']) * 1000 - g['dano_nominal']) > .6):
                 avisos['ação diferente da base'] += 1
             saida_acoes[cod][a['id']] = [
-                a['name'].replace('@', '"'), nome_pt(g.get('nome_jp')), comando_pal((a['command'] or {}).get('text')),
+                a['name'].replace('@', '"'), nome_pt(g.get('nome_jp')), corrigir_jutsu(cod, comando_pal((a['command'] or {}).get('text'))),
                 curto(numero(p['Damage'])), curto(numero(p['Hit Count'])), curto(numero(p['Chakra'])),
                 [i for i, f in enumerate(flags) if a['flags'][f]],
                 g.get('quadros_ate_acerto'), g.get('quadros_ativos'),
@@ -225,6 +235,7 @@ def sequencia(cod, ids, etapas, g, pt, avisos):
         if setas(lido) != setas(re.sub(r' \(.*', '', comando)):
             avisos['seta diferente do Workshop'] += 1
             print('seta', cod, ids, comando, '|', lido)
+    comando = corrigir_jutsu(cod, comando)
     grupo_ = grupo(comando, etapas)
     jp = g['golpe_jp']
     return [cod, grupo_, pt, final['name'].replace('@', '"'), comando, ids, g['quadros_ate_primeiro_acerto'],

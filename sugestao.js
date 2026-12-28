@@ -48,7 +48,7 @@
     return el('table', { class: 'mod-table sg-table' },
       el('thead', {}, el('tr', {}, ...['Medida', 'Antes', 'Depois'].map(text => el('th', { scope: 'col', text })))),
       el('tbody', {}, ...rows.map(row => el('tr', {}, el('th', { scope: 'row', text: row.rotulo }),
-        el('td', { class: 'mod-old', text: row.antes }), el('td', { class: row.antes === row.depois ? null : 'mod-new', text: row.depois })))));
+        el('td', { class: 'mod-old', text: row.antes }), el('td', { class: row.antes === row.depois ? null : row.pior ? 'sg-worse' : 'mod-new', text: row.depois })))));
   }
   function move(section, item) {
     const video = item.video

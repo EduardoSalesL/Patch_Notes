@@ -694,7 +694,8 @@
       {
        "rotulo": "Dano total",
        "antes": "18,6%",
-       "depois": "14,3%"
+       "depois": "14,3%",
+       "pior": true
       },
       {
        "rotulo": "Kisame livre de novo",
@@ -737,7 +738,8 @@
       {
        "rotulo": "Dano total",
        "antes": "18,6%",
-       "depois": "14,3%"
+       "depois": "14,3%",
+       "pior": true
       },
       {
        "rotulo": "Kisame livre de novo",
@@ -780,7 +782,8 @@
       {
        "rotulo": "Dano total",
        "antes": "11,1%",
-       "depois": "9,7%"
+       "depois": "9,7%",
+       "pior": true
       },
       {
        "rotulo": "Kisame livre de novo",
@@ -822,7 +825,8 @@
       {
        "rotulo": "Dano total",
        "antes": "10,7%",
-       "depois": "7,2%"
+       "depois": "7,2%",
+       "pior": true
       },
       {
        "rotulo": "Kisame livre de novo",
@@ -871,7 +875,8 @@
       {
        "rotulo": "Dano total",
        "antes": "15,0%",
-       "depois": "10,0%"
+       "depois": "10,0%",
+       "pior": true
       }
      ],
      "melhorias": [],
@@ -908,7 +913,8 @@
       {
        "rotulo": "Dano total",
        "antes": "13,1%",
-       "depois": "10,0%"
+       "depois": "10,0%",
+       "pior": true
       },
       {
        "rotulo": "Kisame livre de novo",
@@ -1040,7 +1046,8 @@
       {
        "rotulo": "Dano total",
        "antes": "10,7%",
-       "depois": "7,2%"
+       "depois": "7,2%",
+       "pior": true
       }
      ],
      "melhorias": [],
@@ -1079,7 +1086,8 @@
       {
        "rotulo": "Dano total",
        "antes": "17,2%",
-       "depois": "12,2%"
+       "depois": "12,2%",
+       "pior": true
       },
       {
        "rotulo": "Kisame livre de novo",
@@ -1116,7 +1124,8 @@
       {
        "rotulo": "Dano total",
        "antes": "12,9%",
-       "depois": "9,3%"
+       "depois": "9,3%",
+       "pior": true
       }
      ],
      "melhorias": [],

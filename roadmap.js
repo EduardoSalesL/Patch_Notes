@@ -4,7 +4,7 @@
   if (!response.ok) throw Error('HTTP ' + response.status);
   const { personagens } = await response.json(), { el } = LabSugestoes;
   const STATES = [['pronto', 'Pronto'], ['andamento', 'Em aberto'], ['falta', 'Falta fazer']];
-  document.getElementById('rm-body').replaceChildren(...personagens.map(person =>
+  document.getElementById('rm-body').replaceChildren(...personagens.filter(person => person.roadmap?.length).map(person =>
     el('section', { class: 'rm-person', id: person.codigo },
       el('header', {}, el('img', { src: 'assets/portraits/' + person.codigo + '.png', alt: '', width: 64, height: 64 }),
         el('h2', { text: person.nome }), el('a', { href: 'sugestao.html?personagem=' + person.codigo, text: 'Ver a sugestão →' })),
