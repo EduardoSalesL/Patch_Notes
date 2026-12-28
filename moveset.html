@@ -22,8 +22,8 @@
   <div class="mv-bar">
     <nav class="mv-views" aria-label="Telas do moveset">
       <button type="button" data-view="golpes">Golpes</button>
-      <button type="button" data-view="tabela">Tabela geral</button>
       <button type="button" data-view="anm">Animação (ANM)</button>
+      <button type="button" data-view="tabela">Tabela geral</button>
     </nav>
     <label class="mv-defense">Defesa do alvo
       <select id="defense"><option>80</option><option>85</option><option>90</option><option>95</option><option selected>100</option><option>105</option><option>110</option><option>115</option><option>120</option></select>
@@ -31,11 +31,14 @@
   </div>
   <p id="status" class="mv-status" role="status">Carregando golpes…</p>
 
-  <section id="view-golpes" hidden aria-label="Golpes por personagem">
+  <section id="picker" hidden aria-label="Escolher personagem">
     <div class="mv-roster">
       <div class="mv-tools"><div class="mv-field"><input id="roster-search" type="search" placeholder="Buscar personagem" aria-label="Buscar personagem"></div></div>
       <div id="roster" class="mv-portraits" role="group" aria-label="Personagens"></div>
     </div>
+  </section>
+
+  <section id="view-golpes" hidden aria-label="Golpes por personagem">
     <div id="hero" class="mv-hero"></div>
     <div id="mod"></div>
     <div id="workspace" class="mv-workspace">
@@ -43,41 +46,68 @@
     </div>
   </section>
 
-  <section id="view-tabela" hidden aria-label="Tabela geral de golpes">
-    <div class="mv-presets" id="presets" role="group" aria-label="Análises prontas"></div>
-    <div class="mv-filters">
-      <label>Listar<select id="f-mode"><option value="seq">Combos completos</option><option value="act">Golpes individuais</option></select></label>
-      <label>Buscar<input id="f-text" type="search" placeholder="Golpe, personagem ou comando"></label>
-      <label>Personagem<select id="f-char"><option value="">Todos</option></select></label>
-      <label>Forma<select id="f-form"><option value="">Todas</option><option>Base</option><option>LVL 2</option></select></label>
-      <label>Tipo<select id="f-group"><option value="">Todos</option></select></label>
-      <label>Kawarimi<select id="f-kaw"><option value="">Todas as regras</option></select></label>
-      <div class="mv-checks"><label class="mv-check"><input id="f-break" type="checkbox"> Só quebra defesa</label><label class="mv-check"><input id="f-nokaw" type="checkbox"> Só sem Kawarimi</label><label class="mv-check"><input id="f-throw" type="checkbox"> Só Throw</label><label class="mv-check"><input id="f-mod" type="checkbox"> Só modificados no mod</label><label class="mv-check"><input id="f-aura" type="checkbox"> Só com efeito no Awakening</label></div>
-      <button type="button" id="f-clear" class="secondary">Limpar</button>
+  <section id="view-anm" hidden aria-label="Dados de animação">
+    <div class="mv-anm-top">
+      <div id="anm-who" class="mv-anm-who"></div>
+      <label class="mv-anm-move">Golpe<select id="a-move"></select></label>
+      <fieldset class="mv-switch" id="a-version"><legend>Versão</legend>
+        <label><input type="radio" name="versao" value="original" checked><span>Original</span></label>
+        <label><input type="radio" name="versao" value="mod"><span>Mod</span></label>
+        <label><input type="radio" name="versao" value="comparar"><span>Comparar</span></label>
+      </fieldset>
     </div>
-    <p id="table-status" class="mv-status" role="status"></p>
-    <div class="mv-table-wrap" tabindex="0" role="region" aria-label="Tabela de golpes"><table id="table" class="mv-table"><thead></thead><tbody></tbody></table></div>
+    <div id="anm-changed"></div>
+    <div id="anm"></div>
+  </section>
+
+  <section id="view-tabela" hidden aria-label="Tabela geral de golpes">
+    <div class="mv-control" id="filters">
+      <div class="mv-control-row mv-control-main">
+        <fieldset class="mv-switch"><legend>Listar</legend>
+          <label><input type="radio" name="f-mode" value="seq" checked><span>Combos completos</span></label>
+          <label><input type="radio" name="f-mode" value="act"><span>Golpes individuais</span></label>
+        </fieldset>
+        <label class="mv-control-search">Buscar<input id="f-text" type="search" placeholder="Golpe, personagem ou comando"></label>
+        <div class="mv-control-field"><span id="pick-label">Comparar personagens</span>
+          <details class="mv-pick" id="pick"><summary aria-labelledby="pick-label pick-text"><span id="pick-text">Todos</span></summary>
+            <div class="mv-pick-pop"><input id="pick-search" type="search" placeholder="Buscar personagem" aria-label="Buscar personagem para comparar"><div id="pick-list" class="mv-pick-list" role="group" aria-label="Personagens"></div></div>
+          </details>
+        </div>
+      </div>
+      <div class="mv-control-row mv-control-selects">
+        <label>Forma<select id="f-form"><option value="">Todas</option><option>Base</option><option>LVL 2</option></select></label>
+        <label>Tipo<select id="f-group"><option value="">Todos</option></select></label>
+        <label>Regra de Kawarimi<select id="f-kaw"><option value="">Todas</option></select></label>
+      </div>
+      <div class="mv-control-row mv-control-toggles" id="toggles"></div>
+      <div class="mv-control-row mv-shortcuts" id="presets" role="group" aria-label="Atalhos"><span>Atalhos</span></div>
+    </div>
+    <div class="mv-result"><p id="table-status" class="mv-status" role="status"></p><div id="active" class="mv-active"></div></div>
+    <div id="versus"></div>
+    <div class="mv-table-zone">
+      <div id="table-head" class="mv-table-head" aria-hidden="true" hidden><div><table class="mv-table"></table></div></div>
+      <div class="mv-table-wrap" id="table-wrap" tabindex="0" role="region" aria-label="Tabela de golpes"><table id="table" class="mv-table"><thead></thead><tbody></tbody></table></div>
+      <div id="table-scroll" class="mv-scroll" hidden>
+        <button type="button" data-step="-1" aria-label="Rolar a tabela para a esquerda">‹</button>
+        <input type="range" min="0" value="0" aria-label="Rolar a tabela para os lados">
+        <button type="button" data-step="1" aria-label="Rolar a tabela para a direita">›</button>
+      </div>
+    </div>
     <button type="button" id="more" class="secondary mv-more">Mostrar mais</button>
     <details class="mv-help"><summary>O que cada coluna mostra</summary>
+      <p>Para ver as colunas da direita, use a barra que fica presa na parte de baixo da tela, as setas ao lado dela ou Shift com a roda do mouse. Clique no nome de uma coluna para ordenar.</p>
       <dl>
         <div><dt>Dano</dt><dd>Porcentagem da vida do alvo, medida no modo treino do jogo original, somando os hits que acertam o alvo parado. Não inclui o extra-hit nem a batida na parede ou no chão, que tira mais 2% contra defesa 100.</dd></div>
         <div><dt>1º acerto</dt><dd>Tempo entre o início do golpe e a primeira caixa de acerto ativa. Quanto menor, mais rápido. Fica vazio quando o golpe não tem caixa própria, como em projéteis.</dd></div>
         <div><dt>Sem Kawarimi</dt><dd>Golpes que o Kawarimi não evita em nenhum momento, pela regra do jogo original. Janela curta e sorteio não contam, porque ainda podem ser evitados.</dd></div>
         <div><dt>Throw</dt><dd>Golpes que agarram o oponente (arremesso), pelo campo de Throw do jogo. O painel de cada golpe diz se ele pega quem está defendendo.</dd></div>
         <div><dt>No mod</dt><dd>O que mudou neste golpe em relação ao jogo original. A etiqueta verde vale sempre; a rosa, só com o Awakening ligado. O painel do golpe mostra o original e o mod lado a lado, com o Kawarimi.</dd></div>
+        <div><dt>Jutsu</dt><dd>Cutscene: o acerto abre uma cena e o resto do dano sai nela. Charge: dá para segurar ○ e encher a barra antes de soltar. Contra-ataque: só responde ao golpe do rival. Sete jutsus são assim, e eles ficam fora do filtro de cutscene porque ainda não foi conferido se abrem cena.</dd></div>
         <div><dt>Contatos</dt><dd>Quantas vezes a sequência encostou no alvo parado, na medição em jogo. Cada contato é uma nova chance de Kawarimi.</dd></div>
         <div><dt>Janela</dt><dd>Tempo somado em que apertar L2 ou R2 serve para o Kawarimi. Vazio quer dizer não medido.</dd></div>
       </dl>
       <p>Os Ougi (△+○) ficam fora porque o dano deles ainda não foi extraído. <a href="ougi.html">Ver Ougi →</a></p>
     </details>
-  </section>
-
-  <section id="view-anm" hidden aria-label="Dados de animação">
-    <div class="mv-filters mv-anm-pick">
-      <label>Personagem<select id="a-char"></select></label>
-      <label>Golpe<select id="a-move"></select></label>
-    </div>
-    <div id="anm"></div>
   </section>
 
   <aside id="panel" class="mv-panel" hidden aria-labelledby="panel-title" tabindex="-1"></aside>

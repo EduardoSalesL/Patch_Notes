@@ -31,7 +31,9 @@ let moves = [];
 let actions = {};
 let byCode = {};
 let individual = [];
-const state = { view: 'golpes', code: 'ANK', move: null, tab: 0, sort: 'damage', desc: true, limit: 100, stage: 0, anm: 0 };
+const state = { view: 'golpes', code: 'ANK', move: null, tab: 0, sort: 'damage', desc: true, limit: 100, stage: 0, anm: 0, version: 'original', picked: [] };
+let anmMod = {};
+const VERSIONS = ['original', 'mod', 'comparar'];
 const fileCache = new Map();
 
 // ---------- utilidades
@@ -58,7 +60,7 @@ const speedText = (frames, minimum) => frames == null ? '—' : frames === 0 ? '
 const targetDefense = () => 200 - Number($('#defense').value);
 function stageUnits(move, index) {
   if (move.measured) return pctUnits(move.measured[index][1], index === move.stages.length - 1 ? move.test?.poison : 0);
-  return Math.round((move.stages[index].damage ?? 0) * 10000) * (move.group === 'jutsu' ? 100 : byCode[move.code].strength) * targetDefense();
+  return Math.round((move.stages[index].damage ?? 0) * 10000) * (move.group === 'jutsu' || jutsuActs.has(move.code + ':' + move.ids[index]) ? 100 : byCode[move.code].strength) * targetDefense();
 }
 const stageHits = (move, index) => move.measured ? move.measured[index][0] : move.stages[index].hits ?? 0;
 const moveHits = move => move.stages.reduce((total, _, index) => total + stageHits(move, index), 0);
@@ -138,6 +140,22 @@ const throwChip = text => el('span', { class: 'chip chip-throw', title: 'Agarra 
 const throwLabel = move => throwStages(move)[0] > 1 ? chipText(throwName(move), move, throwStages(move)) : throwName(move);
 const throwInfo = (move, index) => move.group === 'aereo' ? 'Só completa com o oponente no ar.'
   : hasFlag(move.stages[index], 'Unk 4') ? 'Pega também quem está defendendo.' : 'A defesa segura: a ação não tem a Unk 4.';
+// ---------- jutsus com cutscene e com charge
+// Cutscene: o acerto da 1ª ação chama a 2ª sozinha, e é nela que a cena roda. Os contra-ataques têm a mesma forma,
+// mas ainda não foi conferido se abrem cena.
+const COUNTERS = new Set(['HAK:0-1', 'SIK:0-1', 'SIW:0-1', 'KNK:2-3', 'ROV:2-3', 'NEW:1', 'HNB:3']);
+// Jutsus que carregam e que o mod não acelerou. Os acelerados vêm de data/mudancas-mod.json.
+const CHARGE = new Set(['INO:3', 'KNK:1', 'SIN:3', 'TEN:3']);
+const CHARGE_LABEL = 'Carrega mais rápido';
+const jutsuActs = new Map(); // 'código:ação' -> sequência do jutsu
+const jutsuOf = row => row.group === 'jutsu' ? row.parent ?? row : jutsuActs.get(row.code + ':' + row.ids[0]);
+const isCounter = row => { const jutsu = jutsuOf(row); return Boolean(jutsu) && COUNTERS.has(jutsu.code + ':' + jutsu.key); };
+const hasCutscene = row => (jutsuOf(row)?.ids.length ?? 0) > 1 && !isCounter(row);
+const chargeFaster = row => LabMod.marks(row.code, row.ids).some(mark => mark.label === CHARGE_LABEL);
+const hasCharge = row => CHARGE.has(row.code + ':' + row.key) || chargeFaster(row);
+const chargeChip = row => hasCharge(row) ? el('span', { class: 'chip chip-charge', title: 'Segure ○ para encher a barra.' + (chargeFaster(row) ? '' : ' O mod não mudou a velocidade desta carga.') }, 'Charge') : null;
+const cutsceneChip = row => hasCutscene(row) ? el('span', { class: 'chip chip-scene', title: 'O acerto abre uma cena' }, 'Cutscene') : null;
+const counterChip = row => isCounter(row) ? el('span', { class: 'chip', title: 'Responde ao golpe do rival. Ainda não foi conferido se abre cena.' }, 'Contra-ataque') : null;
 // Quando só parte da sequência tem a marca, a tag diz quais golpes.
 const chipText = (label, move, list) => list.length < move.stages.length ? label + ': ' + stageList(list) : label;
 const unreadObject = (move, index) => hasFlag(move.stages[index], 'Unkawarimable') && data.kawarimi[move.kawarimi[index]].startsWith('objeto');
@@ -149,15 +167,20 @@ function writeUrl(push) {
   const query = new URLSearchParams({ personagem: state.code });
   if (state.view !== 'golpes') query.set('ver', state.view);
   if (state.move) query.set('golpe', state.move.key);
+  if (state.view === 'anm' && state.version !== 'original') query.set('versao', state.version);
+  if (state.view === 'tabela' && state.picked.length) query.set('comparar', state.picked.join(','));
   const url = '?' + query;
   if (url !== location.search) history[push ? 'pushState' : 'replaceState'](null, '', url);
 }
 function readUrl() {
   const query = new URLSearchParams(location.search);
   state.code = byCode[query.get('personagem')] ? query.get('personagem') : 'ANK';
-  state.view = ['golpes', 'tabela', 'anm'].includes(query.get('ver')) ? query.get('ver') : 'golpes';
+  state.view = ['golpes', 'anm', 'tabela'].includes(query.get('ver')) ? query.get('ver') : 'golpes';
   state.move = findMove(state.code, query.get('golpe'));
-  state.tab = 0;
+  if (state.view === 'anm' && !state.move) state.move = moves.find(move => move.code === state.code);
+  state.version = VERSIONS.includes(query.get('versao')) ? query.get('versao') : 'original';
+  state.picked = [...new Set((query.get('comparar') ?? '').split(','))].filter(code => byCode[code]);
+  state.tab = state.stage = state.anm = 0;
   render();
 }
 function findMove(code, key) {
@@ -206,7 +229,10 @@ function render() {
   for (const button of document.querySelectorAll('.mv-views button')) {
     if (button.dataset.view === state.view) button.setAttribute('aria-current', 'page'); else button.removeAttribute('aria-current');
   }
-  for (const view of ['golpes', 'tabela', 'anm']) $('#view-' + view).hidden = view !== state.view;
+  for (const view of ['golpes', 'anm', 'tabela']) $('#view-' + view).hidden = view !== state.view;
+  const hadPicker = !$('#picker').hidden;
+  $('#picker').hidden = state.view === 'tabela';
+  if (!hadPicker && state.view !== 'tabela') renderRoster(); else LabRoster.mark($('#roster'), state.code);
   $('.mv-defense').hidden = state.view === 'anm';
   if (state.view === 'golpes') renderCharacter();
   if (state.view === 'tabela') renderTable();
@@ -219,11 +245,10 @@ function renderRoster() {
   const needle = plain($('#roster-search').value).trim();
   LabRoster.render($('#roster'), data.characters.filter(c => plain(c.name + ' ' + c.form + ' ' + c.code).includes(needle)), state.code, code => {
     selectCharacter(code);
-    if (matchMedia('(max-width: 760px)').matches) $('#hero').scrollIntoView({ block: 'start' });
+    if (matchMedia('(max-width: 760px)').matches) $(state.view === 'anm' ? '#view-anm' : '#hero').scrollIntoView({ block: 'start' });
   });
 }
 function renderCharacter() {
-  for (const button of document.querySelectorAll('.mv-portrait')) button.setAttribute('aria-pressed', String(button.dataset.code === state.code));
   const character = byCode[state.code];
   const own = moves.filter(move => move.code === state.code);
   const attacks = own.filter(move => move.group !== 'jutsu');
@@ -239,10 +264,10 @@ function renderCharacter() {
       highlight('Maior dano', percent(moveUnits(strongest)), moveTitle(strongest), () => openMove(strongest)),
       fastest && highlight('Mais rápido no chão', speedText(fastest.first), moveTitle(fastest), () => openMove(fastest)),
       highlight('Quebram defesa', String(breakers.length), breakers.length ? 'Ver na tabela' : 'Nenhum golpe com a flag', breakers.length ? () => {
-        resetFilters(); $('#f-char').value = state.code; $('#f-break').checked = true; setView('tabela');
+        resetFilters(); state.picked = [state.code]; $('#f-break').checked = true; setView('tabela');
       } : null),
       highlight('Sem Kawarimi', String(unavoidable.length), unavoidable.length ? 'Ver na tabela' : 'Nenhum golpe', unavoidable.length ? () => {
-        resetFilters(); $('#f-char').value = state.code; $('#f-nokaw').checked = true; setView('tabela');
+        resetFilters(); state.picked = [state.code]; $('#f-nokaw').checked = true; setView('tabela');
       } : null)));
   renderMod();
   let index = 0;
@@ -324,7 +349,7 @@ const kawarimiRow = (move, index, label) => {
 };
 function moveRow(move, index) {
   const open = state.move?.key === move.key;
-  const breaks = breakStages(move), blocked = noKawarimiStages(move), grabs = throwStages(move), mod = LabMod.chips(move.code, move.ids), swap = modDamage(move);
+  const breaks = breakStages(move), blocked = noKawarimiStages(move), grabs = throwStages(move), mod = [chargeFaster(move) ? null : chargeChip(move), ...LabMod.chips(move.code, move.ids)].filter(Boolean), swap = modDamage(move);
   return el('li', {}, el('button', { type: 'button', class: 'mv-row', 'data-move': move.code + ':' + move.key, 'aria-expanded': String(open), 'aria-controls': 'panel', onclick: () => open ? closePanel() : openMove(move) },
     el('span', { class: 'mv-index', text: index }),
     el('span', { class: 'mv-row-main' }, el('span', { class: 'mv-name', text: moveTitle(move) }), swap?.name ? el('span', { class: 'mv-swap', text: 'No mod: ' + swap.name }) : null,
@@ -359,7 +384,7 @@ function renderPanel() {
       el('div', {}, el('p', { class: 'muted', text: character.name + (character.form === 'Base' ? '' : ' · ' + character.form) + ' · ' + (GROUPS[move.group] ?? 'Ação') }),
         el('h3', { id: 'panel-title', text: moveTitle(move) }),
         el('p', { class: 'mv-original', text: [move.namePt && move.name !== move.namePt && !move.name.startsWith('(') ? move.name : null, move.nameJp].filter(Boolean).join(' · ') }),
-        el('div', { class: 'mv-row-command' }, commandView(move.command), moveNote(move) ? el('small', { text: moveNote(move) }) : null)),
+        el('div', { class: 'mv-row-command' }, commandView(move.command), moveNote(move) ? el('small', { text: moveNote(move) }) : null, hasCharge(move) ? chargeFaster(move) ? LabMod.chip('mod', 'Mod: Charge Speed') : chargeChip(move) : null)),
       el('button', { type: 'button', class: 'mv-close', 'aria-label': 'Fechar detalhes', onclick: closePanel, text: '×' }),
       swap ? el('div', { class: 'mv-total mv-total-mod' }, el('strong', { text: swap.text }), el('span', { text: swap.name ? 'no mod: ' + swap.name : 'de dano no mod' })) : '',
       swap ? el('div', { class: 'mv-total mv-total-was' }, el('strong', { text: percent(moveUnits(move)) }), el('span', { text: 'de dano no jogo original' })) :
@@ -446,7 +471,7 @@ function stageDetails(move, index) {
   ];
 }
 
-// ---------- tela 2: tabela geral
+// ---------- tela 3: tabela geral
 const character = row => byCode[row.code];
 const kawarimiCell = row => el('span', { class: 'mv-kaw' }, row.kawarimi.map((rule, index) => (index ? ' › ' : '') + data.kawarimi[rule].replace(' (regra não lida)', '')).join(''));
 const COLUMNS = {
@@ -456,6 +481,7 @@ const COLUMNS = {
   group: { label: 'Tipo', value: row => GROUPS[row.group], cell: row => GROUPS[row.group] },
   damage: { label: 'Dano', num: true, desc: true, value: moveUnits, cell: row => modDamage(row) ? [el('strong', { text: percent(moveUnits(row)) }), el('small', { class: 'mv-charge mv-now', text: 'no mod: ' + modDamage(row).text.toLowerCase() })] : row.test?.charge ? [el('strong', { text: percent(moveUnits(row)) }), el('small', { class: 'mv-charge', text: chargeText(row) })] : el('strong', { text: percent(moveUnits(row)) }) },
   mod: { label: 'No mod', desc: true, value: row => LabMod.marks(row.code, row.ids).filter(LabMod.isChange).length, cell: row => { const chips = LabMod.chips(row.code, row.ids); return chips.length ? el('span', { class: 'mv-chips' }, chips) : el('span', { class: 'muted', text: row.ids.some(id => LabMod.kawarimi(row.code, id)) ? 'só o Kawarimi' : '—' }); } },
+  jutsu: { label: 'Jutsu', desc: true, value: row => hasCutscene(row) ? 3 : hasCharge(row) ? 2 : isCounter(row) ? 1 : 0, cell: row => cutsceneChip(row) ?? chargeChip(row) ?? counterChip(row) ?? el('span', { class: 'muted', text: '—' }) },
   breaks: { label: 'Quebra defesa', desc: true, value: row => breakStages(row).length ? 1 : 0, cell: row => breakStages(row).length ? breakChip(row.stages.length > 1 ? 'Sim, ' + stageList(breakStages(row)) : 'Sim') : el('span', { class: 'muted', text: '—' }) },
   noKaw: { label: 'Sem Kawarimi', desc: true, value: row => noKawarimiStages(row).length ? 1 : 0, cell: row => noKawarimiStages(row).length ? kawarimiPair(kawarimiChip(row.stages.length > 1 ? 'Sim, ' + stageList(noKawarimiStages(row)) : 'Sim'), row, freedStages(row)) : el('span', { class: 'muted', text: '—' }) },
   throws: { label: 'Throw', desc: true, value: row => throwStages(row).length ? 1 : 0, cell: row => throwStages(row).length ? throwChip(throwStages(row)[0] > 1 ? 'Sim, ' + stageList(throwStages(row)) : 'Sim') : el('span', { class: 'muted', text: '—' }) },
@@ -475,13 +501,27 @@ const otherFlags = row => row.stages[0].flags.filter(flag => !['Break Defense', 
 const PRESETS = [
   ['Maior dano', () => sortBy('damage', true)],
   ['Mais rápidos', () => sortBy('first', false)],
-  ['Quebram defesa', () => { $('#f-break').checked = true; sortBy('damage', true); }],
-  ['Sem Kawarimi', () => { $('#f-nokaw').checked = true; sortBy('damage', true); }],
-  ['Throws', () => { $('#f-throw').checked = true; sortBy('damage', true); }],
-  ['Modificados no mod', () => { $('#f-mod').checked = true; sortBy('name', false); }],
   ['Combo de chão mais forte', () => { $('#f-group').value = 'combo'; sortBy('damage', true); }],
-  ['Menor janela de Kawarimi', () => sortBy('window', false)],
+  ['Jutsu mais forte', () => { $('#f-group').value = 'jutsu'; sortBy('damage', true); }],
+  ['Menor janela de Kawarimi', () => { setMode('seq'); sortBy('window', false); }],
 ];
+// Filtros de marcar. Os do mesmo jutsu (cutscene e charge) se somam, porque nenhum jutsu tem os dois.
+const TOGGLES = [
+  ['Golpe', [
+    ['f-break', 'Quebra defesa', row => breakStages(row).length],
+    ['f-nokaw', 'Sem Kawarimi', row => noKawarimiStages(row).length],
+    ['f-throw', 'Throw', row => throwStages(row).length]]],
+  ['Jutsu', [
+    ['f-scene', 'Com cutscene', hasCutscene],
+    ['f-charge', 'Com charge', hasCharge]], true],
+  ['Mod', [
+    ['f-mod', 'Modificado no mod', row => LabMod.marks(row.code, row.ids).some(LabMod.isChange)],
+    ['f-aura', 'Muda no Awakening', row => LabMod.marks(row.code, row.ids).some(mark => mark.when === 'aura')]]],
+];
+const SELECTS = [['#f-form', 'Forma'], ['#f-group', 'Tipo'], ['#f-kaw', 'Kawarimi']];
+const fullName = code => byCode[code].name + (byCode[code].form === 'Base' || byCode[code].name.includes('(') ? '' : ' LVL 2');
+const listMode = () => $('[name="f-mode"]:checked').value;
+const setMode = mode => { $(`[name="f-mode"][value="${mode}"]`).checked = true; };
 function openRow(row) {
   const parent = row.parent;
   if (parent) openMove(parent, parent.stages.length > 1 ? parent.ids.indexOf(row.ids[0]) + 1 : 0);
@@ -489,21 +529,30 @@ function openRow(row) {
 }
 function sortBy(key, desc) { state.sort = key; state.desc = desc; state.limit = 100; renderTable(); }
 function resetFilters() {
-  $('#f-mode').value = 'seq';
-  for (const id of ['#f-text', '#f-char', '#f-form', '#f-group', '#f-kaw']) $(id).value = '';
-  $('#f-break').checked = $('#f-nokaw').checked = $('#f-throw').checked = $('#f-mod').checked = $('#f-aura').checked = false;
-  Object.assign(state, { sort: 'damage', desc: true, limit: 100 });
+  setMode('seq');
+  for (const id of ['#f-text', '#f-form', '#f-group', '#f-kaw']) $(id).value = '';
+  for (const box of document.querySelectorAll('#toggles input')) box.checked = false;
+  Object.assign(state, { sort: 'damage', desc: true, limit: 100, picked: [] });
+}
+function setPicked(codes) {
+  state.picked = codes;
+  state.limit = 100;
+  writeUrl();
+  renderTable();
 }
 function renderTable() {
-  const mode = $('#f-mode').value;
+  const mode = listMode();
   const columns = Object.entries(COLUMNS).filter(([, column]) => !column.only || column.only === mode);
   if (!columns.some(([key]) => key === state.sort)) Object.assign(state, { sort: 'damage', desc: true });
   const words = plain($('#f-text').value).split(/\s+/).filter(Boolean);
-  const [code, form, group, kaw] = ['#f-char', '#f-form', '#f-group', '#f-kaw'].map(id => $(id).value);
+  const [form, group, kaw] = SELECTS.map(([id]) => $(id).value);
   const source = mode === 'seq' ? moves : individual;
-  const rows = source.filter(row => (!code || row.code === code) && (!form || character(row).form === form) && (!group || row.group === group)
-    && (!kaw || row.kawarimi.includes(Number(kaw))) && (!$('#f-break').checked || breakStages(row).length) && (!$('#f-nokaw').checked || noKawarimiStages(row).length) && (!$('#f-throw').checked || throwStages(row).length)
-    && (!$('#f-mod').checked || LabMod.marks(row.code, row.ids).some(LabMod.isChange)) && (!$('#f-aura').checked || LabMod.marks(row.code, row.ids).some(mark => mark.when === 'aura'))
+  const tests = TOGGLES.flatMap(([, items, either]) => {
+    const active = items.filter(([id]) => $('#' + id).checked).map(([, , test]) => test);
+    return either && active.length ? [row => active.some(test => test(row))] : active;
+  });
+  const rows = source.filter(row => (!state.picked.length || state.picked.includes(row.code)) && (!form || character(row).form === form) && (!group || row.group === group)
+    && (!kaw || row.kawarimi.includes(Number(kaw))) && tests.every(test => test(row))
     && words.every(word => (row.search ??= plain([character(row).name, row.code, row.namePt, row.name, row.nameJp, row.command].join(' '))).includes(word)));
   const { value } = COLUMNS[state.sort];
   const keyed = rows.map(row => [value(row), row]);
@@ -513,15 +562,130 @@ function renderTable() {
     return (state.desc ? -order : order) || moveUnits(second) - moveUnits(first);
   });
   $('#table thead').replaceChildren(el('tr', {}, columns.map(([key, column]) => el('th', { scope: 'col', class: column.num ? 'num' : null, 'aria-sort': key === state.sort ? (state.desc ? 'descending' : 'ascending') : null },
-    el('button', { type: 'button', 'data-sort': key, onclick: () => { sortBy(key, key === state.sort ? !state.desc : Boolean(column.desc)); $(`[data-sort="${key}"]`).focus(); } }, column.label, el('i', { 'aria-hidden': 'true', text: key === state.sort ? (state.desc ? '↓' : '↑') : '' }))))));
+    el('button', { type: 'button', 'data-sort': key, onclick: () => { sortBy(key, key === state.sort ? !state.desc : Boolean(column.desc)); $(`#table [data-sort="${key}"]`).focus({ preventScroll: true }); } }, column.label, el('i', { 'aria-hidden': 'true', text: key === state.sort ? (state.desc ? '↓' : '↑') : '' }))))));
   $('#table tbody').replaceChildren(...keyed.slice(0, state.limit).map(([, row]) => el('tr', {
     onclick: event => { if (!event.target.closest('button')) openRow(row); },
-  }, columns.map(([, column]) => el('td', { class: column.num ? 'num' : null }, column.cell(row))))));
-  $('#table-status').textContent = rows.length ? number(rows.length) + ' de ' + number(source.length) + (mode === 'seq' ? ' combos e golpes' : ' golpes individuais') + ' · contra defesa ' + $('#defense').value : 'Nenhum golpe corresponde aos filtros.';
+  }, columns.map(([key, column]) => el('td', { class: [column.num ? 'num' : '', key === state.sort ? 'is-sorted' : ''].join(' ').trim() || null }, column.cell(row))))));
+  $('#table-status').textContent = rows.length ? number(rows.length) + ' de ' + number(source.length) + (mode === 'seq' ? ' combos e golpes' : ' golpes individuais') + ' · por ' + COLUMNS[state.sort].label.toLowerCase() + ' · contra defesa ' + $('#defense').value : 'Nenhum golpe corresponde aos filtros.';
   $('#more').hidden = rows.length <= state.limit;
+  renderPicked();
+  renderActive();
+  renderVersus();
+  tableScroll.refresh();
+}
+function renderPicked() {
+  $('#pick-text').textContent = !state.picked.length ? 'Todos' : state.picked.length < 3 ? state.picked.map(fullName).join(' e ') : state.picked.length + ' personagens';
+  for (const box of document.querySelectorAll('#pick-list input')) box.checked = state.picked.includes(box.value);
+}
+// Filtros ligados, cada um com o seu ×.
+function renderActive() {
+  const chip = (text, remove, image) => el('button', { type: 'button', 'aria-label': 'Tirar o filtro ' + text, onclick: () => { remove(); state.limit = 100; writeUrl(); renderTable(); } }, image ? el('img', { src: 'assets/portraits/' + image + '.png', alt: '', width: 22, height: 22 }) : null, text, el('i', { 'aria-hidden': 'true', text: '×' }));
+  const list = [
+    ...state.picked.map(code => chip(fullName(code), () => { state.picked = state.picked.filter(item => item !== code); }, code)),
+    ...SELECTS.filter(([id]) => $(id).value).map(([id, label]) => chip(label + ': ' + $(id).selectedOptions[0].text, () => { $(id).value = ''; })),
+    ...TOGGLES.flatMap(([, items]) => items).filter(([id]) => $('#' + id).checked).map(([id, label]) => chip(label, () => { $('#' + id).checked = false; })),
+    $('#f-text').value.trim() ? chip('Busca: ' + $('#f-text').value.trim(), () => { $('#f-text').value = ''; }) : null,
+  ].filter(Boolean);
+  $('#active').replaceChildren(...list, ...(list.length ? [el('button', { type: 'button', class: 'mv-clear', onclick: () => { resetFilters(); writeUrl(); renderTable(); } }, 'Limpar tudo')] : []));
+}
+// Resumo lado a lado dos personagens escolhidos. Usa todos os golpes deles, não só os filtrados.
+function renderVersus() {
+  const codes = state.picked;
+  if (codes.length < 2) { $('#versus').replaceChildren(); return; }
+  const best = (list, value, less) => list.reduce((top, move) => value(move) != null && (!top || (less ? value(move) < value(top) : value(move) > value(top))) ? move : top, null);
+  const people = codes.map(code => {
+    const own = moves.filter(move => move.code === code), ground = own.filter(move => !['jutsu', 'aereo'].includes(move.group)), jutsus = own.filter(move => move.group === 'jutsu');
+    return { code, own, jutsus, combo: best(own.filter(move => move.group !== 'jutsu'), moveUnits), fast: best(ground, move => move.first, true), jutsu: best(jutsus, moveUnits) };
+  });
+  const open = move => el('button', { type: 'button', class: 'mv-link', onclick: () => openMove(move) }, el('small', { text: moveTitle(move) }));
+  const count = test => ({ value: person => person.own.filter(test).length });
+  const rows = [
+    ['Ataque', { value: person => byCode[person.code].strength }],
+    ['Maior dano, sem jutsu', { value: person => moveUnits(person.combo), text: percent, move: person => person.combo }],
+    ['Jutsu mais forte', { value: person => moveUnits(person.jutsu), text: percent, move: person => person.jutsu }],
+    ['Golpe mais rápido no chão', { value: person => person.fast?.first, text: value => speedText(value), move: person => person.fast, less: true }],
+    ['Golpes que quebram defesa', count(move => breakStages(move).length)],
+    ['Golpes sem Kawarimi', count(move => noKawarimiStages(move).length)],
+    ['Throws', count(move => throwStages(move).length)],
+    ['Jutsus com cutscene', { ...count(hasCutscene), plain: true }],
+    ['Jutsus com charge', { ...count(hasCharge), plain: true }],
+    ['Mudanças do mod em golpes', { value: person => LabMod.profile(person.code).moves.filter(LabMod.isChange).length, plain: true }],
+  ];
+  $('#versus').replaceChildren(el('section', { class: 'mv-versus' }, el('h3', { text: 'Comparação' }), el('p', { class: 'muted', text: 'Dano do jogo original, contra defesa ' + $('#defense').value + '. O melhor de cada linha fica em laranja.' }),
+    el('div', { class: 'mv-table-wrap', tabindex: 0, role: 'region', 'aria-label': 'Comparação de personagens' }, el('table', { class: 'mv-table' },
+      el('thead', {}, el('tr', {}, el('td'), codes.map(code => el('th', { scope: 'col' }, el('span', { class: 'mv-who' }, el('img', { src: 'assets/portraits/' + code + '.png', alt: '', width: 36, height: 36 }), fullName(code)))))),
+      el('tbody', {}, rows.map(([label, { value, text = number, move, less, plain: neutral }]) => {
+        const values = people.map(value), known = values.filter(item => item != null), top = less ? Math.min(...known) : Math.max(...known);
+        const marked = !neutral && known.some(item => item !== top);
+        return el('tr', {}, el('th', { scope: 'row', text: label }), people.map((person, index) => el('td', { class: marked && values[index] === top ? 'is-best' : null },
+          el('strong', { text: values[index] == null ? '—' : text(values[index]) }), move?.(person) ? open(move(person)) : null)));
+      }))))));
+}
+// A barra de rolagem da tabela fica no fim dela, depois de cem linhas. Esta cópia acompanha a tela, e o cabeçalho também.
+const tableScroll = {
+  refresh() {
+    const wrap = $('#table-wrap'), range = $('#table-scroll input'), extra = wrap.scrollWidth - wrap.clientWidth;
+    $('#table-scroll').hidden = extra < 2;
+    range.max = Math.max(extra, 0);
+    range.style.setProperty('--thumb', Math.max(48, Math.round(range.clientWidth * wrap.clientWidth / wrap.scrollWidth)) + 'px');
+    const head = $('#table thead').cloneNode(true), copy = $('#table-head table');
+    head.querySelectorAll('button').forEach(button => { button.tabIndex = -1; });
+    const real = [...$('#table thead tr').children];
+    [...head.querySelectorAll('th')].forEach((cell, index) => { cell.style.minWidth = cell.style.width = real[index].getBoundingClientRect().width + 'px'; });
+    copy.style.width = $('#table').offsetWidth + 'px';
+    copy.replaceChildren(head);
+    this.follow();
+    this.sync();
+  },
+  sync() {
+    const wrap = $('#table-wrap'), range = $('#table-scroll input'), [back, next] = document.querySelectorAll('#table-scroll button');
+    range.value = wrap.scrollLeft;
+    back.disabled = wrap.scrollLeft < 1;
+    next.disabled = wrap.scrollLeft > range.max - 1;
+    $('#table-head > div').scrollLeft = wrap.scrollLeft;
+  },
+  follow() {
+    if (state.view !== 'tabela') return;
+    const box = $('#table-wrap').getBoundingClientRect(), hidden = box.top >= 0 || box.bottom < 90;
+    if ($('#table-head').hidden === hidden) return;
+    $('#table-head').hidden = hidden;
+    this.sync();
+  },
+  start() {
+    const wrap = $('#table-wrap'), range = $('#table-scroll input');
+    wrap.addEventListener('scroll', () => this.sync(), { passive: true });
+    range.addEventListener('input', event => { event.stopPropagation(); wrap.scrollLeft = range.value; });
+    for (const button of document.querySelectorAll('#table-scroll button')) button.addEventListener('click', () => wrap.scrollBy({ left: button.dataset.step * wrap.clientWidth * .7, behavior: 'smooth' }));
+    addEventListener('scroll', () => this.follow(), { passive: true });
+    new ResizeObserver(() => { if (state.view === 'tabela') this.refresh(); }).observe(wrap);
+    $('#table-head').addEventListener('click', event => {
+      const key = event.target.closest('[data-sort]')?.dataset.sort;
+      if (!key) return;
+      $(`#table [data-sort="${key}"]`).click();
+      wrap.scrollIntoView({ block: 'start' });
+    });
+  },
+};
+function startTable() {
+  $('#presets').append(...PRESETS.map(([name, apply]) => el('button', { type: 'button', onclick: () => { const { picked } = state, mode = listMode(); resetFilters(); state.picked = picked; setMode(mode); apply(); }, text: name })));
+  $('#toggles').append(...TOGGLES.map(([title, items]) => el('fieldset', { class: 'mv-toggles' }, el('legend', { text: title }), items.map(([id, label]) => el('label', {}, el('input', { type: 'checkbox', id }), el('span', { text: label }))))));
+  $('#pick-list').append(...[...data.characters].sort(LabRoster.byOrder).map(item => el('label', { 'data-name': plain(item.name + ' ' + item.form + ' ' + item.code) },
+    el('input', { type: 'checkbox', value: item.code }), el('img', { src: 'assets/portraits/' + item.code + '.png', alt: '', width: 30, height: 30, loading: 'lazy' }), el('span', { text: fullName(item.code) }))));
+  $('#pick-search').addEventListener('input', event => {
+    const needle = plain(event.target.value).trim();
+    for (const row of $('#pick-list').children) row.hidden = !row.dataset.name.includes(needle);
+  });
+  $('#pick').addEventListener('input', event => {
+    event.stopPropagation();
+    if (event.target.type === 'checkbox') setPicked(event.target.checked ? [...state.picked, event.target.value] : state.picked.filter(code => code !== event.target.value));
+  });
+  document.addEventListener('click', event => { if (!event.target.closest('#pick')) $('#pick').open = false; });
+  $('#filters').addEventListener('input', () => { state.limit = 100; renderTable(); });
+  $('#more').addEventListener('click', () => { state.limit += 200; renderTable(); });
+  tableScroll.start();
 }
 
-// ---------- tela 3: animação
+// ---------- tela 2: animação
 async function readJSON(path) {
   if (!fileCache.has(path)) {
     fileCache.set(path, fetch(path).then(response => { if (!response.ok) throw Error('HTTP ' + response.status); return response.json(); })
@@ -529,32 +693,38 @@ async function readJSON(path) {
   }
   return fileCache.get(path);
 }
-async function renderAnm() {
-  const move = state.move;
-  $('#a-char').value = state.code;
-  const own = moves.filter(item => item.code === state.code);
-  const used = new Set(own.flatMap(item => item.ids));
-  const rest = Object.keys(actions[state.code]).map(Number).filter(id => !used.has(id));
-  const option = item => el('option', { value: item.key, text: moveTitle(item) + (item.command ? '  ' + item.command : '') });
+// Animações que o mod mudou nesta ação, no formato de anm-tempo.json (data/anm-mod.json).
+const anmChange = (code, id) => anmMod[code]?.[id] ?? null;
+const chargeMark = (code, id) => LabMod.marks(code, [id]).find(mark => mark.label === CHARGE_LABEL);
+const stageChanged = (code, id) => Boolean(anmChange(code, id) || chargeMark(code, id));
+function renderAnmTop() {
+  const { code, move } = state, item = byCode[code];
+  $('#anm-who').replaceChildren(el('img', { src: 'assets/portraits/' + code + '.png', alt: '', width: 64, height: 64 }), el('div', {}, el('h2', { text: item.name }), el('p', { class: 'muted', text: item.form === 'Base' ? 'Forma base' : 'Forma ' + item.form })));
+  const own = moves.filter(other => other.code === code);
+  const used = new Set(own.flatMap(other => other.ids));
+  const rest = Object.keys(actions[code]).map(Number).filter(id => !used.has(id));
+  const option = other => el('option', { value: other.key, text: moveTitle(other) + (other.command ? '  ' + other.command : '') + (other.ids.some(id => stageChanged(code, id)) ? '  · mudou no mod' : '') });
   $('#a-move').replaceChildren(...['combo', 'simples', 'aereo', 'outros', 'jutsu'].map(group => {
-    const list = own.filter(item => item.group === group);
+    const list = own.filter(other => other.group === group);
     return list.length ? el('optgroup', { label: GROUPS[group] }, list.map(option)) : null;
-  }).filter(Boolean), el('optgroup', { label: 'Extra-hit, Ougi, dash e outras ações' }, rest.map(id => option(singleMove(state.code, id)))));
+  }).filter(Boolean), el('optgroup', { label: 'Extra-hit, Ougi, dash e outras ações' }, rest.map(id => option(singleMove(code, id)))));
   $('#a-move').value = move.key;
-  const area = $('#anm');
-  area.replaceChildren(el('p', { class: 'muted', text: 'Carregando animações…' }));
-  let profile, timing;
-  try {
-    [profile, timing] = await Promise.all([readJSON('data/movesets/' + move.code + '.json'), readJSON('data/anm-tempo.json')]);
-  } catch {
-    if (state.move === move) area.replaceChildren(el('p', { text: 'Não foi possível carregar as animações.' }));
-    return;
-  }
-  if (state.move !== move || state.view !== 'anm') return;
-  const id = move.ids[state.stage];
-  const action = move.stages[state.stage];
-  const attack = profile.attacks.find(item => item.id === id);
-  const times = new Map((timing.actions[move.code]?.[id] ?? []).map(([anm, frames, speed, a1, a2, b1, b2, advance]) => [anm, { frames, speed: speed / 100 || 1, /* 0 = pose parada */ boxes: [[a1, a2], [b1, b2]], advance }]));
+  // Uma ação aberta sozinha pelo link pode já fazer parte de uma sequência e não estar na lista.
+  if (!$('#a-move').value) { $('#a-move').append(option(move)); $('#a-move').value = move.key; }
+  $(`#a-version [value="${state.version}"]`).checked = true;
+  // Atalhos para o que mudou: cada ação aparece uma vez, mesmo quando abre vários combos.
+  const changed = Object.keys(actions[code]).map(Number).filter(id => stageChanged(code, id));
+  $('#anm-changed').replaceChildren(changed.length ? el('div', { class: 'mv-changed' }, el('span', { text: 'O mod mudou a velocidade em:' }), changed.map(id => {
+    const target = move.ids.includes(id) ? move : moveWith(code, id), stage = target.ids.indexOf(id);
+    return el('button', { type: 'button', 'aria-pressed': String(move.ids[state.stage] === id), onclick: () => {
+      Object.assign(state, { move: target, stage, anm: 0, version: state.version === 'original' ? 'comparar' : state.version });
+      writeUrl(); renderAnm();
+    } }, el('span', { text: chargeMark(code, id) ? moveTitle(target) + ' (carga)' : target.ids.length > 1 ? 'Golpe ' + (stage + 1) : moveTitle(target) }), actions[code][id].command ? commandView(actions[code][id].command) : null, target.group === 'aereo' ? el('small', { text: 'no ar' }) : null);
+  })) : el('p', { class: 'muted mv-changed', text: 'O mod não mudou a velocidade de nenhum golpe deste personagem.' }));
+}
+// Monta a linha do tempo de uma versão a partir das linhas de anm-tempo.json.
+function buildClips(attack, rows) {
+  const times = new Map(rows.map(([anm, frames, speed, a1, a2, b1, b2, advance]) => [anm, { frames, speed: speed / 100 || 1, /* 0 = pose parada */ boxes: [[a1, a2], [b1, b2]], advance }]));
   let clock = 0;
   const clips = attack.animations.filter(item => !item.empty).map(item => {
     const time = times.get(item.id);
@@ -566,19 +736,92 @@ async function renderAnm() {
     clock += clip.length;
     return clip;
   });
-  const changing = clips.filter(clip => clip.variable).length;
-  const fixed = clips.reduce((sum, clip) => sum + (clip.variable ? 0 : clip.length), 0);
-  const again = change => { Object.assign(state, change); renderAnm(); };
-  const frame = value => number(value, 1);
-  area.replaceChildren(
+  return { clips, total: clock, changing: clips.filter(clip => clip.variable).length, fixed: clips.reduce((sum, clip) => sum + (clip.variable ? 0 : clip.length), 0) };
+}
+// Quadro do primeiro acerto, com a mesma conta que gerou first_hit_frames em golpes.json.
+function firstHit(rows) {
+  let clock = 0;
+  for (const [, frames, speed, a1, , b1] of rows) {
+    const starts = [a1, b1].filter(value => value != null && value < 1000), rate = speed / 100 || 1;
+    if (starts.length) return Math.round(clock + Math.max(0, Math.min(...starts)) / rate);
+    clock += frames / rate;
+  }
+  return null;
+}
+// Tempo até acertar, original e mod, quando a mudança já traz os dois em segundos. Vale mais que a conta pelos quadros.
+function hitTimes(code, id) {
+  const seconds = text => text.match(/^Acerta em (\d+,\d+) s/)?.[1];
+  const known = LabMod.marks(code, [id]).filter(mark => seconds(mark.before) && seconds(mark.after));
+  const mark = known.find(item => item.when === 'sempre') ?? known[0];
+  return mark ? [mark.before, mark.after].map(text => Number(seconds(text).replace(',', '.'))) : null;
+}
+const secondsText = value => value.toLocaleString('pt-BR', { minimumFractionDigits: 2 }) + ' s';
+const frame = value => number(value, 1);
+const signed = (value, text) => (value > 0 ? '+' : '−') + text;
+const percentChange = (from, to) => { const change = Math.round((to / from - 1) * 100); return change ? signed(change, Math.abs(change) + '%') : 'igual'; };
+const shift = (from, to) => Math.abs(to - from) < .05 ? 'igual' : signed(to - from, frame(Math.abs(to - from))) + ' (' + percentChange(from, to) + ')';
+const wasNow = (was, now) => was === now ? now : el('span', { class: 'mv-was-now' }, el('s', { text: was }), ' ', el('b', { text: now }));
+function compareCards(action, before, after, first, seconds) {
+  const card = (label, was, now, note) => el('div', {}, el('span', { text: label }), el('strong', {}, el('s', { text: was }), el('b', { text: now })), el('small', { text: note }));
+  const clips = after.clips.flatMap((clip, index) => clip.time?.speed !== before.clips[index].time?.speed ? [[index, before.clips[index].time.speed, clip.time.speed]] : []);
+  return el('div', { class: 'mv-versus-cards' },
+    seconds ? card('1º acerto', secondsText(seconds[0]), secondsText(seconds[1]), percentChange(...seconds)) :
+    action.first != null && first != null ? card('1º acerto', plural(action.first, 'quadro', 'quadros'), plural(first, 'quadro', 'quadros'), action.first === first ? 'igual' : shift(action.first, first) + (action.minimum ? ', no mínimo' : '')) : null,
+    before.fixed ? card(before.changing ? 'Trechos fixos' : 'Duração total', frame(before.fixed), frame(after.fixed) + ' quadros', shift(before.fixed, after.fixed)) : null,
+    clips.map(([index, was, now]) => card('Velocidade' + (after.clips.length > 1 ? ' da animação ' + (index + 1) : ''), number(was) + '×', number(now) + '×', percentChange(was, now))));
+}
+// A carga não é uma animação: é o tempo que a barra leva para encher.
+function chargeSection(mark) {
+  const [was, now] = [mark.before, mark.after].map(text => Number(text.match(/(\d+),(\d+) s/)?.slice(1).join('.')));
+  if (!was || !now) return null;
+  const line = (label, value, mod) => [el('span', { text: label }), el('div', { class: 'mv-track mv-lane' }, el('i', { class: 'mv-charge-bar' + (mod ? ' is-mod' : ''), style: 'width:' + value / was * 100 + '%', text: number(value) + ' s' }))];
+  return section('Tempo para encher a carga', el('div', { class: 'mv-timeline mv-charge-line' }, line('Original', was), line('Mod', now, true)),
+    el('p', { class: 'muted', text: 'Segurando ○, a barra enche ' + number((1 - now / was) * 100, 0) + '% mais cedo no mod.' + (mark.after.includes('calculado') ? ' Tempo calculado, ainda não medido no jogo.' : '') }));
+}
+async function renderAnm() {
+  const move = state.move;
+  renderAnmTop();
+  const area = $('#anm');
+  if (!fileCache.has('data/movesets/' + move.code + '.json')) area.replaceChildren(el('p', { class: 'muted', text: 'Carregando animações…' }));
+  let profile, timing;
+  try {
+    [profile, timing] = await Promise.all([readJSON('data/movesets/' + move.code + '.json'), readJSON('data/anm-tempo.json')]);
+  } catch {
+    if (state.move === move) area.replaceChildren(el('p', { text: 'Não foi possível carregar as animações.' }));
+    return;
+  }
+  if (state.move !== move || state.view !== 'anm') return;
+  const id = move.ids[state.stage];
+  const action = move.stages[state.stage];
+  const attack = profile.attacks.find(item => item.id === id);
+  const change = anmChange(move.code, id), charge = chargeMark(move.code, id);
+  const rows = timing.actions[move.code]?.[id] ?? [], modRows = change ? rows.map(row => change.find(other => other[0] === row[0]) ?? row) : rows;
+  const original = buildClips(attack, rows), mod = change ? buildClips(attack, modRows) : original;
+  const comparing = state.version === 'comparar' && Boolean(change), showMod = state.version === 'mod' || comparing;
+  const { clips, changing, fixed } = showMod ? mod : original;
+  const first = showMod && change && action.first != null ? firstHit(modRows) : action.first;
+  const seconds = change ? hitTimes(move.code, id) : null;
+  const touched = clips.map(clip => Boolean(change?.some(row => row[0] === clip.item.id)));
+  const again = next => { Object.assign(state, next); writeUrl(); renderAnm(); };
+  const at = Math.min(state.anm, clips.length - 1);
+  const scale = Math.max(original.total, mod.total);
+  // Quando a única mudança é a carga, as barras dela já dizem tudo.
+  const others = state.version === 'original' || charge && LabMod.marks(move.code, [id]).length === 1 ? null : modSection(move, state.stage);
+  area.replaceChildren(...[
     move.ids.length > 1 ? el('ol', { class: 'mv-steps' }, move.ids.map((step, index) => el('li', {}, el('button', { type: 'button', 'aria-pressed': String(index === state.stage), onclick: () => again({ stage: index, anm: 0 }) },
-      el('small', { text: 'Golpe ' + (index + 1) }), el('strong', { text: percent(stageUnits(move, index)) }))))) : '',
-    el('div', { class: 'mv-anm-head' }, el('h2', { text: actionTitle(action) }), el('span', { class: 'muted', text: 'ação #' + id }), hasFlag(action, 'Break Defense') ? breakChip() : null, noKawarimi(move, state.stage) ? kawarimiChip() : null, isThrow(move, state.stage) ? throwChip(throwName(move)) : null),
+      el('small', {}, 'Golpe ' + (index + 1), stageChanged(move.code, step) ? el('i', { class: 'dot dot-mod', title: 'Mudou no mod' }) : null), el('strong', { text: percent(stageUnits(move, index)) }))))) : null,
+    el('div', { class: 'mv-anm-head' }, el('h2', { text: actionTitle(action) }), el('span', { class: 'muted', text: 'ação #' + id }), hasFlag(action, 'Break Defense') ? breakChip() : null, noKawarimi(move, state.stage) ? kawarimiChip() : null, isThrow(move, state.stage) ? throwChip(throwName(move)) : null,
+      charge ? LabMod.chip('mod', charge.tag ?? 'Mod: Charge Speed') : null),
+    state.version === 'original' ? change || charge ? el('p', { class: 'mv-mod-note' }, charge ? 'No mod, a carga deste jutsu enche mais rápido. ' : 'O mod mudou a animação deste golpe. ', el('button', { type: 'button', class: 'mv-link', onclick: () => again({ version: 'comparar' }) }, 'Comparar com o original →')) : null
+      : !change && !charge ? el('p', { class: 'mv-mod-note is-same', text: 'O mod não mudou os dados de animação deste golpe, então a linha do tempo é a mesma nas duas versões.' + (others ? ' O que mudou está na tabela abaixo.' : '') }) : null,
     ...(clips.length ? [
-      el('p', { text: 'O golpe toca ' + plural(clips.length, 'animação', 'animações em sequência') + ', com ' + frame(fixed) + ' quadros' + (changing ? ' fixos e ' + plural(changing, 'trecho', 'trechos') + ' de duração variável. ' : ' no total (' + number(fixed / FPS) + ' s). ') + (action.first == null ? 'Nenhuma delas tem caixa de acerto própria.' : 'O primeiro acerto fica ativo ' + (action.first ? 'depois de ' + (action.minimum ? 'pelo menos ' : '') + plural(action.first, 'quadro', 'quadros') : 'logo no primeiro quadro') + '.') }),
-      timeline(clips, clock, again), clipTable(clips, again), clipDetails(clips[Math.min(state.anm, clips.length - 1)], Math.min(state.anm, clips.length - 1)),
-      el('p', { class: 'muted mv-foot', text: 'O jogo roda a 30 quadros por segundo. ' + (changing ? 'Os trechos listrados não têm duração fixa, e o tamanho deles na linha é só ilustrativo. ' : '') + 'Os tempos vêm dos arquivos do jogo e não contam a pausa de impacto nem o atraso do comando.' }),
-    ] : [el('p', { class: 'muted', text: 'Este golpe não tem animação registrada.' })]));
+      comparing ? compareCards(action, original, mod, first, seconds) : el('p', { text: 'O golpe toca ' + plural(clips.length, 'animação', 'animações em sequência') + ', com ' + frame(fixed) + ' quadros' + (changing ? ' fixos e ' + plural(changing, 'trecho', 'trechos') + ' de duração variável. ' : ' no total (' + number(fixed / FPS) + ' s). ') + (showMod && seconds ? 'O primeiro acerto sai em ' + secondsText(seconds[1]) + ', contra ' + secondsText(seconds[0]) + ' no original.' : first == null ? 'Nenhuma delas tem caixa de acerto própria.' : 'O primeiro acerto fica ativo ' + (first ? 'depois de ' + (action.minimum ? 'pelo menos ' : showMod && change ? 'cerca de ' : '') + plural(first, 'quadro', 'quadros') : 'logo no primeiro quadro') + '.') }),
+      charge && state.version !== 'original' ? chargeSection(charge) : null,
+      comparing ? [el('h3', { class: 'mv-lane-title', text: 'Original' }), timeline(original.clips, scale, again), el('h3', { class: 'mv-lane-title is-mod', text: 'Mod' }), timeline(mod.clips, scale, again, touched)] : timeline(clips, showMod ? mod.total : original.total, again, showMod ? touched : []),
+      others, clipTable(clips, again, comparing ? original.clips : clips, showMod ? touched : []), clipDetails(clips[at], at, comparing ? original.clips[at] : clips[at], showMod && touched[at]),
+      el('p', { class: 'muted mv-foot', text: 'O jogo roda a 30 quadros por segundo. ' + (changing ? 'Os trechos listrados não têm duração fixa, e o tamanho deles na linha é só ilustrativo. ' : '') + 'Os tempos vêm dos arquivos do jogo' + (showMod && change ? ' e da regra do mod' : '') + ' e não contam a pausa de impacto nem o atraso do comando.' + (others ? ' Os segundos até o acerto contam também o quadro em que ele encosta.' : '') }),
+    ] : [charge && state.version !== 'original' ? chargeSection(charge) : null, others, el('p', { class: 'muted', text: 'Este golpe não tem animação registrada.' })]),
+  ].flat().filter(Boolean));
 }
 function boxSpan(clip, box) {
   let [start, end] = clip.time?.boxes[box] ?? [];
@@ -587,12 +830,12 @@ function boxSpan(clip, box) {
   start = Math.max(0, start);
   return { start, end: Math.min(Math.max(end ?? start, start), last), open: end > last };
 }
-function timeline(clips, total, again) {
+function timeline(clips, total, again, touched = []) {
   const place = (start, length) => `left:${start / total * 100}%;width:${length / total * 100}%`;
   const step = [1, 2, 5, 10, 20, 50, 100].find(size => total / size <= 10) ?? 200;
   const lanes = [0, 1].filter(box => clips.some(clip => boxSpan(clip, box)));
   return el('div', { class: 'mv-timeline', role: 'group', 'aria-label': 'Linha do tempo das animações' },
-    el('span', { text: 'Animação' }), el('div', { class: 'mv-track' }, clips.map((clip, index) => el('button', { type: 'button', class: 'mv-clip' + (clip.variable ? ' is-variable' : ''), style: place(clip.start, clip.length), 'aria-pressed': String(index === state.anm), title: clip.item.name, 'aria-label': 'Animação ' + (index + 1) + ', ' + clipLength(clip), onclick: () => again({ anm: index }) }, String(index + 1)))),
+    el('span', { text: 'Animação' }), el('div', { class: 'mv-track' }, clips.map((clip, index) => el('button', { type: 'button', class: 'mv-clip' + (clip.variable ? ' is-variable' : '') + (touched[index] ? ' is-mod' : ''), style: place(clip.start, clip.length), 'aria-pressed': String(index === state.anm), title: clip.item.name + (touched[index] ? ' (mudou no mod)' : ''), 'aria-label': 'Animação ' + (index + 1) + ', ' + clipLength(clip) + (touched[index] ? ', mudou no mod' : ''), onclick: () => again({ anm: index }) }, String(index + 1)))),
     lanes.map(box => [el('span', { text: 'Acerto ' + (box + 1) }), el('div', { class: 'mv-track mv-lane' }, clips.map(clip => {
       const span = boxSpan(clip, box);
       return span ? el('i', { class: 'mv-hit', style: place(clip.start + span.start / clip.time.speed, (span.end - span.start + 1) / clip.time.speed), title: 'Quadros ' + span.start + ' a ' + span.end + ' da animação' }) : null;
@@ -601,33 +844,38 @@ function timeline(clips, total, again) {
 }
 const clipLength = clip => clip.variable ? 'variável' : plural(clip.time.frames, 'quadro', 'quadros');
 const boxText = (clip, box) => { const span = boxSpan(clip, box); return !span ? '—' : span.open ? 'do quadro ' + span.start + ' ao fim' : span.start === span.end ? 'quadro ' + span.start : 'quadros ' + span.start + ' a ' + span.end; };
-function clipTable(clips, again) {
+// O arquivo do personagem traz a velocidade original; a do mod vem do tempo da animação.
+const clipSpeed = (clip, mod) => number(mod ? clip.time.speed : clip.item.general.speed) + '×';
+function clipTable(clips, again, before, touched) {
   return el('div', { class: 'mv-table-wrap', tabindex: 0, role: 'region', 'aria-label': 'Animações do golpe' }, el('table', { class: 'mv-table mv-clips' },
     el('thead', {}, el('tr', {}, ['Nº', 'Animação', 'Duração', 'Velocidade', 'Acerto 1', 'Acerto 2', 'Avanço'].map(text => el('th', { scope: 'col', text })))),
-    el('tbody', {}, clips.map((clip, index) => el('tr', { class: index === state.anm ? 'is-on' : null, onclick: () => again({ anm: index }) },
-      el('td', { text: index + 1 }), el('td', {}, el('button', { type: 'button', class: 'mv-link', text: clip.item.name ?? 'Sem nome' })),
-      el('td', { text: clipLength(clip) }), el('td', { text: number(clip.item.general.speed) + '×' }),
-      el('td', { text: boxText(clip, 0) }), el('td', { text: boxText(clip, 1) }), el('td', { text: number(clip.time?.advance) }))))));
+    el('tbody', {}, clips.map((clip, index) => {
+      const old = before[index], mod = Boolean(touched[index]), both = old !== clip;
+      return el('tr', { class: index === state.anm ? 'is-on' : null, onclick: () => again({ anm: index }) },
+        el('td', { text: index + 1 }), el('td', {}, el('button', { type: 'button', class: 'mv-link', text: clip.item.name ?? 'Sem nome' }), mod ? el('i', { class: 'dot dot-mod', title: 'Mudou no mod' }) : null),
+        el('td', {}, wasNow(clipLength(old), clipLength(clip))), el('td', {}, wasNow(clipSpeed(old, !both && mod), clipSpeed(clip, mod))),
+        el('td', {}, wasNow(boxText(old, 0), boxText(clip, 0))), el('td', {}, wasNow(boxText(old, 1), boxText(clip, 1))), el('td', { text: number(clip.time?.advance) }));
+    }))));
 }
-function clipDetails(clip, index) {
-  const { general, hitboxes = [] } = clip.item;
+function clipDetails(clip, index, before, mod) {
+  const { general, hitboxes = [] } = clip.item, both = before !== clip;
   const box = (fields, position) => {
     if (!fields || fields.none) return section('Caixa de acerto ' + (position + 1), el('p', { class: 'muted', text: 'Não usada nesta animação.' }));
     const marked = fields.flags_marcadas ?? Object.keys(fields.flags ?? {}).filter(flag => fields.flags[flag]);
     return section('Caixa de acerto ' + (position + 1), facts([
-      ['Fica ativa', boxText(clip, position)], ['Presa em', fields.base_bone ? fields.base_bone.replace(/^OBJ_\w+ /, '') : 'Posição do personagem', fields.base_bone || null],
+      ['Fica ativa', wasNow(boxText(before, position), boxText(clip, position))], ['Presa em', fields.base_bone ? fields.base_bone.replace(/^OBJ_\w+ /, '') : 'Posição do personagem', fields.base_bone || null],
       ['Tamanho', number(fields.scale)], ['Posição X / Y', number(fields.x_pos) + ' / ' + number(fields.y_pos)], ['Flags da caixa', marked.length ? marked.join(', ') : 'Nenhuma']]));
   };
   return el('div', { class: 'mv-clip-detail' }, el('h3', { text: 'Animação ' + (index + 1) + ' · ' + (clip.item.name ?? 'Sem nome') }),
     el('div', { class: 'mv-clip-grid' },
-      section('Reprodução', facts([['Quadros tocados', clipLength(clip), clip.variable ? 'O arquivo não fixa a duração deste trecho.' : null], ['Começa no quadro', number(general.start_frame)], ['Velocidade', number(general.speed) + '×'], ['Duração no editor', general.duration_length_exibida + (general.duration_kind === 'customized' ? ' (' + number(general.duration_value) + ')' : '')]])),
+      section('Reprodução', facts([['Quadros tocados', wasNow(clipLength(before), clipLength(clip)), clip.variable ? 'O arquivo não fixa a duração deste trecho.' : null], ['Começa no quadro', number(general.start_frame)], ['Velocidade', wasNow(clipSpeed(before, !both && mod), clipSpeed(clip, mod))], ['Duração no editor', general.duration_length_exibida + (general.duration_kind === 'customized' ? ' (' + number(general.duration_value) + ')' : ''), mod ? 'Valor do jogo original.' : null]])),
       section('Movimento do personagem', facts([['Avanço calculado', number(clip.time?.advance), 'Em unidades do jogo.'], ['Começa a andar no quadro', general.char_start_move_frame_none ? '—' : number(general.char_start_move_frame), general.char_start_move_frame < 0 ? 'Negativo conta a partir do fim.' : null], ['Distância X / Y', number(general.char_x_distance) + ' / ' + number(general.char_y_distance)], ['Deslize X / Y', number(general.char_x_slide) + ' / ' + number(general.char_y_slide)]])),
       box(hitboxes[0], 0), box(hitboxes[1], 1)));
 }
 
 // ---------- início
 async function start() {
-  [data] = await Promise.all([readJSON('data/golpes.json'), LabMod.load()]);
+  [data] = await Promise.all([readJSON('data/golpes.json'), LabMod.load(), readJSON('data/anm-mod.json').then(file => { anmMod = file.actions; })]);
   byCode = Object.fromEntries(data.characters.map(item => [item.code, item]));
   const text = index => index < 0 ? null : data.texts[index];
   for (const [code, list] of Object.entries(data.actions)) {
@@ -636,6 +884,7 @@ async function start() {
   }
   moves = data.moves.map(([code, group, namePt, name, command, ids, first, kawarimi, contacts, window, nameJp, unlisted, measured, test]) =>
     ({ code, group, namePt, name, command, ids, key: ids.join('-'), first, kawarimi, contacts, window, nameJp, unlisted, measured, test, stages: ids.map(id => actions[code][id]) }));
+  for (const move of moves) if (move.group === 'jutsu') for (const id of move.ids) jutsuActs.set(move.code + ':' + id, move);
   // As etapas iniciais só têm o nome em inglês; quando é o mesmo golpe, usam o nome em português da sequência.
   for (const move of moves) for (const action of move.stages) if (action.name === move.name) action.namePt ??= move.namePt;
   const seen = new Set();
@@ -648,24 +897,18 @@ async function start() {
   }
   for (const code of Object.keys(actions)) for (const [id, action] of Object.entries(actions[code])) if (action.condition === 'Extra-Hit' && !seen.has(code + id)) individual.push(singleMove(code, Number(id)));
 
-  const label = c => c.name + (c.form === 'Base' ? '' : ' (' + c.form + ')');
-  for (const id of ['#f-char', '#a-char']) $(id).append(...data.characters.map(c => el('option', { value: c.code, text: label(c) })));
   $('#f-group').append(...Object.entries(GROUPS).map(([value, name]) => el('option', { value, text: name })));
   $('#f-kaw').append(...data.kawarimi.map((rule, value) => el('option', { value, text: rule })));
-  $('#presets').append(...PRESETS.map(([name, apply]) => el('button', { type: 'button', onclick: () => { const code = $('#f-char').value, mode = $('#f-mode').value; resetFilters(); $('#f-char').value = code; $('#f-mode').value = name.startsWith('Menor') ? 'seq' : mode; apply(); }, text: name })));
+  startTable();
 
   for (const button of document.querySelectorAll('.mv-views button')) button.addEventListener('click', () => setView(button.dataset.view));
   $('#roster-search').addEventListener('input', renderRoster);
   $('#defense').addEventListener('change', render);
-  $('.mv-filters').addEventListener('input', () => { state.limit = 100; renderTable(); });
-  $('#f-clear').addEventListener('click', () => { resetFilters(); renderTable(); });
-  $('#more').addEventListener('click', () => { state.limit += 200; renderTable(); });
-  $('#a-char').addEventListener('change', event => selectCharacter(event.target.value));
+  $('#a-version').addEventListener('change', event => { state.version = event.target.value; writeUrl(); renderAnm(); });
   $('#a-move').addEventListener('change', event => { state.move = findMove(state.code, event.target.value); state.stage = state.anm = 0; writeUrl(); renderAnm(); });
-  document.addEventListener('keydown', event => { if (event.key === 'Escape' && !$('#panel').hidden) closePanel(); });
+  document.addEventListener('keydown', event => { if (event.key !== 'Escape') return; if ($('#pick').open) { $('#pick').open = false; $('#pick summary').focus(); } else if (!$('#panel').hidden) closePanel(); });
   addEventListener('popstate', readUrl);
   $('#status').hidden = true;
-  renderRoster();
   readUrl();
 }
 

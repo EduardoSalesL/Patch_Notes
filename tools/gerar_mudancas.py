@@ -514,6 +514,11 @@ def main():
         if 'damage' in extra:
             d = extra['damage']
             alvo['damage'] = {'none': True} if d is None else dict(zip(('min', 'max', 'date', 'note'), d))
+    # O label continua o mesmo, porque regra.js filtra por ele; a etiqueta é só para o Moveset.
+    for ficha in dados.values():
+        for m in ficha['moves']:
+            if m['label'] == 'Carrega mais rápido':
+                m['tag'] = 'Mod: Charge Speed'
     for c, lista in AURA_DO_JOGO.items():
         dados[c]['moves'] += [{'acts': a, 'when': 'aura', 'label': 'Golpe do Awakening', 'before': t, 'after': 'Igual ao original', 'native': True} for a, t in lista]
     for c, (a, r, t) in REMOVIDOS.items():
