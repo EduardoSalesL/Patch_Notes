@@ -7,21 +7,18 @@
     return response.json();
   };
   async function showRule(code, proposal) {
-    const [golpes, cast] = await Promise.all([fetch('data/golpes.json'), fetch('data/personagens.json')].map(async request => {
-      const response = await request;
-      if (!response.ok) throw Error('HTTP ' + response.status);
-      return response.json();
-    }).concat(LabMod.load()));
+    const [golpes, cast] = await LabRegra.load();
     const profile = cast.records.find(item => item.code === code);
     if (!profile) { $('sg-summary').textContent = 'Personagem não encontrado.'; return; }
     const name = profile.name + (profile.form === 'Base' || profile.name.includes('(') ? '' : ' (LVL 2)');
     document.title = `${name}: mudanças da regra geral · Naruto Lab`;
     $('sg-portrait').src = 'assets/portraits/' + code + '.png';
     $('sg-name').textContent = name;
-    const { hit, total, count } = LabRegra.summary(golpes, code), { nodes } = LabRegra.view(golpes, code);
-    $('sg-summary').textContent = (count ? `A regra geral mudou ${hit} de ${total} golpes.` : 'A regra geral não mudou os golpes deste personagem.') + ' As mudanças estão em fase de testes.';
+    const { hit, total, count, r1, awakening } = LabRegra.summary(golpes, code), { nodes } = LabRegra.view(golpes, code);
+    const news = [r1 ? 'trouxe um R1 novo' : null, awakening ? 'mudou o Awakening' : null].filter(Boolean).join(' e ');
+    $('sg-summary').textContent = (count ? `A regra geral mudou ${hit} de ${total} golpes${news ? (r1 && awakening ? ', ' : ' e ') + news : ''}.` : 'A regra geral não mudou os golpes deste personagem' + (news ? `, mas ${news}.` : '.')) + ' As mudanças estão em fase de testes.';
     const links = document.querySelector('.sg-links');
-    if (proposal) links.append(el('a', { href: 'sugestao.html?personagem=' + code, text: 'Ver a proposta com vídeos' }));
+    if (proposal) links.append(el('a', { href: 'sugestao.html?personagem=' + code, text: 'Ver os vídeos de antes e depois' }));
     links.append(el('a', { href: 'moveset.html?personagem=' + code, text: 'Moveset completo' }));
     $('sg-body').replaceChildren(...nodes);
     $('sg-nav').replaceChildren(...nodes.map(node => el('a', { href: '#' + node.id, text: node.querySelector('h2').textContent })));
@@ -38,7 +35,7 @@
   $('sg-portrait').src = 'assets/portraits/' + person.codigo + '.png';
   $('sg-name').textContent = person.nome;
   $('sg-summary').textContent = person.resumo;
-  const data = await load(person.arquivo);
+  const [data] = await Promise.all([load(person.arquivo), LabRegra.load()]);
   const media = 'assets/sugestoes/' + person.arquivo.replace('.json', '/');
 
   const list = (title, items, name) => items?.length
@@ -50,12 +47,13 @@
       el('tbody', {}, ...rows.map(row => el('tr', {}, el('th', { scope: 'row', text: row.rotulo }),
         el('td', { class: 'mod-old', text: row.antes }), el('td', { class: row.antes === row.depois ? null : row.pior ? 'sg-worse' : 'mod-new', text: row.depois })))));
   }
-  function move(section, item) {
+  function move(section, item, index) {
+    const title = section.id.endsWith('combos') && item.comando?.startsWith('○') ? `Combo ${index + 1}: ${item.nome}` : item.nome;
     const video = item.video
       ? el('video', { controls: '', playsinline: '', loop: '', preload: 'none', width: 1280, height: 720, poster: item.capa ? media + item.capa : null, src: media + item.video, 'aria-label': `${item.nome}: antes e depois` })
       : el('p', { class: 'sg-novideo', text: 'Vídeo em gravação' });
     return el('article', { class: 'sg-move', id: `${section.id}-${item.id}` },
-      el('header', {}, el('h3', { text: item.nome }), item.comando ? el('span', { class: 'sg-command', text: item.comando }) : null,
+      el('header', {}, el('h3', { text: title }), item.comando ? el('span', { class: 'sg-command', text: item.comando }) : null,
         item.acoes?.length ? el('span', { class: 'sg-acts', text: item.acoes.map(act => '#' + act).join(' ') }) : null,
         item.mudou === false ? el('span', { class: 'chip chip-off', text: 'Sem mudança' }) : null),
       el('div', { class: 'sg-media' }, video),
@@ -64,11 +62,15 @@
   }
   const sections = data.secoes.filter(section => section.golpes?.length);
   $('sg-body').replaceChildren(...sections.map(section => el('section', { class: 'sg-section', id: section.id },
-    el('h2', { text: section.titulo }), section.texto ? el('p', { class: 'sg-lead', text: section.texto }) : null, ...section.golpes.map(item => move(section, item)))));
+    el('h2', { text: section.titulo }), section.texto ? el('p', { class: 'sg-lead', text: section.texto }) : null, ...section.golpes.map((item, index) => move(section, item, index)))));
   if (data.alternativas?.length) $('sg-body').append(el('section', { class: 'sg-section', id: 'alternativas' }, el('h2', { text: 'O que foi testado e não entrou' }),
     el('dl', { class: 'sg-tested' }, ...data.alternativas.flatMap(item => [el('dt', { text: item.nome }), el('dd', { text: item.motivo })]))));
+  // O que a regra geral já mudou fora dos golpes: R1, Awakening e atributos.
+  const outside = LabRegra.outside(person.codigo, [], 'Regras do R1');
+  $('sg-body').append(...outside);
   if (data.aviso) $('sg-body').prepend(el('p', { class: 'site-note', text: data.aviso }));
   $('sg-nav').append(...sections.map(section => el('a', { href: '#' + section.id, text: section.titulo })),
+    ...outside.map(node => el('a', { href: '#' + node.id, text: node.querySelector('h2').textContent })),
     ...(data.alternativas?.length ? [el('a', { href: '#alternativas', text: 'Testado e descartado' })] : []));
   // Um vídeo por vez.
   document.addEventListener('play', event => { for (const video of document.querySelectorAll('video')) if (video !== event.target) video.pause(); }, true);

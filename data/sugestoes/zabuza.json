@@ -1324,7 +1324,7 @@
      "video": "zabuza-r1.mp4",
      "capa": "zabuza-r1.jpg",
      "mudou": true,
-     "resumo": "Pega de perto e de longe, e tira 14,3% sozinho.",
+     "resumo": "Pega de perto e de longe, tira 14,3% sozinho e emenda com o ○○○ no ar.",
      "medidas": [
       {
        "rotulo": "Primeiro acerto de perto",
@@ -1340,6 +1340,11 @@
        "rotulo": "Dano sozinho",
        "antes": "Não existe",
        "depois": "14,3%"
+      },
+      {
+       "rotulo": "Dano com ○○○ no ar depois",
+       "antes": "Não existe",
+       "depois": "34,3%"
       },
       {
        "rotulo": "Dano com ○○○ antes",
@@ -1359,10 +1364,11 @@
      ],
      "melhorias": [
       "Acertou nas três distâncias testadas: perto, média e longe.",
-      "Entra depois de ○ e depois de ○○○."
+      "Entra depois de ○ e depois de ○○○.",
+      "O rival sobe e vem na direção de Zabuza. Dá para andar um pouco, pular e emendar ○○○ no ar, ou acertar ↑+○○ no chão quando ele cai."
      ],
      "limites": [
-      "Nada emendou depois do R1, que joga o rival longe. Foram testados ○○○, ↓+○○, corrida com ○, pulo com ○, shuriken, jutsu e outro R1.",
+      "O tempo do pulo é curto: 0,05 s de atraso já fez o ○○○ no ar errar. Apertar ○ logo depois do R1 também não pega.",
       "Não quebra a defesa. Se o rival defender, Zabuza fica preso até 1567 ms (47 quadros), e o rival se solta antes, em 1133 ms (34 quadros)."
      ]
     }
