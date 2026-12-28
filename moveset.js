@@ -912,6 +912,11 @@ async function start() {
 
   for (const button of document.querySelectorAll('.mv-views button')) button.addEventListener('click', () => setView(button.dataset.view));
   $('#roster-search').addEventListener('input', renderRoster);
+  // Etiquetas do mod na lista de golpes: a escolha fica guardada no navegador.
+  const tags = $('#show-tags'), showTags = () => $('#groups').classList.toggle('no-mod-tags', !tags.checked);
+  try { tags.checked = localStorage.getItem('moveset-etiquetas') !== 'nao'; } catch { /* sem armazenamento, começa ligado */ }
+  showTags();
+  tags.addEventListener('change', () => { showTags(); try { localStorage.setItem('moveset-etiquetas', tags.checked ? 'sim' : 'nao'); } catch { /* vale só até sair da página */ } });
   $('#defense').addEventListener('change', render);
   $('#a-version').addEventListener('change', event => { state.version = event.target.value; writeUrl(); renderAnm(); });
   $('#a-move').addEventListener('change', event => { state.move = findMove(state.code, event.target.value); state.stage = state.anm = 0; writeUrl(); renderAnm(); });

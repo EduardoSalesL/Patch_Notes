@@ -56,6 +56,15 @@
 .mv-stat:enabled:hover strong { color: var(--accent); }
 .mv-stat:disabled { cursor: default; }
 
+/* mostrar ou esconder as etiquetas do mod */
+.mv-tags { display: flex; justify-content: flex-end; margin: 14px 0; }
+.mv-tags label { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.mv-tags input { appearance: none; position: relative; flex: none; width: 42px; height: 24px; margin: 0; border-radius: 12px; background: #55585f; cursor: pointer; transition: background-color .16s; }
+.mv-tags input::before { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform .16s; }
+.mv-tags input:checked { background: var(--accent); }
+.mv-tags input:checked::before { transform: translateX(18px); }
+.no-mod-tags .mv-row :is(.chip-mod, .chip-aura, .chip-off), .no-mod-tags .mv-row .mv-chips:not(:has(> :not(.chip-mod, .chip-aura, .chip-off))) { display: none; }
+
 /* lista de golpes */
 .mv-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 26px; align-items: start; min-width: 0; }
 .mv-group h3 { font: 700 23px/1.1 Barlow, sans-serif; padding-bottom: 10px; border-bottom: 2px solid var(--accent); }

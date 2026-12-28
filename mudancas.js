@@ -52,7 +52,7 @@ const LabMod = (() => {
     return [
       always.length ? chip('mod', 'Mod · ' + label(always), tip(always)) : null,
       ...list.filter(mark => mark.tag).map(mark => chip('mod', mark.tag, 'Original: ' + mark.before + '\nMod: ' + mark.after)),
-      changed.length ? chip('aura', 'Awakening · ' + label(changed), tip(changed)) : aura.length ? chip('aura', 'Só no Awakening', 'Já existia no jogo original') : null,
+      changed.length ? chip('aura', 'AWK · ' + label(changed), 'Com o Awakening ligado\n' + tip(changed)) : aura.length ? chip('aura', 'Só no AWK', 'Só com o Awakening ligado. Já existia no jogo original') : null,
       list.some(mark => mark.removed) ? chip('off', 'Fora do mod', tip(list.filter(mark => mark.removed))) : null,
     ].filter(Boolean);
   }
