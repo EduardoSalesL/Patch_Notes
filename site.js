@@ -1,7 +1,8 @@
 (() => {
   const path = location.pathname.split('/').pop().replace('.html','') || 'index';
-  const pages = [['index','Patch Notes'],['personagens','Personagens'],['awakening','Awakening'],['ougi','Ougi'],['r1','R1'],['moveset','Moveset'],['kawarimi','Kawarimi'],['itens','Itens'],['relatorios','Relatórios']];
-  const link = ([url,title]) => '<a href="'+url+'.html"'+(path===url?' aria-current="page"':'')+'>'+title+'</a>';
+  const pages = [['index','Patch Notes'],['personagens','Personagens'],['awakening','Awakening'],['ougi','Ougi'],['r1','R1'],['moveset','Moveset'],['kawarimi','Kawarimi'],['itens','Itens'],['sugestoes','Sugestões'],['relatorios','Relatórios']];
+  const current = ['sugestao','roadmap'].includes(path) ? 'sugestoes' : path;
+  const link = ([url,title]) => '<a href="'+url+'.html"'+(current===url?' aria-current="page"':'')+'>'+title+'</a>';
   const header = document.querySelector('.site-header');
   document.body.dataset.page = path;
   header.innerHTML = '<div class="mast"><a href="index.html" class="brand"><img width="39" height="39" src="assets/mark.svg" alt=""><span>Naruto <b>Lab</b></span></a>'+
