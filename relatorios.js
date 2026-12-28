@@ -218,7 +218,7 @@
   const missing = people.filter(person => person.missing), total = missing.reduce((sum, person) => sum + person.missing, 0), equal = people.filter(person => person.equalCombos), rest = people.filter(person => !person.regra.count);
   const gap = (title, text) => el('div', { class: 'rl-gap' }, el('h3', { text: title }), el('p', { text }));
   $('rl-missing').append(
-    gap(`${equal.length} personagens com todos os combos de mesmo dano`, `Os danos estão em conferência. São eles: ${names(equal)}.`),
+    gap(`${equal.length} personagens com todos os combos de mesmo dano`, `Conferido no jogo original: o dano do golpe é igual mesmo. A diferença entre os combos está na colisão e no extra-hit, que aparecem no Moveset. São eles: ${names(equal)}.`),
     gap(`${plural(total, 'sequência de ○', 'sequências de ○')} sem dano medido`, missing.sort((a, b) => b.missing - a.missing).map(person => `${person.title} (${person.missing})`).join(', ') + '. Ficam fora das contas de dano.'),
     gap(`${unmeasured.length} ações de R1 sem dano medido`, names(unmeasured) + '.'),
     gap(`${rest.length} personagens sem mudança nos golpes`, names(rest) + '. Awakening, atributos e Kawarimi podem ter mudado.'));

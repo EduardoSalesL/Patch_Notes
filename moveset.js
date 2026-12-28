@@ -84,6 +84,12 @@ function modDamage(move) {
 const pctUnits = (value, poison = 0) => Math.round((value - poison) * 10000) * targetDefense() + Math.round(poison * 10000) * 100;
 // test: low (menor total visto), button ([aperta|segura|carrega|contra, total com poucos toques]), awakening, charge ({ total, breaks }) e breaks (quebra sem carga).
 const chargeText = move => move.test?.charge ? percent(pctUnits(move.test.charge.total, move.test.charge.poison)) + ' com a carga completa' : null;
+// Colisão na parede ou no chão e extra-hit: vêm depois do golpe e ficam separados do dano dele. crash é o dano extra por colisão, sempre 2%; extra.total é o combo inteiro com o extra-hit; wall é o total com o oponente encostado na parede, onde mais hits acertam.
+const crashText = move => move.test?.crash ? '+' + percent(pctUnits(move.test.crash), targetDefense() % 50 ? 1 : 0) : null;
+const extraUnits = move => move.test?.extra ? pctUnits(move.test.extra.total) : null;
+const wallUnits = move => move.test?.wall ? pctUnits(move.test.wall) : null;
+const afterTexts = move => [wallUnits(move) && 'Na parede ' + percent(wallUnits(move)), crashText(move) && 'Colisão ' + crashText(move), extraUnits(move) && 'Extra-hit ' + percent(extraUnits(move))].filter(Boolean);
+const afterLines = move => afterTexts(move).map(text => el('small', { class: 'mv-charge', text }));
 function testNotes(move) {
   const test = move.test ?? {};
   return [
@@ -356,8 +362,8 @@ function moveRow(move, index) {
       el('span', { class: 'mv-row-command' }, commandView(move.command), moveNote(move) ? el('small', { text: moveNote(move) }) : null),
       breaks.length || blocked.length || grabs.length || mod.length ? el('span', { class: 'mv-chips' }, grabs.length ? throwChip(throwLabel(move)) : null, breaks.length ? breakChip(chipText('Quebra defesa', move, breaks)) : null,
         blocked.length ? kawarimiPair(kawarimiChip(chipText('Sem Kawarimi', move, blocked)), move, freedStages(move)) : null, mod) : null),
-    swap ? el('span', { class: 'mv-damage' }, el('small', { text: 'Original' }), el('span', { class: 'mv-was', text: percent(moveUnits(move)) }), el('small', { text: 'Dano no mod' }), el('strong', { class: 'mv-now', text: swap.text }))
-      : el('span', { class: 'mv-damage' }, el('small', { text: 'Dano' }), el('strong', { text: percent(moveUnits(move)) }), move.test?.charge ? el('small', { class: 'mv-charge', text: chargeText(move) }) : null),
+    swap ? el('span', { class: 'mv-damage' }, el('small', { text: 'Original' }), el('span', { class: 'mv-was', text: percent(moveUnits(move)) }), el('small', { text: 'Dano no mod' }), el('strong', { class: 'mv-now', text: swap.text }), crashText(move) ? el('small', { class: 'mv-charge', text: 'Colisão ' + crashText(move) }) : null)
+      : el('span', { class: 'mv-damage' }, el('small', { text: 'Dano' }), el('strong', { text: percent(moveUnits(move)) }), move.test?.charge ? el('small', { class: 'mv-charge', text: chargeText(move) }) : null, ...afterLines(move)),
     el('span', { class: 'mv-arrow', 'aria-hidden': 'true', text: '›' })));
 }
 
@@ -390,6 +396,9 @@ function renderPanel() {
       swap ? el('div', { class: 'mv-total mv-total-was' }, el('strong', { text: percent(moveUnits(move)) }), el('span', { text: 'de dano no jogo original' })) :
       el('div', { class: 'mv-total' }, el('strong', { text: percent(moveUnits(move)) }), el('span', { text: move.test?.charge ? 'de dano na vida, sem carga' : 'de dano na vida' })),
       move.test?.charge ? el('div', { class: 'mv-total mv-total-charge' }, el('strong', { text: percent(pctUnits(move.test.charge.total, move.test.charge.poison)) }), el('span', { text: 'com a carga completa' })) : '',
+      wallUnits(move) ? el('div', { class: 'mv-total mv-total-extra' }, el('strong', { text: percent(wallUnits(move)) }), el('span', { text: 'com o oponente encostado na parede: ele não recua e mais hits acertam' })) : '',
+      crashText(move) ? el('div', { class: 'mv-total mv-total-extra' }, el('strong', { text: crashText(move) }), el('span', {}, el('b', { text: 'Dano Extra por Colisão' }), ', caso o oponente bata na parede ou no chão')) : '',
+      extraUnits(move) ? el('div', { class: 'mv-total mv-total-extra' }, el('strong', { text: percent(extraUnits(move)) }), el('span', {}, 'com o extra-hit: ', commandView(move.test.extra.dir + '+○'), ' logo depois' + (move.test.extra.crash ? ', já com a colisão' : ''))) : '',
       ...testNotes(move).map(text => el('p', { class: 'mv-damage-note', text }))),
     tabs ? el('div', { class: 'mv-tabs', role: 'tablist', 'aria-label': 'Partes do golpe' }, tabs.map((label, index) => el('button', {
       type: 'button', role: 'tab', id: 'tab-' + index, 'aria-controls': 'tab-body', 'aria-selected': String(index === state.tab), tabindex: index === state.tab ? 0 : -1, onclick: () => select(index),

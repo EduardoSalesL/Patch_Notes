@@ -147,6 +147,8 @@
 .mv-damage .mv-now, .mv-now { color: var(--mod); }
 .mv-total-mod strong { color: var(--mod); }
 .mv-total-was strong { font-size: 22px; color: var(--muted); }
+.mv-total-extra strong { font-size: 26px; }
+.mv-total-extra b { color: var(--text, #fff); font-weight: 650; }
 .mv-mini .mv-kaw-pair .chip { margin-left: 0; }
 .mv-mini .mv-kaw-pair { margin-left: 8px; }
 .mv-mini .chip { margin-left: 8px; }
