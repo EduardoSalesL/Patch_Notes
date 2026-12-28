@@ -64,3 +64,34 @@
   .sg-section { scroll-margin-top: 100px; }
   .sg-move { scroll-margin-top: 84px; }
 }
+/* mudanças da regra geral */
+.sg-page .chip-mod { background: var(--mod); color: #08250f; }
+.rg-filters { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 12px; max-width: 720px; }
+.rg-filters label { display: grid; gap: 5px; font-size: 14px; font-weight: 600; color: #d4d6df; min-width: 0; }
+.rg-filters :is(input, select) { width: 100%; }
+.rg-status { margin: 12px 0; color: var(--muted); font-size: 14px; }
+.rg-person { grid-template-columns: 64px minmax(0, 1fr); gap: 14px; padding: 12px; }
+.rg-person strong { font-size: 23px; }
+.rg-move { padding: 20px 0 26px; }
+.rg-move + .rg-move { border-top: 1px solid var(--line); }
+.rg-move header { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-bottom: 10px; }
+.rg-move h3 { font: 700 23px/1.15 Barlow, sans-serif; }
+.rg-move header a { margin-left: auto; font-size: 14px; }
+.rg-table { table-layout: fixed; }
+.rg-table th:first-child { width: 28%; }
+.rg-table tbody th { color: #fff; font-weight: 600; }
+.rg-table tbody th small { display: block; }
+.rg-table .mod-old { width: 36%; }
+.rg-same { margin-top: 14px; color: var(--muted); font-size: 14px; }
+.rg-same strong { color: #cfd1d8; }
+.rg-more { border-bottom: 1px solid var(--line); }
+.rg-more summary { padding: 14px 0; font-weight: 650; color: var(--accent); }
+.rg-aura { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px; align-items: start; padding: 6px 0 22px; }
+@media (max-width: 850px) { .rg-aura { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) {
+  .rg-table thead { display: none; }
+  .rg-table tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .rg-table :is(th, td) { display: block; width: auto !important; border: 0; padding: 2px 0; }
+  .rg-table td::before { content: attr(data-label) ': '; color: var(--muted); font-weight: 500; }
+  .rg-move header a { margin-left: 0; }
+}

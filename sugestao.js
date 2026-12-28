@@ -6,9 +6,34 @@
     if (!response.ok) throw Error(file + ': HTTP ' + response.status);
     return response.json();
   };
+  async function showRule(code, proposal) {
+    const [golpes, cast] = await Promise.all([fetch('data/golpes.json'), fetch('data/personagens.json')].map(async request => {
+      const response = await request;
+      if (!response.ok) throw Error('HTTP ' + response.status);
+      return response.json();
+    }).concat(LabMod.load()));
+    const profile = cast.records.find(item => item.code === code);
+    if (!profile) { $('sg-summary').textContent = 'Personagem não encontrado.'; return; }
+    const name = profile.name + (profile.form === 'Base' || profile.name.includes('(') ? '' : ' (LVL 2)');
+    document.title = `${name}: mudanças da regra geral · Naruto Lab`;
+    $('sg-portrait').src = 'assets/portraits/' + code + '.png';
+    $('sg-name').textContent = name;
+    const { hit, total, count } = LabRegra.summary(golpes, code), { nodes } = LabRegra.view(golpes, code);
+    $('sg-summary').textContent = (count ? `A regra geral mudou ${hit} de ${total} golpes.` : 'A regra geral não mudou os golpes deste personagem.') + ' As mudanças estão em fase de testes.';
+    const links = document.querySelector('.sg-links');
+    if (proposal) links.append(el('a', { href: 'sugestao.html?personagem=' + code, text: 'Ver a proposta com vídeos' }));
+    links.append(el('a', { href: 'moveset.html?personagem=' + code, text: 'Moveset completo' }));
+    $('sg-body').replaceChildren(...nodes);
+    $('sg-nav').replaceChildren(...nodes.map(node => el('a', { href: '#' + node.id, text: node.querySelector('h2').textContent })));
+    if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+  }
   const { personagens } = await load('personagens.json');
-  const asked = new URLSearchParams(location.search).get('personagem');
-  const person = personagens.find(item => item.codigo === asked) ?? personagens[0];
+  const query = new URLSearchParams(location.search), asked = query.get('personagem') ?? personagens[0].codigo;
+  const person = personagens.find(item => item.codigo === asked);
+  // Sem proposta própria, ou com ?ver=regra: mostra o que a regra geral mudou.
+  if (!person || query.get('ver') === 'regra') return showRule(asked, person);
+  const links = document.querySelector('.sg-links');
+  if (links) links.append(el('a', { href: `sugestao.html?personagem=${asked}&ver=regra`, text: 'O que já está na regra geral' }));
   document.title = `${person.nome}: sugestão de melhoria · Naruto Lab`;
   $('sg-portrait').src = 'assets/portraits/' + person.codigo + '.png';
   $('sg-name').textContent = person.nome;

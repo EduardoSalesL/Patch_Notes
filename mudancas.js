@@ -67,5 +67,6 @@ const LabMod = (() => {
     if (damage.none) return { text: 'Sem dano', short: true };
     return { text: damage.min === damage.max ? pct(damage.max) : pct(damage.min).replace('%', '') + ' a ' + pct(damage.max), note: 'Medido no mod em ' + damage.date + '.' + (damage.note ? ' ' + damage.note : '') };
   }
-  return { load, el, r1Damage, swap, scale, profile, marks, isChange, kawarimi, kawarimiCount, table, auraTables, chips, chip, get source() { return data.source; }, get characters() { return data.characters; } };
+  const kawarimi_all = code => data.kawarimi[code] ?? {};
+  return { load, el, r1Damage, kawarimi_all, swap, scale, profile, marks, isChange, kawarimi, kawarimiCount, table, auraTables, chips, chip, get source() { return data.source; }, get characters() { return data.characters; } };
 })();

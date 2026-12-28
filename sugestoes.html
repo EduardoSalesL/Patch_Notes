@@ -13,15 +13,24 @@
   <script src="site.js" defer></script>
   <script src="controle.js" defer></script>
   <script src="sugestoes-base.js" defer></script>
+  <script src="mudancas.js" defer></script>
+  <script src="regra.js" defer></script>
   <script src="sugestoes.js" defer></script>
 </head>
 <body class="sg-page" id="top">
 <header class="site-header"></header>
 <main>
-  <div class="site-intro"><h1>Sugestões</h1><p>Propostas de melhoria para cada personagem, com vídeos de antes e depois. Nada daqui está no mod até a equipe aprovar.</p></div>
-  <h2 class="sg-heading">Escolha o personagem</h2>
+  <div class="site-intro"><h1>Sugestões</h1><p>Propostas novas para um personagem e, abaixo, o que a regra geral já mudou no moveset de cada um. Tudo está em fase de testes.</p></div>
+  <h2 class="sg-heading">Propostas com vídeo</h2>
   <div id="sg-people" class="sg-people" aria-live="polite">Carregando…</div>
   <p class="sg-more"><a href="roadmap.html">Ver o roadmap de melhoria →</a></p>
+  <h2 class="sg-heading">Mudanças da regra geral</h2>
+  <div class="rg-filters">
+    <label>Buscar<input id="rg-search" type="search" placeholder="Nome ou mudança"></label>
+    <label>Mostrar<select id="rg-show"><option value="">Todos</option><option value="moves">Com golpes mudados</option><option value="same">Sem golpes mudados</option></select></label>
+  </div>
+  <p id="rg-status" class="rg-status" role="status"></p>
+  <div id="rg-people" class="sg-people">Carregando…</div>
 </main>
 </body>
 </html>
