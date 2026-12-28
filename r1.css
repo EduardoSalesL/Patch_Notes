@@ -1,13 +1,13 @@
-.r1-page main { width: var(--width); margin: auto; padding-bottom: 48px; }
-.r1-page h2 { font: 700 27px/1.15 Barlow, sans-serif; }
-.r1-page h3 { font: 700 20px/1.2 Barlow, sans-serif; }
-.r1-page p { max-width: 75ch; }
+/* Telas Awakening e R1 de mod.html. */
+.r1-section h2 { font: 700 27px/1.15 Barlow, sans-serif; }
+.r1-section h3 { font: 700 20px/1.2 Barlow, sans-serif; }
+.r1-section p { max-width: 75ch; }
 .r1-section { margin-top: 44px; scroll-margin-top: 16px; }
 .r1-section > p { margin-top: 10px; color: #cfd1d8; }
-.r1-steps { list-style: none; counter-reset: step; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.r1-steps { list-style: none; counter-reset: step; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
 .r1-steps li { counter-increment: step; border-top: 2px solid var(--accent); padding-top: 12px; }
 .r1-steps li::before { content: counter(step); font: 900 italic 34px/1 Barlow, sans-serif; color: var(--accent); }
-.r1-steps h2 { font-size: 23px; margin: 4px 0 6px; }
+.r1-section .r1-steps h3 { font-size: 23px; margin: 4px 0 6px; }
 .r1-steps p, .r1-notes p, .r1-cases p { color: #cfd1d8; }
 .r1-cols { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 18px 44px; margin-top: 14px; align-items: start; }
 .r1-points { width: 100%; border-collapse: collapse; }

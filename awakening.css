@@ -1,0 +1,106 @@
+/* Comparação e tabelas do Awakening em mod.html. O :where mantém o peso baixo: site.css e profiles.css, que vêm depois, ganham. */
+:where(.aw) { --text: #edf1ed; --teal: #8bd0c2; --good: #9fceb7; --warn: #e3bd71; --bad: #e58c80; }
+:where(.aw) p { color: var(--muted); margin-bottom: 0; }
+:where(.aw) label { display: block; color: var(--muted); font-size: 13px; margin-bottom: 6px; }
+:where(.aw) input,:where(.aw) select { width: 100%; height: 43px; border: 1px solid var(--line); border-radius: 5px; background: #10181d; color: var(--text); padding: 8px 11px; font: inherit; }
+:where(.aw) .tabs { display: flex; gap: 24px; border-bottom: 1px solid var(--line); margin: 17px 0 21px; }
+:where(.aw) .tab { position: relative; border: 0; background: none; color: var(--muted); padding: 8px 0 12px; font: inherit; cursor: pointer; }
+:where(.aw) .tab[aria-selected=true] { color: var(--text); font-weight: 650; }
+:where(.aw) .tab[aria-selected=true]:after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--accent); }
+:where(.aw) .profile-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; padding: 4px 0 15px; border-bottom: 1px solid var(--line); }
+:where(.aw) .profile-meta { color: var(--muted); font-variant-numeric: tabular-nums; }
+:where(.aw) .profile-meta strong { color: var(--teal); font-weight: 650; }
+:where(.aw) .profile-address { text-align: right; color: var(--muted); font-size: 13px; }
+:where(.aw) code { font-family: ui-monospace,SFMono-Regular,Consolas,monospace; font-size: 12px; overflow-wrap: anywhere; color: #cad6d2; }
+:where(.aw) .effect-select { min-width: min(360px,100%); }
+:where(.aw) .effect-bar { display: flex; align-items: end; justify-content: space-between; gap: 18px; padding: 15px 0 12px; }
+:where(.aw) .effect-context { max-width: 700px; font-size: 13px; color: var(--muted); }
+:where(.aw) .effect-context strong { color: var(--text); font-weight: 600; }
+:where(.aw) .notice { margin: 12px 0 18px; padding: 11px 13px; border-left: 2px solid var(--accent); background: #171d20; color: #c6d0cc; font-size: 14px; }
+:where(.aw) .equation { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 13px 0 15px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+:where(.aw) .equation .label { color: var(--accent); font-weight: 700; }
+:where(.aw) .equation .number { font-size: 20px; font-weight: 650; }
+:where(.aw) .equation .operator { color: var(--muted); }
+:where(.aw) .equation .total { color: var(--good); }
+:where(.aw) .equation small { color: var(--muted); font-size: 13px; }
+:where(.aw) .calc-wrap { overflow-x: auto; }
+:where(.aw) table { width: 100%; border-collapse: collapse; }
+:where(.aw) .calc-table { table-layout: fixed; }
+:where(.aw) .calc-table col:nth-child(1) { width: 39%; }
+:where(.aw) .calc-table col:nth-child(2),:where(.aw) .calc-table col:nth-child(3),:where(.aw) .calc-table col:nth-child(4) { width: 20.33%; }
+:where(.aw) th,:where(.aw) td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+:where(.aw) thead th { position: sticky; top: 0; background: var(--panel); color: var(--muted); font-size: 13px; font-weight: 600; text-align: right; }
+:where(.aw) thead th:first-child { text-align: left; }
+:where(.aw) .calc-table tbody th { text-align: left; font-weight: 560; }
+:where(.aw) .calc-table td { text-align: right; font-variant-numeric: tabular-nums; }
+:where(.aw) .calc-table td strong { font-size: 16px; font-weight: 650; }
+:where(.aw) .calc-table tbody tr:not(.group-row):nth-child(even) { background: rgba(255,255,255,.018); }
+:where(.aw) .calc-table tbody tr:hover { background: #1a272c; }
+:where(.aw) .group-row th { padding: 17px 12px 7px; border-bottom: 1px solid #405056; background: transparent; color: var(--accent); font-size: 13px; font-weight: 700; text-align: left; }
+:where(.aw) .sub-label { display: block; color: var(--muted); font-size: 12px; font-weight: 400; margin-top: 2px; }
+:where(.aw) .factor.up { color: var(--good); }
+:where(.aw) .factor.down { color: var(--bad); }
+:where(.aw) .factor.neutral { color: var(--muted); }
+:where(.aw) .unmapped { color: #8d9b97; font-size: 13px; }
+:where(.aw) .result strong { color: var(--text); }
+:where(.aw) .result.attack strong { color: #f1d18e; }
+:where(.aw) .empty { padding: 18px 0; color: var(--muted); }
+:where(.aw) .hidden { display: none!important; }
+:where(.aw) .tech-section { padding: 17px 0 21px; border-bottom: 1px solid var(--line); }
+:where(.aw) .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 9px; }
+:where(.aw) .section-head p { font-size: 13px; }
+:where(.aw) .tech-groups { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 26px; }
+:where(.aw) .tech-group { min-width: 0; }
+:where(.aw) .tech-table { font-size: 13px; }
+:where(.aw) .tech-table th { text-align: left; font-weight: 500; }
+:where(.aw) .tech-table td { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+:where(.aw) .tech-table small { display: block; color: var(--muted); font-size: 12px; white-space: normal; overflow-wrap: anywhere; }
+:where(.aw) .address { font-family: ui-monospace,SFMono-Regular,Consolas,monospace; }
+:where(.aw) .activation-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px 22px; }
+:where(.aw) .activation-item { padding: 7px 0; border-bottom: 1px solid var(--line); }
+:where(.aw) .activation-item span { display: block; color: var(--muted); font-size: 13px; }
+:where(.aw) .activation-item strong { font-weight: 600; overflow-wrap: anywhere; }
+:where(.aw) .effects-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px 30px; }
+:where(.aw) .effect-block { min-width: 0; }
+:where(.aw) .effect-block h3 { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+:where(.aw) .effect-block>p { font-size: 13px; margin-bottom: 7px; }
+:where(.aw) .effect-fields { font-size: 13px; }
+:where(.aw) .effect-fields th { text-align: left; font-weight: 500; }
+:where(.aw) .effect-fields td { text-align: right; font-variant-numeric: tabular-nums; }
+:where(.aw) .effect-fields small { display: block; color: var(--muted); font-size: 12px; white-space: normal; overflow-wrap: anywhere; }
+:where(.aw) .relations { margin-top: 9px; color: var(--muted); font-size: 13px; }
+:where(.aw) .relations ul { margin: 5px 0 0; padding-left: 18px; }
+:where(.aw) .relations li { margin: 3px 0; }
+:where(.aw) .related-base { padding: 12px 0; border-top: 1px dashed var(--line); color: var(--muted); }
+:where(.aw) details { margin-top: 11px; color: var(--muted); font-size: 13px; }
+:where(.aw) summary { cursor: pointer; color: var(--teal); }
+@media (max-width: 850px) {
+  :where(.aw) .tech-groups { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  :where(.aw) .activation-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  :where(.aw) .effects-list { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  :where(.aw) .tabs { gap: 19px; margin: 15px 0 17px; }
+  :where(.aw) .tab { font-size: 14px; }
+  :where(.aw) .profile-head { display: block; }
+  :where(.aw) .profile-address { text-align: left; margin-top: 8px; }
+  :where(.aw) .effect-bar { display: block; }
+  :where(.aw) .effect-select { min-width: 0; }
+  :where(.aw) .effect-context { margin-top: 8px; }
+  :where(.aw) .calc-wrap { overflow: visible; }
+  :where(.aw) .calc-table,:where(.aw) .calc-table tbody,:where(.aw) .calc-table tr,:where(.aw) .calc-table th,:where(.aw) .calc-table td { display: block; width: 100%; }
+  :where(.aw) .calc-table colgroup,:where(.aw) .calc-table thead { display: none; }
+  :where(.aw) .calc-table tbody tr:not(.group-row) { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px; padding: 10px 9px; border-bottom: 1px solid var(--line); }
+  :where(.aw) .calc-table tbody tr:not(.group-row) th { grid-column: 1/-1; padding: 0 0 3px; border: 0; }
+  :where(.aw) .calc-table td { padding: 0; border: 0; text-align: left; }
+  :where(.aw) .calc-table td:before { content: attr(data-label); display: block; color: var(--muted); font-size: 12px; margin-bottom: 2px; }
+  :where(.aw) .calc-table td strong { font-size: 15px; }
+  :where(.aw) .group-row th { padding: 17px 8px 7px; }
+  :where(.aw) .tech-groups { grid-template-columns: 1fr; gap: 18px; }
+  :where(.aw) .activation-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px 14px; }
+  :where(.aw) .tech-table { font-size: 13px; }
+  :where(.aw) .tech-table th,:where(.aw) .tech-table td { padding: 8px 5px; }
+  :where(.aw) .section-head { display: block; }
+  :where(.aw) .section-head p { margin-top: 3px; }
+  :where(.aw) .notice { font-size: 13px; padding: 9px 10px; }
+}

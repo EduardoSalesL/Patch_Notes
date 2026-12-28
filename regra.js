@@ -117,7 +117,7 @@ const LabRegra = (() => {
     const facts = [['Tipo', r1.type], ['Usos por Awakening', r1.uses ? String(r1.uses) : null], ['Quanto gasta', r1.spend], ['Dano', damage.text, damage.note]].filter(item => item[1]);
     return el('section', { class: 'sg-section', id: 'mecanica-r1' }, el('h2', { text: title }),
       el('div', { class: 'rg-r1' }, el('div', {}, r1.name ? el('h3', { text: r1.name }) : null, el('p', { text: r1.text }),
-        el('p', { class: 'rg-same' }, 'Não existia no jogo original. ', el('a', { href: 'r1.html?personagem=' + code, text: 'Como funciona o R1 →' }))),
+        el('p', { class: 'rg-same' }, 'Não existia no jogo original. ', el('a', { href: 'mod.html?ver=r1&personagem=' + code, text: 'Como funciona o R1 →' }))),
         el('dl', {}, facts.flatMap(([name, value, note]) => [el('dt', { text: name }), el('dd', {}, value, note ? el('small', { text: note }) : null)]))));
   }
   function attributes(code) {

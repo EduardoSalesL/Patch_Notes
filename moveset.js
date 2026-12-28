@@ -327,7 +327,7 @@ function renderMod() {
         r1 ? el('div', { class: 'mod-r1' }, el('h4', { text: 'R1 durante o Awakening' }), el('p', { text: r1.text }),
           r1.uses ? el('p', { class: 'muted', text: plural(r1.uses, 'uso', 'usos') + ' por aura' + (r1.spend ? r1.spend === 'nada' ? ', sem gastar a barra' : ' · cada uso gasta ' + r1.spend : '') }) : null,
           own ? el('p', {}, el('button', { type: 'button', class: 'mv-link', onclick: () => openAct(own.code, own.act) }, 'Ver o golpe' + (own.code === code ? '' : ' em ' + byCode[own.code].name + (byCode[own.code].form === 'Base' ? '' : ' LVL 2')) + ' →')) : null,
-          el('p', {}, el('a', { href: 'r1.html?personagem=' + code, text: 'Como funciona o R1 →' }))) : null,
+          el('p', {}, el('a', { href: 'mod.html?ver=r1&personagem=' + code, text: 'Como funciona o R1 →' }))) : null,
         list('Golpes que mudaram', changed.filter(mark => mark.when === 'sempre')), list('Golpes que mudam no Awakening', changed.filter(mark => mark.when === 'aura')),
         kaw ? el('p', { class: 'muted', text: 'O Kawarimi mudou em ' + plural(kaw, 'ação', 'ações') + '. Abra cada golpe para ver a regra original e a do mod.' }) : null,
         notes.length ? el('details', { class: 'mod-more' }, el('summary', { text: 'Explicação completa' }), el('ul', {}, notes.map(item => el('li', { text: (item.level ? item.level + ': ' : '') + item.text })))) : null))));
@@ -442,7 +442,7 @@ function kawarimiSection(move) {
     ...move.kawarimi.map((_, index) => kawarimiRow(move, index, move.stages.length > 1 ? 'Golpe ' + (index + 1) : 'Regra')),
     move.contacts != null ? ['Contatos medidos', number(move.contacts), 'Cada contato é uma nova chance de Kawarimi.'] : null,
     move.window != null ? ['Janela somada', number(move.window) + ' ms'] : null]),
-  el('p', {}, el('a', { href: 'kawarimi.html', text: 'Entender a chance de Kawarimi →' })));
+  el('p', {}, el('a', { href: 'mod.html?ver=kawarimi', text: 'Entender a chance de Kawarimi →' })));
 }
 function stageDetails(move, index) {
   const action = move.stages[index];

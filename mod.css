@@ -1,0 +1,51 @@
+/* O que mudou: abas, visão geral e partes que só existem em mod.html. */
+.om-tabs { display: flex; gap: 4px; margin-top: 8px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+.om-tabs a { position: relative; flex: none; padding: 14px 16px; border-bottom: 3px solid transparent; color: #c3c5ce; font-weight: 600; white-space: nowrap; }
+.om-tabs a:hover { color: #fff; }
+.om-tabs [aria-current] { color: var(--accent); border-color: var(--accent); }
+.om-title { font-size: 36px; margin-top: 32px; }
+.om-title ~ .om-title { margin-top: 52px; }
+.om-lead { margin-top: 8px; max-width: 75ch; color: #cfd1d8; }
+.om-view .jump { margin-top: 8px; }
+.om-topics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin-top: 24px; }
+.om-topics article { display: flex; flex-direction: column; align-items: flex-start; border-top: 3px solid var(--key, var(--accent)); padding-top: 14px; }
+.om-topics h3 { font: 700 27px/1.1 Barlow, sans-serif; }
+.om-topics p { margin-top: 6px; color: #cfd1d8; }
+.om-topics dl { margin: 10px 0 14px; }
+.om-topics dt, .om-compare dt { color: var(--muted); font-size: 13px; font-weight: 600; }
+.om-topics dd { margin: 2px 0 12px; color: var(--muted); }
+.om-topics dd:last-child, .om-compare dd:last-child { color: var(--site-text); }
+.om-topics a { margin-top: auto; }
+.om-colors { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.om-colors .is-normal { --key: #5f9dff; }
+.om-colors .is-reversal { --key: #f0564a; }
+.om-colors .is-awakening { --key: #58c777; }
+.om-more { display: flex; flex-wrap: wrap; gap: 6px 26px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); }
+.om-list { margin: 12px 0 0; padding-left: 1.1em; max-width: 75ch; color: #cfd1d8; }
+.om-list li { margin-block: 8px; }
+.om-list li::marker { color: var(--accent); }
+.om-group { display: grid; grid-template-columns: 210px minmax(0, 1fr); column-gap: 32px; margin-top: 36px; }
+.om-group > h3 { grid-row: span 20; font: 700 25px/1.1 Barlow, sans-serif; padding-top: 18px; }
+.om-group > .entry { grid-column: 2; }
+.om-group .entry > summary { padding: 16px 2px; }
+.om-group .entry > summary strong { font-size: 17px; }
+.om-group .brief { font-size: 14px; margin-top: 2px; max-width: 75ch; }
+.om-compare { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 8px 14px; max-width: 78ch; margin: 4px 0 12px; }
+.om-compare dt { padding-top: 2px; }
+.om-compare dd { margin: 0; color: var(--muted); }
+.om-original { margin-top: 12px; }
+.om-original > summary { color: var(--accent); font-weight: 650; padding: 10px 0; }
+.om-source { margin-top: 18px; font-size: 13px; }
+@media (max-width: 1000px) { .om-topics:not(.om-colors) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .om-group { grid-template-columns: minmax(0, 1fr); margin-top: 28px; }
+  .om-group > h3 { grid-row: auto; padding-bottom: 8px; }
+  .om-group > .entry { grid-column: 1; }
+  .om-tabs a { padding: 13px 10px; font-size: 14px; }
+  .om-title { font-size: 31px; margin-top: 24px; }
+}
+@media (max-width: 560px) {
+  .om-topics, .om-topics:not(.om-colors), .om-colors { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .om-compare { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .om-compare dd { margin-bottom: 8px; }
+}

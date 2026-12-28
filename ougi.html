@@ -3,33 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#111214">
 <title>Ougi · Naruto Lab</title>
-<link rel="stylesheet" href="site.css">
-<link rel="icon" href="assets/mark.svg">
-<script src="site.js" defer></script>
-<script src="controle.js" defer></script>
+<link rel="canonical" href="mod.html?ver=ougi">
+<script>
+// Ougi agora é uma tela de O que mudou. Links antigos continuam funcionando, com o personagem e a seção.
+const query = new URLSearchParams(location.search);
+query.set('ver', 'ougi');
+location.replace('mod.html?' + query + location.hash);
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=mod.html?ver=ougi"></noscript>
 </head>
-<body id="top">
-<header class="site-header"></header>
-<main class="site-page">
-<div class="site-intro"><h1>Ougis por personagem</h1><p>Consulte os 198 Ougis das 74 formas. O catálogo mostra o custo e as condições originais. A medição de dano continua pendente.</p></div>
-<details class="rules"><summary>Como trocar de Ougi com △</summary>
-<p>O seletor passa por Normal, Reversal e Awakening. Ele pula opções que custam mais Chakra do que você tem. A reserva dura cerca de 2 s. Se expirar, há um bloqueio de mais 2 s.</p>
-<p>Azul indica Normal, vermelho indica Reversal e verde indica Awakening. A aura precisa estar ativa para escolher Awakening, exceto em Konohamaru e nas transformações. O Reversal de Itachi custa 15 de Chakra. Chakra Kaihou saiu do seletor.</p>
-<a href="index.html#geral">Ver regra geral →</a></details>
-
-<section class="site-panel" data-catalog-root data-catalog-source="data/ougi.json" id="ougi">
-  <h2>Catálogo de Ougis</h2>
-  <p>Abra cada Ougi para consultar o comando, o efeito e a condição original. O parceiro de strike pode mudar as opções.</p>
-  <div class="catalog-toolbar">
-    <input type="search" data-catalog-filter aria-label="Filtrar Catálogo de Ougis" placeholder="Buscar personagem, tipo, nome ou ID">
-    <span data-catalog-count aria-live="polite"></span>
-  </div>
-  <div class="catalog-results"></div>
-  <p class="catalog-state" data-catalog-state role="status">Carregando…</p>
-  <button class="more" type="button" hidden>Ver mais</button>
-</section></main>
-<script src="catalog-renderer.js" defer></script>
-</body>
+<body><p>Ougi mudou para <a href="mod.html?ver=ougi">O que mudou</a>.</p></body>
 </html>

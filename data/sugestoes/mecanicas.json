@@ -1,0 +1,292 @@
+{
+ "atualizado": "2026-12-28",
+ "sugestoes": [
+  {
+   "codigo": "KSW",
+   "nome": "Kisame",
+   "titulo": "Golpes mais rápidos e □ contra o Kawarimi",
+   "situacao": "Testada",
+   "texto": "Combos chegam antes, com menos acertos e dano parecido. Depois de um Kawarimi do rival, o □ para o golpe e deixa defender. No R1, um tubarão sai da água.",
+   "falta": "Testar com jogadores.",
+   "link": "sugestao.html?personagem=KSW",
+   "rotulo": "Ver golpe a golpe, com vídeos"
+  },
+  {
+   "codigo": "KSW",
+   "nome": "Kisame",
+   "titulo": "Outra opção de R1: a Samehada gira como um disco",
+   "situacao": "Protótipo",
+   "texto": "Oito acertos somam 10,7%, com 4% na defesa. Acerta em cerca de 0,35 s e tem 3 usos. Depois do ○○←○, o total chega a 21,8%.",
+   "falta": "Testar Kawarimi e outros rivais, e escolher entre este e o tubarão."
+  },
+  {
+   "codigo": "KIB",
+   "nome": "PTS Kiba",
+   "titulo": "Tsuga do Akamaru",
+   "situacao": "Protótipo",
+   "texto": "Com a aura, ↓+R1 lança o Akamaru girando como um projétil: 5% de dano, 2,5% na defesa, sem gastar Chakra.",
+   "falta": "O jogo travou uma vez no teste, e a causa ainda não foi achada. Falta testar Kawarimi."
+  },
+  {
+   "codigo": "KIB",
+   "nome": "PTS Kiba",
+   "titulo": "R1 com Presa Ascendente ou teleporte",
+   "situacao": "Protótipo",
+   "texto": "Kiba some, surge embaixo do rival com a Presa Perfurante e termina com a Garra que Rasga o Céu. No teste, 15,6% de dano. O patch usa hoje o último golpe do ○○○←○.",
+   "falta": "Escolher se troca o R1 atual."
+  },
+  {
+   "codigo": "KIB",
+   "nome": "PTS Kiba",
+   "titulo": "Acertar o rival caído",
+   "situacao": "Em análise",
+   "texto": "O R1 e o →○○ passariam a pegar quem está no chão, com 3% e 2,1% de dano.",
+   "falta": "Decidir e montar o teste."
+  },
+  {
+   "codigo": "FIR",
+   "nome": "Shodaime",
+   "titulo": "Soco no chão que levanta uma árvore",
+   "situacao": "Protótipo",
+   "texto": "No ar, o ↓↓○ desce com um soco no chão, e uma árvore sobe.",
+   "falta": "Testar Kawarimi."
+  },
+  {
+   "codigo": "ASW",
+   "nome": "Asuma",
+   "titulo": "Soco de vento no →○○",
+   "situacao": "Protótipo",
+   "texto": "O →○○ acerta de longe. Há duas versões: com a animação do Ougi e com a animação atual.",
+   "falta": "Escolher a versão."
+  },
+  {
+   "codigo": "YMT",
+   "nome": "Yamato",
+   "titulo": "Clone de madeira durante o combo",
+   "situacao": "Pausada",
+   "texto": "Enquanto o clone está na tela, ele faz um dos sete finais de combo do Yamato.",
+   "falta": "Retomar o teste."
+  },
+  {
+   "codigo": "ORW",
+   "nome": "Orochimaru",
+   "titulo": "Primeiros golpes da Anko",
+   "situacao": "Protótipo",
+   "texto": "Troca o 1º ○ e o 1º ↓○ pelos da Anko. O ○ acerta em 0,26 s no lugar de 0,36 s, e o ↓○○○ cai de 18,4% para 16,3%.",
+   "falta": "Decidir se os golpes seguintes perdem dano."
+  },
+  {
+   "codigo": "ANK",
+   "nome": "Anko",
+   "titulo": "Golpes de cobra do Orochimaru na aura",
+   "situacao": "Em análise",
+   "texto": "Com o Awakening, a Anko passa a usar golpes de cobra do Orochimaru.",
+   "falta": "Guardada para depois."
+  },
+  {
+   "item": 7,
+   "nome": "Itens",
+   "titulo": "Pílula de soldado guardada",
+   "situacao": "Proposta",
+   "texto": "Quem pega guarda uma carga, e o próximo jutsu tira 50% a mais.",
+   "falta": "Montar o teste."
+  },
+  {
+   "item": 41,
+   "nome": "Itens",
+   "titulo": "Selo de pontos de pressão mais fraco",
+   "situacao": "Proposta",
+   "texto": "Tira 1 barra de Chakra no acerto e acaba quando o rival perde 20% da vida. No patch, ele já caiu de 15 para 10 s.",
+   "falta": "Montar o teste."
+  },
+  {
+   "item": null,
+   "nome": "Itens",
+   "titulo": "Nova chance de cada item",
+   "situacao": "Proposta",
+   "texto": "Itens fortes caem menos nos bonecos do fundo, de 48% para 35%, e um pouco mais na frente, de 48% para 54%.",
+   "falta": "Aprovar a tabela."
+  },
+  {
+   "item": null,
+   "nome": "Itens",
+   "titulo": "Bonecos por tipo na fase 17",
+   "situacao": "Proposta",
+   "texto": "Cinco tipos de boneco, sorteados com 20% de chance cada.",
+   "falta": "Aprovar a ideia."
+  },
+  {
+   "item": null,
+   "nome": "Itens",
+   "titulo": "Item especial para mais 39 personagens",
+   "situacao": "Proposta",
+   "texto": "Quem hoje não tem item especial ganha um.",
+   "falta": "Aprovar a lista."
+  }
+ ],
+ "r1": [
+  {
+   "codigo": "ANK",
+   "nome": "Anko",
+   "texto": "Vai rápido até o rival e já agarra, no chão e no ar.",
+   "usos": 3
+  },
+  {
+   "codigo": "GUW",
+   "nome": "Gai",
+   "texto": "Soul Rush com um toque, sem fazer o combo antes.",
+   "usos": 3
+  },
+  {
+   "codigo": "SCH",
+   "nome": "Hiruko",
+   "texto": "Counter ↑○. Só gasta a barra se pegar.",
+   "usos": 2
+  },
+  {
+   "codigo": "ITW",
+   "nome": "Itachi",
+   "texto": "Aparece nas costas do rival já com o ↑○ do chão.",
+   "usos": 2
+  },
+  {
+   "codigo": "KSW",
+   "nome": "Kisame",
+   "texto": "→○ com armadura. Kunais e itens quicam durante o golpe.",
+   "usos": 4
+  },
+  {
+   "codigo": "SEC",
+   "nome": "Nidaime",
+   "texto": "→○ do chão, que passa a quebrar a defesa.",
+   "usos": 3
+  },
+  {
+   "codigo": "ORW",
+   "nome": "Orochimaru",
+   "texto": "→○ com armadura, do começo ao fim.",
+   "usos": 3
+  },
+  {
+   "codigo": "HNT",
+   "nome": "PTS Hinata",
+   "texto": "Avanço rápido até a frente do rival, seguido de qualquer golpe.",
+   "usos": 4
+  },
+  {
+   "codigo": "KNK",
+   "nome": "PTS Kankurou",
+   "texto": "Bomba de fumaça venenosa, sem gastar item.",
+   "usos": 2
+  },
+  {
+   "codigo": "NEJ",
+   "nome": "PTS Neji",
+   "texto": "No ar, ↓○ com armadura. No chão, o último golpe do combo para baixo.",
+   "usos": 3
+  },
+  {
+   "codigo": "SIN",
+   "nome": "PTS Shino",
+   "texto": "Insetos do TS Shino, que deixam o rival lento por 5 s.",
+   "usos": 3
+  },
+  {
+   "codigo": "TMR",
+   "nome": "PTS Temari",
+   "texto": "→○ com armadura. Kunais e itens quicam durante o golpe.",
+   "usos": 4
+  },
+  {
+   "codigo": "HKG",
+   "nome": "Sandaime",
+   "texto": "Agarrão do chão com armadura.",
+   "usos": 3
+  },
+  {
+   "codigo": "HNW",
+   "nome": "TS Hinata",
+   "texto": "↓○ do chão com armadura, do começo ao fim.",
+   "usos": 3
+  },
+  {
+   "codigo": "KNW",
+   "nome": "TS Kankurou",
+   "texto": "No ar, o último golpe do ○○. No chão, o último golpe do combo para frente.",
+   "usos": 2
+  },
+  {
+   "codigo": "NEW",
+   "nome": "TS Neji",
+   "texto": "Último golpe do ○○○←○○, que quebra a defesa.",
+   "usos": 3
+  }
+ ],
+ "patch": [
+  {
+   "codigo": "ZBZ",
+   "nome": "Zabuza",
+   "titulo": "Combos e jutsus mais rápidos e R1 novo",
+   "data": "28/12",
+   "texto": "Quatro golpes e os dois jutsus acertam mais cedo com o mesmo dano, o □ corta o jutsu de tela desde o começo e o R1 é a Espada Voadora Giratória.",
+   "link": "sugestao.html?personagem=ZBZ",
+   "rotulo": "Ver golpe a golpe, com vídeos"
+  },
+  {
+   "codigo": "ROW",
+   "nome": "TS Rock Lee",
+   "titulo": "R1 Dynamic Entry",
+   "data": "28/12",
+   "texto": "Chute reto que joga o rival na parede: 6,6%, em 3 usos."
+  },
+  {
+   "codigo": "FIR",
+   "nome": "Shodaime",
+   "titulo": "R1 Punho Adamantino",
+   "data": "28/12",
+   "texto": "Segurando o R1, o soco carrega e acerta também na defesa: 10,3%, em 3 usos."
+  },
+  {
+   "codigo": "HNB",
+   "nome": "PTS Hanabi",
+   "titulo": "R1 Palma Explosiva e →○ mais rápido",
+   "data": "28/12",
+   "texto": "O R1 joga o rival na parede: 12,2%, em 3 usos. Na aura, o →○ fica 1,5 vez mais rápido."
+  },
+  {
+   "codigo": "KIB",
+   "nome": "PTS Kiba",
+   "titulo": "Garras azuis no ↓↓○ e R1",
+   "data": "28/12",
+   "texto": "Na aura, as garras giram em volta dele e acertam 15 vezes, no lugar de 8. O R1 é o último golpe do ○○○←○."
+  },
+  {
+   "codigo": "YMT",
+   "nome": "Yamato",
+   "titulo": "R1 com espinhos de madeira",
+   "data": "28/12",
+   "texto": "Levanta os espinhos e troca de lugar com o clone: 5,5%, em 4 usos."
+  },
+  {
+   "codigo": "GAW",
+   "nome": "TS Gaara",
+   "titulo": "Mais um uso no R1",
+   "data": "27/12",
+   "texto": "A chuva de lanças de areia passou de 2 para 3 usos."
+  },
+  {
+   "codigo": "TEN",
+   "nome": "PTS Tenten",
+   "titulo": "Mais um uso no R1",
+   "data": "27/12",
+   "texto": "Passou de 3 para 4 usos, com o peso no lugar da kunai explosiva."
+  },
+  {
+   "codigo": "KBW",
+   "nome": "Kabuto",
+   "titulo": "Kit novo de jutsus e R1",
+   "data": "26/12",
+   "texto": "O ↓↓○ virou o jutsu do sono, o ↑↑○ deixa o rival lento e o R1 lança agulhas que paralisam."
+  }
+ ]
+}

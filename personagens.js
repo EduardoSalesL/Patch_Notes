@@ -133,7 +133,7 @@ function renderSheet() {
       stat('Corrida', p.game.speed), stat('Chakra', times100(p.game.chakra)), stat('Item', times100(p.game.item), times100(p.game.item_patch))));
   const query = '?personagem=' + p.code;
   $('#links').replaceChildren(...[
-    ['Awakening', 'awakening.html' + query], ['Ougi (' + p.game.ougi_count + ')', 'ougi.html' + query], p.game.moveset ? ['Moveset', 'moveset.html' + query] : null,
+    ['Awakening', 'mod.html' + query + '&ver=awakening'], ['Ougi (' + p.game.ougi_count + ')', 'mod.html' + query + '&ver=ougi'], p.game.moveset ? ['Moveset', 'moveset.html' + query] : null,
     ['Kawarimi', 'relatorios.html' + query + '#kawarimi'], ['Mudanças do patch', 'index.html' + query + '#personagens'],
   ].filter(Boolean).map(([text, href]) => el('a', { href, text })));
   $('#sheet').replaceChildren(awakening(p), el('div', { class: 'mv-groups pg-sections' }, attributeSections(p)), original(p));
@@ -147,7 +147,7 @@ function awakening(p) {
   const items = !aura ? [el('span', { class: 'muted', text: 'Transformação por Ougi, sem barra própria.' })]
     : aura.free ? [el('strong', { text: 'R1 livre' }), el('span', { class: 'muted', text: 'sem limite de tempo' })]
     : aura.auras.map(item => el('span', {}, el('strong', { text: item.cost + ' pontos' }), ' · ' + item.duration + ' s', aura.auras.length > 1 ? el('small', { text: ' ' + item.label }) : null));
-  return el('a', { class: 'pg-awakening', href: 'awakening.html?personagem=' + p.code }, el('h3', { text: 'Awakening' }), ...items, el('span', { class: 'mv-arrow', 'aria-hidden': 'true', text: '›' }));
+  return el('a', { class: 'pg-awakening', href: 'mod.html?ver=awakening&personagem=' + p.code }, el('h3', { text: 'Awakening' }), ...items, el('span', { class: 'mv-arrow', 'aria-hidden': 'true', text: '›' }));
 }
 function attributeSections(p) {
   return SECTIONS.map(([key, name, groups]) => el('section', { class: 'mv-group' }, el('h3', { text: name }), groups.map(([group, fields]) => [

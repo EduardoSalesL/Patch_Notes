@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111214">
+<title>O que mudou no mod · Naruto Lab</title>
+<meta name="description" content="O que o mod muda no Narutimate Accel 2: Awakening, R1, Ougi, Kawarimi e as regras gerais, sempre com o jogo original ao lado.">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="awakening.css">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="moveset.css">
+<link rel="stylesheet" href="profiles.css">
+<link rel="stylesheet" href="mudancas.css">
+<link rel="stylesheet" href="r1.css">
+<link rel="stylesheet" href="kawarimi.css">
+<link rel="stylesheet" href="mod.css">
+<script src="site.js" defer></script>
+<script src="controle.js" defer></script>
+<script src="mod.js" defer></script>
+</head>
+<body id="top">
+<header class="site-header"></header>
+<main class="site-page">
+<div class="site-intro"><h1>O que mudou</h1><p>Tudo o que o mod altera nas mecânicas do Narutimate Accel 2, comparado com o jogo original.</p></div>
+<nav class="om-tabs" id="telas" aria-label="Assuntos">
+  <a href="mod.html" data-ver="resumo">Visão geral</a>
+  <a href="mod.html?ver=awakening" data-ver="awakening">Awakening</a>
+  <a href="mod.html?ver=r1" data-ver="r1">R1</a>
+  <a href="mod.html?ver=ougi" data-ver="ougi">Ougi</a>
+  <a href="mod.html?ver=kawarimi" data-ver="kawarimi">Kawarimi</a>
+</nav>
+
+<section class="om-view" data-view="resumo" hidden>
+  <h2 class="om-title">Sobre o mod</h2>
+  <p class="om-lead">O mod é feito no Naruto Lab para o Versus. Ele mexe em quatro mecânicas principais, no dano e no tempo de vários golpes, em alguns itens e nas fases. Os atributos dos personagens continuam os originais, com poucas exceções. Tudo está em fase de testes.</p>
+  <div class="om-topics">
+    <article><h3>Awakening</h3><dl><dt>Original</dt><dd>Cada personagem liga de um jeito: provocação, vida baixa, golpes ou Chakra. Muitas auras duram 40 s ou não acabam.</dd><dt>Mod</dt><dd>Uma barra enche batendo e apanhando. Cheia, o R1 liga a aura, que dura de 10 a 20 s.</dd></dl><a href="mod.html?ver=awakening">Comparar por personagem →</a></article>
+    <article><h3>R1</h3><dl><dt>Original</dt><dd>Chama o parceiro de strike.</dd><dt>Mod</dt><dd>Liga o Awakening. Com a aura ligada, dá uma ação extra à maioria dos personagens.</dd></dl><a href="mod.html?ver=r1">Ver o R1 de cada um →</a></article>
+    <article><h3>Ougi</h3><dl><dt>Original</dt><dd>O jogo escolhe o Ougi pela vida e pela aura.</dd><dt>Mod</dt><dd>Você escolhe com △ entre Normal, Reversal e Awakening.</dd></dl><a href="mod.html?ver=ougi">Como trocar e o catálogo →</a></article>
+    <article><h3>Kawarimi</h3><dl><dt>Original</dt><dd>Alguns golpes são fáceis de escapar, outros dependem de sorteio e alguns não deixam.</dd><dt>Mod</dt><dd>652 ações foram refeitas. A maioria só depende do tempo, e 135 passam em 1 de 3. Sete personagens pagam mais Chakra.</dd></dl><a href="mod.html?ver=kawarimi">Testar e ver os golpes →</a></article>
+  </div>
+  <p class="om-more"><a href="moveset.html">Golpes que mudaram, no Moveset</a><a href="index.html#personagens">Mudanças por personagem</a><a href="itens.html">Itens</a><a href="sugestoes.html">O que ainda é sugestão</a></p>
+  <h2 class="om-title" id="regras">Todas as regras</h2>
+  <p class="om-lead">Abra uma regra para ver como era no jogo original.</p>
+  <div id="om-rules" aria-live="polite">Carregando as regras…</div>
+</section>
+
+<section class="om-view" data-view="awakening" hidden>
+  <h2 class="om-title">Awakening</h2>
+  <p class="om-lead">Escolha um personagem para comparar a aura do jogo original com a do mod: custo, duração, atributos e R1.</p>
+  <nav class="jump" aria-label="Nesta tela"><a href="#comparar">Comparar personagem</a><a href="#como-funciona">Como funciona</a><a href="#barra">Como a barra enche</a><a href="#fim">Limites e fim da aura</a><a href="#original">Tabelas do original</a></nav>
+  <div class="aw" id="comparar">
+<section class="mv-roster" aria-label="Selecionar personagem">
+  <div class="mv-tools"><div class="mv-field"><input id="profileSearch" type="search" placeholder="Buscar nome, código ou ID" aria-label="Buscar personagem" autocomplete="off"></div></div>
+  <div id="roster" class="mv-portraits" role="group" aria-label="Personagens"></div>
+  <select id="profileSelect" hidden></select>
+</section>
+<section class="lab-aura-summary" id="current-awakening" aria-live="polite"><h2>Original × mod</h2><p>Carregando custos e duração...</p></section>
+<p id="loadStatus" class="site-loading">Carregando catálogo de atributos e Awakening...</p>
+  </div>
+  <section class="r1-section" aria-labelledby="como-funciona">
+  <h2 id="como-funciona">Como funciona no mod</h2>
+  <ol class="r1-steps">
+    <li><h3>Encha a barra</h3><p>A barra começa vazia e enche com a luta, batendo ou apanhando. Fica laranja enchendo e azul-claro cheia.</p></li>
+    <li><h3 data-pad>Ligue com R1</h3><p>No chão, com a barra cheia: parado, correndo, na guarda ou no meio de um combo. A luta para por 2,1 s e ninguém te acerta nesse tempo.</p></li>
+    <li><h3 data-pad>Use o R1 de novo</h3><p>Com a aura ligada, cada R1 faz a ação do personagem e gasta uma parte da aura.</p></li>
+    <li><h3>A aura acaba</h3><p>Os bônus somem. Alguns personagens pagam um preço, como ficar mais fraco por alguns segundos.</p></li>
+  </ol>
+  </section>
+  <section class="r1-section" aria-labelledby="barra">
+    <h2 id="barra">Como a barra enche</h2>
+    <div class="r1-cols">
+      <table class="r1-points">
+        <thead><tr><th scope="col">O que acontece</th><th scope="col">Pontos</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Tirar 1% da vida do rival</th><td>2</td></tr>
+          <tr><th scope="row">Perder 1% da vida</th><td>2,5</td></tr>
+          <tr><th scope="row">Golpe na defesa, para quem bate e para quem defende</th><td>1,5</td></tr>
+          <tr><th scope="row">Gastar 1 de Chakra em jutsu ou Kawarimi</th><td>3</td></tr>
+          <tr><th scope="row">Usar item que não é de arremesso</th><td>3</td></tr>
+          <tr><th scope="row">Projétil solto por combo</th><td>0,375</td></tr>
+          <tr><th scope="row">Kunai comum</th><td>0</td></tr>
+          <tr><th scope="row">Acertar Ougi de 1 barra de Chakra</th><td>metade</td></tr>
+          <tr><th scope="row">Acertar Ougi de 2 ou 3 barras</th><td>tudo</td></tr>
+        </tbody>
+      </table>
+      <div class="r1-notes">
+        <p>Cada personagem precisa de um total diferente, de <strong id="min-cost">55</strong> a <strong id="max-cost">270</strong> pontos. Quem tem a aura mais forte precisa de mais.</p>
+        <p>Ao levar um Ougi, só os primeiros 15% de vida perdida contam. A kunai comum das duas Tentens enche a barra como um golpe.</p>
+        <p>A barra não enche com o tempo nem com a aura ligada.</p>
+        <p>As transformações (LVL 2) não usam a barra: continuam pelo Ougi e, no mod, devolvem 1 barra de Chakra.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="r1-section" aria-labelledby="fim">
+    <h2 id="fim">Limites e fim da aura</h2>
+    <ul class="r1-rules">
+      <li><strong>Debuff no fim.</strong> Só alguns personagens têm. Ataque, velocidade, pulo e lançamento caem para 75%, a barra enche mais devagar (2/3) e o R1 trava até passar.</li>
+      <li><strong>Ougi corta a aura.</strong> Um Ougi que acerta acaba com a aura dos dois, sem debuff.</li>
+      <li><strong>Teto dos bônus.</strong> O ataque para em +100% e o dano que leva cai no máximo 90%, mesmo somando item e R1.</li>
+      <li><strong>A aura não mata.</strong> Quem paga com vida para em 1%. O Orochimaru é a exceção, depois de voltar da queda.</li>
+      <li><strong>Limite por luta.</strong> Itachi liga 1 vez. Os dois Choujis, 3 vezes. Depois disso a barra fica apagada.</li>
+      <li><strong>Chiyo é diferente.</strong> A barra dela está sempre cheia, e o R1 liga e desliga a aura quando quiser.</li>
+    </ul>
+  </section>
+
+  <section class="r1-section" aria-labelledby="original">
+    <h2 id="original">Tabelas do jogo original</h2>
+    <details class="om-original"><summary>Abrir os valores do jogo japonês, antes do mod</summary>
+    <div class="aw">
+<nav class="tabs" role="tablist" aria-label="Visualização">
+  <button class="tab" role="tab" id="tab-calc" aria-selected="true" aria-controls="calcView">Comparar atributos</button>
+  <button class="tab" role="tab" id="tab-tech" aria-selected="false" aria-controls="techView">Dados técnicos</button>
+</nav>
+<section id="calcView" role="tabpanel" aria-labelledby="tab-calc">
+  <header class="profile-head">
+    <div><h2 id="profileName"></h2><div class="profile-meta" id="profileMeta"></div></div>
+    <div class="profile-address" id="recordAddress"></div>
+  </header>
+  <div class="effect-bar">
+    <div class="effect-select"><label for="effectSelect">Awakening / efeito ligado</label><select id="effectSelect"></select></div>
+    <div class="effect-context" id="effectContext"></div>
+  </div>
+  <div id="attackEquation" class="equation hidden" aria-live="polite"></div>
+  <div class="calc-wrap"><table class="calc-table" id="calcTable"></table></div>
+  <div id="relatedBase"></div>
+</section>
+<section id="techView" class="hidden" role="tabpanel" aria-labelledby="tab-tech"></section>
+<p class="om-source">Fonte: <code>SLPS_258.37</code>, dados lidos do jogo japonês. A prévia não confirma como o efeito age em luta.</p>
+    </div></details>
+  </section>
+</section>
+
+<section class="om-view" data-view="r1" hidden>
+  <h2 class="om-title">R1</h2>
+  <p class="om-lead">No jogo original, o R1 chama o strike. No mod, ele <a href="mod.html?ver=awakening#como-funciona">liga o Awakening</a> e, com a aura ligada, dá uma ação extra a <span id="r1-count">45</span> personagens.</p>
+  <nav class="jump" aria-label="Nesta tela"><a href="#usos">Quantas vezes dá para usar</a><a href="#personagens">O R1 de cada personagem</a><a href="sugestoes.html#r1">Sugestões para quem não tem</a></nav>
+  <section class="r1-section" aria-labelledby="usos">
+    <h2 id="usos">Quantas vezes dá para usar</h2>
+    <p>A aura é dividida em partes iguais, uma para cada uso. Exemplo com 4 usos em 20 s:</p>
+    <div class="r1-demo">
+      <div class="r1-bar" role="img" aria-label="Aura de 20 segundos dividida em 4 partes de 5 segundos"><span>1º uso<small>0 a 5 s</small></span><span>2º uso<small>5 a 10 s</small></span><span>3º uso<small>10 a 15 s</small></span><span>4º uso<small>15 a 20 s</small></span></div>
+      <div class="r1-cases">
+        <div><h3>Usou cedo</h3><p>O R1 gasta só o que resta da parte atual. Dá para fazer os 4 usos seguidos, e a aura acaba mais cedo.</p></div>
+        <div><h3>Esperou demais</h3><p>Uma parte que passa sem uso é perdida. Aos 12 s restam 2 usos, não 4.</p></div>
+        <div><h3>Apertou de novo</h3><p>Um toque vale um uso. Apertar no meio do golpe não gasta nada, e escudo, pausa ou bônus não acumula.</p></div>
+      </div>
+    </div>
+    <p>O R1 da aura vale no chão. No ar, só para Yondaime, Haku, Kurenai e Yamato. Não sai apanhando nem durante um jutsu. O escudo da TS Temari não gasta a aura, mas são só 2 por vez. No último 0,1 s da aura, o R1 não sai mais.</p>
+  </section>
+
+  <section class="r1-section" id="personagens" aria-labelledby="quem">
+    <h2 id="quem">O R1 de cada personagem</h2>
+    <div class="r1-filters">
+      <label>Buscar<input id="r1-search" type="search" placeholder="Nome ou ação"></label>
+      <label>Tipo de ação<select id="r1-type"><option value="">Todos</option></select></label>
+      <label>Ordenar<select id="r1-sort"><option value="name">Nome</option><option value="cost">Menos pontos</option><option value="uses">Mais usos</option></select></label>
+    </div>
+    <p id="r1-status" role="status">Carregando personagens…</p>
+    <div id="r1-list" class="r1-list"></div>
+    <p class="r1-foot">As medições são de testes isolados. O conjunto ainda precisa ser testado em partida.</p>
+  </section>
+</section>
+
+<section class="om-view" data-view="ougi" hidden>
+  <h2 class="om-title">Ougi</h2>
+  <p class="om-lead">No mod, você escolhe qual Ougi vai sair. O dano e o custo de cada um continuam os do jogo original.</p>
+  <div class="om-topics om-colors">
+    <article class="is-normal"><h3>Normal</h3><p>O Ougi comum. O parceiro de strike escolhido no menu pode mudar qual é.</p></article>
+    <article class="is-reversal"><h3>Reversal</h3><p>Pode ser escolhido com ou sem aura. O do Itachi custa 15 de Chakra, a barra toda.</p></article>
+    <article class="is-awakening"><h3>Awakening</h3><p>Só entra na lista com a aura ligada, menos para Konohamaru e as transformações.</p></article>
+  </div>
+  <section class="r1-section" aria-labelledby="trocar"><h2 id="trocar">Como trocar de Ougi com △</h2>
+  <ul class="om-list"><li>Cada toque no △ passa para o próximo Ougi, do mais barato para o mais caro.</li><li>Ougis que custam mais Chakra do que você tem são pulados.</li><li>A escolha dura cerca de 2 s. Se o tempo acabar, o △ fica bloqueado por mais 2 s.</li><li>Trocar não renova o tempo da escolha nem corta a aura.</li><li>O Chakra Kaihou saiu da lista.</li></ul></section>
+  <section class="site-panel" data-catalog-root data-catalog-source="data/ougi.json" id="ougi">
+  <h3>Catálogo de Ougis</h3>
+  <p>Abra cada Ougi para consultar o comando, o efeito e a condição original. O parceiro de strike pode mudar as opções.</p>
+  <div class="catalog-toolbar">
+    <input type="search" data-catalog-filter aria-label="Filtrar Catálogo de Ougis" placeholder="Buscar personagem, tipo, nome ou ID">
+    <span data-catalog-count aria-live="polite"></span>
+  </div>
+  <div class="catalog-results"></div>
+  <p class="catalog-state" data-catalog-state role="status">Carregando…</p>
+  <button class="more" type="button" hidden>Ver mais</button>
+</section>
+</section>
+
+<section class="om-view kw" data-view="kawarimi" hidden>
+  <h2 class="om-title">Kawarimi</h2>
+  <p class="om-lead">Escapar de um golpe depende do tempo do botão. Em alguns golpes, acertar o tempo não basta: o jogo ainda faz um sorteio. O mod muda essa regra em 652 ações.</p>
+  <p class="kw-credit">Estudo de <strong>Henrique Sales</strong>, 14 a 17 de dezembro de 2026</p>
+<nav class="jump" aria-label="Nesta página"><a href="#teste">Teste um golpe</a><a href="#sorteio">O sorteio</a><a href="#combos">Efeito nos combos</a><a href="#certeza">O que está comprovado</a><a href="#golpes">Todos os golpes</a></nav>
+
+<section class="site-panel" id="teste">
+  <h2>Teste um golpe</h2>
+  <p>Escolha o tipo de Kawarimi do golpe e quantas vezes ele encosta. O jogo confere o botão de novo a cada contato.</p>
+  <div class="kw-lab">
+    <div class="kw-controls">
+      <fieldset>
+        <legend>Tipo de Kawarimi</legend>
+        <div class="kw-types" id="types"></div>
+      </fieldset>
+      <label class="kw-range" for="hits"><span>Contatos do golpe</span><output id="hits-out" for="hits">1</output></label>
+      <input type="range" id="hits" min="1" max="12" value="1">
+      <div class="kw-presets"><span>Exemplos do jogo original</span><div id="presets"></div></div>
+    </div>
+    <div class="kw-result">
+      <h3 id="strip-title" data-pad>Quando apertar L2 ou R2</h3>
+      <ol class="kw-strip" id="strip"></ol>
+      <p class="kw-explain" id="explain"></p>
+      <dl class="kw-odds" aria-live="polite">
+        <div><dt>Quem acerta o tempo de todos os contatos escapa</dt><dd id="odd-perfect"></dd></div>
+        <div><dt data-pad>Quem amassa L2 e R2 escapa</dt><dd id="odd-mash"></dd></div>
+      </dl>
+      <p class="kw-fine">Chance de escapar em pelo menos um contato. É conta do estudo, com contatos independentes. “Amassar” é apertar um botão novo a cada 3 leituras do controle, ou 10 por segundo.</p>
+    </div>
+  </div>
+</section>
+
+<section class="site-panel" id="sorteio">
+  <h2>Por que alguns golpes são mais difíceis</h2>
+  <div class="kw-reasons">
+    <div><h3>A janela é curta</h3><p>O jogo lê o controle 30 vezes por segundo. No golpe normal, só vale o botão apertado na leitura do contato, que dura 33 ms. As janelas 2x e 3x aceitam 67 e 100 ms.</p></div>
+    <div><h3>Alguns golpes sorteiam</h3><p>Com o tempo certo, o jogo ainda olha um valor pseudoaleatório do defensor, que muda a cada atualização. Só passa 1 resultado em 3, 5 ou 7, conforme o golpe.</p></div>
+    <div><h3>Cada contato é outra chance</h3><p>Um golpe que encosta 12 vezes faz 12 conferências. Por isso, um sorteio de 1 em 3 pode ser fácil de escapar no golpe inteiro.</p></div>
+  </div>
+  <h3 class="kw-sub">Como eram os golpes iniciais no jogo original</h3>
+  <div class="kw-share" role="img" aria-label="De 271 golpes iniciais, 155 eram normais, 70 tinham janela maior e 46 tinham sorteio."><i class="n" style="flex:155"></i><i class="j" style="flex:70"></i><i class="s" style="flex:46"></i></div>
+  <ul class="kw-key"><li class="n"><b>155</b> só dependem do tempo</li><li class="j"><b>70</b> têm janela maior, mais fáceis</li><li class="s"><b>46</b> têm sorteio, mais difíceis</li></ul>
+  <p class="kw-fine">271 golpes iniciais dos 62 personagens base. Jutsus e formas transformadas ficaram fora dessa contagem.</p>
+  <details class="entry"><summary><span><strong>Como o estudo confirmou o sorteio</strong><span class="brief">O valor lido na memória previu o resultado em todos os testes.</span></span></summary>
+    <div class="extended">
+      <p>O adversário apertou o botão na leitura exata do contato, e o teste guardou o valor aleatório daquele momento.</p>
+      <table class="kw-table"><thead><tr><th>Golpe</th><th>Regra</th><th>Esperado</th><th>Escapou</th></tr></thead><tbody>
+      <tr><td>Haku ○</td><td>1 em 3</td><td>33%</td><td>25 de 60 (42%)</td></tr>
+      <tr><td>TS Temari →+○, só no 1º contato</td><td>1 em 5</td><td>20%</td><td>9 de 60 (15%)</td></tr>
+      <tr><td>TS Temari →+○, nos 5 contatos</td><td>1 em 5</td><td>67%</td><td>38 de 60 (63%)</td></tr></tbody></table>
+      <p>O valor da memória explicou o primeiro contato nos 180 testes acima. Depois, explicou 270 de 270 resultados na Kurenai e 180 de 180 na Anko.</p>
+    </div></details>
+  <details class="entry"><summary><span><strong>Apertar cedo, segurar ou amassar</strong><span class="brief">Um aperto novo vale. Segurar a defesa por cerca de meio segundo bloqueia o Kawarimi.</span></span></summary>
+    <div class="extended"><ul>
+      <li>Uma leitura cedo demais, no golpe normal, vira defesa. Isso ainda protege, menos contra agarrão ou quebra de defesa.</li>
+      <li>Com a defesa segurada por 15 leituras, o Kawarimi saiu em 5 de 5 testes. Com 16 e 17, não saiu em nenhum dos 2.</li>
+      <li>É preciso ter pelo menos 1 de Chakra.</li>
+      <li>Amassando, o adversário escapou do ↑+○ do PTS Naruto em 15 de 45 testes (33%), igual à conta.</li>
+      <li>A duração do golpe não aumenta a janela. O número de contatos aumenta as chances.</li>
+    </ul></div></details>
+</section>
+
+<section class="site-panel" id="combos">
+  <h2>O que muda nos combos</h2>
+  <p>A regra de cada golpe pode ser alterada. Na Kurenai, o primeiro golpe e o último ficaram normais, e os do meio passaram a 1 em 3. O combo tira mais vida antes de o adversário escapar.</p>
+  <figure class="kw-fig">
+    <figcaption><strong>Kurenai: dano médio que passa contra quem amassa</strong><span>Em % da vida. Todos os quatro combos valem 10,9% quando entram inteiros.</span></figcaption>
+    <ul class="kw-key"><li class="was">Jogo original</li><li class="now">Regra atual</li></ul>
+    <div class="kw-bars" id="krw"></div>
+  </figure>
+  <p class="kw-fine">Os valores do gráfico são conta. No teste em treino, com o botão em ritmo fixo, o 1 em 3 no meio também aumentou o dano médio: de 1,2 para 2,7%, de 1,2 para 3,2%, de 4,6 para 5,5% e de 3,0 para 3,7%. Nesse teste, o ponto de partida já tinha as janelas 2x trocadas por normais.</p>
+  <div class="site-note"><strong>A mudança não favorece todo golpe.</strong> <span id="balance"></span></div>
+  <details class="entry"><summary><span><strong>Por que o primeiro golpe pesa tanto</strong><span class="brief">Escapar no primeiro contato cancela o resto do combo.</span></span></summary>
+    <div class="extended"><p>Nos combos que começam com ○○, o dano no papel fica perto de 11%. Contra quem amassa, a conta do estudo dá em média:</p>
+    <table class="kw-table"><thead><tr><th>Primeiro ○</th><th>Dano que passa</th></tr></thead><tbody><tr><td>Janela 2x</td><td>1,4%</td></tr><tr><td>Normal</td><td>4,1%</td></tr><tr><td>1 em 3</td><td>4,7%</td></tr></tbody></table>
+    <p>Dos 73 combos com mais de 8 contatos, 4% chegam ao fim.</p></div></details>
+  <details class="entry"><summary><span><strong>Como a regra chegou à versão atual</strong><span class="brief">Começou na Kurenai e na Anko e hoje cobre 74 personagens e formas.</span></span></summary>
+    <div class="extended"><ul>
+      <li><strong>14 e 15/12, Henrique:</strong> Kurenai e Anko, testadas em treino antes, com a regra e depois.</li>
+      <li><strong>17/12, Henrique:</strong> proposta para 566 ações. As janelas 2x e 3x viram normais, os golpes não começam nem terminam com sorteio, e parte do elenco recebe 1 em 3 no meio do combo.</li>
+      <li><strong>18/12, Marcus:</strong> planilha do time por cima da proposta. Mais 128 ações foram pedidas em 1 em 3, e 11 golpes deixaram de ser impossíveis.</li>
+      <li><strong>22/12, Marcus:</strong> três ações do Kidoumaru voltam ao normal, e o dano do agarrão com o rival preso passa a conferir o Kawarimi.</li>
+      <li><strong>27/12, Marcus:</strong> o ↓↓○ do TS Kankurou passa a aceitar Kawarimi. Agora são 12 golpes liberados.</li>
+    </ul></div></details>
+</section>
+
+<section class="site-panel" id="certeza">
+  <h2>O que está comprovado</h2>
+  <div class="kw-proof">
+    <div><h3>Medido no jogo</h3><ul>
+      <li>As janelas de 1, 2 e 3 leituras, em um golpe de cada tipo.</li>
+      <li>Os sorteios de 1 em 3 e 1 em 5, previstos pelo valor da memória.</li>
+      <li>As mudanças da Kurenai e da Anko, em treino.</li>
+      <li>Os 653 valores da regra atual, carregados na luta em 74 personagens e formas (Marcus, 22/12).</li>
+      <li>No 2º ○ do Itachi, o rival escapou 12 de 23 vezes no normal e 5 de 51 em 1 em 3. O teste mostra a direção, não a chance exata (Marcus).</li>
+    </ul></div>
+    <div><h3>Conta ou hipótese</h3><ul>
+      <li>O dano que passa em cada combo é conta sobre os contatos medidos.</li>
+      <li>O sorteio de 1 em 7 foi lido no código e não foi testado.</li>
+      <li>Os outros golpes usam a mesma rotina, mas não foram testados um a um.</li>
+      <li>O efeito em partidas reais ainda não foi medido. Os testes são contra um adversário controlado, em treino ou na build isolada.</li>
+      <li>Alguns projéteis e objetos têm regra própria, que ainda não foi lida.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="site-panel" id="golpes">
+  <h2>Todos os golpes</h2>
+  <p>Compare o jogo original com a regra atual. Abra um golpe para ver a regra de cada parte.</p>
+  <div class="kw-filters">
+    <label>Personagem<select id="f-char"><option value="">Todos</option></select></label>
+    <label>Mostrar<select id="f-kind"><option value="">Todos os golpes</option><option value="changed">Só os que mudaram</option><option value="up">Passa mais dano</option><option value="down">Passa menos dano</option><option value="lottery">Com sorteio na regra atual</option><option value="blocked">Com parte impossível</option></select></label>
+    <label>Ordenar por<select id="f-sort"><option value="">Personagem</option><option value="gain">Maior aumento de dano</option><option value="loss">Maior queda de dano</option><option value="now">Mais dano que passa</option></select></label>
+  </div>
+  <p class="kw-count" id="count" role="status">Carregando…</p>
+  <div id="moves"></div>
+  <button class="more" id="more" type="button" hidden>Ver mais</button>
+  <p class="kw-fine">“Dano que passa” é o dano médio, em % da vida, antes de um adversário que amassa L2 e R2 escapar. Quando não há conta para a regra atual, o valor fica vazio.</p>
+</section>
+
+<section class="site-panel" id="tecnico">
+  <details class="rules"><summary>Detalhes técnicos</summary>
+    <p>A regra é o byte <code>0x1A</code> do registro de cada ação, que tem <code>0x54</code> bytes. O valor 0 é normal, 1 é janela 2x, 2 é janela 3x e −n é sorteio de 1 em 2n+1. Como o byte pertence à ação, mudá-lo afeta todos os golpes que a usam.</p>
+    <p>A rotina <code>0x00229130</code> só roda quando um contato é resolvido. Ela confere, nesta ordem, o bloqueio (<code>0x0022951C</code>), o sorteio com o valor em <code>ator+0x88</code> (<code>0x002295D8</code>), a defesa segurada (<code>0x00229620</code>), o aperto de L2 ou R2 (<code>0x00229644</code>) e o Chakra (<code>0x00229710</code>).</p>
+    <p>“Impossível” não vem desse byte. Vem do bit <code>0x8000</code> da ação, usado em posturas de counter e em alguns jutsus e finalizações.</p>
+    <p>Jogo SLPS-25837, CRC C0659AD1. A luta usa os valores carregados no começo, então a regra precisa estar ligada antes.</p>
+    <p>Fontes no NarutimateAccel2Lab: <code>JANELA_KAWARIMI_20261214.md</code> e <code>proposta_kawarimi_golpes.md</code>, na branch <code>dados/base-sql-notebook</code>; <code>KRW_KAWARIMI_COMBOS</code>, <code>ANK_KAWARIMI</code>, <code>KAWARIMI_TODOS</code> e <code>KAWARIMI_PROPOSTA2</code>, na main de 23/12/2026 (5cdbc1c).</p>
+  </details>
+</section>
+</section>
+</main>
+</body>
+</html>

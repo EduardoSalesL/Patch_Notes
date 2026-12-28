@@ -1,95 +1,17 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111214">
-  <title>R1 e barra de Awakening · Naruto Lab</title>
-  <meta name="description" content="Como encher a barra, ligar o Awakening no R1 e usar o R1 durante a aura, com a ação de cada personagem.">
-  <link rel="icon" href="assets/mark.svg">
-  <link rel="stylesheet" href="site.css">
-  <link rel="stylesheet" href="mudancas.css">
-  <link rel="stylesheet" href="r1.css">
-  <script src="site.js" defer></script>
-<script src="controle.js" defer></script>
-  <script src="mudancas.js" defer></script>
-  <script src="r1.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R1 · Naruto Lab</title>
+<link rel="canonical" href="mod.html?ver=r1">
+<script>
+// R1 agora é uma tela de O que mudou. Links antigos continuam funcionando, com o personagem e a seção.
+const query = new URLSearchParams(location.search);
+query.set('ver', ['#barra', '#fim'].includes(location.hash) ? 'awakening' : 'r1');
+location.replace('mod.html?' + query + location.hash);
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=mod.html?ver=r1"></noscript>
 </head>
-<body class="r1-page" id="top">
-<header class="site-header"></header>
-<main>
-  <div class="site-intro"><h1>R1</h1><p>No jogo original, o R1 chama o strike e cada personagem liga o Awakening de um jeito. No mod, o R1 liga o Awakening de todos com uma barra e, com a aura ligada, dá uma ação extra a <span id="r1-count">41</span> personagens.</p></div>
-
-  <ol class="r1-steps">
-    <li><h2>Encha a barra</h2><p>A barra começa vazia e enche com a luta, batendo ou apanhando. Fica laranja enchendo e azul-claro cheia.</p></li>
-    <li><h2 data-pad>Ligue com R1</h2><p>No chão, com a barra cheia: parado, correndo, na guarda ou no meio de um combo. A luta para por 2,1 s e ninguém te acerta nesse tempo.</p></li>
-    <li><h2 data-pad>Use o R1 de novo</h2><p>Com a aura ligada, cada R1 faz a ação do personagem e gasta uma parte da aura.</p></li>
-    <li><h2>A aura acaba</h2><p>Os bônus somem. Alguns personagens pagam um preço, como ficar mais fraco por alguns segundos.</p></li>
-  </ol>
-
-  <section class="r1-section" aria-labelledby="barra">
-    <h2 id="barra">Como a barra enche</h2>
-    <div class="r1-cols">
-      <table class="r1-points">
-        <thead><tr><th scope="col">O que acontece</th><th scope="col">Pontos</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Tirar 1% da vida do rival</th><td>2</td></tr>
-          <tr><th scope="row">Perder 1% da vida</th><td>2,5</td></tr>
-          <tr><th scope="row">Golpe na defesa, para quem bate e para quem defende</th><td>1,5</td></tr>
-          <tr><th scope="row">Gastar 1 de Chakra em jutsu ou Kawarimi</th><td>3</td></tr>
-          <tr><th scope="row">Usar item que não é de arremesso</th><td>3</td></tr>
-          <tr><th scope="row">Projétil solto por combo</th><td>0,375</td></tr>
-          <tr><th scope="row">Kunai comum</th><td>0</td></tr>
-          <tr><th scope="row">Acertar Ougi de 1 barra de Chakra</th><td>metade</td></tr>
-          <tr><th scope="row">Acertar Ougi de 2 ou 3 barras</th><td>tudo</td></tr>
-        </tbody>
-      </table>
-      <div class="r1-notes">
-        <p>Cada personagem precisa de um total diferente, de <strong id="min-cost">55</strong> a <strong id="max-cost">270</strong> pontos. Quem tem a aura mais forte precisa de mais.</p>
-        <p>Ao levar um Ougi, só os primeiros 15% de vida perdida contam. A kunai comum das duas Tentens enche a barra como um golpe.</p>
-        <p>A barra não enche com o tempo nem com a aura ligada.</p>
-        <p>As transformações (LVL 2) não usam a barra: continuam pelo Ougi e, no mod, devolvem 1 barra de Chakra.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="r1-section" aria-labelledby="usos">
-    <h2 id="usos">Quantas vezes dá para usar</h2>
-    <p>A aura é dividida em partes iguais, uma para cada uso. Exemplo com 4 usos em 20 s:</p>
-    <div class="r1-demo">
-      <div class="r1-bar" role="img" aria-label="Aura de 20 segundos dividida em 4 partes de 5 segundos"><span>1º uso<small>0 a 5 s</small></span><span>2º uso<small>5 a 10 s</small></span><span>3º uso<small>10 a 15 s</small></span><span>4º uso<small>15 a 20 s</small></span></div>
-      <div class="r1-cases">
-        <div><h3>Usou cedo</h3><p>O R1 gasta só o que resta da parte atual. Dá para fazer os 4 usos seguidos, e a aura acaba mais cedo.</p></div>
-        <div><h3>Esperou demais</h3><p>Uma parte que passa sem uso é perdida. Aos 12 s restam 2 usos, não 4.</p></div>
-        <div><h3>Apertou de novo</h3><p>Um toque vale um uso. Apertar no meio do golpe não gasta nada, e escudo, pausa ou bônus não acumula.</p></div>
-      </div>
-    </div>
-    <p>O R1 da aura vale no chão. No ar, só para Yondaime, Haku, Kurenai e Yamato. Não sai apanhando nem durante um jutsu. O escudo da TS Temari não gasta a aura, mas são só 2 por vez. No último 0,1 s da aura, o R1 não sai mais.</p>
-  </section>
-
-  <section class="r1-section" aria-labelledby="fim">
-    <h2 id="fim">Limites e fim da aura</h2>
-    <ul class="r1-rules">
-      <li><strong>Debuff no fim.</strong> Só alguns personagens têm. Ataque, velocidade, pulo e lançamento caem para 75%, a barra enche mais devagar (2/3) e o R1 trava até passar.</li>
-      <li><strong>Ougi corta a aura.</strong> Um Ougi que acerta acaba com a aura dos dois, sem debuff.</li>
-      <li><strong>Teto dos bônus.</strong> O ataque para em +100% e o dano que leva cai no máximo 90%, mesmo somando item e R1.</li>
-      <li><strong>A aura não mata.</strong> Quem paga com vida para em 1%. O Orochimaru é a exceção, depois de voltar da queda.</li>
-      <li><strong>Limite por luta.</strong> Itachi liga 1 vez. Os dois Choujis, 3 vezes. Depois disso a barra fica apagada.</li>
-      <li><strong>Chiyo é diferente.</strong> A barra dela está sempre cheia, e o R1 liga e desliga a aura quando quiser.</li>
-    </ul>
-  </section>
-
-  <section class="r1-section" id="personagens" aria-labelledby="quem">
-    <h2 id="quem">O R1 de cada personagem</h2>
-    <div class="r1-filters">
-      <label>Buscar<input id="r1-search" type="search" placeholder="Nome ou ação"></label>
-      <label>Tipo de ação<select id="r1-type"><option value="">Todos</option></select></label>
-      <label>Ordenar<select id="r1-sort"><option value="name">Nome</option><option value="cost">Menos pontos</option><option value="uses">Mais usos</option></select></label>
-    </div>
-    <p id="r1-status" role="status">Carregando personagens…</p>
-    <div id="r1-list" class="r1-list"></div>
-    <p class="r1-foot">As medições são de testes isolados. O conjunto ainda precisa ser testado em partida.</p>
-  </section>
-</main>
-</body>
+<body><p>R1 mudou para <a href="mod.html?ver=r1">O que mudou</a>.</p></body>
 </html>

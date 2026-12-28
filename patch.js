@@ -25,7 +25,7 @@ const changes = p => `<details class="fighter entry"><summary>${avatar(p)}<span>
   ${p.changes.length?`<small>${esc(p.changes[0].status)}</small><br>`:''}
   <a href="moveset.html?personagem=${p.code}">Ver no Moveset, golpe por golpe →</a><br><a href="personagens.html?personagem=${p.code}">Abrir ficha de ${esc(p.name)} →</a></div></details>`;
 function render(data) {
-  const {patch,characters,items,pending,general,updates,costs}=data;
+  const {patch,characters,items,pending,updates,costs}=data;
   // Do mais novo para o mais antigo; 26 reúne o que entrou de 20 a 26/12.
   const days=Object.keys(updates).sort((a,b)=>b-a), dayName=day=>day==='26'?'20 a 26':day;
   const feed=$('#feed');
@@ -44,7 +44,8 @@ function render(data) {
   $('#source').innerHTML=`<p>${source.commands.toLocaleString('pt-BR')} comandos em ${source.deliveries} entregas<br>SLPS-25837 · CRC ${patch.crc}</p><details><summary>Versões do PNACH</summary>${[...patch.history,source].map(v=>`<p>${v.day}/12 · ${v.commit.slice(0,7)} · ${v.commands.toLocaleString('pt-BR')} comandos<br>SHA-256 (LF) <code>${v.sha256}</code></p>`).join('')}</details>`;
   function route(scroll){
     const key=location.hash.slice(1);
-    const active=['geral','personagens','itens','construcao'].includes(key)?key:'novidades';
+    if(key==='geral'){location.replace('mod.html#regras');return} // a regra geral mudou de página
+    const active=['personagens','itens','construcao'].includes(key)?key:'novidades';
     document.querySelectorAll('.chapters a').forEach(a=>{
       if(a.hash==='#'+active)a.setAttribute('aria-current','location');
       else a.removeAttribute('aria-current');
@@ -58,10 +59,6 @@ function render(data) {
           const table=type==='gauge'?`<h3>Custo anterior → custo em ${dayName(d)}/12 (pts)</h3>${costs[d].map(c=>`<a href="${profileUrl(c.code)}" class="cost"><span>${esc(c.name)}</span><span>${shift(c.before,c.after)}</span></a>`).join('')}`:'';
           return row(title,text,lines+table+(url?`<a href="${url}">${esc(label)} →</a>`:''),icon(type));
         }).join('')}</div>`;
-    }
-    if(active==='geral'){
-      feed.innerHTML='<div class="feed-head"><h2>Regra geral</h2><span>'+patch.date.split('-').reverse().join('/')+'</span></div><div class="entries">'+general.map(x=>row(x.title,x.after,`<p><strong>Antes</strong> · ${esc(x.before)}</p><small>${esc(x.status)}</small>`)).join('')+
-        days.map(d=>row('Novidades de '+dayName(d)+'/12','Golpes, habilidades e ajustes de custo por personagem.',`<a href="#${d}">Abrir a revisão de ${dayName(d)}/12 →</a>`)).join('')+'</div>';
     }
     if(active==='personagens'){
       feed.innerHTML='<div class="feed-head"><h2>Personagens</h2><span id="n"></span></div><input id="hero-search" type="search" placeholder="Buscar por nome, código ou ID" aria-label="Filtrar alterações por personagem"><div id="fighters" class="entries"></div>';

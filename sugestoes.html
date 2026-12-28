@@ -4,11 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111214">
-  <title>Sugestões por personagem · Naruto Lab</title>
-  <meta name="description" content="Propostas de melhoria para cada personagem, com vídeos de antes e depois.">
+  <title>Sugestões · Naruto Lab</title>
+  <meta name="description" content="Mecânicas em fase de sugestão, separadas das que já entraram no patch.">
   <link rel="icon" href="assets/mark.svg">
   <link rel="stylesheet" href="site.css">
   <link rel="stylesheet" href="mudancas.css">
+  <link rel="stylesheet" href="mod.css">
   <link rel="stylesheet" href="sugestoes.css">
   <script src="site.js" defer></script>
   <script src="controle.js" defer></script>
@@ -20,17 +21,35 @@
 <body class="sg-page" id="top">
 <header class="site-header"></header>
 <main>
-  <div class="site-intro"><h1>Sugestões</h1><p>Personagens com vídeos de antes e depois e, abaixo, o que a regra geral mudou em cada um: golpes, R1, Awakening e atributos. Tudo está em fase de testes.</p></div>
-  <h2 class="sg-heading">Com vídeos de antes e depois</h2>
-  <div id="sg-people" class="sg-people" aria-live="polite">Carregando…</div>
-  <p class="sg-more"><a href="roadmap.html">Ver o roadmap de melhoria →</a></p>
-  <h2 class="sg-heading">Mudanças da regra geral</h2>
+  <div class="site-intro"><h1>Sugestões</h1><p>Mecânicas criadas ou testadas no Lab. Uma sugestão só entra no patch depois de aprovada pela equipe.</p></div>
+  <nav class="om-tabs" aria-label="Situação das mecânicas">
+    <a href="sugestoes.html" data-ver="sugestoes">Em sugestão</a>
+    <a href="sugestoes.html?ver=patch" data-ver="patch">Já no patch</a>
+  </nav>
+
+  <section data-view="sugestoes" hidden>
+    <h2 class="sg-heading">Golpes e mecânicas</h2>
+    <p class="sg-lead">Nada desta lista está no patch.</p>
+    <div class="mc-filters" role="group" aria-label="Filtrar por situação" id="mc-filters"></div>
+    <div id="mc-list" class="mc-list" aria-live="polite">Carregando…</div>
+    <h2 class="sg-heading" id="r1">R1 para quem ainda não tem</h2>
+    <p class="sg-lead">Nestes 16 personagens, o R1 só liga o Awakening. Estas são as ideias para dar uma ação a cada um.</p>
+    <div id="mc-r1" class="mc-r1">Carregando…</div>
+    <p class="sg-more"><a href="roadmap.html">Ver as etapas da proposta do Kisame →</a></p>
+  </section>
+
+  <section data-view="patch" hidden>
+    <h2 class="sg-heading">Sugestões que entraram</h2>
+    <p class="sg-lead">Já valem na regra geral. As regras do mod estão em <a href="mod.html">O que mudou</a>.</p>
+    <div id="mc-patch" class="mc-list" aria-live="polite">Carregando…</div>
+    <h2 class="sg-heading" id="personagens">O que o patch mudou em cada personagem</h2>
   <div class="rg-filters">
     <label>Buscar<input id="rg-search" type="search" placeholder="Nome ou mudança"></label>
     <label>Mostrar<select id="rg-show"><option value="">Todos</option><option value="moves">Com golpes mudados</option><option value="damage">Com dano alterado</option><option value="charge">Com jutsu que carrega mais rápido</option><option value="awakening">Com Awakening alterado</option><option value="r1">Com R1 novo</option><option value="attributes">Com atributos alterados</option><option value="same">Sem golpes mudados</option></select></label>
   </div>
   <p id="rg-status" class="rg-status" role="status"></p>
   <div id="rg-people" class="sg-people">Carregando…</div>
+  </section>
 </main>
 </body>
 </html>

@@ -1,12 +1,40 @@
 'use strict';
 (async () => {
-  const response = await fetch('data/sugestoes/personagens.json');
+  const { el } = LabSugestoes, $ = id => document.getElementById(id);
+  const screen = new URLSearchParams(location.search).get('ver') === 'patch' ? 'patch' : 'sugestoes';
+  for (const section of document.querySelectorAll('[data-view]')) section.hidden = section.dataset.view !== screen;
+  document.querySelector(`.om-tabs [data-ver=${screen}]`).setAttribute('aria-current', 'page');
+
+  const response = await fetch('data/sugestoes/mecanicas.json');
   if (!response.ok) throw Error('HTTP ' + response.status);
-  const { personagens } = await response.json(), { el } = LabSugestoes;
-  document.getElementById('sg-people').replaceChildren(...personagens.map(person =>
-    el('a', { class: 'sg-person', href: 'sugestao.html?personagem=' + person.codigo },
-      el('img', { src: 'assets/portraits/' + person.codigo + '.png', alt: '', width: 96, height: 96 }),
-      el('span', {}, el('strong', { text: person.nome }), el('span', { class: 'chip', text: person.situacao }), el('small', { text: person.resumo })))));
+  const { sugestoes, r1, patch } = await response.json();
+  const picture = ({ codigo, item }) => el('img', { src: codigo ? `assets/portraits/${codigo}.png` : item ? `assets/itens/${item}.png` : 'assets/mark.svg', alt: '', width: 64, height: 64, loading: 'lazy', class: codigo ? null : 'is-item' });
+  const card = entry => el('article', { class: 'mc-item' }, picture(entry),
+    el('div', {}, el('header', {}, el('h3', { text: entry.titulo }), el('span', { class: 'chip' + (entry.data ? ' chip-mod' : ''), text: entry.data ? 'No patch desde ' + entry.data : entry.situacao })),
+      el('p', { class: 'mc-who', text: entry.nome }), el('p', { text: entry.texto }),
+      entry.falta ? el('p', { class: 'mc-next' }, el('strong', { text: 'Falta: ' }), entry.falta.replace(/^./, letter => letter.toLowerCase())) : null,
+      entry.link ? el('p', {}, el('a', { href: entry.link, text: entry.rotulo + ' →' })) : null));
+
+  if (screen === 'sugestoes') {
+    const states = ['Todas', ...new Set(sugestoes.map(entry => entry.situacao))];
+    const buttons = states.map(state => {
+      const total = state === 'Todas' ? sugestoes.length : sugestoes.filter(entry => entry.situacao === state).length;
+      const button = el('button', { type: 'button', 'aria-pressed': 'false', text: `${state} (${total})` });
+      button.addEventListener('click', () => show(state));
+      return button;
+    });
+    function show(state) {
+      buttons.forEach((button, index) => button.setAttribute('aria-pressed', states[index] === state));
+      $('mc-list').replaceChildren(...sugestoes.filter(entry => state === 'Todas' || entry.situacao === state).map(card));
+    }
+    $('mc-filters').replaceChildren(...buttons);
+    show('Todas');
+    $('mc-r1').replaceChildren(...r1.map(entry => el('article', {}, el('img', { src: `assets/portraits/${entry.codigo}.png`, alt: '', width: 48, height: 48, loading: 'lazy' }),
+      el('div', {}, el('h3', { text: entry.nome }), el('p', { text: entry.texto }), el('small', { text: entry.usos + ' usos por aura' })))));
+    if (location.hash === '#r1') $('r1').scrollIntoView();
+    return;
+  }
+  $('mc-patch').replaceChildren(...patch.map(card));
 
   // Todos os personagens, com o que a regra geral mudou.
   const [golpes, cast] = await LabRegra.load();
@@ -23,7 +51,6 @@
       person.charge ? el('span', { class: 'chip chip-mod', text: 'Carregamento' }) : null,
       person.r1 ? el('span', { class: 'chip chip-aura', text: 'R1 novo' }) : null, person.awakening ? el('span', { class: 'chip chip-aura', text: 'Awakening' }) : null,
       el('small', { text: text(person) })));
-  const $ = id => document.getElementById(id);
   const SHOW = { moves: person => person.count, damage: person => person.damage, charge: person => person.charge, awakening: person => person.awakening, r1: person => person.r1, attributes: person => person.attributes, same: person => !person.count };
   function render() {
     const words = plain($('rg-search').value).split(/\s+/).filter(Boolean), show = $('rg-show').value;
@@ -33,4 +60,4 @@
   }
   for (const id of ['rg-search', 'rg-show']) $(id).addEventListener('input', render);
   render();
-})().catch(error => { console.error(error); for (const id of ['sg-people', 'rg-people']) { const host = document.getElementById(id); if (host.textContent === 'Carregando…') host.textContent = 'Não foi possível carregar. Recarregue a página.'; } });
+})().catch(error => { console.error(error); for (const id of ['mc-list', 'mc-r1', 'mc-patch', 'rg-people']) { const host = document.getElementById(id); if (host.textContent === 'Carregando…') host.textContent = 'Não foi possível carregar. Recarregue a página.'; } });

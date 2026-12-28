@@ -19,9 +19,12 @@
           el('h3',{text:'R1 durante a aura'}),el('p',{text:r1?r1.text:'O R1 só liga o Awakening.'}),
           r1&&r1.uses?el('p',{},el('small',{text:r1.uses+(r1.uses===1?' uso':' usos')+' por aura'+(r1.spend==='nada'?', sem gastar a barra':' · cada uso gasta '+r1.spend)})):null,
           p.effects.length?el('ul',{},p.effects.map(e=>el('li',{},el('strong',{text:e.group+(e.level?' ('+e.level.toLowerCase()+')':'')}),' · '+e.text))):null,
-          el('a',{href:'r1.html?personagem='+code,text:'Como a barra enche e como o R1 funciona →'}))));
+          el('a',{href:'mod.html?ver=r1&personagem='+code,text:'Como o R1 funciona →'}))));
   }
   select.addEventListener('change',render);
   document.addEventListener('lab-awakening-ready',render);
-  LabMod.load().then(()=>{ready=true;render()}).catch(e=>{console.error(e);host.textContent='Erro ao carregar a regra atual. Recarregue a página.'});
+  LabMod.load().then(()=>{
+    const costs=Object.values(LabMod.characters).flatMap(p=>p.auras.map(a=>a.cost)).filter(Boolean);
+    $('min-cost').textContent=Math.min(...costs);$('max-cost').textContent=Math.max(...costs);
+    ready=true;render()}).catch(e=>{console.error(e);host.textContent='Erro ao carregar a regra atual. Recarregue a página.'});
 })();

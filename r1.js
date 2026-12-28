@@ -9,8 +9,6 @@
     return { ...person, auras, r1, fee, cost: costs.length ? Math.min(...costs) : 0, uses: r1?.uses ?? 0, type: r1?.type ?? NONE };
   });
   const names = Object.fromEntries(cast.records.map(person => [person.code, person.form === 'Base' ? person.name : person.name.replace(/ \((LVL 2|Transformado)\)$/, '') + ' LVL 2']));
-  const costs = people.flatMap(person => person.auras.map(aura => aura.cost)).filter(Boolean);
-  $('min-cost').textContent = Math.min(...costs); $('max-cost').textContent = Math.max(...costs);
   $('r1-count').textContent = people.filter(person => person.r1 && !person.r1.review && person.type !== 'Troca de postura').length;
   const types = [...new Set(people.map(person => person.type))].sort((a, b) => (a === NONE) - (b === NONE) || a.localeCompare(b, 'pt-BR'));
   $('r1-type').append(...types.map(type => el('option', { value: type, text: `${type} (${people.filter(person => person.type === type).length})` })));
