@@ -759,7 +759,7 @@
      "video": "kisame-26-awakening.mp4",
      "capa": "kisame-26-awakening.jpg",
      "mudou": true,
-     "resumo": "Mais rápido, mas é o combo que mais fica devendo dano no Awakening.",
+     "resumo": "Mais rápido e sem perder acertos no último golpe. Fica com o mesmo dano do combo sem Awakening.",
      "medidas": [
       {
        "rotulo": "Primeiro acerto",
@@ -774,12 +774,12 @@
       {
        "rotulo": "Acertos do combo",
        "antes": "11",
-       "depois": "8"
+       "depois": "10"
       },
       {
        "rotulo": "Dano total",
        "antes": "11,1%",
-       "depois": "7,8%"
+       "depois": "9,7%"
       },
       {
        "rotulo": "Kisame livre de novo",
@@ -787,9 +787,11 @@
        "depois": "2367 ms (71 quadros)"
       }
      ],
-     "melhorias": [],
+     "melhorias": [
+      "De perto, os 5 acertos do último golpe pegam contra TS Naruto (9,7%), PTS Rock Lee (7,9%) e PTS Tenten (9,2%), com o rival andando para trás ou jogando shuriken."
+     ],
      "limites": [
-      "No Awakening o último golpe perde 2 hits, e o dano fica em 7,8%."
+      "De longe, um dos acertos do último golpe não pega, e o dano fica em 8,7% no TS Naruto. Sem o Awakening é igual."
      ]
     },
     {
