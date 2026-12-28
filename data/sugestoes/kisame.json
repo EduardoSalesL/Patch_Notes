@@ -1,0 +1,253 @@
+{
+ "personagem": "Kisame",
+ "codigo": "KSW",
+ "atualizado": "2026-12-28",
+ "secoes": [
+  {
+   "id": "combos",
+   "titulo": "Combos",
+   "texto": "Os golpes são os mesmos de hoje. Mudaram a velocidade, o avanço e o número de acertos. Medidas feitas contra o TS Naruto, a 30 quadros por segundo.",
+   "golpes": [
+    {
+     "id": "23",
+     "nome": "Estilo Água: Manto de Redemoinho",
+     "comando": "○○ ↑+○",
+     "acoes": [
+      21,
+      22,
+      23
+     ],
+     "video": "kisame-23.mp4",
+     "capa": "kisame-23.jpg",
+     "mudou": true,
+     "resumo": "Mais rápido até o acerto, com menos hits e quase o mesmo dano.",
+     "medidas": [
+      {
+       "rotulo": "Primeiro acerto",
+       "antes": "233 ms (7 quadros)",
+       "depois": "133 ms (4 quadros)"
+      },
+      {
+       "rotulo": "Começo do último golpe",
+       "antes": "1400 ms (42 quadros)",
+       "depois": "1000 ms (30 quadros)"
+      },
+      {
+       "rotulo": "Acertos do combo",
+       "antes": "10",
+       "depois": "7"
+      },
+      {
+       "rotulo": "Dano total",
+       "antes": "13,6%",
+       "depois": "14,3%"
+      }
+     ],
+     "melhorias": [
+      "O primeiro e o segundo golpe começam mais rápidos, e a parte depois do acerto ficou mais lenta, para a animação não parecer acelerada.",
+      "De longe, com o rival andando para trás ou jogando shuriken: antes o combo parava no primeiro golpe; agora chega até o fim contra TS Naruto, PTS Rock Lee e PTS Tenten."
+     ],
+     "limites": [
+      "Se o rival apertar defesa no instante exato entre um golpe e outro, ainda consegue defender o resto do combo. Isso já acontecia antes."
+     ]
+    },
+    {
+     "id": "24",
+     "nome": "Giro Ralador",
+     "comando": "○○ →+○",
+     "acoes": [
+      21,
+      22,
+      24
+     ],
+     "video": "kisame-24.mp4",
+     "capa": "kisame-24.jpg",
+     "mudou": true,
+     "resumo": "O giro chega antes, e Kisame também fica livre antes.",
+     "medidas": [
+      {
+       "rotulo": "Primeiro acerto",
+       "antes": "233 ms (7 quadros)",
+       "depois": "133 ms (4 quadros)"
+      },
+      {
+       "rotulo": "Começo do último golpe",
+       "antes": "1400 ms (42 quadros)",
+       "depois": "1000 ms (30 quadros)"
+      },
+      {
+       "rotulo": "Acertos do combo",
+       "antes": "9",
+       "depois": "6"
+      },
+      {
+       "rotulo": "Dano total",
+       "antes": "13,6%",
+       "depois": "14,3%"
+      },
+      {
+       "rotulo": "Kisame livre de novo",
+       "antes": "2800 ms (84 quadros)",
+       "depois": "2600 ms (78 quadros)"
+      }
+     ],
+     "melhorias": [
+      "O primeiro e o segundo golpe começam mais rápidos, e a parte depois do acerto ficou mais lenta, para a animação não parecer acelerada.",
+      "De longe, com o rival andando para trás ou jogando shuriken: antes o combo parava no primeiro golpe; agora chega até o fim contra TS Naruto, PTS Rock Lee e PTS Tenten."
+     ],
+     "limites": [
+      "Se o rival apertar defesa no instante exato entre um golpe e outro, ainda consegue defender o resto do combo. Isso já acontecia antes."
+     ]
+    },
+    {
+     "id": "25",
+     "nome": "Grande Demolição",
+     "comando": "○○ ↓+○",
+     "acoes": [
+      21,
+      22,
+      25
+     ],
+     "video": "kisame-25.mp4",
+     "capa": "kisame-25.jpg",
+     "mudou": true,
+     "resumo": "Chega antes e agora também acerta o rival caído.",
+     "medidas": [
+      {
+       "rotulo": "Primeiro acerto",
+       "antes": "233 ms (7 quadros)",
+       "depois": "133 ms (4 quadros)"
+      },
+      {
+       "rotulo": "Começo do último golpe",
+       "antes": "1400 ms (42 quadros)",
+       "depois": "1000 ms (30 quadros)"
+      },
+      {
+       "rotulo": "Acertos do combo",
+       "antes": "9",
+       "depois": "6"
+      },
+      {
+       "rotulo": "Dano total",
+       "antes": "13,6%",
+       "depois": "14,3%"
+      },
+      {
+       "rotulo": "Kisame livre de novo",
+       "antes": "2833 ms (85 quadros)",
+       "depois": "2567 ms (77 quadros)"
+      }
+     ],
+     "melhorias": [
+      "O primeiro e o segundo golpe começam mais rápidos, e a parte depois do acerto ficou mais lenta, para a animação não parecer acelerada.",
+      "De longe, com o rival andando para trás ou jogando shuriken: antes o combo parava no primeiro golpe; agora chega até o fim contra TS Naruto e PTS Rock Lee. Contra a PTS Tenten, só a shuriken interrompia; agora também não interrompe.",
+      "Agora pode acertar o rival caído: tirou 5,8% do PTS Rock Lee e 6,8% da PTS Tenten. Antes, passava sem acertar."
+     ],
+     "limites": [
+      "Contra o TS Naruto caído, não acertou nas tentativas feitas.",
+      "Se o rival apertar defesa no instante exato entre um golpe e outro, ainda consegue defender o resto do combo. Isso já acontecia antes."
+     ]
+    },
+    {
+     "id": "26",
+     "nome": "Atropelo da Samehada",
+     "comando": "○○ ←+○",
+     "acoes": [
+      21,
+      22,
+      26
+     ],
+     "video": "kisame-26.mp4",
+     "capa": "kisame-26.jpg",
+     "mudou": true,
+     "resumo": "Mesmo dano com menos acertos e menos espaço entre eles.",
+     "medidas": [
+      {
+       "rotulo": "Primeiro acerto",
+       "antes": "233 ms (7 quadros)",
+       "depois": "133 ms (4 quadros)"
+      },
+      {
+       "rotulo": "Começo do último golpe",
+       "antes": "1400 ms (42 quadros)",
+       "depois": "1000 ms (30 quadros)"
+      },
+      {
+       "rotulo": "Acertos do combo",
+       "antes": "14",
+       "depois": "10"
+      },
+      {
+       "rotulo": "Dano total",
+       "antes": "9,7%",
+       "depois": "9,7%"
+      },
+      {
+       "rotulo": "Kisame livre de novo",
+       "antes": "2833 ms (85 quadros)",
+       "depois": "2733 ms (82 quadros)"
+      }
+     ],
+     "melhorias": [
+      "O primeiro e o segundo golpe começam mais rápidos, e a parte depois do acerto ficou mais lenta, para a animação não parecer acelerada.",
+      "De longe, com o rival andando para trás ou jogando shuriken: antes o combo parava no primeiro golpe; agora chega até o fim contra TS Naruto, PTS Rock Lee e PTS Tenten."
+     ],
+     "limites": [
+      "Se o rival apertar defesa no instante exato entre um golpe e outro, ainda consegue defender o resto do combo. Isso já acontecia antes."
+     ]
+    },
+    {
+     "id": "33",
+     "nome": "Estilo Água: Jutsu Prisão de Água",
+     "comando": "←+○ (chão)",
+     "acoes": [
+      33,
+      34
+     ],
+     "video": "kisame-33.mp4",
+     "capa": "kisame-33.jpg",
+     "mudou": true,
+     "resumo": "O agarrão sai um pouco antes, com o mesmo dano.",
+     "medidas": [
+      {
+       "rotulo": "Rival preso",
+       "antes": "467 ms (14 quadros)",
+       "depois": "367 ms (11 quadros)"
+      },
+      {
+       "rotulo": "Dano sai em",
+       "antes": "1367 ms (41 quadros)",
+       "depois": "1267 ms (38 quadros)"
+      },
+      {
+       "rotulo": "Dano total",
+       "antes": "7,2%",
+       "depois": "7,2%"
+      }
+     ],
+     "melhorias": [
+      "Se o rival está a uma distância média e anda para trás, antes o agarrão errava; agora pega."
+     ],
+     "limites": [
+      "Medido só contra o TS Naruto."
+     ]
+    }
+   ]
+  }
+ ],
+ "alternativas": [
+  {
+   "nome": "Golpes de outros personagens no começo do combo",
+   "motivo": "Foram testados, mas a ideia é melhorar o Kisame com os golpes dele. Ficaram de fora."
+  },
+  {
+   "nome": "Dobrar a velocidade de todos os golpes",
+   "motivo": "O combo funcionava, mas a animação ficava acelerada demais e estranha."
+  },
+  {
+   "nome": "Mesma velocidade no golpe inteiro (versão A)",
+   "motivo": "Ficou estável, mas a versão escolhida foi a que é rápida até o acerto e mais lenta depois."
+  }
+ ]
+}
