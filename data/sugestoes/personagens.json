@@ -70,6 +70,13 @@
       "arquivo": "zabuza.json",
       "situacao": "Regra geral",
       "resumo": "Combos e jutsus mais rápidos com o mesmo dano, □ no Dragão de Água e R1 no Awakening. Antes é o jogo original."
+    },
+    {
+      "codigo": "ANK",
+      "nome": "Anko",
+      "arquivo": "anko.json",
+      "situacao": "Estudo",
+      "resumo": "Estudo para o Awakening: a Anko começa os combos com os golpes dela e termina com as cobras do Orochimaru."
     }
   ]
 }

@@ -80,8 +80,10 @@
    "nome": "Anko",
    "titulo": "Golpes de cobra do Orochimaru na aura",
    "situacao": "Em análise",
-   "texto": "Com o Awakening, a Anko passa a usar golpes de cobra do Orochimaru.",
-   "falta": "Guardada para depois."
+   "texto": "No Awakening, a Anko começaria os combos com os golpes dela e terminaria com as cobras do Orochimaru. Nove finais funcionaram bem em teste; o do →○○ ainda não liga direito.",
+   "falta": "Fazer os golpes funcionarem juntos e sem o Orochimaru na luta.",
+   "link": "sugestao.html?personagem=ANK",
+   "rotulo": "Ver golpe a golpe, com vídeos"
   },
   {
    "item": 7,

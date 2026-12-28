@@ -68,8 +68,11 @@
   // O que a regra geral já mudou fora dos golpes: R1, Awakening e atributos.
   const outside = LabRegra.outside(person.codigo, [], 'Regras do R1');
   $('sg-body').append(...outside);
+  // Estudos: o que falta resolver vem antes dos golpes.
+  if (data.falta?.length) $('sg-body').prepend(el('section', { class: 'sg-section', id: 'falta' }, el('h2', { text: 'O que falta resolver' }),
+    el('dl', { class: 'sg-tested' }, ...data.falta.flatMap(item => [el('dt', { text: item.nome }), el('dd', { text: item.texto })]))));
   if (data.aviso) $('sg-body').prepend(el('p', { class: 'site-note', text: data.aviso }));
-  $('sg-nav').append(...sections.map(section => el('a', { href: '#' + section.id, text: section.titulo })),
+  $('sg-nav').append(...(data.falta?.length ? [el('a', { href: '#falta', text: 'O que falta resolver' })] : []), ...sections.map(section => el('a', { href: '#' + section.id, text: section.titulo })),
     ...outside.map(node => el('a', { href: '#' + node.id, text: node.querySelector('h2').textContent })),
     ...(data.alternativas?.length ? [el('a', { href: '#alternativas', text: 'Testado e descartado' })] : []));
   // Um vídeo por vez.

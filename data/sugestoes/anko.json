@@ -1,0 +1,442 @@
+{
+ "personagem": "Anko",
+ "codigo": "ANK",
+ "atualizado": "2026-12-28",
+ "aviso": "Estudo guardado para o Awakening da Anko: nada disto está no patch, e ainda não há arquivo para jogar. O Antes é o jogo original, e as medidas são sem Awakening, contra o Orochimaru parado. A regra geral de 28/12 já deixou mais rápidos os primeiros golpes do ○, do ↓+○ e do →+○ dela.",
+ "falta": [
+  {
+   "nome": "Usar todos juntos",
+   "texto": "Cada golpe de chão com direção foi testado separado. Três golpes do Orochimaru (#33, #35 e #37) têm o mesmo número de golpes que a Anko usa para começar. É preciso mudar esses números."
+  },
+  {
+   "nome": "Lutar sem o Orochimaru",
+   "texto": "As cobras são do arquivo dele. Contra o Naruto, o jogo carregou esse arquivo e os cinco finais do ○○ acertaram, mas sobrou pouca memória durante o Ougi. Falta testar outros rivais, o lado direito, o fim da luta e a revanche."
+  },
+  {
+   "nome": "Ligar só no Awakening",
+   "texto": "No teste, os golpes ficam trocados a luta inteira."
+  },
+  {
+   "nome": "Defeitos visuais",
+   "texto": "Em dois golpes aparece a cabeça do Orochimaru, e em outros dois a cauda tem as cores dele."
+  },
+  {
+   "nome": "Testar contra quem reage",
+   "texto": "Falta testar com o rival defendendo, usando Kawarimi e se movendo, e depois com jogadores."
+  }
+ ],
+ "secoes": [
+  {
+   "id": "combos",
+   "titulo": "Finais dos combos",
+   "texto": "A Anko começa com os dois golpes dela, #21 e #22, e termina com um golpe do Orochimaru.",
+   "golpes": [
+    {
+     "id": "24",
+     "nome": "Ataque da Serpente",
+     "comando": "○○ ↑+○",
+     "acoes": [
+      21,
+      22,
+      24
+     ],
+     "video": "anko-24.mp4",
+     "capa": "anko-24.jpg",
+     "mudou": true,
+     "resumo": "Uma cobra gigante sai do chão, embaixo do rival.",
+     "medidas": [
+      {
+       "rotulo": "Dano total",
+       "antes": "8,1%",
+       "depois": "9,0%"
+      },
+      {
+       "rotulo": "Acertos do combo",
+       "antes": "8",
+       "depois": "12"
+      }
+     ],
+     "melhorias": [
+      "A cobra liga depois do segundo golpe da Anko e joga o rival para cima."
+     ],
+     "limites": []
+    },
+    {
+     "id": "25",
+     "nome": "Serpente Sujio (cobra-rato)",
+     "comando": "○○ →+○",
+     "acoes": [
+      21,
+      22,
+      25
+     ],
+     "video": "anko-25.mp4",
+     "capa": "anko-25.jpg",
+     "mudou": true,
+     "resumo": "Cobras gigantes atravessam o rival pela frente.",
+     "medidas": [
+      {
+       "rotulo": "Dano total",
+       "antes": "10,0%",
+       "depois": "10,9%"
+      },
+      {
+       "rotulo": "Acertos do combo",
+       "antes": "9",
+       "depois": "9"
+      }
+     ],
+     "melhorias": [
+      "Mais dano com o mesmo número de acertos."
+     ],
+     "limites": []
+    },
+    {
+     "id": "27",
+     "nome": "Víbora de Boca Chata",
+     "comando": "○○ ←+○",
+     "acoes": [
+      21,
+      22,
+      27
+     ],
+     "video": "anko-27.mp4",
+     "capa": "anko-27.jpg",
+     "mudou": true,
+     "resumo": "Um ataque giratório que troca o agarrão do combo de hoje.",
+     "medidas": [
+      {
+       "rotulo": "Dano total",
+       "antes": "8,1%",
+       "depois": "10,9%"
+      },
+      {
+       "rotulo": "Acertos do combo",
+       "antes": "7",
+       "depois": "11"
+      }
+     ],
+     "melhorias": [
+      "É o final que mais ganhou dano."
+     ],
+     "limites": [
+      "A cauda aparece com as cores do Orochimaru."
+     ]
+    },
+    {
+     "id": "30",
+     "nome": "Cobra de Manchas Vermelhas",
+     "comando": "○○○",
+     "acoes": [
+      21,
+      22,
+      30
+     ],
+     "video": "anko-30.mp4",
+     "capa": "anko-30.jpg",
+     "mudou": true,
+     "resumo": "Um final novo, sem direção. O vídeo mostra só o teste, porque a Anko não tem esse final hoje.",
+     "medidas": [
+      {
+       "rotulo": "Dano total",
+       "antes": "Não existe",
+       "depois": "10,0%"
+      },
+      {
+       "rotulo": "Acertos do combo",
+       "antes": "Não existe",
+       "depois": "18"
+      }
+     ],
+     "melhorias": [
+      "Dá um quinto final para o combo."
+     ],
+     "limites": []
+    }
+   ]
+  },
+  {
+   "id": "simples",
+   "titulo": "Golpes simples",
+   "texto": "O primeiro golpe é da Anko e o segundo é do Orochimaru.",
+   "golpes": [
+    {
+     "id": "cima",
+     "nome": "Cobra de Manchas Vermelhas",
+     "comando": "↑+○○",
+     "acoes": [
+      29,
+      30
+     ],
+     "video": "anko-cima.mp4",
+     "capa": "anko-cima.jpg",
+     "mudou": true,
+     "resumo": "As cobras prendem o rival no ar.",
+     "medidas": [
+      {
+       "rotulo": "Dano total",
+       "antes": "6,6%",
+       "depois": "6,6%"
+      },
+      {
+       "rotulo": "Acertos do combo",
+       "antes": "5",
+       "depois": "15"
+      }
+     ],
+     "melhorias": [
+      "Mesmo dano, com o rival preso por mais acertos."
+     ],
+     "limites": []
+    },
+    {
+     "id": "baixo",
+     "nome": "Cobra-Tigre Japonesa",
+     "comando": "↓+○○",
+     "acoes": [
+      31,
+      33
+     ],
+     "video": "anko-baixo.mp4",
+     "capa": "anko-baixo.jpg",
+     "mudou": true,
+     "resumo": "Uma cobra gigante cai sobre o rival.",
+     "medidas": [
+      {
+       "rotulo": "Dano total",
+       "antes": "6,6%",
+       "depois": "8,6%"
+      },
+      {
+       "rotulo": "Acertos do combo",
+       "antes": "2",
+       "depois": "3"
+      }
+     ],
+     "melhorias": [
+      "Mais dano, e a cobra liga depois do golpe da Anko."
+     ],
+     "limites": []
+    },
+    {
+     "id": "frente",
+     "nome": "Cobra Escavadora",
+     "comando": "→+○○",
+     "acoes": [
+      33,
+      35
+     ],
+     "video": "anko-frente.mp4",
+     "capa": "anko-frente.jpg",
+     "mudou": true,
+     "resumo": "A Anko mergulha no chão e sai com uma cauda de cobra.",
+     "medidas": [
+      {
+       "rotulo": "Dano total",
+       "antes": "5,7%",
+       "depois": "8,6%"
+      },
+      {
+       "rotulo": "Contagem de acertos",
+       "antes": "6, sem parar",
+       "depois": "5, para e recomeça até 5",
+       "pior": true
+      }
+     ],
+     "melhorias": [
+      "Mais dano somando os dois golpes."
+     ],
+     "limites": [
+      "Ainda não é um combo de verdade: a contagem recomeça no segundo golpe, então o rival pode ter tempo de defender ou sair.",
+      "A cauda aparece com as cores do Orochimaru."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aereos",
+   "titulo": "Golpes aéreos",
+   "texto": "A Anko começa no ar e o Orochimaru termina.",
+   "golpes": [
+    {
+     "id": "arcima",
+     "nome": "Muitas Mãos de Serpente Ocultas: Para Cima",
+     "comando": "↑+○○○ (ar)",
+     "acoes": [
+      37,
+      38,
+      39
+     ],
+     "video": "anko-arcima.mp4",
+     "capa": "anko-arcima.jpg",
+     "mudou": true,
+     "resumo": "Várias cobras saem do braço e seguram o rival.",
+     "medidas": [
+      {
+       "rotulo": "Dano total",
+       "antes": "6,2%",
+       "depois": "8,1%"
+      },
+      {
+       "rotulo": "Acertos do combo",
+       "antes": "3",
+       "depois": "10"
+      }
+     ],
+     "melhorias": [
+      "Mais dano e mais acertos."
+     ],
+     "limites": []
+    },
+    {
+     "id": "arbaixo",
+     "nome": "Temor do Conquistador",
+     "comando": "↓+○○○ (ar)",
+     "acoes": [
+      40,
+      41,
+      42
+     ],
+     "video": "anko-arbaixo.mp4",
+     "capa": "anko-arbaixo.jpg",
+     "mudou": true,
+     "resumo": "Uma cobra gigante sobe do chão.",
+     "medidas": [
+      {
+       "rotulo": "Dano total",
+       "antes": "6,6%",
+       "depois": "6,6%"
+      },
+      {
+       "rotulo": "Acertos do combo",
+       "antes": "2",
+       "depois": "2"
+      }
+     ],
+     "melhorias": [
+      "Mesmo dano, com a cobra gigante no final."
+     ],
+     "limites": []
+    },
+    {
+     "id": "ar",
+     "nome": "Cobra Hibakari (ceifa voadora)",
+     "comando": "○○○ (ar)",
+     "acoes": [
+      45,
+      46,
+      47
+     ],
+     "video": "anko-ar.mp4",
+     "capa": "anko-ar.jpg",
+     "mudou": true,
+     "resumo": "Um ataque giratório que acerta várias vezes no ar.",
+     "medidas": [
+      {
+       "rotulo": "Dano total",
+       "antes": "8,1%",
+       "depois": "10,0%"
+      },
+      {
+       "rotulo": "Acertos do combo",
+       "antes": "3",
+       "depois": "7"
+      }
+     ],
+     "melhorias": [
+      "Mais dano e mais acertos."
+     ],
+     "limites": []
+    }
+   ]
+  },
+  {
+   "id": "manter",
+   "titulo": "Melhor manter o golpe da Anko",
+   "texto": "Estes três foram testados, mas o golpe que a Anko já tem é melhor.",
+   "golpes": [
+    {
+     "id": "26",
+     "nome": "Grande Serpente Azul",
+     "comando": "○○ ↓+○",
+     "acoes": [
+      21,
+      22,
+      26
+     ],
+     "video": "anko-26.mp4",
+     "capa": "anko-26.jpg",
+     "mudou": true,
+     "resumo": "Menos dano e um defeito visual.",
+     "medidas": [
+      {
+       "rotulo": "Dano total",
+       "antes": "10,0%",
+       "depois": "9,0%",
+       "pior": true
+      },
+      {
+       "rotulo": "Acertos do combo",
+       "antes": "7",
+       "depois": "14"
+      }
+     ],
+     "melhorias": [],
+     "limites": [
+      "A cabeça do Orochimaru aparece no lugar da cabeça da Anko.",
+      "O golpe atual dela já quebra a defesa na regra geral."
+     ]
+    },
+    {
+     "id": "tras",
+     "nome": "Pescoço de Foice",
+     "comando": "←+○ (chão)",
+     "acoes": [
+      35,
+      37
+     ],
+     "video": "anko-tras.mp4",
+     "capa": "anko-tras.jpg",
+     "mudou": true,
+     "resumo": "Mais dano, mas com defeito visual.",
+     "medidas": [
+      {
+       "rotulo": "Dano total",
+       "antes": "2,9%",
+       "depois": "4,8%"
+      }
+     ],
+     "melhorias": [],
+     "limites": [
+      "A cabeça do Orochimaru aparece no lugar da cabeça da Anko."
+     ]
+    },
+    {
+     "id": "artras",
+     "nome": "Víbora Habu (dança das lâminas)",
+     "comando": "←+○ (ar)",
+     "acoes": [
+      43,
+      44
+     ],
+     "video": "anko-artras.mp4",
+     "capa": "anko-artras.jpg",
+     "mudou": true,
+     "resumo": "Não funcionou.",
+     "medidas": [
+      {
+       "rotulo": "Dano total",
+       "antes": "4,8%",
+       "depois": "Não acertou",
+       "pior": true
+      }
+     ],
+     "melhorias": [],
+     "limites": [
+      "O rival cai quando o golpe da Anko passa para o do Orochimaru. Várias tentativas não resolveram."
+     ]
+    }
+   ]
+  }
+ ]
+}
