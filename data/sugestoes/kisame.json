@@ -234,6 +234,840 @@
      ]
     }
    ]
+  },
+  {
+   "id": "simples",
+   "titulo": "Golpes simples",
+   "texto": "São dois golpes seguidos com uma direção. O agarrão ←+○ é o mesmo da lista de combos.",
+   "golpes": [
+    {
+     "id": "28",
+     "nome": "Giro da Samehada",
+     "comando": "↑+○○",
+     "acoes": [
+      27,
+      28
+     ],
+     "video": "kisame-28.mp4",
+     "capa": "kisame-28.jpg",
+     "mudou": true,
+     "resumo": "Mesmos hits e mesmo dano, mas agora os dois golpes conectam de longe.",
+     "medidas": [
+      {
+       "rotulo": "Primeiro acerto",
+       "antes": "333 ms (10 quadros)",
+       "depois": "267 ms (8 quadros)"
+      },
+      {
+       "rotulo": "Último acerto",
+       "antes": "1700 ms (51 quadros)",
+       "depois": "1600 ms (48 quadros)"
+      },
+      {
+       "rotulo": "Acertos",
+       "antes": "7",
+       "depois": "7"
+      },
+      {
+       "rotulo": "Dano total",
+       "antes": "10,0%",
+       "depois": "10,0%"
+      },
+      {
+       "rotulo": "Kisame livre de novo",
+       "antes": "2533 ms (76 quadros)",
+       "depois": "2467 ms (74 quadros)"
+      }
+     ],
+     "melhorias": [
+      "O primeiro golpe chega antes e avança mais.",
+      "De longe, com o rival andando para trás ou jogando shuriken: antes só o primeiro golpe pegava (de 1,2% a 4,3% de dano). Agora os dois conectam contra TS Naruto, PTS Rock Lee e PTS Tenten (de 8,2% a 10,0%)."
+     ],
+     "limites": [
+      "Se o rival já estiver defendendo, parte dos acertos fica na defesa."
+     ]
+    },
+    {
+     "id": "30",
+     "nome": "Golpe Raspador pelas Costas",
+     "comando": "↓+○○",
+     "acoes": [
+      29,
+      30
+     ],
+     "video": "kisame-30.mp4",
+     "capa": "kisame-30.jpg",
+     "mudou": true,
+     "resumo": "Começa antes, tem menos hits e deixa Kisame livre antes, com o mesmo dano.",
+     "medidas": [
+      {
+       "rotulo": "Primeiro acerto",
+       "antes": "433 ms (13 quadros)",
+       "depois": "267 ms (8 quadros)"
+      },
+      {
+       "rotulo": "Último acerto",
+       "antes": "1967 ms (59 quadros)",
+       "depois": "1267 ms (38 quadros)"
+      },
+      {
+       "rotulo": "Acertos",
+       "antes": "19",
+       "depois": "12"
+      },
+      {
+       "rotulo": "Dano total",
+       "antes": "10,0%",
+       "depois": "10,0%"
+      },
+      {
+       "rotulo": "Kisame livre de novo",
+       "antes": "2833 ms (85 quadros)",
+       "depois": "2367 ms (71 quadros)"
+      }
+     ],
+     "melhorias": [
+      "Menos hits com o mesmo dano: o golpe parece mais pesado.",
+      "De longe, com o rival andando para trás, antes o golpe errava. Agora pega inteiro contra TS Naruto, PTS Rock Lee e PTS Tenten."
+     ],
+     "limites": [
+      "Se o rival já estiver defendendo de longe, o golpe pode ficar na defesa."
+     ]
+    },
+    {
+     "id": "32",
+     "nome": "Investida Rasga-Onda",
+     "comando": "→+○○",
+     "acoes": [
+      31,
+      32
+     ],
+     "video": "kisame-32.mp4",
+     "capa": "kisame-32.jpg",
+     "mudou": true,
+     "resumo": "Antes o segundo golpe errava quando o rival estava perto. Agora ele pega.",
+     "medidas": [
+      {
+       "rotulo": "Primeiro acerto",
+       "antes": "333 ms (10 quadros)",
+       "depois": "267 ms (8 quadros)"
+      },
+      {
+       "rotulo": "Último acerto",
+       "antes": "1067 ms (32 quadros)",
+       "depois": "1300 ms (39 quadros)"
+      },
+      {
+       "rotulo": "Acertos",
+       "antes": "12",
+       "depois": "10"
+      },
+      {
+       "rotulo": "Dano total",
+       "antes": "2,9%",
+       "depois": "12,2%"
+      },
+      {
+       "rotulo": "Kisame livre de novo",
+       "antes": "2467 ms (74 quadros)",
+       "depois": "2400 ms (72 quadros)"
+      }
+     ],
+     "melhorias": [
+      "De perto, antes o segundo golpe quase sempre passava do rival (de 2,7% a 6,4% de dano). Agora o golpe completo pegou contra TS Naruto, PTS Rock Lee e PTS Tenten (de 10,0% a 12,2%).",
+      "A investida tem menos hits, com o mesmo dano na soma."
+     ],
+     "limites": [
+      "Se o rival já estiver defendendo, o golpe não passa."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aereos",
+   "titulo": "Golpes aéreos",
+   "texto": "Medidos com o rival pulando junto. Dois golpes ficaram um pouco mais rápidos e dois ficaram como estão.",
+   "golpes": [
+    {
+     "id": "42",
+     "nome": "Grande Corte que Abre",
+     "comando": "○○ (ar)",
+     "acoes": [
+      41,
+      42
+     ],
+     "video": "kisame-42.mp4",
+     "capa": "kisame-42.jpg",
+     "mudou": true,
+     "resumo": "Primeiro golpe um pouco mais rápido e último golpe com mais alcance.",
+     "medidas": [
+      {
+       "rotulo": "Primeiro acerto",
+       "antes": "267 ms (8 quadros)",
+       "depois": "233 ms (7 quadros)"
+      },
+      {
+       "rotulo": "Último acerto",
+       "antes": "967 ms (29 quadros)",
+       "depois": "933 ms (28 quadros)"
+      },
+      {
+       "rotulo": "Acertos",
+       "antes": "3",
+       "depois": "3"
+      },
+      {
+       "rotulo": "Dano total",
+       "antes": "12,2%",
+       "depois": "12,2%"
+      }
+     ],
+     "melhorias": [
+      "O último golpe alcança um pouco mais longe. Isso resolve a falha que aparecia no Awakening."
+     ],
+     "limites": [
+      "Se o rival defender no ar, quase todo o dano fica na defesa, como hoje."
+     ]
+    },
+    {
+     "id": "36",
+     "nome": "Demolição Ascendente da Samehada",
+     "comando": "↑+○○ (ar)",
+     "acoes": [
+      35,
+      36
+     ],
+     "video": "kisame-36.mp4",
+     "capa": "kisame-36.jpg",
+     "mudou": false,
+     "resumo": "Já funciona bem. Fica como está.",
+     "medidas": [
+      {
+       "rotulo": "Primeiro acerto",
+       "antes": "267 ms (8 quadros)",
+       "depois": "267 ms (8 quadros)"
+      },
+      {
+       "rotulo": "Último acerto",
+       "antes": "1033 ms (31 quadros)",
+       "depois": "1033 ms (31 quadros)"
+      },
+      {
+       "rotulo": "Acertos",
+       "antes": "7",
+       "depois": "7"
+      },
+      {
+       "rotulo": "Dano total",
+       "antes": "10,0%",
+       "depois": "10,0%"
+      }
+     ],
+     "melhorias": [],
+     "limites": [
+      "Testei uma versão mais rápida, mas ela perdia acertos em alguns rivais e distâncias. O golpe fica como está."
+     ]
+    },
+    {
+     "id": "38",
+     "nome": "Queda do Tubarão Faminto",
+     "comando": "↓+○○ (ar)",
+     "acoes": [
+      37,
+      38
+     ],
+     "video": "kisame-38.mp4",
+     "capa": "kisame-38.jpg",
+     "mudou": true,
+     "resumo": "Primeiro golpe um pouco mais rápido, com os mesmos hits e o mesmo dano.",
+     "medidas": [
+      {
+       "rotulo": "Primeiro acerto",
+       "antes": "300 ms (9 quadros)",
+       "depois": "267 ms (8 quadros)"
+      },
+      {
+       "rotulo": "Último acerto",
+       "antes": "800 ms (24 quadros)",
+       "depois": "767 ms (23 quadros)"
+      },
+      {
+       "rotulo": "Acertos",
+       "antes": "2",
+       "depois": "2"
+      },
+      {
+       "rotulo": "Dano total",
+       "antes": "12,2%",
+       "depois": "12,2%"
+      }
+     ],
+     "melhorias": [
+      "O começo ficou um pouco mais rápido. Os hits e o dano são os mesmos."
+     ],
+     "limites": [
+      "Se o rival defender no ar, quase todo o dano fica na defesa, como hoje."
+     ]
+    },
+    {
+     "id": "40",
+     "nome": "Golpe Descartável",
+     "comando": "←+○ (ar)",
+     "acoes": [
+      39,
+      40
+     ],
+     "video": "kisame-40.mp4",
+     "capa": "kisame-40.jpg",
+     "mudou": false,
+     "resumo": "Já funciona bem. Fica como está.",
+     "medidas": [
+      {
+       "rotulo": "Primeiro acerto",
+       "antes": "700 ms (21 quadros)",
+       "depois": "700 ms (21 quadros)"
+      },
+      {
+       "rotulo": "Último acerto",
+       "antes": "700 ms (21 quadros)",
+       "depois": "700 ms (21 quadros)"
+      },
+      {
+       "rotulo": "Acertos",
+       "antes": "1",
+       "depois": "1"
+      },
+      {
+       "rotulo": "Dano total",
+       "antes": "9,3%",
+       "depois": "9,3%"
+      }
+     ],
+     "melhorias": [],
+     "limites": [
+      "Testei uma versão mais rápida, mas ela errava mais: pegou 6 de 16 vezes, contra 11 de 16 da atual."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "awakening-combos",
+   "titulo": "Combos com Awakening",
+   "texto": "Antes: Awakening de hoje, com +50% de ataque. Depois: a proposta, sem esse aumento. A compensação é o R1 com o tubarão.",
+   "golpes": [
+    {
+     "id": "23",
+     "nome": "Estilo Água: Manto de Redemoinho",
+     "comando": "○○ ↑+○",
+     "acoes": [
+      21,
+      22,
+      23
+     ],
+     "video": "kisame-23-awakening.mp4",
+     "capa": "kisame-23-awakening.jpg",
+     "mudou": true,
+     "resumo": "Hoje o último hit se perde no Awakening. Na proposta ele pega, e o dano sobe mesmo sem o aumento.",
+     "medidas": [
+      {
+       "rotulo": "Primeiro acerto",
+       "antes": "200 ms (6 quadros)",
+       "depois": "133 ms (4 quadros)"
+      },
+      {
+       "rotulo": "Começo do último golpe",
+       "antes": "1200 ms (36 quadros)",
+       "depois": "900 ms (27 quadros)"
+      },
+      {
+       "rotulo": "Acertos do combo",
+       "antes": "8",
+       "depois": "7"
+      },
+      {
+       "rotulo": "Dano total",
+       "antes": "11,1%",
+       "depois": "14,3%"
+      },
+      {
+       "rotulo": "Kisame livre de novo",
+       "antes": "2767 ms (83 quadros)",
+       "depois": "2500 ms (75 quadros)"
+      }
+     ],
+     "melhorias": [
+      "O último hit agora pega."
+     ],
+     "limites": []
+    },
+    {
+     "id": "24",
+     "nome": "Giro Ralador",
+     "comando": "○○ →+○",
+     "acoes": [
+      21,
+      22,
+      24
+     ],
+     "video": "kisame-24-awakening.mp4",
+     "capa": "kisame-24-awakening.jpg",
+     "mudou": true,
+     "resumo": "Mais rápido e com menos hits. O dano cai porque o aumento de ataque sai.",
+     "medidas": [
+      {
+       "rotulo": "Primeiro acerto",
+       "antes": "200 ms (6 quadros)",
+       "depois": "133 ms (4 quadros)"
+      },
+      {
+       "rotulo": "Começo do último golpe",
+       "antes": "1200 ms (36 quadros)",
+       "depois": "900 ms (27 quadros)"
+      },
+      {
+       "rotulo": "Acertos do combo",
+       "antes": "8",
+       "depois": "6"
+      },
+      {
+       "rotulo": "Dano total",
+       "antes": "18,6%",
+       "depois": "14,3%"
+      },
+      {
+       "rotulo": "Kisame livre de novo",
+       "antes": "2700 ms (81 quadros)",
+       "depois": "2267 ms (68 quadros)"
+      }
+     ],
+     "melhorias": [],
+     "limites": []
+    },
+    {
+     "id": "25",
+     "nome": "Grande Demolição",
+     "comando": "○○ ↓+○",
+     "acoes": [
+      21,
+      22,
+      25
+     ],
+     "video": "kisame-25-awakening.mp4",
+     "capa": "kisame-25-awakening.jpg",
+     "mudou": true,
+     "resumo": "Mais rápido e com menos hits. O dano cai porque o aumento de ataque sai.",
+     "medidas": [
+      {
+       "rotulo": "Primeiro acerto",
+       "antes": "200 ms (6 quadros)",
+       "depois": "133 ms (4 quadros)"
+      },
+      {
+       "rotulo": "Começo do último golpe",
+       "antes": "1200 ms (36 quadros)",
+       "depois": "900 ms (27 quadros)"
+      },
+      {
+       "rotulo": "Acertos do combo",
+       "antes": "8",
+       "depois": "6"
+      },
+      {
+       "rotulo": "Dano total",
+       "antes": "18,6%",
+       "depois": "14,3%"
+      },
+      {
+       "rotulo": "Kisame livre de novo",
+       "antes": "2633 ms (79 quadros)",
+       "depois": "2233 ms (67 quadros)"
+      }
+     ],
+     "melhorias": [],
+     "limites": []
+    },
+    {
+     "id": "26",
+     "nome": "Atropelo da Samehada",
+     "comando": "○○ ←+○",
+     "acoes": [
+      21,
+      22,
+      26
+     ],
+     "video": "kisame-26-awakening.mp4",
+     "capa": "kisame-26-awakening.jpg",
+     "mudou": true,
+     "resumo": "Mais rápido, mas é o combo que mais fica devendo dano no Awakening.",
+     "medidas": [
+      {
+       "rotulo": "Primeiro acerto",
+       "antes": "200 ms (6 quadros)",
+       "depois": "133 ms (4 quadros)"
+      },
+      {
+       "rotulo": "Começo do último golpe",
+       "antes": "1200 ms (36 quadros)",
+       "depois": "900 ms (27 quadros)"
+      },
+      {
+       "rotulo": "Acertos do combo",
+       "antes": "11",
+       "depois": "8"
+      },
+      {
+       "rotulo": "Dano total",
+       "antes": "11,1%",
+       "depois": "7,8%"
+      },
+      {
+       "rotulo": "Kisame livre de novo",
+       "antes": "2833 ms (85 quadros)",
+       "depois": "2367 ms (71 quadros)"
+      }
+     ],
+     "melhorias": [],
+     "limites": [
+      "No Awakening o último golpe perde 2 hits, e o dano fica em 7,8%."
+     ]
+    },
+    {
+     "id": "33",
+     "nome": "Estilo Água: Jutsu Prisão de Água",
+     "comando": "←+○ (chão)",
+     "acoes": [
+      33,
+      34
+     ],
+     "video": "kisame-33-awakening.mp4",
+     "capa": "kisame-33-awakening.jpg",
+     "mudou": true,
+     "resumo": "Sai um pouco antes. O dano cai porque o aumento de ataque sai.",
+     "medidas": [
+      {
+       "rotulo": "Primeiro acerto",
+       "antes": "1167 ms (35 quadros)",
+       "depois": "1100 ms (33 quadros)"
+      },
+      {
+       "rotulo": "Último acerto",
+       "antes": "1167 ms (35 quadros)",
+       "depois": "1100 ms (33 quadros)"
+      },
+      {
+       "rotulo": "Acertos",
+       "antes": "1",
+       "depois": "1"
+      },
+      {
+       "rotulo": "Dano total",
+       "antes": "10,7%",
+       "depois": "7,2%"
+      },
+      {
+       "rotulo": "Kisame livre de novo",
+       "antes": "1767 ms (53 quadros)",
+       "depois": "1700 ms (51 quadros)"
+      }
+     ],
+     "melhorias": [],
+     "limites": []
+    }
+   ]
+  },
+  {
+   "id": "awakening-simples",
+   "titulo": "Golpes simples com Awakening",
+   "texto": "Antes: Awakening de hoje, com +50% de ataque. Depois: a proposta, sem esse aumento. A compensação é o R1 com o tubarão.",
+   "golpes": [
+    {
+     "id": "28",
+     "nome": "Giro da Samehada",
+     "comando": "↑+○○",
+     "acoes": [
+      27,
+      28
+     ],
+     "video": "kisame-28-awakening.mp4",
+     "capa": "kisame-28-awakening.jpg",
+     "mudou": true,
+     "resumo": "Mesmos hits, com o dano do golpe normal.",
+     "medidas": [
+      {
+       "rotulo": "Primeiro acerto",
+       "antes": "300 ms (9 quadros)",
+       "depois": "233 ms (7 quadros)"
+      },
+      {
+       "rotulo": "Último acerto",
+       "antes": "1533 ms (46 quadros)",
+       "depois": "1600 ms (48 quadros)"
+      },
+      {
+       "rotulo": "Acertos",
+       "antes": "7",
+       "depois": "7"
+      },
+      {
+       "rotulo": "Dano total",
+       "antes": "15,0%",
+       "depois": "10,0%"
+      }
+     ],
+     "melhorias": [],
+     "limites": []
+    },
+    {
+     "id": "30",
+     "nome": "Golpe Raspador pelas Costas",
+     "comando": "↓+○○",
+     "acoes": [
+      29,
+      30
+     ],
+     "video": "kisame-30-awakening.mp4",
+     "capa": "kisame-30-awakening.jpg",
+     "mudou": true,
+     "resumo": "Começa antes, tem menos hits e deixa Kisame livre antes.",
+     "medidas": [
+      {
+       "rotulo": "Primeiro acerto",
+       "antes": "367 ms (11 quadros)",
+       "depois": "233 ms (7 quadros)"
+      },
+      {
+       "rotulo": "Último acerto",
+       "antes": "1667 ms (50 quadros)",
+       "depois": "1200 ms (36 quadros)"
+      },
+      {
+       "rotulo": "Acertos",
+       "antes": "16",
+       "depois": "12"
+      },
+      {
+       "rotulo": "Dano total",
+       "antes": "13,1%",
+       "depois": "10,0%"
+      },
+      {
+       "rotulo": "Kisame livre de novo",
+       "antes": "2400 ms (72 quadros)",
+       "depois": "2100 ms (63 quadros)"
+      }
+     ],
+     "melhorias": [],
+     "limites": []
+    },
+    {
+     "id": "32",
+     "nome": "Investida Rasga-Onda",
+     "comando": "→+○○",
+     "acoes": [
+      31,
+      32
+     ],
+     "video": "kisame-32-awakening.mp4",
+     "capa": "kisame-32-awakening.jpg",
+     "mudou": true,
+     "resumo": "O segundo golpe agora pega inteiro, e o dano sobe mesmo sem o aumento.",
+     "medidas": [
+      {
+       "rotulo": "Primeiro acerto",
+       "antes": "300 ms (9 quadros)",
+       "depois": "233 ms (7 quadros)"
+      },
+      {
+       "rotulo": "Último acerto",
+       "antes": "1233 ms (37 quadros)",
+       "depois": "1167 ms (35 quadros)"
+      },
+      {
+       "rotulo": "Acertos",
+       "antes": "13",
+       "depois": "10"
+      },
+      {
+       "rotulo": "Dano total",
+       "antes": "9,7%",
+       "depois": "12,2%"
+      },
+      {
+       "rotulo": "Kisame livre de novo",
+       "antes": "2200 ms (66 quadros)",
+       "depois": "2067 ms (62 quadros)"
+      }
+     ],
+     "melhorias": [
+      "O segundo golpe acertava só uma parte. Agora acerta inteiro."
+     ],
+     "limites": []
+    }
+   ]
+  },
+  {
+   "id": "awakening-aereos",
+   "titulo": "Golpes aéreos com Awakening",
+   "texto": "Antes: Awakening de hoje, com +50% de ataque. Depois: a proposta, sem esse aumento. A compensação é o R1 com o tubarão.",
+   "golpes": [
+    {
+     "id": "42",
+     "nome": "Grande Corte que Abre",
+     "comando": "○○ (ar)",
+     "acoes": [
+      41,
+      42
+     ],
+     "video": "kisame-42-awakening.mp4",
+     "capa": "kisame-42-awakening.jpg",
+     "mudou": true,
+     "resumo": "Hoje o último hit se perde no Awakening. Agora ele pega, e o dano sobe mesmo sem o aumento.",
+     "medidas": [
+      {
+       "rotulo": "Primeiro acerto",
+       "antes": "233 ms (7 quadros)",
+       "depois": "200 ms (6 quadros)"
+      },
+      {
+       "rotulo": "Último acerto",
+       "antes": "700 ms (21 quadros)",
+       "depois": "833 ms (25 quadros)"
+      },
+      {
+       "rotulo": "Acertos",
+       "antes": "2",
+       "depois": "3"
+      },
+      {
+       "rotulo": "Dano total",
+       "antes": "9,7%",
+       "depois": "12,2%"
+      }
+     ],
+     "melhorias": [
+      "O último hit agora pega."
+     ],
+     "limites": []
+    },
+    {
+     "id": "36",
+     "nome": "Demolição Ascendente da Samehada",
+     "comando": "↑+○○ (ar)",
+     "acoes": [
+      35,
+      36
+     ],
+     "video": "kisame-36-awakening.mp4",
+     "capa": "kisame-36-awakening.jpg",
+     "mudou": true,
+     "resumo": "O golpe não muda. O dano cai porque o aumento de ataque sai.",
+     "medidas": [
+      {
+       "rotulo": "Primeiro acerto",
+       "antes": "233 ms (7 quadros)",
+       "depois": "233 ms (7 quadros)"
+      },
+      {
+       "rotulo": "Último acerto",
+       "antes": "1000 ms (30 quadros)",
+       "depois": "1000 ms (30 quadros)"
+      },
+      {
+       "rotulo": "Acertos",
+       "antes": "5",
+       "depois": "5"
+      },
+      {
+       "rotulo": "Dano total",
+       "antes": "10,7%",
+       "depois": "7,2%"
+      }
+     ],
+     "melhorias": [],
+     "limites": [
+      "No Awakening ele acerta 5 dos 7 hits, hoje e na proposta."
+     ]
+    },
+    {
+     "id": "38",
+     "nome": "Queda do Tubarão Faminto",
+     "comando": "↓+○○ (ar)",
+     "acoes": [
+      37,
+      38
+     ],
+     "video": "kisame-38-awakening.mp4",
+     "capa": "kisame-38-awakening.jpg",
+     "mudou": true,
+     "resumo": "Sai um pouco antes. O dano cai porque o aumento de ataque sai.",
+     "medidas": [
+      {
+       "rotulo": "Primeiro acerto",
+       "antes": "267 ms (8 quadros)",
+       "depois": "200 ms (6 quadros)"
+      },
+      {
+       "rotulo": "Último acerto",
+       "antes": "833 ms (25 quadros)",
+       "depois": "733 ms (22 quadros)"
+      },
+      {
+       "rotulo": "Acertos",
+       "antes": "2",
+       "depois": "2"
+      },
+      {
+       "rotulo": "Dano total",
+       "antes": "17,2%",
+       "depois": "12,2%"
+      },
+      {
+       "rotulo": "Kisame livre de novo",
+       "antes": "1567 ms (47 quadros)",
+       "depois": "1500 ms (45 quadros)"
+      }
+     ],
+     "melhorias": [],
+     "limites": []
+    },
+    {
+     "id": "40",
+     "nome": "Golpe Descartável",
+     "comando": "←+○ (ar)",
+     "acoes": [
+      39,
+      40
+     ],
+     "video": "kisame-40-awakening.mp4",
+     "capa": "kisame-40-awakening.jpg",
+     "mudou": true,
+     "resumo": "O golpe não muda. O dano cai porque o aumento de ataque sai.",
+     "medidas": [
+      {
+       "rotulo": "Primeiro acerto",
+       "antes": "633 ms (19 quadros)",
+       "depois": "633 ms (19 quadros)"
+      },
+      {
+       "rotulo": "Último acerto",
+       "antes": "633 ms (19 quadros)",
+       "depois": "633 ms (19 quadros)"
+      },
+      {
+       "rotulo": "Acertos",
+       "antes": "1",
+       "depois": "1"
+      },
+      {
+       "rotulo": "Dano total",
+       "antes": "12,9%",
+       "depois": "9,3%"
+      }
+     ],
+     "melhorias": [],
+     "limites": []
+    }
+   ]
   }
  ],
  "alternativas": [
