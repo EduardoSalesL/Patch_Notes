@@ -16,5 +16,5 @@
   document.addEventListener('focusin', e => {if(!header.contains(e.target))close()});
   document.querySelector('main').id='conteudo';
   header.insertAdjacentHTML('beforebegin','<a href="#conteudo" class="skip-link">Pular para o conteúdo</a>');
-  document.body.insertAdjacentHTML('beforeend','<div class="endnav"><a href="index.html">Naruto Lab</a><span>Narutimate Accel 2 · PS2</span><a href="#top">Topo ↑</a></div>');
+  document.body.insertAdjacentHTML('beforeend','<div class="endnav"><a href="index.html">Naruto Lab</a><span>Super Narutimate Accel 2 · PS2</span><a href="#top">Topo ↑</a></div>');
 })();
