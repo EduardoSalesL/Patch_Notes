@@ -1,0 +1,458 @@
+{
+ "source": {
+  "commit": "32132e3",
+  "date": "2026-12-28",
+  "note": "No jogo original não existe barra de Awakening, então não há pontuação. trigger0 é como o Awakening ligava, lido nas tabelas do jogo japonês e não testado em luta, fora o do Zabuza. none0 marca quem não tinha esse Awakening."
+ },
+ "characters": {
+  "NRT": {
+   "auras": [
+    {
+     "trigger0": "Ougi normal"
+    }
+   ]
+  },
+  "SSK": {
+   "auras": [
+    {
+     "trigger0": "Ougi normal"
+    }
+   ]
+  },
+  "ROC": {
+   "auras": [
+    {
+     "trigger0": "Ougi Reversal"
+    }
+   ]
+  },
+  "GAR": {
+   "auras": [
+    {
+     "none0": true
+    }
+   ],
+   "base": [
+    [
+     "Arrancada da corrida",
+     "0,200",
+     "0,225"
+    ]
+   ]
+  },
+  "SIK": {
+   "auras": [
+    {
+     "trigger0": "Taunt ou Ougi do Awakening"
+    }
+   ]
+  },
+  "NEJ": {
+   "auras": [
+    {
+     "trigger0": "Combo de 15 acertos ou Ougi Reversal"
+    }
+   ]
+  },
+  "SKR": {
+   "auras": [
+    {
+     "trigger0": "Taunt"
+    }
+   ]
+  },
+  "HAK": {
+   "auras": [
+    {
+     "trigger0": "Ougi Reversal"
+    }
+   ]
+  },
+  "ZBZ": {
+   "auras": [
+    {
+     "trigger0": "Ougi Reversal"
+    }
+   ],
+   "r1": {
+    "text": "Espada Voadora Giratória: joga o rival para o alto e puxa. Se pegar, Zabuza fica livre antes e dá para emendar ○○○ no ar ou ↑+○○ no chão.",
+    "damage": {
+     "min": 11.7,
+     "max": 14.3,
+     "date": "28/12",
+     "note": "Muda com a defesa do rival: 14,3% no TS Naruto e 11,7% no TS Rock Lee. Com ○○○ no ar depois, 34,3% no TS Naruto. Na defesa, 3,6% no TS Naruto e 2,9% no TS Rock Lee. No uso que acaba com a aura, 5,8% no TS Rock Lee."
+    }
+   }
+  },
+  "HNT": {
+   "auras": [
+    {
+     "trigger0": "Vida em 15% ou menos"
+    }
+   ]
+  },
+  "TEN": {
+   "auras": [
+    {
+     "trigger0": "Arremessar 25 armas ou Ougi Reversal"
+    }
+   ]
+  },
+  "TYO": {
+   "auras": [
+    {
+     "trigger0": "Ougi normal"
+    }
+   ]
+  },
+  "INO": {
+   "auras": [
+    {
+     "trigger0": "Ougi normal"
+    }
+   ]
+  },
+  "KIB": {
+   "auras": [
+    {
+     "trigger0": "Taunt"
+    }
+   ]
+  },
+  "SIN": {
+   "auras": [
+    {
+     "trigger0": "Taunt ou Ougi Reversal"
+    }
+   ]
+  },
+  "KNK": {
+   "auras": [
+    {
+     "trigger0": "Taunt"
+    }
+   ]
+  },
+  "TMR": {
+   "auras": [
+    {
+     "trigger0": "Taunt"
+    }
+   ]
+  },
+  "HKG": {
+   "auras": [
+    {
+     "trigger0": "Ougi Reversal"
+    }
+   ]
+  },
+  "JRB": {
+   "auras": [
+    {
+     "trigger0": "Ougi normal"
+    }
+   ]
+  },
+  "KDM": {
+   "auras": [
+    {
+     "trigger0": "Ougi normal"
+    }
+   ]
+  },
+  "TYY": {
+   "auras": [
+    {
+     "trigger0": "Ougi normal"
+    }
+   ]
+  },
+  "SKN": {
+   "auras": [
+    {
+     "trigger0": "Ougi normal"
+    }
+   ]
+  },
+  "KMM": {
+   "auras": [
+    {
+     "trigger0": "Ougi normal"
+    }
+   ]
+  },
+  "FOU": {
+   "auras": [
+    {
+     "trigger0": "Ougi normal"
+    }
+   ]
+  },
+  "KHM": {
+   "auras": [
+    {
+     "trigger0": "Ougi Reversal"
+    }
+   ]
+  },
+  "HNB": {
+   "auras": [
+    {
+     "trigger0": "Ougi do Awakening"
+    }
+   ]
+  },
+  "FIR": {
+   "auras": [
+    {
+     "trigger0": "Ougi Reversal"
+    }
+   ]
+  },
+  "SEC": {
+   "auras": [
+    {
+     "trigger0": "Ougi normal"
+    }
+   ]
+  },
+  "ANK": {
+   "auras": [
+    {
+     "trigger0": "Ougi do Awakening"
+    }
+   ]
+  },
+  "NRW": {
+   "auras": [
+    {
+     "trigger0": "Vida baixa"
+    }
+   ]
+  },
+  "SKW": {
+   "auras": [
+    {
+     "trigger0": "Taunt"
+    }
+   ]
+  },
+  "GAW": {
+   "auras": [
+    {
+     "trigger0": "Taunt"
+    }
+   ]
+  },
+  "KNW": {
+   "auras": [
+    {
+     "trigger0": "Combo de 20 acertos"
+    }
+   ]
+  },
+  "TMW": {
+   "auras": [
+    {
+     "trigger0": "Taunt"
+    }
+   ]
+  },
+  "CHY": {
+   "auras": [
+    {
+     "trigger0": "Taunt"
+    }
+   ]
+  },
+  "SCO": {
+   "auras": [
+    {
+     "none0": true
+    }
+   ]
+  },
+  "DDR": {
+   "auras": [
+    {
+     "trigger0": "Taunt ou Ougi normal"
+    }
+   ]
+  },
+  "NEW": {
+   "auras": [
+    {
+     "trigger0": "Combo de 30 acertos ou Ougi Reversal ou Ougi do Awakening"
+    }
+   ]
+  },
+  "TEW": {
+   "auras": [
+    {
+     "trigger0": "Arremessar 40 armas"
+    }
+   ]
+  },
+  "ROW": {
+   "auras": [
+    {
+     "trigger0": "Taunt"
+    }
+   ]
+  },
+  "SIW": {
+   "auras": [
+    {
+     "trigger0": "Taunt ou Ougi Reversal"
+    }
+   ]
+  },
+  "GUW": {
+   "auras": [
+    {}
+   ]
+  },
+  "KKW": {
+   "auras": [
+    {
+     "trigger0": "Taunt ou Ougi Reversal"
+    }
+   ]
+  },
+  "ITW": {
+   "auras": [
+    {
+     "trigger0": "Taunt"
+    }
+   ]
+  },
+  "KSW": {
+   "auras": [
+    {
+     "trigger0": "Combo de 15 acertos"
+    }
+   ]
+  },
+  "SCH": {
+   "auras": [
+    {
+     "trigger0": "Vida em 15% ou menos"
+    }
+   ]
+  },
+  "CYB": {
+   "auras": [
+    {
+     "trigger0": "Taunt"
+    }
+   ]
+  },
+  "KIW": {
+   "auras": [
+    {
+     "trigger0": "Taunt"
+    }
+   ]
+  },
+  "SNW": {
+   "auras": [
+    {
+     "trigger0": "Taunt"
+    }
+   ]
+  },
+  "HNW": {
+   "auras": [
+    {
+     "trigger0": "Taunt"
+    },
+    {
+     "trigger0": "Ougi normal"
+    }
+   ]
+  },
+  "TYW": {
+   "auras": [
+    {
+     "trigger0": "Taunt"
+    }
+   ]
+  },
+  "INW": {
+   "auras": [
+    {
+     "trigger0": "Taunt"
+    }
+   ]
+  },
+  "JRW": {
+   "auras": [
+    {
+     "trigger0": "Taunt"
+    }
+   ]
+  },
+  "TNW": {
+   "auras": [
+    {
+     "trigger0": "Taunt"
+    }
+   ]
+  },
+  "SZW": {
+   "auras": [
+    {}
+   ]
+  },
+  "ASW": {
+   "auras": [
+    {
+     "trigger0": "Combo de 10 acertos"
+    }
+   ]
+  },
+  "KRW": {
+   "auras": [
+    {
+     "trigger0": "Ougi normal"
+    }
+   ]
+  },
+  "ORW": {
+   "auras": [
+    {
+     "trigger0": "Taunt"
+    }
+   ]
+  },
+  "KBW": {
+   "auras": [
+    {
+     "trigger0": "Ougi Reversal"
+    }
+   ]
+  },
+  "YMT": {
+   "auras": [
+    {
+     "trigger0": "Taunt"
+    }
+   ]
+  },
+  "SAI": {
+   "auras": [
+    {
+     "trigger0": "Ougi Reversal ou Ougi do Awakening"
+    }
+   ]
+  },
+  "SSW": {
+   "auras": [
+    {
+     "trigger0": "Ougi Reversal"
+    }
+   ]
+  }
+ }
+}
