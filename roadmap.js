@@ -3,7 +3,7 @@
   const response = await fetch('data/sugestoes/personagens.json');
   if (!response.ok) throw Error('HTTP ' + response.status);
   const { personagens } = await response.json(), { el } = LabSugestoes;
-  const STATES = [['pronto', 'Pronto'], ['andamento', 'Em teste'], ['falta', 'Falta fazer']];
+  const STATES = [['pronto', 'Pronto'], ['andamento', 'Em aberto'], ['falta', 'Falta fazer']];
   document.getElementById('rm-body').replaceChildren(...personagens.map(person =>
     el('section', { class: 'rm-person', id: person.codigo },
       el('header', {}, el('img', { src: 'assets/portraits/' + person.codigo + '.png', alt: '', width: 64, height: 64 }),

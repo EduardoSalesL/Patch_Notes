@@ -58,3 +58,9 @@
   .sg-tested { grid-template-columns: minmax(0, 1fr); }
   .sg-tested dd { padding-top: 0; border: 0; }
 }
+@media (min-width: 851px) {
+  .sg-nav { flex-wrap: wrap; gap: 0 26px; }
+  .sg-nav a { padding: 9px 0; }
+  .sg-section { scroll-margin-top: 100px; }
+  .sg-move { scroll-margin-top: 84px; }
+}

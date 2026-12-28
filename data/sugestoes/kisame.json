@@ -96,7 +96,7 @@
       "De longe, com o rival andando para trás ou jogando shuriken: antes o combo parava no primeiro golpe; agora chega até o fim contra TS Naruto, PTS Rock Lee e PTS Tenten."
      ],
      "limites": [
-      "Se o rival apertar defesa no instante exato entre um golpe e outro, ainda consegue defender o resto do combo. Isso já acontecia antes."
+      "Se o rival apertar defesa no instante exato antes do último golpe, ainda consegue defender. Nos testes isso aconteceu em 1 de 8 tentativas; antes, em 3 de 8."
      ]
     },
     {
@@ -465,7 +465,7 @@
      ],
      "melhorias": [],
      "limites": [
-      "Testei uma versão mais rápida, mas ela perdia acertos em alguns rivais e distâncias. O golpe fica como está."
+      "Uma versão mais rápida foi testada, mas perdia acertos em alguns rivais e distâncias. O golpe fica como está."
      ]
     },
     {
@@ -523,12 +523,7 @@
      "resumo": "Já funciona bem. Fica como está.",
      "medidas": [
       {
-       "rotulo": "Primeiro acerto",
-       "antes": "700 ms (21 quadros)",
-       "depois": "700 ms (21 quadros)"
-      },
-      {
-       "rotulo": "Último acerto",
+       "rotulo": "Acerto",
        "antes": "700 ms (21 quadros)",
        "depois": "700 ms (21 quadros)"
       },
@@ -545,7 +540,73 @@
      ],
      "melhorias": [],
      "limites": [
-      "Testei uma versão mais rápida, mas ela errava mais: pegou 6 de 16 vezes, contra 11 de 16 da atual."
+      "Uma versão mais rápida foi testada, mas errava mais: pegou 6 de 16 vezes, contra 11 de 16 da atual."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cancelamento",
+   "titulo": "Cancelar com shuriken",
+   "texto": "Quando o rival escapa com Kawarimi no meio do combo, Kisame pode apertar □ para parar o golpe e jogar uma shuriken. Hoje isso só funciona em alguns momentos do golpe. Na proposta, funciona em qualquer momento enquanto o rival está no Kawarimi.",
+   "golpes": [
+    {
+     "id": "kawarimi",
+     "nome": "Cancelar o combo com shuriken",
+     "comando": "□ durante o Kawarimi do rival",
+     "acoes": [
+      21,
+      22,
+      23,
+      24,
+      25,
+      26
+     ],
+     "video": "kisame-shuriken-kawarimi.mp4",
+     "capa": "kisame-shuriken-kawarimi.jpg",
+     "mudou": true,
+     "resumo": "Sem cancelar, Kisame apanhou em todos os testes. Com a janela nova, a shuriken interrompe o rival e dá tempo de defender.",
+     "medidas": [
+      {
+       "rotulo": "Kawarimi no primeiro golpe",
+       "antes": "Só cancela perto do fim, e apanha",
+       "depois": "Cancela, acerta e defende"
+      },
+      {
+       "rotulo": "Kawarimi no último golpe: ○○ ↑+○",
+       "antes": "Cancela e defende",
+       "depois": "Cancela e defende"
+      },
+      {
+       "rotulo": "Kawarimi no último golpe: ○○ →+○",
+       "antes": "Não cancela e apanha",
+       "depois": "Cancela, acerta e defende"
+      },
+      {
+       "rotulo": "Kawarimi no último golpe: ○○ ↓+○",
+       "antes": "Não cancela e apanha",
+       "depois": "Cancela, acerta e defende"
+      },
+      {
+       "rotulo": "Kawarimi no último golpe: ○○ ←+○",
+       "antes": "Não cancela e apanha",
+       "depois": "Cancela, acerta e defende"
+      },
+      {
+       "rotulo": "Rival chega batendo depois do Kawarimi em",
+       "antes": "833 ms (25 quadros)",
+       "depois": "833 ms (25 quadros)"
+      }
+     ],
+     "melhorias": [
+      "Testado apertando □ 200 ms e 350 ms depois do Kawarimi.",
+      "No ○○ ↓+○, funcionou contra TS Naruto, PTS Rock Lee e PTS Tenten, com o rival batendo de perto. Contra o TS Naruto, também com ele jogando shuriken.",
+      "A janela nova só abre enquanto o rival está no Kawarimi. Com o rival defendendo ou apanhando, nada muda, então ela não cria combo infinito nem pressão nova na defesa."
+     ],
+     "limites": [
+      "Contra o PTS Rock Lee, cancelar cedo demais (200 ms) no último golpe fez a shuriken errar, e Kisame apanhou. Um pouco depois (350 ms), funcionou.",
+      "Kisame precisa defender logo depois da shuriken. Se ficar parado, o rival ainda consegue acertar.",
+      "Os combos →+○ e ←+○ foram testados só contra o TS Naruto."
      ]
     }
    ]
@@ -745,12 +806,7 @@
      "resumo": "Sai um pouco antes. O dano cai porque o aumento de ataque sai.",
      "medidas": [
       {
-       "rotulo": "Primeiro acerto",
-       "antes": "1167 ms (35 quadros)",
-       "depois": "1100 ms (33 quadros)"
-      },
-      {
-       "rotulo": "Último acerto",
+       "rotulo": "Dano sai em",
        "antes": "1167 ms (35 quadros)",
        "depois": "1100 ms (33 quadros)"
       },
@@ -1044,12 +1100,7 @@
      "resumo": "O golpe não muda. O dano cai porque o aumento de ataque sai.",
      "medidas": [
       {
-       "rotulo": "Primeiro acerto",
-       "antes": "633 ms (19 quadros)",
-       "depois": "633 ms (19 quadros)"
-      },
-      {
-       "rotulo": "Último acerto",
+       "rotulo": "Acerto",
        "antes": "633 ms (19 quadros)",
        "depois": "633 ms (19 quadros)"
       },
@@ -1076,7 +1127,7 @@
    "golpes": [
     {
      "id": "r1",
-     "nome": "Manto de Redemoinho com tubarão",
+     "nome": "Estilo Água: Manto de Redemoinho com tubarão",
      "comando": "R1",
      "acoes": [
       23
@@ -1087,7 +1138,7 @@
      "resumo": "Pode ser usado sozinho ou depois de ○○. Substitui o aumento de 50% de ataque do Awakening.",
      "medidas": [
       {
-       "rotulo": "Combo completo no Awakening, até a água (Antes) ou o tubarão (Depois)",
+       "rotulo": "Combo completo",
        "antes": "11,1%",
        "depois": "18,9%"
       },
@@ -1126,72 +1177,6 @@
       "De muito longe, só o primeiro acerto pega, e o tubarão não sai.",
       "Se o rival usar Kawarimi depois do primeiro acerto, ele escapa da água e do tubarão.",
       "Se o R1 errar, o uso é gasto do mesmo jeito."
-     ]
-    }
-   ]
-  },
-  {
-   "id": "cancelamento",
-   "titulo": "Cancelamento com shuriken contra o Kawarimi",
-   "texto": "Quando o rival escapa com Kawarimi no meio do combo, Kisame pode apertar □ para parar o golpe e jogar uma shuriken. Hoje isso só funciona em alguns momentos do golpe. Na proposta, funciona em qualquer momento enquanto o rival está no Kawarimi.",
-   "golpes": [
-    {
-     "id": "kawarimi",
-     "nome": "Cancelar o combo com shuriken",
-     "comando": "□ durante o Kawarimi do rival",
-     "acoes": [
-      21,
-      22,
-      23,
-      24,
-      25,
-      26
-     ],
-     "video": "kisame-shuriken-kawarimi.mp4",
-     "capa": "kisame-shuriken-kawarimi.jpg",
-     "mudou": true,
-     "resumo": "Sem cancelar, Kisame apanhou em todos os testes. Com a janela nova, a shuriken interrompe o rival e dá tempo de defender.",
-     "medidas": [
-      {
-       "rotulo": "Kawarimi no primeiro golpe",
-       "antes": "Só cancela perto do fim, e apanha",
-       "depois": "Cancela, acerta e defende"
-      },
-      {
-       "rotulo": "Kawarimi no último golpe: ○○ ↑+○",
-       "antes": "Cancela e defende",
-       "depois": "Cancela e defende"
-      },
-      {
-       "rotulo": "Kawarimi no último golpe: ○○ →+○",
-       "antes": "Não cancela e apanha",
-       "depois": "Cancela, acerta e defende"
-      },
-      {
-       "rotulo": "Kawarimi no último golpe: ○○ ↓+○",
-       "antes": "Não cancela e apanha",
-       "depois": "Cancela, acerta e defende"
-      },
-      {
-       "rotulo": "Kawarimi no último golpe: ○○ ←+○",
-       "antes": "Não cancela e apanha",
-       "depois": "Cancela, acerta e defende"
-      },
-      {
-       "rotulo": "Rival chega batendo depois do Kawarimi em",
-       "antes": "833 ms (25 quadros)",
-       "depois": "833 ms (25 quadros)"
-      }
-     ],
-     "melhorias": [
-      "Testado apertando □ 200 ms e 350 ms depois do Kawarimi.",
-      "No ○○ ↓+○, funcionou contra TS Naruto, PTS Rock Lee e PTS Tenten, com o rival batendo de perto. Contra o TS Naruto, também com ele jogando shuriken.",
-      "A janela nova só abre enquanto o rival está no Kawarimi. Com o rival defendendo ou apanhando, nada muda, então ela não cria combo infinito nem pressão nova na defesa."
-     ],
-     "limites": [
-      "Contra o PTS Rock Lee, cancelar cedo demais (200 ms) no último golpe fez a shuriken errar, e Kisame apanhou. Um pouco depois (350 ms), funcionou.",
-      "Kisame precisa defender logo depois da shuriken. Se ficar parado, o rival ainda consegue acertar.",
-      "Os combos →+○ e ←+○ foram testados só contra o TS Naruto."
      ]
     }
    ]
