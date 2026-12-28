@@ -1,0 +1,68 @@
+{
+  "personagens": [
+    {
+      "codigo": "KSW",
+      "nome": "Kisame",
+      "arquivo": "kisame.json",
+      "situacao": "Em teste",
+      "resumo": "Golpes mais rápidos até o acerto, com menos hits e dano parecido, cancelamento com □ contra o Kawarimi e um R1 novo no Awakening.",
+      "roadmap": [
+        {
+          "etapa": "Achar o problema do primeiro golpe",
+          "estado": "pronto",
+          "texto": "O ○ demorava 7 quadros (233 ms) para acertar, e isso atrasava todos os combos."
+        },
+        {
+          "etapa": "Testar primeiros golpes de outros personagens",
+          "estado": "pronto",
+          "texto": "Ficaram de reserva. A proposta melhora os golpes do próprio Kisame."
+        },
+        {
+          "etapa": "Acelerar os combos ○○ no chão",
+          "estado": "pronto",
+          "texto": "Mais rápidos até o acerto, com menos hits e dano total parecido."
+        },
+        {
+          "etapa": "Criar o R1 do Awakening",
+          "estado": "pronto",
+          "texto": "O tubarão sai da água quando o ○○ ↑+○ acerta."
+        },
+        {
+          "etapa": "Refinar a versão mais suave dos combos",
+          "estado": "pronto",
+          "texto": "Rápida até o acerto e mais lenta depois. De longe, os 4 combos vão até o fim contra os três rivais testados."
+        },
+        {
+          "etapa": "Revisar os golpes simples, os aéreos e os agarrões",
+          "estado": "pronto",
+          "texto": "Mudaram os três golpes simples, dois aéreos e o agarrão do chão. Os outros dois aéreos já estavam bons."
+        },
+        {
+          "etapa": "Cancelar com □ depois de um Kawarimi",
+          "estado": "pronto",
+          "texto": "O Kisame para o golpe, joga a shuriken e consegue defender. A janela só abre durante o Kawarimi do rival."
+        },
+        {
+          "etapa": "Dano do ○○ ←+○ no Awakening",
+          "estado": "andamento",
+          "texto": "Cai de 11,1% para 7,8% sem o aumento de ataque. Falta decidir se recupera."
+        },
+        {
+          "etapa": "Defesa entre dois golpes do combo",
+          "estado": "andamento",
+          "texto": "O rival ainda defende se apertar no instante exato antes do último golpe."
+        },
+        {
+          "etapa": "Testar com jogadores",
+          "estado": "falta",
+          "texto": "Os testes até aqui foram com rivais controlados pelo Lab."
+        },
+        {
+          "etapa": "Aprovar e levar ao mod",
+          "estado": "falta",
+          "texto": "A equipe decide o que entra."
+        }
+      ]
+    }
+  ]
+}
