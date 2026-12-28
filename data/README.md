@@ -1,4 +1,4 @@
-# Catálogos de 18 a 27 de dezembro de 2026
+# Catálogos de 18 a 28 de dezembro de 2026
 
 A publicação compara os fechamentos da main de NarutimateAccel2Lab, no horário de Brasília.
 
@@ -8,8 +8,9 @@ A publicação compara os fechamentos da main de NarutimateAccel2Lab, no horári
 | 19/12 | f22f0b1 | 10.206 | 21 | b2d13f3554360c718a348b5898980a23f140db773344cc16ce47a06ff40e923e |
 | 26/12 | 17308b3 | 21.080 | 31 | 3c56d9389511d6953602d3a071e17a6a33b12169befd6d2dc99e728bc4b923ee |
 | 27/12 | c6f39f4 | 21.767 | 32 | d41f7b25562b8194b553bc24db7ab34b6568753a61005dae9bdec0d3b92ae3a4 |
+| 28/12 | 32132e3 | 21.814 | 37 | 0ebb77774d1a003da73a80ca5ec430ff2002421630474439b95ed6303fe75344 |
 
-A versão de 27/12 aguarda teste conjunto. Medições de uma entrega ou de uma versão intermediária têm alcance limitado.
+A versão de 28/12 está em fase de testes. Medições de uma entrega ou de uma versão intermediária têm alcance limitado.
 
 - `patch-notes-01.json` reúne as notas por dia, as diferenças de custo entre fechamentos, as regras vigentes e as mudanças por personagem. Os seis custos de 18/12 usam a versão anterior a 90ed22a como referência. Os 36 de 19/12 incluem a rodada final de 29. O grupo `26` reúne o que entrou de 20 a 26/12, e o `27`, o que entrou depois do commit 17308b3.
 - `mudancas-mod.json` traz, para cada personagem, a aura original e a do mod, a ação do R1, os golpes alterados (com o número da ação) e o Kawarimi original e atual. Sai de `python tools/gerar_mudancas.py <pasta do NarutimateAccel2Lab>`, que lê AWAKENINGS_ATUAL.md, `kawarimi_proposta2/mudancas.json` e CARGA_CHAKRA_PNACH_20261226.md. O que nas fichas só existe em frase está nas tabelas do início do script. O campo `scale` diz por quanto o mod multiplica o dano original da ação, e só existe onde essa conta confere com a medição do Lab. Alimenta `moveset.html`, `r1.html` e `awakening.html`. O mesmo script atualiza `kawarimi-current.json`, o campo `awakening` de `personagens.json` e a lista por personagem de `patch-notes-01.json`; as novidades e a regra geral são escritas à mão. Em `moves`, `native` é o golpe que já trocava com a aura no jogo original e `removed`, o que saiu do mod. O R1 do PTS Kiba fica como "em revisão" até a equipe fechar o golpe (`R1_EM_REVISAO` no script). `r1.damage` é o dano do R1 medido no mod (`R1_DANO`, com a data); sem o campo, a página mostra "Não medido".
