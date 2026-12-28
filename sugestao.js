@@ -67,6 +67,7 @@
     el('h2', { text: section.titulo }), section.texto ? el('p', { class: 'sg-lead', text: section.texto }) : null, ...section.golpes.map(item => move(section, item)))));
   if (data.alternativas?.length) $('sg-body').append(el('section', { class: 'sg-section', id: 'alternativas' }, el('h2', { text: 'O que foi testado e não entrou' }),
     el('dl', { class: 'sg-tested' }, ...data.alternativas.flatMap(item => [el('dt', { text: item.nome }), el('dd', { text: item.motivo })]))));
+  if (data.aviso) $('sg-body').prepend(el('p', { class: 'site-note', text: data.aviso }));
   $('sg-nav').append(...sections.map(section => el('a', { href: '#' + section.id, text: section.titulo })),
     ...(data.alternativas?.length ? [el('a', { href: '#alternativas', text: 'Testado e descartado' })] : []));
   // Um vídeo por vez.
